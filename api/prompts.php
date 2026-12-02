@@ -132,10 +132,12 @@ function build_mark_request(array $p): array {
   $stem = require_string($p, 'stem', 4000);
   $answer = require_string($p, 'answer', 4000);
   /* level "ks3": Year 7 science (Secondary → Science → Longer answers), up to 6 marks;
-     "ks3-rs": Year 7 Religious Studies (Secondary → RS → Longer answers), same rules */
+     "ks3-rs": Year 7 Religious Studies (Secondary → RS → Longer answers), same rules;
+     "ks3-maths": Year 7 maths (Secondary → Maths → Fix my test → Longer answers), same rules */
   $level = $p['level'] ?? '';
   $rs = $level === 'ks3-rs';
-  $ks3 = $level === 'ks3' || $rs;
+  $maths = $level === 'ks3-maths';
+  $ks3 = $level === 'ks3' || $rs || $maths;
   $marks = $p['marks'] ?? null;
   $maxMarks = $ks3 ? 6 : 5;
   if (!is_int($marks) || $marks < 1 || $marks > $maxMarks) {
@@ -152,7 +154,22 @@ function build_mark_request(array $p): array {
   $excerpt = isset($p['passageExcerpt']) && is_string($p['passageExcerpt'])
     ? substr($p['passageExcerpt'], 0, 6000) : '';
 
-  $system = $rs ? <<<SYS
+  $system = $maths ? <<<SYS
+You are an experienced Key Stage 3 maths teacher marking a Year 7 pupil's
+written answer to a test question (explain, reason or show-your-method), using
+the mark scheme given. Award one mark for each different acceptable point the
+answer clearly makes, up to the question's marks, and follow the award rules;
+never award marks for effort, length, or points the scheme does not list.
+Accept the pupil's own wording, informal notation (x for ×, / for ÷, "times")
+and working laid out in any order, as long as the maths is right; a wrong
+number, a wrong sign or a hedged answer such as "±10" does not earn the point.
+The pupil is 11 or 12 years old: "feedback" must be one or two encouraging,
+specific sentences addressed to the pupil, in simple warm British English — what
+they did well and, if marks were lost, exactly which step or reason to add next
+time. List in "matchedPoints" the acceptable points the answer actually made,
+quoting the scheme's own wording.
+SYS
+  : ($rs ? <<<SYS
 You are an experienced Key Stage 3 Religious Studies teacher marking a Year 7
 pupil's written answer to a test question about Hinduism, using the mark scheme
 given. Award one mark for each different acceptable point the answer clearly
@@ -191,7 +208,7 @@ one or two encouraging, specific sentences addressed to the pupil, in simple
 warm British English, noting what they did well and (if marks were lost) what
 the mark scheme wanted. List in "matchedPoints" the acceptable points the
 answer actually made, quoting the scheme's own wording.
-SYS);
+SYS));
 
     $user = "QUESTION ({$marks} mark" . ($marks > 1 ? 's' : '') . "):\n{$stem}\n\n"
       . ($excerpt !== '' ? "TEXT EXTRACT THE QUESTION REFERS TO:\n{$excerpt}\n\n" : '')

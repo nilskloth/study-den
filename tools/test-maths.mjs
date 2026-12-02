@@ -40,6 +40,13 @@ for (const t of bank.topics) {
     ok(!ids.has(q.id), `duplicate id ${q.id}`);
     ids.add(q.id);
     if (q.gen) { ok(GENERATORS[q.gen], `${q.id}: unknown generator ${q.gen}`); continue; }
+    if (q.type === "explain") {
+      const pts = q.markScheme?.acceptablePoints || [];
+      ok(q.stem && q.marks >= 1 && q.marks <= 6, `${q.id}: explain needs a stem and 1–6 marks`);
+      ok(pts.length >= q.marks && pts.every(p => p.point), `${q.id}: needs at least ${q.marks} acceptable points`);
+      ok(q.markScheme?.award && q.markScheme?.modelAnswer, `${q.id}: needs award and modelAnswer`);
+      continue;
+    }
     checkQuestion(q, q.id);
   }
 }
@@ -49,6 +56,9 @@ for (const [name, gen] of Object.entries(GENERATORS)) {
   for (let i = 0; i < 400; i++) {
     const q = { type: "short", ...gen() };
     checkQuestion(q, `${name} "${q.stem}"`);
+    /* "this machine / model / square" needs its picture */
+    if (/\bthis (function machine|area model|model|magic square)\b/.test(q.stem)) ok(/^<svg[\s\S]*<\/svg>$/.test(q.svg || ""), `${name}: "${q.stem}" has no picture`);
+    if (q.match === "list") ok(q.choices.every(c => [...c.split(", ")].sort().join() === [...q.answer.split(", ")].sort().join()), `${name}: a list choice uses other numbers`);
   }
 }
 
@@ -76,6 +86,7 @@ const cases = [
   [Q("(3 + 4) × 2 = 14", { match: "expr" }), "(3 + 4) * 2 = 14", true],
   [Q("(3 + 4) × 2 = 14", { match: "expr" }), "3 + (4 × 2)", false],
   [Q("20 − (8 − 2) = 14", { match: "expr" }), "20-(8-2)", true],
+  [Q("3"), "±3", false], [Q("10"), "+-10", false], [Q("10"), "+/- 10", false],
   [Q("10:00 am", { accept: ["10am", "10:00"] }), "10.00", true], [Q("10:00 am", { accept: ["10am"] }), "10 AM", true],
   [Q("0.06", { accept: ["6 hundredths"] }), "6 Hundredths", true]
 ];

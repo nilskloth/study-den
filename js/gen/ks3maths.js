@@ -365,3 +365,413 @@ const OO_TEMPLATES = [
     return { expr: `${int(a)} + ${b} × ${c}`, ans: a + b * c, wrong: [(a + b) * c, -(a + b * c), a - b * c],
       steps: `Multiply first: ${b} × ${c} = ${b * c}, then ${int(a)} + ${b * c} = ${int(a + b * c)}.` }; }
 ];
+
+/* =========================================================
+   Fix my test (Test 1, November 2026): one generator per
+   mix-up the test showed. Questions are ours, not the test's.
+   ========================================================= */
+
+const INK = "#1f2933";
+const FONT = "font-family:Andika,'Comic Sans MS',system-ui,sans-serif";
+const svgWrap = (w, h, body, label, maxW) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" style="max-width:${maxW}px" role="img" aria-label="${label}"><style>text{${FONT};fill:${INK}}</style>${body}</svg>`;
+const plural = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
+
+/* start → [op] → [op] → [op] → out, arrow-shaped boxes as on a worksheet */
+function machineSvg(start, ops, out) {
+  const bw = 78, gap = 46, x0 = 52;
+  const w = x0 + ops.length * (bw + gap) + gap + 56, h = 70, y = 18, bh = 36;
+  let b = `<text x="${x0 - 12}" y="${y + bh / 2 + 7}" text-anchor="end" font-size="20">${start}</text>`;
+  const arrow = x => `<path d="M${x} ${y + bh / 2}h${gap - 14}" stroke="${INK}" stroke-width="2"/><path d="M${x + gap - 14} ${y + bh / 2 - 5}l9 5-9 5z" fill="${INK}"/>`;
+  let x = x0 - 4;
+  for (const op of ops) {
+    b += arrow(x);
+    x += gap;
+    b += `<path d="M${x} ${y}h${bw - 14}l14 ${bh / 2}-14 ${bh / 2}h-${bw - 14}z" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+    b += `<text x="${x + (bw - 14) / 2 + 2}" y="${y + bh / 2 + 7}" text-anchor="middle" font-size="19">${op}</text>`;
+    x += bw;
+  }
+  b += arrow(x + 2);
+  b += `<text x="${x + gap + 6}" y="${y + bh / 2 + 7}" font-size="20">${out}</text>`;
+  return svgWrap(w, h, b, "Function machine", 560);
+}
+
+/* an area model: a rectangle, side lengths written outside, split into parts */
+function areaSvg(across, down) {
+  const unit = 150 / Math.max(across.reduce((s, x) => s + x, 0), down.reduce((s, x) => s + x, 0));
+  const W = across.reduce((s, x) => s + x, 0) * unit, H = down.reduce((s, x) => s + x, 0) * unit;
+  const ox = 40, oy = 34;
+  let b = `<rect x="${ox}" y="${oy}" width="${W}" height="${H}" fill="#e8eef5" stroke="${INK}" stroke-width="2"/>`;
+  let x = ox;
+  across.forEach((v, i) => {
+    b += `<text x="${x + v * unit / 2}" y="${oy - 10}" text-anchor="middle" font-size="17">${v}</text>`;
+    x += v * unit;
+    if (i < across.length - 1) b += `<path d="M${x} ${oy}v${H}" stroke="${INK}" stroke-width="2"/>`;
+  });
+  let y = oy;
+  down.forEach((v, i) => {
+    b += `<text x="${ox - 10}" y="${y + v * unit / 2 + 6}" text-anchor="end" font-size="17">${v}</text>`;
+    y += v * unit;
+    if (i < down.length - 1) b += `<path d="M${ox} ${y}h${W}" stroke="${INK}" stroke-width="2"/>`;
+  });
+  /* drawn at about 1.5 px per unit, so a tall model is not blown up to the full width */
+  return svgWrap(ox + W + 20, oy + H + 16, b, "Area model", Math.round((ox + W + 20) * 1.5));
+}
+
+/* a 3 × 3 square; cells are numbers, "?" or null (blank) */
+function squareSvg(cells) {
+  const s = 64, o = 4;
+  let b = "";
+  cells.forEach((row, r) => row.forEach((v, c) => {
+    b += `<rect x="${o + c * s}" y="${o + r * s}" width="${s}" height="${s}" fill="${v === "?" ? "#fff4cc" : "#fff"}" stroke="${INK}" stroke-width="2"/>`;
+    if (v != null) b += `<text x="${o + c * s + s / 2}" y="${o + r * s + s / 2 + 7}" text-anchor="middle" font-size="20"${v === "?" ? ' font-weight="700"' : ""}>${typeof v === "number" ? int(v) : v}</text>`;
+  }));
+  return svgWrap(3 * s + 2 * o, 3 * s + 2 * o, b, "Magic square", 230);
+}
+
+const sortAsc = a => [...a].sort((x, y) => x - y);
+const listOf = a => a.map(int).join(", ");
+
+const TEST1 = {
+  /* Q1: a place value grid with more than 9 in a column */
+  "fx-exchange"() {
+    let parts, n;
+    do {
+      n = randInt(1200, 9899);
+      let rest = n;
+      const th = Math.floor(n / 1000) - (n >= 2000 && Math.random() < 0.6 ? 1 : 0);
+      rest -= th * 1000;
+      const h = Math.floor(rest / 100) - randInt(0, Math.min(1, Math.floor(rest / 100)));
+      rest -= h * 100;
+      const t = Math.floor(rest / 10) - randInt(0, Math.min(2, Math.floor(rest / 10)));
+      parts = [th, h, t, rest - t * 10];
+    } while (parts.every(p => p < 10));
+    const [th, h, t, o] = parts;
+    const answer = int(n);
+    const naive = th * 1000 + (h % 10) * 100 + (t % 10) * 10 + (o % 10);
+    return {
+      stem: `Which number is made of ${plural(th, "thousand")}, ${plural(h, "hundred")}, ${plural(t, "ten")} and ${plural(o, "one")}?`,
+      answer,
+      choices: wrongs(answer, shuffle([int(naive), int(n + 100), int(n - 1000), int(n + 10)])),
+      explain: `Add up what each column is worth: ${int(th * 1000)} + ${int(h * 100)} + ${t * 10} + ${o} = ${answer}. A column can hold more than 9 — every 10 of them make 1 in the next column.`
+    };
+  },
+
+  /* Q2: factor or multiple? */
+  "fx-factor-of"() {
+    const n = pick([24, 30, 36, 40, 48, 56, 60, 72, 80, 84, 90, 96]);
+    const fs = factorsOf(n).filter(f => f > 1 && f < n);
+    const nonFactor = () => { let x; do { x = randInt(3, n - 1); } while (n % x === 0); return x; };
+    if (Math.random() < 0.6) {
+      const f = pick(fs);
+      let a = nonFactor(), b;
+      do { b = nonFactor(); } while (b === a);
+      return {
+        type: "mcq",
+        stem: `Which of these is a factor of ${n}?`,
+        answer: String(f),
+        choices: shuffle([String(n * pick([2, 3])), String(a), Math.random() < 0.5 ? "0" : String(b)]),
+        explain: `${n} ÷ ${f} = ${n / f} exactly, so ${f} is a factor. Factors go into ${n} (they're ${n} or smaller); multiples like ${n * 2} come out of the ${n} times table (${n} or bigger). 0 is never a factor.`
+      };
+    }
+    const k = randInt(2, 6);
+    let odd; do { odd = n * k + randInt(1, n - 1); } while (odd % n === 0);
+    return {
+      type: "mcq",
+      stem: `Which of these is a multiple of ${n}?`,
+      answer: String(n * k),
+      choices: shuffle([String(pick(fs)), String(odd), String(n + pick(fs))]),
+      explain: `${n} × ${k} = ${n * k}, so ${n * k} is in the ${n} times table — a multiple. ${pick(fs)} is a factor of ${n}, not a multiple: it goes into ${n}.`
+    };
+  },
+
+  /* Q15a: is every multiple of A a multiple of B? */
+  "fx-mult-rule"() {
+    const A = pick([12, 14, 15, 18, 20, 21, 24, 28, 30, 35, 36, 40, 45]);
+    const yes = factorsOf(A).filter(f => f > 1 && f < A && f <= 10);
+    const no = [2, 3, 4, 5, 6, 7, 8, 9, 10].filter(f => A % f);
+    const holds = Math.random() < 0.55;
+    const B = pick(holds ? yes : no);
+    return {
+      type: "tf",
+      stem: `True or false? Any multiple of ${A} is also a multiple of ${B}.`,
+      answer: holds,
+      explain: holds
+        ? `True: ${A} = ${B} × ${A / B}, so ${A}, ${A * 2}, ${A * 3}… are all whole numbers of ${B}s. Say that in your reason — “because ${A} = ${B} × ${A / B}”.`
+        : `False: ${A} is a multiple of ${A}, but ${A} ÷ ${B} isn't a whole number. One example that doesn't work is enough to show it's false.`
+    };
+  },
+
+  /* Q15b: how many factors — square numbers have an odd number */
+  "fx-factor-count"() {
+    const n = pick([12, 16, 18, 20, 24, 25, 28, 30, 36, 40, 45, 49, 64, 81, 100]);
+    const fs = factorsOf(n);
+    const pairs = fs.filter(f => f * f <= n).map(f => `${f} × ${n / f}`).join(", ");
+    const square = Number.isInteger(Math.sqrt(n));
+    const why = `Pairs: ${pairs}. Factors: ${fs.join(", ")} — that's ${fs.length}.${square ? ` ${n} is a square number: one pair is the same number twice, so the count is odd.` : ""}`;
+    if (Math.random() < 0.5) {
+      return { type: "tf", stem: `True or false? ${n} has an even number of factors.`, answer: fs.length % 2 === 0, explain: why };
+    }
+    const answer = String(fs.length);
+    return {
+      stem: `How many factors does ${n} have?`,
+      answer,
+      choices: wrongs(answer, shuffle([String(fs.length - 1), String(fs.length + 1), String(square ? fs.length + 1 : fs.length - 2)])),
+      explain: why
+    };
+  },
+
+  /* Q7: indices come before adding */
+  "fx-power"() {
+    const a = randInt(2, 12), b = randInt(2, 9);
+    const form = randInt(0, 2);
+    if (form === 2) {
+      const ans = (a + b) ** 2;
+      return {
+        stem: `Work out (${a} + ${b})²`, answer: int(ans),
+        choices: wrongs(int(ans), shuffle([int(a + b * b), int(a * a + b * b), int((a + b) * 2)])),
+        explain: `Brackets first: ${a} + ${b} = ${a + b}. Then square it: ${a + b} × ${a + b} = ${ans}.`
+      };
+    }
+    const ans = a + b * b;
+    return {
+      stem: form ? `Work out ${b}² + ${a}` : `Work out ${a} + ${b}²`, answer: int(ans),
+      choices: wrongs(int(ans), shuffle([int((a + b) ** 2), int(a + b * 2), int((a + b) * 2)])),
+      explain: `Indices before adding: ${b}² = ${b} × ${b} = ${b * b}, then ${b * b} + ${a} = ${ans}. Only with brackets, (${a} + ${b})², would you add first.`
+    };
+  },
+
+  /* Q8: steps in words → one calculation with brackets */
+  "fx-words-calc"() {
+    const a = randInt(2, 5), b = randInt(2, 9), c = randInt(2, 5);
+    if (Math.random() < 0.5) {
+      const [w1, s1] = pick([["divide it by", "÷"], ["multiply it by", "×"]]);
+      const [w2, s2] = pick([["add", "+"], ["subtract", "−"]]);
+      return {
+        type: "mcq",
+        stem: `“I think of a number, n. I ${w1} ${a}, then I ${w2} ${b}, then I multiply by ${c}.” Which calculation matches?`,
+        answer: `(n ${s1} ${a} ${s2} ${b}) × ${c}`,
+        choices: shuffle([`n ${s1} ${a} ${s2} ${b} × ${c}`, `(n ${s2} ${b}) × ${c} ${s1} ${a}`, `n ${s1} (${a} ${s2} ${b}) × ${c}`]),
+        explain: `The last step multiplies everything done so far, so the first two steps go in brackets: (n ${s1} ${a} ${s2} ${b}) × ${c}. Without brackets, × ${c} would only multiply the ${b}.`
+      };
+    }
+    const [w1, s1] = pick([["add", "+"], ["subtract", "−"]]);
+    const [w2, s2] = pick([["multiply by", "×"], ["divide by", "÷"]]);
+    return {
+      type: "mcq",
+      stem: `“I think of a number, n. I ${w1} ${a}, then I ${w2} ${b}, then I add ${c}.” Which calculation matches?`,
+      answer: `(n ${s1} ${a}) ${s2} ${b} + ${c}`,
+      choices: shuffle([`n ${s1} ${a} ${s2} ${b} + ${c}`, `(n ${s1} ${a}) ${s2} (${b} + ${c})`, `n ${s1} ${a} ${s2} (${b} + ${c})`]),
+      explain: `The ${s2} ${b} must act on n ${s1} ${a}, so that goes in brackets: (n ${s1} ${a}) ${s2} ${b} + ${c}. Adding ${c} comes last, so it needs no brackets.`
+    };
+  },
+
+  /* Q16: function machines and calculations */
+  "fx-machine"() {
+    const mode = randInt(0, 2);
+    if (mode === 2) {
+      /* calculation → machine: a + b × c starts with b × c */
+      let a, b, c;
+      do { a = randInt(5, 30); b = randInt(2, 9); c = randInt(2, 9); }
+      while (new Set([a, b, c]).size < 3 || new Set([a + b * c, (a + b) * c, a * b + c]).size < 3);
+      return {
+        type: "mcq",
+        stem: `Which function machine matches ${a} + ${b} × ${c}?`,
+        answer: `${b} → × ${c} → + ${a}`,
+        choices: shuffle([`${a} → + ${b} → × ${c}`, `${a} → × ${b} → + ${c}`, `${b} → + ${a} → × ${c}`]),
+        explain: `BIDMAS: ${b} × ${c} is worked out first, so the machine starts with ${b}, multiplies by ${c}, then adds ${a}: ${b * c} + ${a} = ${a + b * c}. (${c} → × ${b} → + ${a} works too.)`
+      };
+    }
+    let start, ops, out, answer, wrong, steps;
+    if (Math.random() < 0.5) {
+      /* s → + a → ÷ b → + c */
+      const b = randInt(2, 6), q = randInt(3, 9), a = randInt(1, 9), c = randInt(2, 9);
+      start = b * q - a; out = q + c;
+      if (start < 2) return TEST1["fx-machine"]();
+      ops = [`+ ${a}`, `÷ ${b}`, `+ ${c}`];
+      answer = `(${start} + ${a}) ÷ ${b} + ${c}`;
+      wrong = [`${start} + ${a} ÷ ${b} + ${c}`, `(${start} + ${a}) ÷ (${b} + ${c})`, `${start} + ${a} ÷ (${b} + ${c})`];
+      steps = `${start} + ${a} = ${b * q}, ÷ ${b} = ${q}, + ${c} = ${out}`;
+    } else {
+      /* s → − a → × b → + c */
+      const a = randInt(2, 9), s = a + randInt(2, 9), b = randInt(2, 5), c = randInt(2, 9);
+      start = s; out = (s - a) * b + c;
+      ops = [`− ${a}`, `× ${b}`, `+ ${c}`];
+      answer = `(${s} − ${a}) × ${b} + ${c}`;
+      wrong = [`${s} − ${a} × ${b} + ${c}`, `(${s} − ${a}) × (${b} + ${c})`, `${s} − ${a} × (${b} + ${c})`];
+      steps = `${s} − ${a} = ${s - a}, × ${b} = ${(s - a) * b}, + ${c} = ${out}`;
+    }
+    if (mode === 0) {
+      return {
+        type: "mcq",
+        stem: "Which calculation matches this function machine?",
+        svg: machineSvg(start, ops, out),
+        answer,
+        choices: shuffle(wrong),
+        explain: `A machine does each step to the whole answer so far: ${steps}. In one line the first step needs brackets: ${answer} = ${out}.`
+      };
+    }
+    /* what comes out — the trap is doing the second step first */
+    const noBrackets = Function(`return ${wrong[0].replace(/−/g, "-").replace(/×/g, "*").replace(/÷/g, "/")}`)();
+    return {
+      stem: `${start} goes into this function machine. What comes out?`,
+      svg: machineSvg(start, ops, "?"),
+      answer: int(out),
+      choices: wrongs(int(out), Number.isInteger(noBrackets) ? [int(noBrackets)] : [], [int(out + 1), int(out - 2), int(out + 3)]),
+      explain: `Follow the arrows, one step at a time: ${steps}.`
+    };
+  },
+
+  /* Q9: ascending / descending with negatives */
+  "fx-ascending"() {
+    let nums;
+    do {
+      nums = new Set();
+      while (nums.size < 6) nums.add(randInt(-12, 12));
+      nums = [...nums];
+    } while (nums.filter(n => n < 0).length < 2 || nums.filter(n => n > 0).length < 2);
+    const up = Math.random() < 0.65;
+    const sorted = up ? sortAsc(nums) : sortAsc(nums).reverse();
+    const answer = listOf(sorted);
+    /* the usual slip: negatives in the wrong order (−1, −2, −5 …) */
+    const neg = nums.filter(n => n < 0).sort((x, y) => y - x), rest = sortAsc(nums.filter(n => n >= 0));
+    const slip = up ? [...neg, ...rest] : [...rest].reverse().concat([...neg].reverse());
+    const byAbs = [...nums].sort((x, y) => Math.abs(x) - Math.abs(y) || x - y);
+    const cands = [listOf(slip), listOf(byAbs), listOf(up ? sortAsc(nums).reverse() : sortAsc(nums)), listOf(shuffle(nums))]
+      .filter((c, i, all) => c !== answer && all.indexOf(c) === i);
+    return {
+      stem: `Write these numbers in ${up ? "ascending" : "descending"} order: ${listOf(shuffle(nums))}`,
+      answer,
+      match: "list",
+      choices: cands.slice(0, 3),
+      explain: `${up ? "Ascending means going up: smallest first" : "Descending means going down: biggest first"}. Below zero, the bigger the number after the minus, the smaller it is: ${listOf(sortAsc(nums.filter(n => n < 0)))}. So: ${answer}.`
+    };
+  },
+
+  /* Q10: equivalent calculations with negatives */
+  "fx-neg-equiv"() {
+    const b = randInt(11, 60), k = randInt(4, 15), a = b * k;
+    const form = randInt(0, 2);
+    const N = n => `(${int(-n)})`;
+    if (form === 0) return {
+      type: "mcq", stem: `Which calculation has the same answer as ${a} ÷ ${N(b)}?`,
+      answer: `${N(a)} ÷ ${b}`, choices: shuffle([`${N(b)} ÷ ${a}`, `${a} ÷ ${b}`, `${N(a)} ÷ ${N(b)}`]),
+      explain: `${a} ÷ ${N(b)} = ${int(-k)}: different signs make a negative. ${N(a)} ÷ ${b} also has different signs, so it is ${int(-k)} too. Swapping the numbers round in a division changes the answer.`
+    };
+    if (form === 1) return {
+      type: "mcq", stem: `Which calculation has the same answer as ${N(a)} ÷ ${N(b)}?`,
+      answer: `${a} ÷ ${b}`, choices: shuffle([`${N(a)} ÷ ${b}`, `${b} ÷ ${a}`, `${N(b)} ÷ ${N(a)}`]),
+      explain: `Two negatives make a positive: ${N(a)} ÷ ${N(b)} = ${k}, the same as ${a} ÷ ${b}.`
+    };
+    const x = randInt(3, 15), y = randInt(3, 15);
+    return {
+      type: "mcq", stem: `Which calculation has the same answer as ${N(x)} × ${y}?`,
+      answer: `${x} × ${N(y)}`, choices: shuffle([`${N(x)} × ${N(y)}`, `${x} × ${y}`, `${y} ÷ ${N(x)}`]),
+      explain: `One negative → the answer is negative: ${N(x)} × ${y} = ${int(-x * y)}, and ${x} × ${N(y)} = ${int(-x * y)} too. Two negatives would make it positive.`
+    };
+  },
+
+  /* Q12: splitting a multiplication */
+  "fx-split"() {
+    const a = randInt(3, 9), t = randInt(1, 4), u = randInt(2, 9), b = 10 * t + u;
+    const mode = randInt(0, 3);
+    const lines = [`${a} × ${b}`, `${a} × (${10 * t} + ${mode === 0 ? "□" : u})`, `${a} × ${10 * t} + ${a} × ${mode === 1 ? "□" : u}`, `${a * 10 * t} + ${mode === 2 ? "□" : a * u}`, mode === 3 ? "□" : a * b];
+    const ans = [u, u, a * u, a * b][mode];
+    const cands = [[dec(u, 1), b, 10 + u], [dec(u, 1), b, a * u], [dec(a * u, 1), u, a + u], [a * 10 * t + u, a * 10 * t, a * b + 10]][mode];
+    return {
+      stem: `Fill the gap: ${lines.join(" = ")}`,
+      answer: int(ans),
+      choices: wrongs(int(ans), cands.map(String)),
+      explain: `Split ${b} into ${10 * t} + ${u}, multiply each part by ${a}, then add: ${a} × ${10 * t} = ${a * 10 * t}, ${a} × ${u} = ${a * u}, ${a * 10 * t} + ${a * u} = ${a * b}. Every part stays a whole number — no decimals appear.`
+    };
+  },
+
+  /* Q13: area models */
+  "fx-area"() {
+    if (Math.random() < 0.5) {
+      /* h × (p + q) */
+      const h = randInt(3, 9), p = randInt(3, 9), q = randInt(2, 6);
+      const total = h * (p + q);
+      if (Math.random() < 0.5) return {
+        type: "mcq", stem: "Which calculation does this area model show?", svg: areaSvg([p, q], [h]),
+        answer: `${h} × (${p} + ${q}) = ${total}`,
+        choices: shuffle([`${h} × ${p} + ${q} = ${h * p + q}`, `${h} + ${p} + ${q} = ${h + p + q}`, `${h} × ${p} × ${q} = ${h * p * q}`]),
+        explain: `The whole rectangle is ${h} tall and ${p} + ${q} = ${p + q} wide: ${h} × (${p} + ${q}) = ${h} × ${p} + ${h} × ${q} = ${h * p} + ${h * q} = ${total}.`
+      };
+      return {
+        stem: "What is the total area of this model?", svg: areaSvg([p, q], [h]), answer: int(total),
+        choices: wrongs(int(total), shuffle([int(h * p + q), int(h * p), int(h + p + q)])),
+        explain: `Area of each part: ${h} × ${p} = ${h * p} and ${h} × ${q} = ${h * q}. Together: ${total} — the same as ${h} × (${p} + ${q}).`
+      };
+    }
+    /* k equal rows of r, w wide */
+    const w = pick([5, 10, 10, 20]), r = randInt(3, 9), k = randInt(2, 4);
+    const total = k * r * w;
+    return {
+      stem: `What is the total area of this model? Write a calculation for it in your head first.`,
+      svg: areaSvg([w], Array(k).fill(r)), answer: int(total),
+      choices: wrongs(int(total), shuffle([int(r * w), int(k * r + w), int(r * k)])),
+      explain: `It is ${k} rows of ${r} × ${w}: (${Array(k).fill(r).join(" + ")}) × ${w} = ${k * r} × ${w} = ${total}.`
+    };
+  },
+
+  /* Q20: a × b + a × c with b + c = 10 or 100 */
+  "fx-common"() {
+    if (Math.random() < 0.55) {
+      const A = randInt(11, 99), B = randInt(11, 89);
+      if (A % 10 === 0 || B % 10 === 0) return TEST1["fx-common"]();
+      const answer = dec(A * 10, 1);
+      return {
+        stem: `Work out ${dec(A, 1)} × ${dec(B, 1)} + ${dec(A, 1)} × ${dec(100 - B, 1)} — no calculator, look for the shortcut.`,
+        answer,
+        choices: wrongs(answer, [dec(A, 1), dec(A * 100, 1), dec(A * 10 + 10, 1)]),
+        explain: `Both parts are “${dec(A, 1)} lots of”, so add the other numbers first: ${dec(A, 1)} × (${dec(B, 1)} + ${dec(100 - B, 1)}) = ${dec(A, 1)} × 10 = ${answer}.`
+      };
+    }
+    const a = randInt(12, 49), b = randInt(11, 89);
+    const answer = int(a * 100);
+    return {
+      stem: `Work out ${a} × ${b} + ${a} × ${100 - b} — no calculator, look for the shortcut.`,
+      answer,
+      choices: wrongs(answer, [int(a * 10), int(a * b + 100), int(a + 100)]),
+      explain: `Both parts are “${a} lots of”: ${a} × (${b} + ${100 - b}) = ${a} × 100 = ${answer}.`
+    };
+  },
+
+  /* Q21: magic squares with negatives */
+  "fx-magic"() {
+    let c, a, b, g;
+    do {
+      c = randInt(-12, 4); a = randInt(-12, 12); b = randInt(-12, 12);
+      g = [[c - b, c + a + b, c - a], [c - a + b, c, c + a - b], [c + a, c - a - b, c + b]];
+    } while (new Set(g.flat()).size < 9 || g.flat().filter(v => v < 0).length < 3);
+    const T = 3 * c;
+    const show = g.map(row => row.map(() => null));
+    show[2] = [...g[2]]; show[0][2] = g[0][2];
+    const askCentre = Math.random() < 0.5;
+    let answer, explain;
+    const total = `Every line adds up to the same as the bottom row: ${listOf(g[2]).replace(/, /g, " + ")} = ${int(T)}.`;
+    if (askCentre) {
+      show[1][1] = "?";
+      answer = int(c);
+      explain = `${total} The diagonal through the ? has ${int(g[0][2])} and ${int(g[2][0])}: ${int(T)} − ${br(g[0][2])} − ${br(g[2][0])} = ${answer}.`;
+    } else {
+      show[1][1] = c;
+      const topLeft = Math.random() < 0.5;
+      const [r, col] = topLeft ? [0, 0] : [0, 1];
+      show[r][col] = "?";
+      answer = int(g[r][col]);
+      const others = topLeft ? [c, g[2][2]] : [c, g[2][1]];
+      explain = `${total} The ${topLeft ? "diagonal" : "middle column"} through the ? has ${int(others[0])} and ${int(others[1])}: ${int(T)} − ${br(others[0])} − ${br(others[1])} = ${answer}.`;
+    }
+    const v = Number(answer.replace(MINUS, "-"));
+    return {
+      stem: "In this magic square every row, column and diagonal adds up to the same total. What number goes in the ? square?",
+      svg: squareSvg(show),
+      answer,
+      choices: wrongs(answer, shuffle([int(-v), int(T), int(v + (v > 0 ? -2 : 2))])),
+      explain
+    };
+  }
+};
+Object.assign(GENERATORS, TEST1);

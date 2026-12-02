@@ -269,6 +269,13 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
 - **Marking** `core/maths-match.js`: numbers by value ("-5"/"−5", "12,000", units "°C"/"m"/"£" ignored), sign
   slips and missing d.p. zeros get a tip. `node tools/test-maths.mjs` checks every bank question and 400 runs of
   every generator (own answer right, typed form right, every choice wrong) — run it after any edit.
+- **Fix my test (`test1`, `fix: true`, `sheet: true`):** Test 1 (16 Nov 2026, number, marked) → a card at the top of the
+  setup aimed at the lost marks: factor vs multiple, indices before +, steps in words / function machines ↔ brackets,
+  ascending with negatives, sign rules (never "±" — `checkMaths` gives a tip), splitting a multiplication, area models,
+  a × b + a × c shortcut, place value grids with more than 9 in a column, magic squares. Mostly generated (`fx-*` in
+  `gen/ks3maths.js`, `TEST1`; `fx-machine`/`fx-area`/`fx-magic` draw `q.svg`), plus exam-habit questions and 5 `explain`
+  questions (AI level `ks3-maths` → a maths-teacher prompt in `api/prompts.php`, else self-mark). Ids `mt1-NN`.
+  The test is the school's — never copy its questions or numbers; no name or score on the site.
 - **State/records:** `store.vocab.maths7`; attempts subject `maths7` (Grown-ups "Maths revision (Year 7)", kept
   apart from SATs maths), modes `maths-practise` / `maths-test`; usage area `maths`.
 

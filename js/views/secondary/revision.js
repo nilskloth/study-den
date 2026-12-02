@@ -60,7 +60,7 @@ export const SCIENCE = {
 export const MATHS = {
   code: "maths7", label: "Maths", subject: "maths7", theme: "maths",
   route: "#/secondary/maths", base: "data/content/secondary/maths",
-  title: "Maths revision", noun: "maths", mode: "maths", paperId: "maths7",
+  title: "Maths revision", noun: "maths", mode: "maths", paperId: "maths7", aiLevel: "ks3-maths",
   typeHint: "Type your answers. For a negative number type a minus sign, e.g. -5; for × you can type x.",
   judge: checkMaths,
   /* a generated question gets new numbers every time it's asked */

@@ -1,9 +1,138 @@
 {
   "subject": "maths7",
   "label": "Maths",
-  "unit": "Year 7 — test on Monday 16 November",
-  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers. Notes and questions are ours.",
+  "unit": "Year 7 — number",
+  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Notes and questions are ours.",
   "topics": [
+    {
+      "id": "test1",
+      "sheet": true,
+      "fix": true,
+      "title": "Fix my test: Test 1",
+      "source": "Your Year 7 Test 1 (number, 16 November 2026), aimed at the marks that got away. The questions are ours, not the test's, and most get new numbers every go.",
+      "summary": "The mix-ups and gaps from Test 1: factors and multiples, BIDMAS and brackets, negative numbers, splitting a multiplication, area models and magic squares — plus how not to lose marks.",
+      "images": [],
+      "table": {
+        "title": "The mix-ups",
+        "head": [
+          "Easy to get wrong",
+          "Remember"
+        ],
+        "rows": [
+          [
+            "factor or multiple",
+            "factors go into the number (12 → 1, 2, 3, 4, 6, 12); multiples are its times table (12, 24, 36 …); 0 is never a factor"
+          ],
+          [
+            "3 + 4²",
+            "indices before adding: 3 + 16 = 19 (not 7² = 49)"
+          ],
+          [
+            "ascending",
+            "smallest first, so the most negative first: −6, −2, −1, 0, 4"
+          ],
+          [
+            "(−) × (−) and (−) × (+)",
+            "same signs → positive, different signs → negative: (−2) × (−4) = 8, (−3) × 7 = −21"
+          ],
+          [
+            "a ÷ (−b)",
+            "never swap the numbers round in a division: 450 ÷ (−30) = (−450) ÷ 30 = −15"
+          ],
+          [
+            "±",
+            "one answer only — “±4” scores nothing"
+          ],
+          [
+            "7 × 16 split up",
+            "7 × 10 + 7 × 6 = 70 + 42 = 112 — whole numbers, no decimals"
+          ]
+        ]
+      },
+      "facts": [
+        "**Factors** go **into** a number (it divides exactly): factors of 40 are 1, 2, 4, 5, 8, 10, 20, 40. **Multiples** come **out of** its times table: 40, 80, 120 … **0 is never a factor.**",
+        "**Every multiple of 12 is a multiple of 3** because **12 = 3 × 4**. In a true/false question always give the reason: “because …” plus a multiplication fact, or one example that breaks the rule.",
+        "**Counting factors:** find them in **pairs** (1 × 16, 2 × 8, 4 × 4). A **square number** has an **odd** number of factors, because one pair is the same number twice.",
+        "**BIDMAS:** brackets, **indices**, division and multiplication (left to right), addition and subtraction (left to right). **3 + 4² = 3 + 16 = 19**. Only (3 + 4)² adds first.",
+        "**Steps in words → one calculation:** when a later step works on everything so far, put the earlier steps in **brackets**. “Divide by 3, add 4, then multiply by 2” is **(n ÷ 3 + 4) × 2**.",
+        "**Function machines** do one step at a time to the whole answer. Written in one line, an earlier + or − needs brackets: 8 → + 4 → ÷ 3 → + 5 is **(8 + 4) ÷ 3 + 5**. The other way round, start with what BIDMAS does first: **10 + 4 × 6** is **4 → × 6 → + 10**.",
+        "**Ascending** = going **up**, smallest first; **descending** = going down. Below zero, the bigger the number after the minus, the **smaller** it is: −9 < −4 < −1 < 0.",
+        "**Signs** when you × or ÷: **same signs → positive**, **different signs → negative**. (−3) × 8 = −24, (−2) × (−5) = 10. **Adding a negative** is subtracting: 7 + (−4) = 3. Write **one** answer — never “±”.",
+        "**Splitting a multiplication:** 7 × 16 = 7 × (10 + 6) = 7 × 10 + 7 × 6 = 70 + 42 = 112. Every part is a whole number.",
+        "**Area models:** the side lengths are outside, the area inside. 5 × (4 + 3) = 5 × 4 + 5 × 3 = 20 + 15 = 35. Three rows of 7, all 10 wide: (7 + 7 + 7) × 10 = 210.",
+        "**Spot the shared number:** 3.4 × 6.1 + 3.4 × 3.9 — both parts are “3.4 lots of”, so add first: 3.4 × (6.1 + 3.9) = 3.4 × 10 = **34**.",
+        "**A place value column can hold more than 9:** 2 thousands, 13 hundreds, 6 tens and 15 ones = 2,000 + 1,300 + 60 + 15 = **3,375**.",
+        "**Magic squares:** find the total from a full row first. Then use any line with only one gap: **gap = total − the other two**. Watch the signs: −30 − (−22) = −8.",
+        "**Exam habits:** never leave a blank — write the steps you can do, they earn method marks. Use the marks as a guide: 2 marks = 2 things to write."
+      ],
+      "keywords": [
+        [
+          "factor",
+          "a whole number that divides exactly into another"
+        ],
+        [
+          "multiple",
+          "a number in the times table of another"
+        ],
+        [
+          "ascending / descending",
+          "smallest first / biggest first"
+        ],
+        [
+          "indices",
+          "powers, like 5² (5 × 5)"
+        ],
+        [
+          "BIDMAS",
+          "the order: brackets, indices, ÷ and ×, + and −"
+        ],
+        [
+          "function machine",
+          "a chain of steps done one after another"
+        ],
+        [
+          "area model",
+          "a rectangle split up to show a multiplication"
+        ],
+        [
+          "magic square",
+          "every row, column and diagonal has the same total"
+        ]
+      ],
+      "questions": [
+        {"id":"mt1-01","type":"short","gen":"fx-exchange"},
+        {"id":"mt1-02","type":"mcq","gen":"fx-factor-of"},
+        {"id":"mt1-03","type":"mcq","gen":"fx-factor-of"},
+        {"id":"mt1-04","type":"tf","gen":"fx-mult-rule"},
+        {"id":"mt1-05","type":"short","gen":"fx-factor-count"},
+        {"id":"mt1-06","type":"short","gen":"fx-power"},
+        {"id":"mt1-07","type":"short","gen":"fx-power"},
+        {"id":"mt1-08","type":"mcq","gen":"fx-words-calc"},
+        {"id":"mt1-09","type":"short","gen":"fx-machine"},
+        {"id":"mt1-10","type":"short","gen":"fx-machine"},
+        {"id":"mt1-11","type":"short","gen":"fx-ascending"},
+        {"id":"mt1-12","type":"mcq","gen":"fx-neg-equiv"},
+        {"id":"mt1-13","type":"short","gen":"pn-mult"},
+        {"id":"mt1-14","type":"short","gen":"pn-mult"},
+        {"id":"mt1-15","type":"short","gen":"pn-add"},
+        {"id":"mt1-16","type":"short","gen":"fx-split"},
+        {"id":"mt1-17","type":"short","gen":"fx-split"},
+        {"id":"mt1-18","type":"short","gen":"fx-area"},
+        {"id":"mt1-19","type":"short","gen":"fx-area"},
+        {"id":"mt1-20","type":"short","gen":"fx-common"},
+        {"id":"mt1-21","type":"short","gen":"fx-magic"},
+        {"id":"mt1-22","type":"tf","stem":"True or false? A factor of a number is never bigger than the number.","answer":true,"explain":"Factors go into the number, so they are the number itself or smaller. Multiples are the ones that are the same or bigger."},
+        {"id":"mt1-23","type":"mcq","stem":"What does “ascending order” mean?","answer":"smallest to biggest","choices":["biggest to smallest","negative numbers first, then positive","the order they are written in"],"explain":"Ascending = going up, like climbing stairs: start with the smallest. Descending = going down: biggest first."},
+        {"id":"mt1-24","type":"tf","stem":"True or false? −8 is bigger than −3.","answer":false,"explain":"−8 is further below zero, so it is smaller: −8 < −3. Think of temperatures: −8 °C is colder than −3 °C."},
+        {"id":"mt1-25","type":"tf","stem":"True or false? If you're not sure of the sign, writing “±” in front of your answer still gets the mark.","answer":false,"explain":"“±” means two different answers, so it scores nothing. Use the rule: same signs → positive, different signs → negative."},
+        {"id":"mt1-26","type":"mcq","stem":"A 2-mark question says “show your method”, and you can't finish it. What should you do?","answer":"write down every step you can do","choices":["leave it blank","write a guess with no working","write “I don't know”"],"explain":"Method marks are given for correct steps, even without the final answer. A blank always scores 0."},
+        {"id":"mt1-27","type":"explain","marks":2,"stem":"True or false? Any multiple of 15 is also a multiple of 5. Explain your answer.","markScheme":{"acceptablePoints":[{"point":"says TRUE"},{"point":"15 = 5 × 3 (or 5 is a factor of 15, or 15 is in the 5 times table)"},{"point":"so every multiple of 15 is a whole number of 5s (e.g. 15, 30, 45 are all in the 5 times table)"}],"award":{"1":"TRUE with no reason, or a correct reason without saying TRUE","2":"TRUE and a correct reason"},"modelAnswer":"True, because 15 = 5 × 3. So every multiple of 15 is 3 lots of 5, then 6 lots of 5 and so on: 15, 30, 45 are all in the 5 times table."},"tip":"A true/false question needs a reason: write “because …” and use a multiplication fact."},
+        {"id":"mt1-28","type":"explain","marks":2,"stem":"True or false? 36 has an even number of factors. Explain your answer.","markScheme":{"acceptablePoints":[{"point":"says FALSE"},{"point":"lists the factors 1, 2, 3, 4, 6, 9, 12, 18, 36 (or says there are 9)"},{"point":"36 is a square number: 6 × 6 pairs 6 with itself, so the count is odd"}],"award":{"1":"FALSE with no reason, or the correct count without saying FALSE","2":"FALSE and a correct reason"},"modelAnswer":"False. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36 — that's 9, an odd number. 36 = 6 × 6 is a square number, so 6 pairs with itself."},"tip":"Find factors in pairs (1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6) so you don't miss any."},
+        {"id":"mt1-29","type":"explain","marks":2,"stem":"Ella wrote 20 − 4 × 3 + 1 for this function machine: 20 → − 4 → × 3 → + 1. Explain why her calculation is wrong, and write the correct one.","markScheme":{"acceptablePoints":[{"point":"with BIDMAS, 4 × 3 is worked out first in her calculation"},{"point":"but the machine takes away 4 first (so 20 − 4 needs brackets)"},{"point":"correct calculation: (20 − 4) × 3 + 1 (= 49)"}],"award":{"1":"a correct reason or the correct calculation","2":"a correct reason and the correct calculation"},"modelAnswer":"In her calculation BIDMAS does 4 × 3 first, but the machine subtracts 4 first. The right calculation is (20 − 4) × 3 + 1 = 49."}},
+        {"id":"mt1-30","type":"explain","marks":2,"stem":"Show how you can work out 7 × 23 in your head by splitting 23.","markScheme":{"acceptablePoints":[{"point":"splits 23 into 20 + 3"},{"point":"7 × 20 = 140 and 7 × 3 = 21"},{"point":"140 + 21 = 161"}],"award":{"1":"a correct split with one part worked out","2":"both parts and the answer 161"},"modelAnswer":"7 × 23 = 7 × (20 + 3) = 7 × 20 + 7 × 3 = 140 + 21 = 161."},"tip":"Every part stays a whole number — if a decimal like 0.3 appears, something went wrong."},
+        {"id":"mt1-31","type":"explain","marks":2,"stem":"Work out 4.6 × 3.7 + 4.6 × 6.3 without a calculator. Show your method.","markScheme":{"acceptablePoints":[{"point":"spots that both parts are 4.6 lots: 4.6 × (3.7 + 6.3)"},{"point":"3.7 + 6.3 = 10"},{"point":"answer 46"}],"award":{"1":"the shortcut or a correct method","2":"a correct method and the answer 46"},"modelAnswer":"Both parts are 4.6 lots of something, so add those first: 4.6 × (3.7 + 6.3) = 4.6 × 10 = 46."},"tip":"Look for the number that appears twice — it is the shortcut."}
+      ]
+    },
     {
       "id": "place-value",
       "number": 1,

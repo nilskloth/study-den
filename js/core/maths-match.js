@@ -127,6 +127,8 @@ export function checkMaths(q, typed) {
 
   const want = toNumber(q.answer);
   if (want) {
+    /* "±3" hedges between two answers: no marks in a test */
+    if (/^(±|\+\s*\/?\s*-|-\s*\/?\s*\+)\s*\d/.test(given)) return { ok: false, tip: "One answer only — “±” scores nothing in a test. Use the sign rules to choose + or −." };
     const got = toNumber(given);
     if (!got) return { ok: false };
     if (q.exact) {
