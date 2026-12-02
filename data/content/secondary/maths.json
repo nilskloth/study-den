@@ -1,8 +1,8 @@
 {
   "subject": "maths7",
   "label": "Maths",
-  "unit": "Year 7 — number",
-  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Notes and questions are ours.",
+  "unit": "Year 7",
+  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Angles from homework HW 7.1 (December 2026). Notes and questions are ours.",
   "topics": [
     {
       "id": "test1",
@@ -100,37 +100,610 @@
         ]
       ],
       "questions": [
-        {"id":"mt1-01","type":"short","gen":"fx-exchange"},
-        {"id":"mt1-02","type":"mcq","gen":"fx-factor-of"},
-        {"id":"mt1-03","type":"mcq","gen":"fx-factor-of"},
-        {"id":"mt1-04","type":"tf","gen":"fx-mult-rule"},
-        {"id":"mt1-05","type":"short","gen":"fx-factor-count"},
-        {"id":"mt1-06","type":"short","gen":"fx-power"},
-        {"id":"mt1-07","type":"short","gen":"fx-power"},
-        {"id":"mt1-08","type":"mcq","gen":"fx-words-calc"},
-        {"id":"mt1-09","type":"short","gen":"fx-machine"},
-        {"id":"mt1-10","type":"short","gen":"fx-machine"},
-        {"id":"mt1-11","type":"short","gen":"fx-ascending"},
-        {"id":"mt1-12","type":"mcq","gen":"fx-neg-equiv"},
-        {"id":"mt1-13","type":"short","gen":"pn-mult"},
-        {"id":"mt1-14","type":"short","gen":"pn-mult"},
-        {"id":"mt1-15","type":"short","gen":"pn-add"},
-        {"id":"mt1-16","type":"short","gen":"fx-split"},
-        {"id":"mt1-17","type":"short","gen":"fx-split"},
-        {"id":"mt1-18","type":"short","gen":"fx-area"},
-        {"id":"mt1-19","type":"short","gen":"fx-area"},
-        {"id":"mt1-20","type":"short","gen":"fx-common"},
-        {"id":"mt1-21","type":"short","gen":"fx-magic"},
-        {"id":"mt1-22","type":"tf","stem":"True or false? A factor of a number is never bigger than the number.","answer":true,"explain":"Factors go into the number, so they are the number itself or smaller. Multiples are the ones that are the same or bigger."},
-        {"id":"mt1-23","type":"mcq","stem":"What does “ascending order” mean?","answer":"smallest to biggest","choices":["biggest to smallest","negative numbers first, then positive","the order they are written in"],"explain":"Ascending = going up, like climbing stairs: start with the smallest. Descending = going down: biggest first."},
-        {"id":"mt1-24","type":"tf","stem":"True or false? −8 is bigger than −3.","answer":false,"explain":"−8 is further below zero, so it is smaller: −8 < −3. Think of temperatures: −8 °C is colder than −3 °C."},
-        {"id":"mt1-25","type":"tf","stem":"True or false? If you're not sure of the sign, writing “±” in front of your answer still gets the mark.","answer":false,"explain":"“±” means two different answers, so it scores nothing. Use the rule: same signs → positive, different signs → negative."},
-        {"id":"mt1-26","type":"mcq","stem":"A 2-mark question says “show your method”, and you can't finish it. What should you do?","answer":"write down every step you can do","choices":["leave it blank","write a guess with no working","write “I don't know”"],"explain":"Method marks are given for correct steps, even without the final answer. A blank always scores 0."},
-        {"id":"mt1-27","type":"explain","marks":2,"stem":"True or false? Any multiple of 15 is also a multiple of 5. Explain your answer.","markScheme":{"acceptablePoints":[{"point":"says TRUE"},{"point":"15 = 5 × 3 (or 5 is a factor of 15, or 15 is in the 5 times table)"},{"point":"so every multiple of 15 is a whole number of 5s (e.g. 15, 30, 45 are all in the 5 times table)"}],"award":{"1":"TRUE with no reason, or a correct reason without saying TRUE","2":"TRUE and a correct reason"},"modelAnswer":"True, because 15 = 5 × 3. So every multiple of 15 is 3 lots of 5, then 6 lots of 5 and so on: 15, 30, 45 are all in the 5 times table."},"tip":"A true/false question needs a reason: write “because …” and use a multiplication fact."},
-        {"id":"mt1-28","type":"explain","marks":2,"stem":"True or false? 36 has an even number of factors. Explain your answer.","markScheme":{"acceptablePoints":[{"point":"says FALSE"},{"point":"lists the factors 1, 2, 3, 4, 6, 9, 12, 18, 36 (or says there are 9)"},{"point":"36 is a square number: 6 × 6 pairs 6 with itself, so the count is odd"}],"award":{"1":"FALSE with no reason, or the correct count without saying FALSE","2":"FALSE and a correct reason"},"modelAnswer":"False. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36 — that's 9, an odd number. 36 = 6 × 6 is a square number, so 6 pairs with itself."},"tip":"Find factors in pairs (1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6) so you don't miss any."},
-        {"id":"mt1-29","type":"explain","marks":2,"stem":"Ella wrote 20 − 4 × 3 + 1 for this function machine: 20 → − 4 → × 3 → + 1. Explain why her calculation is wrong, and write the correct one.","markScheme":{"acceptablePoints":[{"point":"with BIDMAS, 4 × 3 is worked out first in her calculation"},{"point":"but the machine takes away 4 first (so 20 − 4 needs brackets)"},{"point":"correct calculation: (20 − 4) × 3 + 1 (= 49)"}],"award":{"1":"a correct reason or the correct calculation","2":"a correct reason and the correct calculation"},"modelAnswer":"In her calculation BIDMAS does 4 × 3 first, but the machine subtracts 4 first. The right calculation is (20 − 4) × 3 + 1 = 49."}},
-        {"id":"mt1-30","type":"explain","marks":2,"stem":"Show how you can work out 7 × 23 in your head by splitting 23.","markScheme":{"acceptablePoints":[{"point":"splits 23 into 20 + 3"},{"point":"7 × 20 = 140 and 7 × 3 = 21"},{"point":"140 + 21 = 161"}],"award":{"1":"a correct split with one part worked out","2":"both parts and the answer 161"},"modelAnswer":"7 × 23 = 7 × (20 + 3) = 7 × 20 + 7 × 3 = 140 + 21 = 161."},"tip":"Every part stays a whole number — if a decimal like 0.3 appears, something went wrong."},
-        {"id":"mt1-31","type":"explain","marks":2,"stem":"Work out 4.6 × 3.7 + 4.6 × 6.3 without a calculator. Show your method.","markScheme":{"acceptablePoints":[{"point":"spots that both parts are 4.6 lots: 4.6 × (3.7 + 6.3)"},{"point":"3.7 + 6.3 = 10"},{"point":"answer 46"}],"award":{"1":"the shortcut or a correct method","2":"a correct method and the answer 46"},"modelAnswer":"Both parts are 4.6 lots of something, so add those first: 4.6 × (3.7 + 6.3) = 4.6 × 10 = 46."},"tip":"Look for the number that appears twice — it is the shortcut."}
+        {
+          "id": "mt1-01",
+          "type": "short",
+          "gen": "fx-exchange"
+        },
+        {
+          "id": "mt1-02",
+          "type": "mcq",
+          "gen": "fx-factor-of"
+        },
+        {
+          "id": "mt1-03",
+          "type": "mcq",
+          "gen": "fx-factor-of"
+        },
+        {
+          "id": "mt1-04",
+          "type": "tf",
+          "gen": "fx-mult-rule"
+        },
+        {
+          "id": "mt1-05",
+          "type": "short",
+          "gen": "fx-factor-count"
+        },
+        {
+          "id": "mt1-06",
+          "type": "short",
+          "gen": "fx-power"
+        },
+        {
+          "id": "mt1-07",
+          "type": "short",
+          "gen": "fx-power"
+        },
+        {
+          "id": "mt1-08",
+          "type": "mcq",
+          "gen": "fx-words-calc"
+        },
+        {
+          "id": "mt1-09",
+          "type": "short",
+          "gen": "fx-machine"
+        },
+        {
+          "id": "mt1-10",
+          "type": "short",
+          "gen": "fx-machine"
+        },
+        {
+          "id": "mt1-11",
+          "type": "short",
+          "gen": "fx-ascending"
+        },
+        {
+          "id": "mt1-12",
+          "type": "mcq",
+          "gen": "fx-neg-equiv"
+        },
+        {
+          "id": "mt1-13",
+          "type": "short",
+          "gen": "pn-mult"
+        },
+        {
+          "id": "mt1-14",
+          "type": "short",
+          "gen": "pn-mult"
+        },
+        {
+          "id": "mt1-15",
+          "type": "short",
+          "gen": "pn-add"
+        },
+        {
+          "id": "mt1-16",
+          "type": "short",
+          "gen": "fx-split"
+        },
+        {
+          "id": "mt1-17",
+          "type": "short",
+          "gen": "fx-split"
+        },
+        {
+          "id": "mt1-18",
+          "type": "short",
+          "gen": "fx-area"
+        },
+        {
+          "id": "mt1-19",
+          "type": "short",
+          "gen": "fx-area"
+        },
+        {
+          "id": "mt1-20",
+          "type": "short",
+          "gen": "fx-common"
+        },
+        {
+          "id": "mt1-21",
+          "type": "short",
+          "gen": "fx-magic"
+        },
+        {
+          "id": "mt1-22",
+          "type": "tf",
+          "stem": "True or false? A factor of a number is never bigger than the number.",
+          "answer": true,
+          "explain": "Factors go into the number, so they are the number itself or smaller. Multiples are the ones that are the same or bigger."
+        },
+        {
+          "id": "mt1-23",
+          "type": "mcq",
+          "stem": "What does “ascending order” mean?",
+          "answer": "smallest to biggest",
+          "choices": [
+            "biggest to smallest",
+            "negative numbers first, then positive",
+            "the order they are written in"
+          ],
+          "explain": "Ascending = going up, like climbing stairs: start with the smallest. Descending = going down: biggest first."
+        },
+        {
+          "id": "mt1-24",
+          "type": "tf",
+          "stem": "True or false? −8 is bigger than −3.",
+          "answer": false,
+          "explain": "−8 is further below zero, so it is smaller: −8 < −3. Think of temperatures: −8 °C is colder than −3 °C."
+        },
+        {
+          "id": "mt1-25",
+          "type": "tf",
+          "stem": "True or false? If you're not sure of the sign, writing “±” in front of your answer still gets the mark.",
+          "answer": false,
+          "explain": "“±” means two different answers, so it scores nothing. Use the rule: same signs → positive, different signs → negative."
+        },
+        {
+          "id": "mt1-26",
+          "type": "mcq",
+          "stem": "A 2-mark question says “show your method”, and you can't finish it. What should you do?",
+          "answer": "write down every step you can do",
+          "choices": [
+            "leave it blank",
+            "write a guess with no working",
+            "write “I don't know”"
+          ],
+          "explain": "Method marks are given for correct steps, even without the final answer. A blank always scores 0."
+        },
+        {
+          "id": "mt1-27",
+          "type": "explain",
+          "marks": 2,
+          "stem": "True or false? Any multiple of 15 is also a multiple of 5. Explain your answer.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "says TRUE"
+              },
+              {
+                "point": "15 = 5 × 3 (or 5 is a factor of 15, or 15 is in the 5 times table)"
+              },
+              {
+                "point": "so every multiple of 15 is a whole number of 5s (e.g. 15, 30, 45 are all in the 5 times table)"
+              }
+            ],
+            "award": {
+              "1": "TRUE with no reason, or a correct reason without saying TRUE",
+              "2": "TRUE and a correct reason"
+            },
+            "modelAnswer": "True, because 15 = 5 × 3. So every multiple of 15 is 3 lots of 5, then 6 lots of 5 and so on: 15, 30, 45 are all in the 5 times table."
+          },
+          "tip": "A true/false question needs a reason: write “because …” and use a multiplication fact."
+        },
+        {
+          "id": "mt1-28",
+          "type": "explain",
+          "marks": 2,
+          "stem": "True or false? 36 has an even number of factors. Explain your answer.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "says FALSE"
+              },
+              {
+                "point": "lists the factors 1, 2, 3, 4, 6, 9, 12, 18, 36 (or says there are 9)"
+              },
+              {
+                "point": "36 is a square number: 6 × 6 pairs 6 with itself, so the count is odd"
+              }
+            ],
+            "award": {
+              "1": "FALSE with no reason, or the correct count without saying FALSE",
+              "2": "FALSE and a correct reason"
+            },
+            "modelAnswer": "False. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36 — that's 9, an odd number. 36 = 6 × 6 is a square number, so 6 pairs with itself."
+          },
+          "tip": "Find factors in pairs (1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6) so you don't miss any."
+        },
+        {
+          "id": "mt1-29",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Ella wrote 20 − 4 × 3 + 1 for this function machine: 20 → − 4 → × 3 → + 1. Explain why her calculation is wrong, and write the correct one.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "with BIDMAS, 4 × 3 is worked out first in her calculation"
+              },
+              {
+                "point": "but the machine takes away 4 first (so 20 − 4 needs brackets)"
+              },
+              {
+                "point": "correct calculation: (20 − 4) × 3 + 1 (= 49)"
+              }
+            ],
+            "award": {
+              "1": "a correct reason or the correct calculation",
+              "2": "a correct reason and the correct calculation"
+            },
+            "modelAnswer": "In her calculation BIDMAS does 4 × 3 first, but the machine subtracts 4 first. The right calculation is (20 − 4) × 3 + 1 = 49."
+          }
+        },
+        {
+          "id": "mt1-30",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Show how you can work out 7 × 23 in your head by splitting 23.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "splits 23 into 20 + 3"
+              },
+              {
+                "point": "7 × 20 = 140 and 7 × 3 = 21"
+              },
+              {
+                "point": "140 + 21 = 161"
+              }
+            ],
+            "award": {
+              "1": "a correct split with one part worked out",
+              "2": "both parts and the answer 161"
+            },
+            "modelAnswer": "7 × 23 = 7 × (20 + 3) = 7 × 20 + 7 × 3 = 140 + 21 = 161."
+          },
+          "tip": "Every part stays a whole number — if a decimal like 0.3 appears, something went wrong."
+        },
+        {
+          "id": "mt1-31",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Work out 4.6 × 3.7 + 4.6 × 6.3 without a calculator. Show your method.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "spots that both parts are 4.6 lots: 4.6 × (3.7 + 6.3)"
+              },
+              {
+                "point": "3.7 + 6.3 = 10"
+              },
+              {
+                "point": "answer 46"
+              }
+            ],
+            "award": {
+              "1": "the shortcut or a correct method",
+              "2": "a correct method and the answer 46"
+            },
+            "modelAnswer": "Both parts are 4.6 lots of something, so add those first: 4.6 × (3.7 + 6.3) = 4.6 × 10 = 46."
+          },
+          "tip": "Look for the number that appears twice — it is the shortcut."
+        }
+      ]
+    },
+    {
+      "id": "hw71",
+      "sheet": true,
+      "title": "Homework 7.1: Angles",
+      "source": "Your homework sheet HW Y7 7.1 Angles (December 2026): the same questions and numbers, diagrams redrawn. The sheet prints no answers — the answers and working are ours.",
+      "summary": "Every question from the homework: angles on a straight line, around a point, with right angles, vertically opposite, and with x, 2x, 3x.",
+      "images": [
+        {
+          "file": "hw71-1a",
+          "caption": "Q1 (a): angles on a straight line"
+        },
+        {
+          "file": "hw71-5c",
+          "caption": "Q5 (c): x and 2x on a straight line"
+        }
+      ],
+      "facts": [
+        "**Straight line: 180°.** Take away the angles you know from 180.",
+        "**Around a point: 360°.** Take away the angles you know from 360.",
+        "**A square in the corner = 90°.** Count it in, even though no number is written.",
+        "**x, 2x, 3x:** add them up (x + 2x = 3x), write an equation, then divide: 3x = 102 → x = 34°.",
+        "**Two straight lines crossing:** opposite angles are equal; neighbours add up to 180°."
+      ],
+      "keywords": [
+        [
+          "straight line",
+          "angles on it add up to 180°"
+        ],
+        [
+          "around a point",
+          "angles all the way round add up to 360°"
+        ],
+        [
+          "right angle",
+          "90°, marked with a small square"
+        ],
+        [
+          "vertically opposite",
+          "the angles across from each other where two lines cross; they are equal"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "hw71-1a",
+          "type": "short",
+          "image": "hw71-1a",
+          "stem": "Q1 (a): find the missing angle x.",
+          "answer": "49°",
+          "choices": [
+            "229°",
+            "131°",
+            "59°"
+          ],
+          "explain": "Angles on a straight line add up to 180°. 180 − 131 = 49°."
+        },
+        {
+          "id": "hw71-1b",
+          "type": "short",
+          "image": "hw71-1b",
+          "stem": "Q1 (b): find the missing angle x.",
+          "answer": "98°",
+          "choices": [
+            "278°",
+            "82°",
+            "108°"
+          ],
+          "explain": "Angles on a straight line add up to 180°. 180 − 82 = 98°."
+        },
+        {
+          "id": "hw71-1c",
+          "type": "short",
+          "image": "hw71-1c",
+          "stem": "Q1 (c): find the missing angle x.",
+          "answer": "25°",
+          "choices": [
+            "205°",
+            "155°",
+            "35°"
+          ],
+          "explain": "Angles on a straight line add up to 180°. 180 − 80 − 75 = 25°."
+        },
+        {
+          "id": "hw71-2a",
+          "type": "short",
+          "image": "hw71-2a",
+          "stem": "Q2 (a): find the missing angle x.",
+          "answer": "72°",
+          "choices": [
+            "108°",
+            "288°",
+            "82°"
+          ],
+          "explain": "Angles around a point add up to 360°. 360 − 288 = 72°."
+        },
+        {
+          "id": "hw71-2b",
+          "type": "short",
+          "image": "hw71-2b",
+          "stem": "Q2 (b): find the missing angle x.",
+          "answer": "195°",
+          "choices": [
+            "15°",
+            "165°",
+            "205°"
+          ],
+          "explain": "Angles around a point add up to 360°. 360 − 165 = 195° — a reflex angle, bigger than a straight line."
+        },
+        {
+          "id": "hw71-2c",
+          "type": "short",
+          "image": "hw71-2c",
+          "stem": "Q2 (c): find the missing angle x.",
+          "answer": "48°",
+          "choices": [
+            "132°",
+            "312°",
+            "58°"
+          ],
+          "explain": "Angles around a point add up to 360°. 360 − 152 − 160 = 48°."
+        },
+        {
+          "id": "hw71-2d",
+          "type": "short",
+          "image": "hw71-2d",
+          "stem": "Q2 (d): find the missing angle x.",
+          "answer": "98°",
+          "choices": [
+            "278°",
+            "262°",
+            "108°"
+          ],
+          "explain": "Angles around a point add up to 360°. 360 − 52 − 210 = 98°."
+        },
+        {
+          "id": "hw71-3a",
+          "type": "short",
+          "image": "hw71-3a",
+          "stem": "Q3 (a): find the missing angle x.",
+          "answer": "17°",
+          "choices": [
+            "107°",
+            "197°",
+            "27°"
+          ],
+          "explain": "The square is a right angle (90°). Angles on a straight line add up to 180°. 180 − 90 − 73 = 17°."
+        },
+        {
+          "id": "hw71-3b",
+          "type": "short",
+          "image": "hw71-3b",
+          "stem": "Q3 (b): find the missing angle x.",
+          "answer": "38°",
+          "choices": [
+            "128°",
+            "218°",
+            "48°"
+          ],
+          "explain": "The square is 90°. Angles on a straight line add up to 180°. 180 − 90 − 52 = 38°."
+        },
+        {
+          "id": "hw71-3c",
+          "type": "short",
+          "image": "hw71-3c",
+          "stem": "Q3 (c): find the missing angle x.",
+          "answer": "39°",
+          "choices": [
+            "129°",
+            "219°",
+            "49°"
+          ],
+          "explain": "The square is 90°. Angles on a straight line add up to 180°. 180 − 28 − 90 − 23 = 39°."
+        },
+        {
+          "id": "hw71-4a",
+          "type": "short",
+          "image": "hw71-4a",
+          "stem": "Q4 (a): find the missing angle x.",
+          "answer": "48°",
+          "choices": [
+            "138°",
+            "228°",
+            "58°"
+          ],
+          "explain": "The square is 90°. Angles around a point add up to 360°. 360 − 90 − 222 = 48°."
+        },
+        {
+          "id": "hw71-4b",
+          "type": "short",
+          "image": "hw71-4b",
+          "stem": "Q4 (b): find the missing angle x.",
+          "answer": "51°",
+          "choices": [
+            "141°",
+            "231°",
+            "61°"
+          ],
+          "explain": "The square is 90°. Angles around a point add up to 360°. 360 − 55 − 90 − 164 = 51°."
+        },
+        {
+          "id": "hw71-5a",
+          "type": "short",
+          "image": "hw71-5a",
+          "stem": "Q5 (a): find the missing angle x.",
+          "answer": "31°",
+          "choices": [
+            "62°",
+            "121°",
+            "41°"
+          ],
+          "explain": "x + x + 118 = 180, so 2x = 62 and x = 31°."
+        },
+        {
+          "id": "hw71-5b",
+          "type": "short",
+          "image": "hw71-5b",
+          "stem": "Q5 (b): find the missing angle x.",
+          "answer": "45°",
+          "choices": [
+            "90°",
+            "135°",
+            "55°"
+          ],
+          "explain": "x + 90 + x = 180, so 2x = 90 and x = 45°."
+        },
+        {
+          "id": "hw71-5c",
+          "type": "short",
+          "image": "hw71-5c",
+          "stem": "Q5 (c): find the missing angle x.",
+          "answer": "34°",
+          "choices": [
+            "102°",
+            "68°",
+            "44°"
+          ],
+          "explain": "x + 2x + 78 = 180, so 3x = 102 and x = 34°."
+        },
+        {
+          "id": "hw71-5d",
+          "type": "short",
+          "image": "hw71-5d",
+          "stem": "Q5 (d): find the missing angle x.",
+          "answer": "22.5°",
+          "choices": [
+            "90°",
+            "30°",
+            "67.5°"
+          ],
+          "explain": "x + 90 + 3x = 180, so 4x = 90 and x = 22.5°. (3x = 67.5°.)"
+        },
+        {
+          "id": "hw71-6a",
+          "type": "short",
+          "image": "hw71-6a",
+          "stem": "Q6 (a): find the missing angle x.",
+          "answer": "36°",
+          "choices": [
+            "144°",
+            "54°",
+            "46°"
+          ],
+          "explain": "x is vertically opposite 36°, and vertically opposite angles are equal: x = 36°."
+        },
+        {
+          "id": "hw71-6a-y",
+          "type": "short",
+          "image": "hw71-6a",
+          "stem": "Q6 (a): find the missing angle y.",
+          "answer": "144°",
+          "choices": [
+            "36°",
+            "324°",
+            "154°"
+          ],
+          "explain": "y and 36° are on a straight line: y = 180 − 36 = 144°."
+        },
+        {
+          "id": "hw71-6b",
+          "type": "short",
+          "image": "hw71-6b",
+          "stem": "Q6 (b): find the missing angle x.",
+          "answer": "142°",
+          "choices": [
+            "284°",
+            "52°",
+            "152°"
+          ],
+          "explain": "x + x + 76 = 360, so 2x = 284 and x = 142°."
+        },
+        {
+          "id": "hw71-6c",
+          "type": "short",
+          "image": "hw71-6c",
+          "stem": "Q6 (c): find the missing angle x.",
+          "answer": "54°",
+          "choices": [
+            "270°",
+            "18°",
+            "90°"
+          ],
+          "explain": "2x + 90 + 3x = 360, so 5x = 270 and x = 54°. (2x = 108°, 3x = 162°.)"
+        },
+        {
+          "id": "hw71-6d",
+          "type": "short",
+          "image": "hw71-6d",
+          "stem": "Q6 (d): find the missing angle x.",
+          "answer": "51°",
+          "choices": [
+            "129°",
+            "231°",
+            "61°"
+          ],
+          "explain": "x, 76° and 53° sit on one side of a straight line: x = 180 − 76 − 53 = 51°."
+        },
+        {
+          "id": "hw71-6d-y",
+          "type": "short",
+          "image": "hw71-6d",
+          "stem": "Q6 (d): find the missing angle y.",
+          "answer": "129°",
+          "choices": [
+            "51°",
+            "53°",
+            "139°"
+          ],
+          "explain": "y is vertically opposite the 76° and 53° together: y = 76 + 53 = 129°. (Or y = 180 − x = 180 − 51.)"
+        }
       ]
     },
     {
@@ -141,15 +714,47 @@
       "images": [],
       "table": {
         "title": "The place value chart",
-        "head": ["Column", "Worth", "In 52,406.18"],
+        "head": [
+          "Column",
+          "Worth",
+          "In 52,406.18"
+        ],
         "rows": [
-          ["Ten thousands", "10,000", "5 → 50,000"],
-          ["Thousands", "1,000", "2 → 2,000"],
-          ["Hundreds", "100", "4 → 400"],
-          ["Tens", "10", "0 → nothing (it holds the place)"],
-          ["Ones", "1", "6 → 6"],
-          ["Tenths", "0.1", "1 → 0.1"],
-          ["Hundredths", "0.01", "8 → 0.08"]
+          [
+            "Ten thousands",
+            "10,000",
+            "5 → 50,000"
+          ],
+          [
+            "Thousands",
+            "1,000",
+            "2 → 2,000"
+          ],
+          [
+            "Hundreds",
+            "100",
+            "4 → 400"
+          ],
+          [
+            "Tens",
+            "10",
+            "0 → nothing (it holds the place)"
+          ],
+          [
+            "Ones",
+            "1",
+            "6 → 6"
+          ],
+          [
+            "Tenths",
+            "0.1",
+            "1 → 0.1"
+          ],
+          [
+            "Hundredths",
+            "0.01",
+            "8 → 0.08"
+          ]
         ]
       },
       "facts": [
@@ -165,76 +770,293 @@
         "A **billion** is a thousand million: 1,000,000,000."
       ],
       "keywords": [
-        ["digit", "one of the symbols 0–9 that make up a number"],
-        ["place value", "what a digit is worth because of the column it is in"],
-        ["placeholder", "a zero that keeps the other digits in the right columns"],
-        ["decimal place", "a column after the decimal point"],
-        ["significant figure", "a digit counted from the first non-zero digit"],
-        ["integer", "a whole number (it can be negative)"],
-        ["< and >", "less than and greater than"]
+        [
+          "digit",
+          "one of the symbols 0–9 that make up a number"
+        ],
+        [
+          "place value",
+          "what a digit is worth because of the column it is in"
+        ],
+        [
+          "placeholder",
+          "a zero that keeps the other digits in the right columns"
+        ],
+        [
+          "decimal place",
+          "a column after the decimal point"
+        ],
+        [
+          "significant figure",
+          "a digit counted from the first non-zero digit"
+        ],
+        [
+          "integer",
+          "a whole number (it can be negative)"
+        ],
+        [
+          "< and >",
+          "less than and greater than"
+        ]
       ],
       "questions": [
-        { "id": "pv-g1", "type": "short", "gen": "pv-times" },
-        { "id": "pv-g2", "type": "short", "gen": "pv-round-int" },
-        { "id": "pv-g3", "type": "short", "gen": "pv-round-dp" },
-        { "id": "pv-g4", "type": "short", "gen": "pv-digit" },
-        { "id": "pv-01", "type": "short", "stem": "Write in figures: three million, forty thousand and six.",
-          "answer": "3,040,006", "choices": ["3,406,000", "340,006", "3,400,006"],
-          "explain": "3 millions, 0 hundred thousands, 4 ten thousands, then zeros in the thousands, hundreds and tens: 3,040,006." },
-        { "id": "pv-02", "type": "short", "stem": "What is the value of the 6 in 2.365?",
-          "answer": "0.06", "accept": ["6 hundredths", "six hundredths", "6/100"], "choices": ["0.6", "0.006", "6"],
-          "explain": "The 6 is the second digit after the point — the hundredths column — so it is worth 0.06." },
-        { "id": "pv-03", "type": "short", "match": "list", "stem": "Write 0.7, 0.07 and 0.71 in order, smallest first.",
-          "answer": "0.07, 0.7, 0.71", "choices": ["0.7, 0.07, 0.71", "0.7, 0.71, 0.07", "0.07, 0.71, 0.7"],
-          "explain": "Fill the gaps with zeros: 0.70, 0.07, 0.71. Now compare: 0.07 < 0.70 < 0.71." },
-        { "id": "pv-04", "type": "mcq", "stem": "Which number is the largest?",
-          "answer": "0.5", "choices": ["0.45", "0.405", "0.09"],
-          "explain": "Compare the tenths first: 0.5 has 5 tenths, 0.45 and 0.405 have only 4, and 0.09 has none." },
-        { "id": "pv-05", "type": "short", "stem": "Which is bigger: 3.4 or 3.38?",
-          "answer": "3.4", "choices": ["3.38", "They are equal", "You can't tell"],
-          "explain": "3.4 = 3.40, and 40 hundredths is more than 38 hundredths. A longer decimal isn't always bigger." },
-        { "id": "pv-06", "type": "tf", "stem": "0.3 is the same as 0.30.", "answer": true,
-          "explain": "True — 3 tenths is the same as 30 hundredths. A zero at the end after the point doesn't change the value." },
-        { "id": "pv-07", "type": "tf", "stem": "0.25 is bigger than 0.3, because 25 is bigger than 3.", "answer": false,
-          "explain": "False — compare the tenths: 0.3 has 3 tenths, 0.25 has only 2. So 0.3 = 0.30 is bigger than 0.25." },
-        { "id": "pv-08", "type": "mcq", "stem": "Which sign goes in the gap?  0.62 ___ 0.618",
-          "answer": ">", "choices": ["<", "="],
-          "explain": "0.62 = 0.620, and 620 thousandths is more than 618 thousandths, so 0.62 > 0.618." },
-        { "id": "pv-09", "type": "short", "stem": "Work out 4.7 × 100",
-          "answer": "470", "choices": ["47", "4,700", "4.700"],
-          "explain": "× 100 moves every digit 2 places to the left: 4.7 → 470." },
-        { "id": "pv-10", "type": "short", "stem": "Work out 36 ÷ 1,000",
-          "answer": "0.036", "choices": ["0.36", "0.0036", "3.6"],
-          "explain": "÷ 1,000 moves every digit 3 places to the right: 36 → 0.036." },
-        { "id": "pv-11", "type": "short", "stem": "Round 48,652 to the nearest thousand.",
-          "answer": "49,000", "choices": ["48,000", "48,700", "50,000"],
-          "explain": "The digit after the thousands is 6 (5 or more), so round up: 49,000." },
-        { "id": "pv-12", "type": "short", "exact": true, "stem": "Round 7.963 to 1 decimal place.",
-          "answer": "8.0", "choices": ["8", "7.9", "7.10"],
-          "explain": "The next digit is 6, so 7.9 rounds up to 8.0. Write 8.0, not 8 — the zero shows it's to 1 decimal place." },
-        { "id": "pv-13", "type": "short", "exact": true, "stem": "Round 3.14159 to 2 decimal places.",
-          "answer": "3.14", "choices": ["3.15", "3.1", "3.141"],
-          "explain": "Look at the third decimal place: 1, so the 4 stays. 3.14." },
-        { "id": "pv-14", "type": "short", "stem": "Round 0.0478 to 1 significant figure.",
-          "answer": "0.05", "choices": ["0.04", "0.1", "0.048"],
-          "explain": "The first significant figure is the 4 (the zeros before it don't count). The next digit is 7, so round up: 0.05." },
-        { "id": "pv-15", "type": "short", "stem": "Round 6,382 to 1 significant figure.",
-          "answer": "6,000", "choices": ["6", "6,400", "7,000"],
-          "explain": "The first significant figure is the 6 (thousands). The next digit is 3, so it stays: 6,000. Keep the zeros as placeholders." },
-        { "id": "pv-16", "type": "short", "stem": "A number line goes from 0 to 1 in 10 equal steps. What is each step worth?",
-          "answer": "0.1", "accept": ["1/10", "one tenth", "a tenth"], "choices": ["1", "0.01", "10"],
-          "explain": "1 ÷ 10 = 0.1 — each step is one tenth." },
-        { "id": "pv-17", "type": "short", "stem": "How many hundredths are there in 0.4?",
-          "answer": "40", "choices": ["4", "0.04", "400"],
-          "explain": "0.4 = 0.40 = 40 hundredths." },
-        { "id": "pv-18", "type": "short", "stem": "Write two billion in figures.",
-          "answer": "2,000,000,000", "choices": ["2,000,000", "200,000,000", "20,000,000,000"],
-          "explain": "A billion is a thousand million: 1,000,000,000. So two billion is 2,000,000,000 (nine zeros)." },
-        { "id": "pv-19", "type": "tf", "stem": "Multiplying by 10 always just adds a zero to the end.", "answer": false,
-          "explain": "False — it moves the digits one place left. 3.5 × 10 = 35, but “adding a zero” would give 3.50, which is still 3.5." },
-        { "id": "pv-20", "type": "short", "stem": "A whole number rounded to the nearest 10 is 70. What is the smallest it could be?",
-          "answer": "65", "choices": ["60", "66", "64"],
-          "explain": "65 rounds up to 70 (the 5 rounds up), but 64 rounds down to 60. So the smallest is 65." }
+        {
+          "id": "pv-g1",
+          "type": "short",
+          "gen": "pv-times"
+        },
+        {
+          "id": "pv-g2",
+          "type": "short",
+          "gen": "pv-round-int"
+        },
+        {
+          "id": "pv-g3",
+          "type": "short",
+          "gen": "pv-round-dp"
+        },
+        {
+          "id": "pv-g4",
+          "type": "short",
+          "gen": "pv-digit"
+        },
+        {
+          "id": "pv-01",
+          "type": "short",
+          "stem": "Write in figures: three million, forty thousand and six.",
+          "answer": "3,040,006",
+          "choices": [
+            "3,406,000",
+            "340,006",
+            "3,400,006"
+          ],
+          "explain": "3 millions, 0 hundred thousands, 4 ten thousands, then zeros in the thousands, hundreds and tens: 3,040,006."
+        },
+        {
+          "id": "pv-02",
+          "type": "short",
+          "stem": "What is the value of the 6 in 2.365?",
+          "answer": "0.06",
+          "accept": [
+            "6 hundredths",
+            "six hundredths",
+            "6/100"
+          ],
+          "choices": [
+            "0.6",
+            "0.006",
+            "6"
+          ],
+          "explain": "The 6 is the second digit after the point — the hundredths column — so it is worth 0.06."
+        },
+        {
+          "id": "pv-03",
+          "type": "short",
+          "match": "list",
+          "stem": "Write 0.7, 0.07 and 0.71 in order, smallest first.",
+          "answer": "0.07, 0.7, 0.71",
+          "choices": [
+            "0.7, 0.07, 0.71",
+            "0.7, 0.71, 0.07",
+            "0.07, 0.71, 0.7"
+          ],
+          "explain": "Fill the gaps with zeros: 0.70, 0.07, 0.71. Now compare: 0.07 < 0.70 < 0.71."
+        },
+        {
+          "id": "pv-04",
+          "type": "mcq",
+          "stem": "Which number is the largest?",
+          "answer": "0.5",
+          "choices": [
+            "0.45",
+            "0.405",
+            "0.09"
+          ],
+          "explain": "Compare the tenths first: 0.5 has 5 tenths, 0.45 and 0.405 have only 4, and 0.09 has none."
+        },
+        {
+          "id": "pv-05",
+          "type": "short",
+          "stem": "Which is bigger: 3.4 or 3.38?",
+          "answer": "3.4",
+          "choices": [
+            "3.38",
+            "They are equal",
+            "You can't tell"
+          ],
+          "explain": "3.4 = 3.40, and 40 hundredths is more than 38 hundredths. A longer decimal isn't always bigger."
+        },
+        {
+          "id": "pv-06",
+          "type": "tf",
+          "stem": "0.3 is the same as 0.30.",
+          "answer": true,
+          "explain": "True — 3 tenths is the same as 30 hundredths. A zero at the end after the point doesn't change the value."
+        },
+        {
+          "id": "pv-07",
+          "type": "tf",
+          "stem": "0.25 is bigger than 0.3, because 25 is bigger than 3.",
+          "answer": false,
+          "explain": "False — compare the tenths: 0.3 has 3 tenths, 0.25 has only 2. So 0.3 = 0.30 is bigger than 0.25."
+        },
+        {
+          "id": "pv-08",
+          "type": "mcq",
+          "stem": "Which sign goes in the gap?  0.62 ___ 0.618",
+          "answer": ">",
+          "choices": [
+            "<",
+            "="
+          ],
+          "explain": "0.62 = 0.620, and 620 thousandths is more than 618 thousandths, so 0.62 > 0.618."
+        },
+        {
+          "id": "pv-09",
+          "type": "short",
+          "stem": "Work out 4.7 × 100",
+          "answer": "470",
+          "choices": [
+            "47",
+            "4,700",
+            "4.700"
+          ],
+          "explain": "× 100 moves every digit 2 places to the left: 4.7 → 470."
+        },
+        {
+          "id": "pv-10",
+          "type": "short",
+          "stem": "Work out 36 ÷ 1,000",
+          "answer": "0.036",
+          "choices": [
+            "0.36",
+            "0.0036",
+            "3.6"
+          ],
+          "explain": "÷ 1,000 moves every digit 3 places to the right: 36 → 0.036."
+        },
+        {
+          "id": "pv-11",
+          "type": "short",
+          "stem": "Round 48,652 to the nearest thousand.",
+          "answer": "49,000",
+          "choices": [
+            "48,000",
+            "48,700",
+            "50,000"
+          ],
+          "explain": "The digit after the thousands is 6 (5 or more), so round up: 49,000."
+        },
+        {
+          "id": "pv-12",
+          "type": "short",
+          "exact": true,
+          "stem": "Round 7.963 to 1 decimal place.",
+          "answer": "8.0",
+          "choices": [
+            "8",
+            "7.9",
+            "7.10"
+          ],
+          "explain": "The next digit is 6, so 7.9 rounds up to 8.0. Write 8.0, not 8 — the zero shows it's to 1 decimal place."
+        },
+        {
+          "id": "pv-13",
+          "type": "short",
+          "exact": true,
+          "stem": "Round 3.14159 to 2 decimal places.",
+          "answer": "3.14",
+          "choices": [
+            "3.15",
+            "3.1",
+            "3.141"
+          ],
+          "explain": "Look at the third decimal place: 1, so the 4 stays. 3.14."
+        },
+        {
+          "id": "pv-14",
+          "type": "short",
+          "stem": "Round 0.0478 to 1 significant figure.",
+          "answer": "0.05",
+          "choices": [
+            "0.04",
+            "0.1",
+            "0.048"
+          ],
+          "explain": "The first significant figure is the 4 (the zeros before it don't count). The next digit is 7, so round up: 0.05."
+        },
+        {
+          "id": "pv-15",
+          "type": "short",
+          "stem": "Round 6,382 to 1 significant figure.",
+          "answer": "6,000",
+          "choices": [
+            "6",
+            "6,400",
+            "7,000"
+          ],
+          "explain": "The first significant figure is the 6 (thousands). The next digit is 3, so it stays: 6,000. Keep the zeros as placeholders."
+        },
+        {
+          "id": "pv-16",
+          "type": "short",
+          "stem": "A number line goes from 0 to 1 in 10 equal steps. What is each step worth?",
+          "answer": "0.1",
+          "accept": [
+            "1/10",
+            "one tenth",
+            "a tenth"
+          ],
+          "choices": [
+            "1",
+            "0.01",
+            "10"
+          ],
+          "explain": "1 ÷ 10 = 0.1 — each step is one tenth."
+        },
+        {
+          "id": "pv-17",
+          "type": "short",
+          "stem": "How many hundredths are there in 0.4?",
+          "answer": "40",
+          "choices": [
+            "4",
+            "0.04",
+            "400"
+          ],
+          "explain": "0.4 = 0.40 = 40 hundredths."
+        },
+        {
+          "id": "pv-18",
+          "type": "short",
+          "stem": "Write two billion in figures.",
+          "answer": "2,000,000,000",
+          "choices": [
+            "2,000,000",
+            "200,000,000",
+            "20,000,000,000"
+          ],
+          "explain": "A billion is a thousand million: 1,000,000,000. So two billion is 2,000,000,000 (nine zeros)."
+        },
+        {
+          "id": "pv-19",
+          "type": "tf",
+          "stem": "Multiplying by 10 always just adds a zero to the end.",
+          "answer": false,
+          "explain": "False — it moves the digits one place left. 3.5 × 10 = 35, but “adding a zero” would give 3.50, which is still 3.5."
+        },
+        {
+          "id": "pv-20",
+          "type": "short",
+          "stem": "A whole number rounded to the nearest 10 is 70. What is the smallest it could be?",
+          "answer": "65",
+          "choices": [
+            "60",
+            "66",
+            "64"
+          ],
+          "explain": "65 rounds up to 70 (the 5 rounds up), but 64 rounds down to 60. So the smallest is 65."
+        }
       ]
     },
     {
@@ -245,11 +1067,23 @@
       "images": [],
       "table": {
         "title": "Numbers to know by heart",
-        "head": ["Kind", "Numbers"],
+        "head": [
+          "Kind",
+          "Numbers"
+        ],
         "rows": [
-          ["Primes up to 50", "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47"],
-          ["Square numbers", "1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225"],
-          ["Cube numbers", "1, 8, 27, 64, 125, 216"]
+          [
+            "Primes up to 50",
+            "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47"
+          ],
+          [
+            "Square numbers",
+            "1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225"
+          ],
+          [
+            "Cube numbers",
+            "1, 8, 27, 64, 125, 216"
+          ]
         ]
       },
       "facts": [
@@ -265,79 +1099,304 @@
         "Word problems: “biggest possible equal groups / identical bags” → **HCF**. “When will they happen together again?” → **LCM**."
       ],
       "keywords": [
-        ["factor", "divides into a number with no remainder"],
-        ["multiple", "a number in the times table"],
-        ["prime number", "exactly two factors: 1 and itself"],
-        ["square number", "a number times itself (5² = 25)"],
-        ["cube number", "a number times itself three times (2³ = 8)"],
-        ["product", "the answer to a multiplication"],
-        ["index form", "using powers: 2 × 2 × 2 = 2³"],
-        ["HCF", "highest common factor"],
-        ["LCM", "lowest common multiple"]
+        [
+          "factor",
+          "divides into a number with no remainder"
+        ],
+        [
+          "multiple",
+          "a number in the times table"
+        ],
+        [
+          "prime number",
+          "exactly two factors: 1 and itself"
+        ],
+        [
+          "square number",
+          "a number times itself (5² = 25)"
+        ],
+        [
+          "cube number",
+          "a number times itself three times (2³ = 8)"
+        ],
+        [
+          "product",
+          "the answer to a multiplication"
+        ],
+        [
+          "index form",
+          "using powers: 2 × 2 × 2 = 2³"
+        ],
+        [
+          "HCF",
+          "highest common factor"
+        ],
+        [
+          "LCM",
+          "lowest common multiple"
+        ]
       ],
       "questions": [
-        { "id": "fm-g1", "type": "short", "gen": "fm-hcf" },
-        { "id": "fm-g2", "type": "short", "gen": "fm-lcm" },
-        { "id": "fm-g3", "type": "short", "gen": "fm-factors" },
-        { "id": "fm-g4", "type": "short", "gen": "fm-pf" },
-        { "id": "fm-g5", "type": "tf", "gen": "fm-prime" },
-        { "id": "fm-g6", "type": "short", "gen": "fm-powers" },
-        { "id": "fm-01", "type": "short", "match": "set", "stem": "List all the factors of 18.",
-          "answer": "1, 2, 3, 6, 9, 18", "choices": ["1, 2, 3, 9, 18", "2, 3, 6, 9", "18, 36, 54, 72"],
-          "explain": "In pairs: 1 × 18, 2 × 9, 3 × 6. So 1, 2, 3, 6, 9, 18." },
-        { "id": "fm-02", "type": "short", "match": "set", "stem": "Write down the first five multiples of 7.",
-          "answer": "7, 14, 21, 28, 35", "choices": ["1, 7", "0, 7, 14, 21, 28", "7, 14, 21, 27, 35"],
-          "explain": "The 7 times table: 7, 14, 21, 28, 35. (1 and 7 are the factors of 7, not its multiples.)" },
-        { "id": "fm-03", "type": "short", "stem": "Which of these numbers is prime: 21, 27, 29, 33?",
-          "answer": "29", "choices": ["21", "27", "33"],
-          "explain": "21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11. Only 29 has just two factors, 1 and 29." },
-        { "id": "fm-04", "type": "tf", "stem": "1 is a prime number.", "answer": false,
-          "explain": "False — a prime has exactly two factors. 1 has only one factor (itself)." },
-        { "id": "fm-05", "type": "tf", "stem": "Every prime number is odd.", "answer": false,
-          "explain": "False — 2 is prime (factors 1 and 2) and it is even. It's the only even prime." },
-        { "id": "fm-06", "type": "short", "match": "set", "stem": "Write down all the prime numbers between 20 and 40.",
-          "answer": "23, 29, 31, 37", "choices": ["21, 23, 29, 31, 37", "23, 29, 31, 33, 37", "23, 27, 29, 31, 37"],
-          "explain": "21 = 3 × 7, 25 = 5 × 5, 27 = 3 × 9, 33 = 3 × 11, 35 = 5 × 7, 39 = 3 × 13. That leaves 23, 29, 31, 37." },
-        { "id": "fm-07", "type": "short", "match": "product", "stem": "Write 36 as a product of its prime factors. Use index form.",
-          "answer": "2² × 3²", "choices": ["4 × 9", "2 × 3 × 6", "2² × 3"],
-          "explain": "36 = 4 × 9 = 2 × 2 × 3 × 3 = 2² × 3². 4, 6 and 9 aren't prime, so keep splitting." },
-        { "id": "fm-08", "type": "short", "match": "product", "stem": "Write 84 as a product of its prime factors. Use index form.",
-          "answer": "2² × 3 × 7", "choices": ["2 × 42", "2² × 21", "4 × 3 × 7"],
-          "explain": "84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7 = 2² × 3 × 7." },
-        { "id": "fm-09", "type": "short", "stem": "Find the HCF of 24 and 36.",
-          "answer": "12", "choices": ["6", "72", "4"],
-          "explain": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. The biggest in both is 12." },
-        { "id": "fm-10", "type": "short", "stem": "Find the LCM of 8 and 12.",
-          "answer": "24", "choices": ["96", "4", "48"],
-          "explain": "Multiples of 8: 8, 16, 24. Multiples of 12: 12, 24. The first in both is 24. (96 = 8 × 12 is a common multiple, but not the lowest.)" },
-        { "id": "fm-11", "type": "short", "stem": "Bus A leaves the bus station every 12 minutes and bus B every 15 minutes. They both leave at 9:00 am. When do they next leave together?",
-          "answer": "10:00 am", "accept": ["10:00", "10am", "10 am", "10.00", "10.00 am", "10 o'clock", "10", "10:00am"],
-          "choices": ["9:27 am", "12:00 pm", "9:30 am"],
-          "explain": "“Together again” → LCM. Multiples of 12: 12, 24, 36, 48, 60. Multiples of 15: 15, 30, 45, 60. LCM = 60 minutes, so 10:00 am." },
-        { "id": "fm-12", "type": "short", "stem": "Ali has 24 apples and 32 pears. He packs them all into identical bags (each bag has the same fruit in it), using as many bags as possible. How many bags does he use?",
-          "answer": "8", "choices": ["4", "96", "56"],
-          "explain": "“As many identical groups as possible” → HCF of 24 and 32 = 8. Each bag has 3 apples and 4 pears." },
-        { "id": "fm-13", "type": "short", "stem": "What is √64?",
-          "answer": "8", "choices": ["32", "4", "4,096"],
-          "explain": "8 × 8 = 64, so √64 = 8. (Not 32 — that's halving.)" },
-        { "id": "fm-14", "type": "short", "stem": "What is 5³?",
-          "answer": "125", "choices": ["15", "25", "53"],
-          "explain": "5³ = 5 × 5 × 5 = 25 × 5 = 125. (Not 5 × 3.)" },
-        { "id": "fm-15", "type": "short", "stem": "Which number between 50 and 100 is both a square number and a cube number?",
-          "answer": "64", "choices": ["81", "100", "27"],
-          "explain": "64 = 8² and 64 = 4³. 81 is square but not cube; 27 is cube but not square (and under 50)." },
-        { "id": "fm-16", "type": "tf", "stem": "Any whole number that ends in 5 is a multiple of 5.", "answer": true,
-          "explain": "True — multiples of 5 end in 0 or 5." },
-        { "id": "fm-17", "type": "tf", "stem": "471 is divisible by 3.", "answer": true,
-          "explain": "True — 4 + 7 + 1 = 12, and 12 is a multiple of 3. (471 = 3 × 157.)" },
-        { "id": "fm-18", "type": "short", "stem": "60 = 2 × 2 × 3 × 5 and 72 = 2 × 2 × 2 × 3 × 3. Use a Venn diagram to find the HCF of 60 and 72.",
-          "answer": "12", "choices": ["6", "360", "4"],
-          "explain": "Shared prime factors (the middle of the Venn diagram): 2, 2 and 3. HCF = 2 × 2 × 3 = 12." },
-        { "id": "fm-19", "type": "short", "stem": "60 = 2 × 2 × 3 × 5 and 72 = 2 × 2 × 2 × 3 × 3. Use a Venn diagram to find the LCM of 60 and 72.",
-          "answer": "360", "choices": ["4,320", "12", "720"],
-          "explain": "Multiply everything in the Venn diagram: 5 (only 60) × 2 × 2 × 3 (both) × 2 × 3 (only 72) = 360. (4,320 = 60 × 72 counts the shared ones twice.)" },
-        { "id": "fm-20", "type": "tf", "stem": "91 is a prime number.", "answer": false,
-          "explain": "False — 91 = 7 × 13. It looks prime, but it isn't." }
+        {
+          "id": "fm-g1",
+          "type": "short",
+          "gen": "fm-hcf"
+        },
+        {
+          "id": "fm-g2",
+          "type": "short",
+          "gen": "fm-lcm"
+        },
+        {
+          "id": "fm-g3",
+          "type": "short",
+          "gen": "fm-factors"
+        },
+        {
+          "id": "fm-g4",
+          "type": "short",
+          "gen": "fm-pf"
+        },
+        {
+          "id": "fm-g5",
+          "type": "tf",
+          "gen": "fm-prime"
+        },
+        {
+          "id": "fm-g6",
+          "type": "short",
+          "gen": "fm-powers"
+        },
+        {
+          "id": "fm-01",
+          "type": "short",
+          "match": "set",
+          "stem": "List all the factors of 18.",
+          "answer": "1, 2, 3, 6, 9, 18",
+          "choices": [
+            "1, 2, 3, 9, 18",
+            "2, 3, 6, 9",
+            "18, 36, 54, 72"
+          ],
+          "explain": "In pairs: 1 × 18, 2 × 9, 3 × 6. So 1, 2, 3, 6, 9, 18."
+        },
+        {
+          "id": "fm-02",
+          "type": "short",
+          "match": "set",
+          "stem": "Write down the first five multiples of 7.",
+          "answer": "7, 14, 21, 28, 35",
+          "choices": [
+            "1, 7",
+            "0, 7, 14, 21, 28",
+            "7, 14, 21, 27, 35"
+          ],
+          "explain": "The 7 times table: 7, 14, 21, 28, 35. (1 and 7 are the factors of 7, not its multiples.)"
+        },
+        {
+          "id": "fm-03",
+          "type": "short",
+          "stem": "Which of these numbers is prime: 21, 27, 29, 33?",
+          "answer": "29",
+          "choices": [
+            "21",
+            "27",
+            "33"
+          ],
+          "explain": "21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11. Only 29 has just two factors, 1 and 29."
+        },
+        {
+          "id": "fm-04",
+          "type": "tf",
+          "stem": "1 is a prime number.",
+          "answer": false,
+          "explain": "False — a prime has exactly two factors. 1 has only one factor (itself)."
+        },
+        {
+          "id": "fm-05",
+          "type": "tf",
+          "stem": "Every prime number is odd.",
+          "answer": false,
+          "explain": "False — 2 is prime (factors 1 and 2) and it is even. It's the only even prime."
+        },
+        {
+          "id": "fm-06",
+          "type": "short",
+          "match": "set",
+          "stem": "Write down all the prime numbers between 20 and 40.",
+          "answer": "23, 29, 31, 37",
+          "choices": [
+            "21, 23, 29, 31, 37",
+            "23, 29, 31, 33, 37",
+            "23, 27, 29, 31, 37"
+          ],
+          "explain": "21 = 3 × 7, 25 = 5 × 5, 27 = 3 × 9, 33 = 3 × 11, 35 = 5 × 7, 39 = 3 × 13. That leaves 23, 29, 31, 37."
+        },
+        {
+          "id": "fm-07",
+          "type": "short",
+          "match": "product",
+          "stem": "Write 36 as a product of its prime factors. Use index form.",
+          "answer": "2² × 3²",
+          "choices": [
+            "4 × 9",
+            "2 × 3 × 6",
+            "2² × 3"
+          ],
+          "explain": "36 = 4 × 9 = 2 × 2 × 3 × 3 = 2² × 3². 4, 6 and 9 aren't prime, so keep splitting."
+        },
+        {
+          "id": "fm-08",
+          "type": "short",
+          "match": "product",
+          "stem": "Write 84 as a product of its prime factors. Use index form.",
+          "answer": "2² × 3 × 7",
+          "choices": [
+            "2 × 42",
+            "2² × 21",
+            "4 × 3 × 7"
+          ],
+          "explain": "84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7 = 2² × 3 × 7."
+        },
+        {
+          "id": "fm-09",
+          "type": "short",
+          "stem": "Find the HCF of 24 and 36.",
+          "answer": "12",
+          "choices": [
+            "6",
+            "72",
+            "4"
+          ],
+          "explain": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. The biggest in both is 12."
+        },
+        {
+          "id": "fm-10",
+          "type": "short",
+          "stem": "Find the LCM of 8 and 12.",
+          "answer": "24",
+          "choices": [
+            "96",
+            "4",
+            "48"
+          ],
+          "explain": "Multiples of 8: 8, 16, 24. Multiples of 12: 12, 24. The first in both is 24. (96 = 8 × 12 is a common multiple, but not the lowest.)"
+        },
+        {
+          "id": "fm-11",
+          "type": "short",
+          "stem": "Bus A leaves the bus station every 12 minutes and bus B every 15 minutes. They both leave at 9:00 am. When do they next leave together?",
+          "answer": "10:00 am",
+          "accept": [
+            "10:00",
+            "10am",
+            "10 am",
+            "10.00",
+            "10.00 am",
+            "10 o'clock",
+            "10",
+            "10:00am"
+          ],
+          "choices": [
+            "9:27 am",
+            "12:00 pm",
+            "9:30 am"
+          ],
+          "explain": "“Together again” → LCM. Multiples of 12: 12, 24, 36, 48, 60. Multiples of 15: 15, 30, 45, 60. LCM = 60 minutes, so 10:00 am."
+        },
+        {
+          "id": "fm-12",
+          "type": "short",
+          "stem": "Ali has 24 apples and 32 pears. He packs them all into identical bags (each bag has the same fruit in it), using as many bags as possible. How many bags does he use?",
+          "answer": "8",
+          "choices": [
+            "4",
+            "96",
+            "56"
+          ],
+          "explain": "“As many identical groups as possible” → HCF of 24 and 32 = 8. Each bag has 3 apples and 4 pears."
+        },
+        {
+          "id": "fm-13",
+          "type": "short",
+          "stem": "What is √64?",
+          "answer": "8",
+          "choices": [
+            "32",
+            "4",
+            "4,096"
+          ],
+          "explain": "8 × 8 = 64, so √64 = 8. (Not 32 — that's halving.)"
+        },
+        {
+          "id": "fm-14",
+          "type": "short",
+          "stem": "What is 5³?",
+          "answer": "125",
+          "choices": [
+            "15",
+            "25",
+            "53"
+          ],
+          "explain": "5³ = 5 × 5 × 5 = 25 × 5 = 125. (Not 5 × 3.)"
+        },
+        {
+          "id": "fm-15",
+          "type": "short",
+          "stem": "Which number between 50 and 100 is both a square number and a cube number?",
+          "answer": "64",
+          "choices": [
+            "81",
+            "100",
+            "27"
+          ],
+          "explain": "64 = 8² and 64 = 4³. 81 is square but not cube; 27 is cube but not square (and under 50)."
+        },
+        {
+          "id": "fm-16",
+          "type": "tf",
+          "stem": "Any whole number that ends in 5 is a multiple of 5.",
+          "answer": true,
+          "explain": "True — multiples of 5 end in 0 or 5."
+        },
+        {
+          "id": "fm-17",
+          "type": "tf",
+          "stem": "471 is divisible by 3.",
+          "answer": true,
+          "explain": "True — 4 + 7 + 1 = 12, and 12 is a multiple of 3. (471 = 3 × 157.)"
+        },
+        {
+          "id": "fm-18",
+          "type": "short",
+          "stem": "60 = 2 × 2 × 3 × 5 and 72 = 2 × 2 × 2 × 3 × 3. Use a Venn diagram to find the HCF of 60 and 72.",
+          "answer": "12",
+          "choices": [
+            "6",
+            "360",
+            "4"
+          ],
+          "explain": "Shared prime factors (the middle of the Venn diagram): 2, 2 and 3. HCF = 2 × 2 × 3 = 12."
+        },
+        {
+          "id": "fm-19",
+          "type": "short",
+          "stem": "60 = 2 × 2 × 3 × 5 and 72 = 2 × 2 × 2 × 3 × 3. Use a Venn diagram to find the LCM of 60 and 72.",
+          "answer": "360",
+          "choices": [
+            "4,320",
+            "12",
+            "720"
+          ],
+          "explain": "Multiply everything in the Venn diagram: 5 (only 60) × 2 × 2 × 3 (both) × 2 × 3 (only 72) = 360. (4,320 = 60 × 72 counts the shared ones twice.)"
+        },
+        {
+          "id": "fm-20",
+          "type": "tf",
+          "stem": "91 is a prime number.",
+          "answer": false,
+          "explain": "False — 91 = 7 × 13. It looks prime, but it isn't."
+        }
       ]
     },
     {
@@ -348,12 +1407,32 @@
       "images": [],
       "table": {
         "title": "BIDMAS",
-        "head": ["Order", "What", "Example"],
+        "head": [
+          "Order",
+          "What",
+          "Example"
+        ],
         "rows": [
-          ["1. B", "Brackets", "(2 + 3) × 4 = 5 × 4 = 20"],
-          ["2. I", "Indices — powers and roots", "2 × 3² = 2 × 9 = 18"],
-          ["3. D M", "Division and Multiplication — equal, so left to right", "24 ÷ 4 × 2 = 6 × 2 = 12"],
-          ["4. A S", "Addition and Subtraction — equal, so left to right", "10 − 3 + 2 = 7 + 2 = 9"]
+          [
+            "1. B",
+            "Brackets",
+            "(2 + 3) × 4 = 5 × 4 = 20"
+          ],
+          [
+            "2. I",
+            "Indices — powers and roots",
+            "2 × 3² = 2 × 9 = 18"
+          ],
+          [
+            "3. D M",
+            "Division and Multiplication — equal, so left to right",
+            "24 ÷ 4 × 2 = 6 × 2 = 12"
+          ],
+          [
+            "4. A S",
+            "Addition and Subtraction — equal, so left to right",
+            "10 − 3 + 2 = 7 + 2 = 9"
+          ]
         ]
       },
       "facts": [
@@ -367,72 +1446,267 @@
         "Negative numbers follow the same order: −3 + 5 × 2 = −3 + 10 = **7**."
       ],
       "keywords": [
-        ["operation", "+, −, × or ÷"],
-        ["BIDMAS", "the order: Brackets, Indices, Division/Multiplication, Addition/Subtraction"],
-        ["index (power)", "the small raised number: 3² = 3 × 3"],
-        ["left to right", "how to work when the operations are equal"]
+        [
+          "operation",
+          "+, −, × or ÷"
+        ],
+        [
+          "BIDMAS",
+          "the order: Brackets, Indices, Division/Multiplication, Addition/Subtraction"
+        ],
+        [
+          "index (power)",
+          "the small raised number: 3² = 3 × 3"
+        ],
+        [
+          "left to right",
+          "how to work when the operations are equal"
+        ]
       ],
       "questions": [
-        { "id": "oo-g1", "type": "short", "gen": "oo-eval" },
-        { "id": "oo-g2", "type": "short", "gen": "oo-eval" },
-        { "id": "oo-01", "type": "short", "stem": "Work out 5 + 3 × 4",
-          "answer": "17", "choices": ["32", "12", "20"],
-          "explain": "Multiply first: 3 × 4 = 12, then 5 + 12 = 17. (32 is what you get going left to right.)" },
-        { "id": "oo-02", "type": "short", "stem": "Work out 20 − 12 ÷ 4",
-          "answer": "17", "choices": ["2", "5", "8"],
-          "explain": "Divide first: 12 ÷ 4 = 3, then 20 − 3 = 17." },
-        { "id": "oo-03", "type": "short", "stem": "Work out (7 − 2) × 6",
-          "answer": "30", "choices": ["40", "−5", "13"],
-          "explain": "Brackets first: 7 − 2 = 5, then 5 × 6 = 30." },
-        { "id": "oo-04", "type": "short", "stem": "Work out 2 × 3²",
-          "answer": "18", "choices": ["36", "12", "11"],
-          "explain": "Index first: 3² = 9, then 2 × 9 = 18. (36 would be (2 × 3)².)" },
-        { "id": "oo-05", "type": "short", "stem": "Work out 24 ÷ 4 × 2",
-          "answer": "12", "choices": ["3", "8", "48"],
-          "explain": "÷ and × are equal, so left to right: 24 ÷ 4 = 6, then 6 × 2 = 12." },
-        { "id": "oo-06", "type": "short", "stem": "Work out 18 − 6 + 4",
-          "answer": "16", "choices": ["8", "28", "10"],
-          "explain": "− and + are equal, so left to right: 18 − 6 = 12, then 12 + 4 = 16." },
-        { "id": "oo-07", "type": "short", "stem": "Work out 4² + 3²",
-          "answer": "25", "choices": ["49", "14", "7"],
-          "explain": "Indices first: 16 + 9 = 25. (49 would be (4 + 3)².)" },
-        { "id": "oo-08", "type": "short", "stem": "Work out (12 + 8) ÷ (6 − 1)",
-          "answer": "4", "choices": ["10", "2", "20"],
-          "explain": "Both brackets first: 20 ÷ 5 = 4." },
-        { "id": "oo-09", "type": "short", "stem": "Work out 3 × (4 + 2)²",
-          "answer": "108", "choices": ["324", "54", "36"],
-          "explain": "Brackets: 4 + 2 = 6. Index: 6² = 36. Then 3 × 36 = 108." },
-        { "id": "oo-10", "type": "short", "match": "expr", "stem": "Put brackets in to make this true:  3 + 4 × 2 = 14",
-          "answer": "(3 + 4) × 2 = 14", "choices": ["3 + (4 × 2) = 14", "(3 + 4 × 2) = 14", "3 × (4 + 2) = 14"],
-          "explain": "(3 + 4) × 2 = 7 × 2 = 14. Without brackets it would be 3 + 8 = 11." },
-        { "id": "oo-11", "type": "short", "match": "expr", "stem": "Put brackets in to make this true:  20 − 8 − 2 = 14",
-          "answer": "20 − (8 − 2) = 14", "choices": ["(20 − 8) − 2 = 14", "(20 − 8 − 2) = 14", "20 − 8 (− 2) = 14"],
-          "explain": "20 − (8 − 2) = 20 − 6 = 14. Left to right without brackets gives 20 − 8 − 2 = 10." },
-        { "id": "oo-12", "type": "short", "match": "expr", "stem": "Put brackets in to make this true:  6 + 12 ÷ 3 + 3 = 8",
-          "answer": "6 + 12 ÷ (3 + 3) = 8", "choices": ["(6 + 12) ÷ 3 + 3 = 8", "(6 + 12) ÷ (3 + 3) = 8", "6 + (12 ÷ 3) + 3 = 8"],
-          "explain": "6 + 12 ÷ (3 + 3) = 6 + 12 ÷ 6 = 6 + 2 = 8." },
-        { "id": "oo-13", "type": "tf", "stem": "8 − 2 × 3 = 18", "answer": false,
-          "explain": "False — multiply first: 2 × 3 = 6, then 8 − 6 = 2." },
-        { "id": "oo-14", "type": "tf", "stem": "10 ÷ 2 × 5 = 1", "answer": false,
-          "explain": "False — ÷ and × are equal, so left to right: 10 ÷ 2 = 5, then 5 × 5 = 25." },
-        { "id": "oo-15", "type": "mcq", "stem": "Sam says 6 + 4 × 3 = 30. What did Sam do wrong?",
-          "answer": "Added before multiplying", "choices": ["Multiplied before adding", "Forgot to use brackets", "Nothing — 30 is right"],
-          "explain": "Sam did 6 + 4 = 10, then × 3. Multiply first: 4 × 3 = 12, then 6 + 12 = 18." },
-        { "id": "oo-16", "type": "short", "stem": "Work out −3 + 5 × 2",
-          "answer": "7", "choices": ["4", "13", "−13"],
-          "explain": "Multiply first: 5 × 2 = 10, then −3 + 10 = 7." },
-        { "id": "oo-17", "type": "short", "stem": "Work out 50 − 4 × 3²",
-          "answer": "14", "choices": ["414", "38", "−94"],
-          "explain": "Index: 3² = 9. Multiply: 4 × 9 = 36. Then 50 − 36 = 14." },
-        { "id": "oo-18", "type": "mcq", "stem": "Which calculation gives the answer 16?",
-          "answer": "(2 + 6) × 2", "choices": ["2 + 6 × 2", "2 × 6 + 2", "6 + 2 × 2 + 2"],
-          "explain": "(2 + 6) × 2 = 8 × 2 = 16. The others: 2 + 12 = 14, 12 + 2 = 14, 6 + 4 + 2 = 12." },
-        { "id": "oo-19", "type": "short", "stem": "Work out (5 + 3)² ÷ 4",
-          "answer": "16", "choices": ["64", "2", "32"],
-          "explain": "Brackets: 8. Index: 8² = 64. Then 64 ÷ 4 = 16." },
-        { "id": "oo-20", "type": "short", "stem": "Work out 36 ÷ (2 + 4) × 3",
-          "answer": "18", "choices": ["2", "6", "21"],
-          "explain": "Brackets: 2 + 4 = 6. Then left to right: 36 ÷ 6 = 6, and 6 × 3 = 18." }
+        {
+          "id": "oo-g1",
+          "type": "short",
+          "gen": "oo-eval"
+        },
+        {
+          "id": "oo-g2",
+          "type": "short",
+          "gen": "oo-eval"
+        },
+        {
+          "id": "oo-01",
+          "type": "short",
+          "stem": "Work out 5 + 3 × 4",
+          "answer": "17",
+          "choices": [
+            "32",
+            "12",
+            "20"
+          ],
+          "explain": "Multiply first: 3 × 4 = 12, then 5 + 12 = 17. (32 is what you get going left to right.)"
+        },
+        {
+          "id": "oo-02",
+          "type": "short",
+          "stem": "Work out 20 − 12 ÷ 4",
+          "answer": "17",
+          "choices": [
+            "2",
+            "5",
+            "8"
+          ],
+          "explain": "Divide first: 12 ÷ 4 = 3, then 20 − 3 = 17."
+        },
+        {
+          "id": "oo-03",
+          "type": "short",
+          "stem": "Work out (7 − 2) × 6",
+          "answer": "30",
+          "choices": [
+            "40",
+            "−5",
+            "13"
+          ],
+          "explain": "Brackets first: 7 − 2 = 5, then 5 × 6 = 30."
+        },
+        {
+          "id": "oo-04",
+          "type": "short",
+          "stem": "Work out 2 × 3²",
+          "answer": "18",
+          "choices": [
+            "36",
+            "12",
+            "11"
+          ],
+          "explain": "Index first: 3² = 9, then 2 × 9 = 18. (36 would be (2 × 3)².)"
+        },
+        {
+          "id": "oo-05",
+          "type": "short",
+          "stem": "Work out 24 ÷ 4 × 2",
+          "answer": "12",
+          "choices": [
+            "3",
+            "8",
+            "48"
+          ],
+          "explain": "÷ and × are equal, so left to right: 24 ÷ 4 = 6, then 6 × 2 = 12."
+        },
+        {
+          "id": "oo-06",
+          "type": "short",
+          "stem": "Work out 18 − 6 + 4",
+          "answer": "16",
+          "choices": [
+            "8",
+            "28",
+            "10"
+          ],
+          "explain": "− and + are equal, so left to right: 18 − 6 = 12, then 12 + 4 = 16."
+        },
+        {
+          "id": "oo-07",
+          "type": "short",
+          "stem": "Work out 4² + 3²",
+          "answer": "25",
+          "choices": [
+            "49",
+            "14",
+            "7"
+          ],
+          "explain": "Indices first: 16 + 9 = 25. (49 would be (4 + 3)².)"
+        },
+        {
+          "id": "oo-08",
+          "type": "short",
+          "stem": "Work out (12 + 8) ÷ (6 − 1)",
+          "answer": "4",
+          "choices": [
+            "10",
+            "2",
+            "20"
+          ],
+          "explain": "Both brackets first: 20 ÷ 5 = 4."
+        },
+        {
+          "id": "oo-09",
+          "type": "short",
+          "stem": "Work out 3 × (4 + 2)²",
+          "answer": "108",
+          "choices": [
+            "324",
+            "54",
+            "36"
+          ],
+          "explain": "Brackets: 4 + 2 = 6. Index: 6² = 36. Then 3 × 36 = 108."
+        },
+        {
+          "id": "oo-10",
+          "type": "short",
+          "match": "expr",
+          "stem": "Put brackets in to make this true:  3 + 4 × 2 = 14",
+          "answer": "(3 + 4) × 2 = 14",
+          "choices": [
+            "3 + (4 × 2) = 14",
+            "(3 + 4 × 2) = 14",
+            "3 × (4 + 2) = 14"
+          ],
+          "explain": "(3 + 4) × 2 = 7 × 2 = 14. Without brackets it would be 3 + 8 = 11."
+        },
+        {
+          "id": "oo-11",
+          "type": "short",
+          "match": "expr",
+          "stem": "Put brackets in to make this true:  20 − 8 − 2 = 14",
+          "answer": "20 − (8 − 2) = 14",
+          "choices": [
+            "(20 − 8) − 2 = 14",
+            "(20 − 8 − 2) = 14",
+            "20 − 8 (− 2) = 14"
+          ],
+          "explain": "20 − (8 − 2) = 20 − 6 = 14. Left to right without brackets gives 20 − 8 − 2 = 10."
+        },
+        {
+          "id": "oo-12",
+          "type": "short",
+          "match": "expr",
+          "stem": "Put brackets in to make this true:  6 + 12 ÷ 3 + 3 = 8",
+          "answer": "6 + 12 ÷ (3 + 3) = 8",
+          "choices": [
+            "(6 + 12) ÷ 3 + 3 = 8",
+            "(6 + 12) ÷ (3 + 3) = 8",
+            "6 + (12 ÷ 3) + 3 = 8"
+          ],
+          "explain": "6 + 12 ÷ (3 + 3) = 6 + 12 ÷ 6 = 6 + 2 = 8."
+        },
+        {
+          "id": "oo-13",
+          "type": "tf",
+          "stem": "8 − 2 × 3 = 18",
+          "answer": false,
+          "explain": "False — multiply first: 2 × 3 = 6, then 8 − 6 = 2."
+        },
+        {
+          "id": "oo-14",
+          "type": "tf",
+          "stem": "10 ÷ 2 × 5 = 1",
+          "answer": false,
+          "explain": "False — ÷ and × are equal, so left to right: 10 ÷ 2 = 5, then 5 × 5 = 25."
+        },
+        {
+          "id": "oo-15",
+          "type": "mcq",
+          "stem": "Sam says 6 + 4 × 3 = 30. What did Sam do wrong?",
+          "answer": "Added before multiplying",
+          "choices": [
+            "Multiplied before adding",
+            "Forgot to use brackets",
+            "Nothing — 30 is right"
+          ],
+          "explain": "Sam did 6 + 4 = 10, then × 3. Multiply first: 4 × 3 = 12, then 6 + 12 = 18."
+        },
+        {
+          "id": "oo-16",
+          "type": "short",
+          "stem": "Work out −3 + 5 × 2",
+          "answer": "7",
+          "choices": [
+            "4",
+            "13",
+            "−13"
+          ],
+          "explain": "Multiply first: 5 × 2 = 10, then −3 + 10 = 7."
+        },
+        {
+          "id": "oo-17",
+          "type": "short",
+          "stem": "Work out 50 − 4 × 3²",
+          "answer": "14",
+          "choices": [
+            "414",
+            "38",
+            "−94"
+          ],
+          "explain": "Index: 3² = 9. Multiply: 4 × 9 = 36. Then 50 − 36 = 14."
+        },
+        {
+          "id": "oo-18",
+          "type": "mcq",
+          "stem": "Which calculation gives the answer 16?",
+          "answer": "(2 + 6) × 2",
+          "choices": [
+            "2 + 6 × 2",
+            "2 × 6 + 2",
+            "6 + 2 × 2 + 2"
+          ],
+          "explain": "(2 + 6) × 2 = 8 × 2 = 16. The others: 2 + 12 = 14, 12 + 2 = 14, 6 + 4 + 2 = 12."
+        },
+        {
+          "id": "oo-19",
+          "type": "short",
+          "stem": "Work out (5 + 3)² ÷ 4",
+          "answer": "16",
+          "choices": [
+            "64",
+            "2",
+            "32"
+          ],
+          "explain": "Brackets: 8. Index: 8² = 64. Then 64 ÷ 4 = 16."
+        },
+        {
+          "id": "oo-20",
+          "type": "short",
+          "stem": "Work out 36 ÷ (2 + 4) × 3",
+          "answer": "18",
+          "choices": [
+            "2",
+            "6",
+            "21"
+          ],
+          "explain": "Brackets: 2 + 4 = 6. Then left to right: 36 ÷ 6 = 6, and 6 × 3 = 18."
+        }
       ]
     },
     {
@@ -443,13 +1717,37 @@
       "images": [],
       "table": {
         "title": "Sign rules",
-        "head": ["When you…", "Rule", "Example"],
+        "head": [
+          "When you…",
+          "Rule",
+          "Example"
+        ],
         "rows": [
-          ["add a negative", "same as subtracting", "4 + (−6) = 4 − 6 = −2"],
-          ["subtract a negative", "same as adding", "5 − (−3) = 5 + 3 = 8"],
-          ["× or ÷, same signs", "the answer is positive", "−4 × −3 = 12;  −20 ÷ −5 = 4"],
-          ["× or ÷, different signs", "the answer is negative", "−4 × 3 = −12;  20 ÷ −5 = −4"],
-          ["square a negative", "the answer is positive", "(−5)² = −5 × −5 = 25"]
+          [
+            "add a negative",
+            "same as subtracting",
+            "4 + (−6) = 4 − 6 = −2"
+          ],
+          [
+            "subtract a negative",
+            "same as adding",
+            "5 − (−3) = 5 + 3 = 8"
+          ],
+          [
+            "× or ÷, same signs",
+            "the answer is positive",
+            "−4 × −3 = 12;  −20 ÷ −5 = 4"
+          ],
+          [
+            "× or ÷, different signs",
+            "the answer is negative",
+            "−4 × 3 = −12;  20 ÷ −5 = −4"
+          ],
+          [
+            "square a negative",
+            "the answer is positive",
+            "(−5)² = −5 × −5 = 25"
+          ]
         ]
       },
       "facts": [
@@ -463,79 +1761,502 @@
         "Money below zero is a negative balance: £25 − £40 = **−£15** (overdrawn)."
       ],
       "keywords": [
-        ["negative number", "a number less than zero, written with a minus sign"],
-        ["positive number", "a number greater than zero"],
-        ["integer", "a whole number: … −2, −1, 0, 1, 2 …"],
-        ["number line", "a line with numbers in order, negatives to the left of 0"],
-        ["difference", "how far apart two numbers are"]
+        [
+          "negative number",
+          "a number less than zero, written with a minus sign"
+        ],
+        [
+          "positive number",
+          "a number greater than zero"
+        ],
+        [
+          "integer",
+          "a whole number: … −2, −1, 0, 1, 2 …"
+        ],
+        [
+          "number line",
+          "a line with numbers in order, negatives to the left of 0"
+        ],
+        [
+          "difference",
+          "how far apart two numbers are"
+        ]
       ],
       "questions": [
-        { "id": "pn-g1", "type": "short", "gen": "pn-add" },
-        { "id": "pn-g2", "type": "short", "gen": "pn-add" },
-        { "id": "pn-g3", "type": "short", "gen": "pn-mult" },
-        { "id": "pn-g4", "type": "short", "gen": "pn-temp" },
-        { "id": "pn-01", "type": "short", "match": "list", "stem": "Put these numbers in order, smallest first:  3, −5, 0, −1, 2",
-          "answer": "−5, −1, 0, 2, 3", "choices": ["−1, −5, 0, 2, 3", "0, −1, 2, 3, −5", "3, 2, 0, −1, −5"],
-          "explain": "On the number line from left to right: −5, −1, 0, 2, 3. −5 is further below zero than −1." },
-        { "id": "pn-02", "type": "mcq", "stem": "Which is colder: −8 °C or −3 °C?",
-          "answer": "−8 °C", "choices": ["−3 °C", "They are the same"],
-          "explain": "−8 is further below zero, so −8 °C is colder: −8 < −3." },
-        { "id": "pn-03", "type": "short", "stem": "Work out −4 + 9",
-          "answer": "5", "choices": ["−13", "13", "−5"],
-          "explain": "Start at −4 and move 9 to the right: 4 steps gets you to 0, 5 more gets to 5." },
-        { "id": "pn-04", "type": "short", "stem": "Work out 3 − 10",
-          "answer": "−7", "choices": ["7", "13", "−13"],
-          "explain": "Start at 3 and move 10 to the left: 3 to 0, then 7 more below zero = −7." },
-        { "id": "pn-05", "type": "short", "stem": "Work out −6 − 5",
-          "answer": "−11", "choices": ["−1", "11", "1"],
-          "explain": "Start at −6 and move 5 further left: −11." },
-        { "id": "pn-06", "type": "short", "stem": "Work out 7 − (−4)",
-          "answer": "11", "choices": ["3", "−11", "−3"],
-          "explain": "Subtracting a negative is the same as adding: 7 + 4 = 11." },
-        { "id": "pn-07", "type": "short", "stem": "Work out −2 + (−6)",
-          "answer": "−8", "choices": ["4", "8", "−4"],
-          "explain": "Adding a negative is the same as subtracting: −2 − 6 = −8." },
-        { "id": "pn-08", "type": "short", "stem": "Work out −5 × 4",
-          "answer": "−20", "choices": ["20", "−1", "−9"],
-          "explain": "5 × 4 = 20. Different signs → negative: −20." },
-        { "id": "pn-09", "type": "short", "stem": "Work out −6 × −7",
-          "answer": "42", "choices": ["−42", "−13", "13"],
-          "explain": "6 × 7 = 42. Same signs → positive: 42." },
-        { "id": "pn-10", "type": "short", "stem": "Work out −36 ÷ −4",
-          "answer": "9", "choices": ["−9", "−40", "32"],
-          "explain": "36 ÷ 4 = 9. Same signs → positive: 9." },
-        { "id": "pn-11", "type": "short", "stem": "Work out (−3)²",
-          "answer": "9", "choices": ["−9", "−6", "6"],
-          "explain": "(−3)² = −3 × −3. Same signs → positive: 9." },
-        { "id": "pn-12", "type": "short", "stem": "At midnight the temperature was −7 °C. By midday it had risen by 12 degrees. What was the temperature at midday?",
-          "answer": "5 °C", "choices": ["−19 °C", "19 °C", "−5 °C"],
-          "explain": "−7 + 12: 7 up to 0, then 5 more = 5 °C." },
-        { "id": "pn-13", "type": "short", "stem": "The temperature in Oslo is −9 °C. In Rome it is 14 °C. What is the difference between the two temperatures?",
-          "answer": "23 degrees", "choices": ["5 degrees", "−23 degrees", "−5 degrees"],
-          "explain": "From −9 up to 0 is 9 degrees, then 14 more: 9 + 14 = 23 degrees. A difference is never negative." },
-        { "id": "pn-14", "type": "short", "stem": "A submarine is at −120 m (120 m below the surface). It rises 45 m. What depth is it at now?",
-          "answer": "−75 m", "accept": ["75 m below", "75m below", "75 metres below", "75 m below the surface"],
-          "choices": ["−165 m", "75 m", "−85 m"],
-          "explain": "Rising means adding: −120 + 45 = −75 m, so it is 75 m below the surface." },
-        { "id": "pn-15", "type": "tf", "stem": "−10 is bigger than −2.", "answer": false,
-          "explain": "False — −10 is further below zero, so −10 < −2." },
-        { "id": "pn-16", "type": "tf", "stem": "Subtracting a negative number makes the answer bigger.", "answer": true,
-          "explain": "True — subtracting a negative is the same as adding: 5 − (−3) = 8." },
-        { "id": "pn-17", "type": "short", "stem": "What number is halfway between −8 and 2?",
-          "answer": "−3", "choices": ["−5", "−6", "3"],
-          "explain": "The gap from −8 to 2 is 10, half of that is 5, and −8 + 5 = −3. Or: (−8 + 2) ÷ 2 = −6 ÷ 2 = −3." },
-        { "id": "pn-18", "type": "short", "stem": "Find the missing number:  −3 − ? = 4",
-          "answer": "−7", "choices": ["7", "1", "−1"],
-          "explain": "To go from −3 up to 4 you add 7. Subtracting −7 is the same as adding 7: −3 − (−7) = 4." },
-        { "id": "pn-19", "type": "short", "stem": "Work out −2 × 3 × −5",
-          "answer": "30", "choices": ["−30", "−4", "4"],
-          "explain": "Left to right: −2 × 3 = −6, then −6 × −5 = 30 (same signs → positive)." },
-        { "id": "pn-20", "type": "short", "stem": "Work out 4 − 3 × (−2)",
-          "answer": "10", "choices": ["−2", "2", "−10"],
-          "explain": "Multiply first: 3 × −2 = −6. Then 4 − (−6) = 4 + 6 = 10." },
-        { "id": "pn-21", "type": "short", "stem": "A bank account has £25 in it. £40 is spent. What is the balance now?",
-          "answer": "−£15", "accept": ["£15 overdrawn", "15 overdrawn", "minus £15", "minus 15"], "choices": ["£15", "£65", "−£65"],
-          "explain": "25 − 40 = −15, so the balance is −£15 (£15 overdrawn)." }
+        {
+          "id": "pn-g1",
+          "type": "short",
+          "gen": "pn-add"
+        },
+        {
+          "id": "pn-g2",
+          "type": "short",
+          "gen": "pn-add"
+        },
+        {
+          "id": "pn-g3",
+          "type": "short",
+          "gen": "pn-mult"
+        },
+        {
+          "id": "pn-g4",
+          "type": "short",
+          "gen": "pn-temp"
+        },
+        {
+          "id": "pn-01",
+          "type": "short",
+          "match": "list",
+          "stem": "Put these numbers in order, smallest first:  3, −5, 0, −1, 2",
+          "answer": "−5, −1, 0, 2, 3",
+          "choices": [
+            "−1, −5, 0, 2, 3",
+            "0, −1, 2, 3, −5",
+            "3, 2, 0, −1, −5"
+          ],
+          "explain": "On the number line from left to right: −5, −1, 0, 2, 3. −5 is further below zero than −1."
+        },
+        {
+          "id": "pn-02",
+          "type": "mcq",
+          "stem": "Which is colder: −8 °C or −3 °C?",
+          "answer": "−8 °C",
+          "choices": [
+            "−3 °C",
+            "They are the same"
+          ],
+          "explain": "−8 is further below zero, so −8 °C is colder: −8 < −3."
+        },
+        {
+          "id": "pn-03",
+          "type": "short",
+          "stem": "Work out −4 + 9",
+          "answer": "5",
+          "choices": [
+            "−13",
+            "13",
+            "−5"
+          ],
+          "explain": "Start at −4 and move 9 to the right: 4 steps gets you to 0, 5 more gets to 5."
+        },
+        {
+          "id": "pn-04",
+          "type": "short",
+          "stem": "Work out 3 − 10",
+          "answer": "−7",
+          "choices": [
+            "7",
+            "13",
+            "−13"
+          ],
+          "explain": "Start at 3 and move 10 to the left: 3 to 0, then 7 more below zero = −7."
+        },
+        {
+          "id": "pn-05",
+          "type": "short",
+          "stem": "Work out −6 − 5",
+          "answer": "−11",
+          "choices": [
+            "−1",
+            "11",
+            "1"
+          ],
+          "explain": "Start at −6 and move 5 further left: −11."
+        },
+        {
+          "id": "pn-06",
+          "type": "short",
+          "stem": "Work out 7 − (−4)",
+          "answer": "11",
+          "choices": [
+            "3",
+            "−11",
+            "−3"
+          ],
+          "explain": "Subtracting a negative is the same as adding: 7 + 4 = 11."
+        },
+        {
+          "id": "pn-07",
+          "type": "short",
+          "stem": "Work out −2 + (−6)",
+          "answer": "−8",
+          "choices": [
+            "4",
+            "8",
+            "−4"
+          ],
+          "explain": "Adding a negative is the same as subtracting: −2 − 6 = −8."
+        },
+        {
+          "id": "pn-08",
+          "type": "short",
+          "stem": "Work out −5 × 4",
+          "answer": "−20",
+          "choices": [
+            "20",
+            "−1",
+            "−9"
+          ],
+          "explain": "5 × 4 = 20. Different signs → negative: −20."
+        },
+        {
+          "id": "pn-09",
+          "type": "short",
+          "stem": "Work out −6 × −7",
+          "answer": "42",
+          "choices": [
+            "−42",
+            "−13",
+            "13"
+          ],
+          "explain": "6 × 7 = 42. Same signs → positive: 42."
+        },
+        {
+          "id": "pn-10",
+          "type": "short",
+          "stem": "Work out −36 ÷ −4",
+          "answer": "9",
+          "choices": [
+            "−9",
+            "−40",
+            "32"
+          ],
+          "explain": "36 ÷ 4 = 9. Same signs → positive: 9."
+        },
+        {
+          "id": "pn-11",
+          "type": "short",
+          "stem": "Work out (−3)²",
+          "answer": "9",
+          "choices": [
+            "−9",
+            "−6",
+            "6"
+          ],
+          "explain": "(−3)² = −3 × −3. Same signs → positive: 9."
+        },
+        {
+          "id": "pn-12",
+          "type": "short",
+          "stem": "At midnight the temperature was −7 °C. By midday it had risen by 12 degrees. What was the temperature at midday?",
+          "answer": "5 °C",
+          "choices": [
+            "−19 °C",
+            "19 °C",
+            "−5 °C"
+          ],
+          "explain": "−7 + 12: 7 up to 0, then 5 more = 5 °C."
+        },
+        {
+          "id": "pn-13",
+          "type": "short",
+          "stem": "The temperature in Oslo is −9 °C. In Rome it is 14 °C. What is the difference between the two temperatures?",
+          "answer": "23 degrees",
+          "choices": [
+            "5 degrees",
+            "−23 degrees",
+            "−5 degrees"
+          ],
+          "explain": "From −9 up to 0 is 9 degrees, then 14 more: 9 + 14 = 23 degrees. A difference is never negative."
+        },
+        {
+          "id": "pn-14",
+          "type": "short",
+          "stem": "A submarine is at −120 m (120 m below the surface). It rises 45 m. What depth is it at now?",
+          "answer": "−75 m",
+          "accept": [
+            "75 m below",
+            "75m below",
+            "75 metres below",
+            "75 m below the surface"
+          ],
+          "choices": [
+            "−165 m",
+            "75 m",
+            "−85 m"
+          ],
+          "explain": "Rising means adding: −120 + 45 = −75 m, so it is 75 m below the surface."
+        },
+        {
+          "id": "pn-15",
+          "type": "tf",
+          "stem": "−10 is bigger than −2.",
+          "answer": false,
+          "explain": "False — −10 is further below zero, so −10 < −2."
+        },
+        {
+          "id": "pn-16",
+          "type": "tf",
+          "stem": "Subtracting a negative number makes the answer bigger.",
+          "answer": true,
+          "explain": "True — subtracting a negative is the same as adding: 5 − (−3) = 8."
+        },
+        {
+          "id": "pn-17",
+          "type": "short",
+          "stem": "What number is halfway between −8 and 2?",
+          "answer": "−3",
+          "choices": [
+            "−5",
+            "−6",
+            "3"
+          ],
+          "explain": "The gap from −8 to 2 is 10, half of that is 5, and −8 + 5 = −3. Or: (−8 + 2) ÷ 2 = −6 ÷ 2 = −3."
+        },
+        {
+          "id": "pn-18",
+          "type": "short",
+          "stem": "Find the missing number:  −3 − ? = 4",
+          "answer": "−7",
+          "choices": [
+            "7",
+            "1",
+            "−1"
+          ],
+          "explain": "To go from −3 up to 4 you add 7. Subtracting −7 is the same as adding 7: −3 − (−7) = 4."
+        },
+        {
+          "id": "pn-19",
+          "type": "short",
+          "stem": "Work out −2 × 3 × −5",
+          "answer": "30",
+          "choices": [
+            "−30",
+            "−4",
+            "4"
+          ],
+          "explain": "Left to right: −2 × 3 = −6, then −6 × −5 = 30 (same signs → positive)."
+        },
+        {
+          "id": "pn-20",
+          "type": "short",
+          "stem": "Work out 4 − 3 × (−2)",
+          "answer": "10",
+          "choices": [
+            "−2",
+            "2",
+            "−10"
+          ],
+          "explain": "Multiply first: 3 × −2 = −6. Then 4 − (−6) = 4 + 6 = 10."
+        },
+        {
+          "id": "pn-21",
+          "type": "short",
+          "stem": "A bank account has £25 in it. £40 is spent. What is the balance now?",
+          "answer": "−£15",
+          "accept": [
+            "£15 overdrawn",
+            "15 overdrawn",
+            "minus £15",
+            "minus 15"
+          ],
+          "choices": [
+            "£15",
+            "£65",
+            "−£65"
+          ],
+          "explain": "25 − 40 = −15, so the balance is −£15 (£15 overdrawn)."
+        }
+      ]
+    },
+    {
+      "id": "angles",
+      "number": 5,
+      "title": "Angles",
+      "summary": "Angles on a straight line (180°), around a point (360°), right angles, vertically opposite angles, types of angle, and equations with x.",
+      "images": [
+        {
+          "file": "hw71-6a",
+          "caption": "Two straight lines crossing: x is opposite 36°, y is next to it"
+        }
+      ],
+      "table": {
+        "title": "Angle facts",
+        "head": [
+          "Where",
+          "Adds up to / rule"
+        ],
+        "rows": [
+          [
+            "on a straight line",
+            "180°"
+          ],
+          [
+            "around a point",
+            "360°"
+          ],
+          [
+            "right angle (□)",
+            "90°"
+          ],
+          [
+            "vertically opposite",
+            "equal"
+          ],
+          [
+            "acute / obtuse / reflex",
+            "< 90° / 90°–180° / > 180°"
+          ]
+        ]
+      },
+      "facts": [
+        "Angles are measured in **degrees (°)**. A full turn is **360°**, a half turn (a straight line) **180°**, a quarter turn (a **right angle**, marked □) **90°**.",
+        "**Angles on a straight line add up to 180°.** Missing angle = 180 − the ones you know.",
+        "**Angles around a point add up to 360°.** Missing angle = 360 − the ones you know.",
+        "**Vertically opposite angles are equal** (where two straight lines cross). Angles next to each other there add up to 180°.",
+        "**Types:** **acute** < 90°, **right** = 90°, **obtuse** between 90° and 180°, **reflex** > 180°.",
+        "**Letters:** x, 2x, 3x on a line → x + 2x + 3x = 6x = 180, so x = 30°. Always check: put x back in and add up.",
+        "**Show your working:** write the rule (“angles on a straight line add up to 180°”) and the sum — that's where method marks come from."
+      ],
+      "keywords": [
+        [
+          "degree (°)",
+          "the unit for measuring angles; 360° in a full turn"
+        ],
+        [
+          "acute",
+          "less than 90°"
+        ],
+        [
+          "right angle",
+          "exactly 90°"
+        ],
+        [
+          "obtuse",
+          "more than 90° but less than 180°"
+        ],
+        [
+          "reflex",
+          "more than 180°"
+        ],
+        [
+          "vertically opposite",
+          "angles opposite each other where two straight lines cross — equal"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "ang-line1",
+          "type": "short",
+          "gen": "ang-line"
+        },
+        {
+          "id": "ang-line2",
+          "type": "short",
+          "gen": "ang-line"
+        },
+        {
+          "id": "ang-point1",
+          "type": "short",
+          "gen": "ang-point"
+        },
+        {
+          "id": "ang-point2",
+          "type": "short",
+          "gen": "ang-point"
+        },
+        {
+          "id": "ang-right1",
+          "type": "short",
+          "gen": "ang-right"
+        },
+        {
+          "id": "ang-right2",
+          "type": "short",
+          "gen": "ang-right"
+        },
+        {
+          "id": "ang-vert1",
+          "type": "short",
+          "gen": "ang-vert"
+        },
+        {
+          "id": "ang-vert2",
+          "type": "short",
+          "gen": "ang-vert"
+        },
+        {
+          "id": "ang-alg1",
+          "type": "short",
+          "gen": "ang-alg"
+        },
+        {
+          "id": "ang-alg2",
+          "type": "short",
+          "gen": "ang-alg"
+        },
+        {
+          "id": "ang-type1",
+          "type": "mcq",
+          "gen": "ang-type"
+        },
+        {
+          "id": "ang-f1",
+          "type": "short",
+          "stem": "What do angles on a straight line add up to?",
+          "answer": "180°",
+          "choices": [
+            "360°",
+            "90°",
+            "100°"
+          ],
+          "explain": "A straight line is a half turn: 180°."
+        },
+        {
+          "id": "ang-f2",
+          "type": "short",
+          "stem": "What do angles around a point add up to?",
+          "answer": "360°",
+          "choices": [
+            "180°",
+            "90°",
+            "100°"
+          ],
+          "explain": "All the way round is a full turn: 360°."
+        },
+        {
+          "id": "ang-f3",
+          "type": "mcq",
+          "stem": "An angle is 200°. What type of angle is it?",
+          "answer": "reflex",
+          "choices": [
+            "obtuse",
+            "acute",
+            "right angle"
+          ],
+          "explain": "More than 180° is reflex."
+        },
+        {
+          "id": "ang-f4",
+          "type": "mcq",
+          "stem": "An angle is 135°. What type of angle is it?",
+          "answer": "obtuse",
+          "choices": [
+            "acute",
+            "reflex",
+            "right angle"
+          ],
+          "explain": "Between 90° and 180° is obtuse."
+        },
+        {
+          "id": "ang-f5",
+          "type": "tf",
+          "answer": true,
+          "stem": "Vertically opposite angles are always equal.",
+          "explain": "Where two straight lines cross, the angles across from each other are the same size."
+        },
+        {
+          "id": "ang-f6",
+          "type": "short",
+          "stem": "x + x + x + x = 360. What is x?",
+          "answer": "90°",
+          "choices": [
+            "4°",
+            "180°",
+            "360°"
+          ],
+          "explain": "4x = 360, so x = 360 ÷ 4 = 90°."
+        }
       ]
     }
   ]

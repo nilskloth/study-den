@@ -10,6 +10,7 @@
 
 import { randInt, shuffle } from "../core/utils.js";
 import { isPrime } from "../core/maths-match.js";
+import { ANGLE_GENERATORS } from "./angles.js";
 
 const MINUS = "−";
 const pick = arr => arr[randInt(0, arr.length - 1)];
@@ -774,4 +775,4 @@ const TEST1 = {
     };
   }
 };
-Object.assign(GENERATORS, TEST1);
+Object.assign(GENERATORS, TEST1, ANGLE_GENERATORS);

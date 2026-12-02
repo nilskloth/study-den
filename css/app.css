@@ -495,6 +495,7 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 /* diagrams are cropped to their drawing (science.js fitView); keep tall ones within the screen */
 .sci-figure-host svg { max-height: 70vh; }
 .sci-quiz-figure svg { max-width: 100%; max-height: 52vh; }
+.sci-figure-host svg.ang-fig { max-width: 340px; }
 .sci-prompt { font-family: var(--font-paper); font-size: var(--fs-3); margin: var(--sp-3) auto var(--sp-4); max-width: 640px; }
 .tf-grid { max-width: 360px; }
 /* key under a letters-only diagram (phones) */

@@ -276,6 +276,14 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   `gen/ks3maths.js`, `TEST1`; `fx-machine`/`fx-area`/`fx-magic` draw `q.svg`), plus exam-habit questions and 5 `explain`
   questions (AI level `ks3-maths` → a maths-teacher prompt in `api/prompts.php`, else self-mark). Ids `mt1-NN`.
   The test is the school's — never copy its questions or numbers; no name or score on the site.
+- **Angles (homework HW 7.1, Dec 2026):** `hw71` (sheet topic: every homework question, same numbers, diagrams redrawn, answers ours)
+  and `angles` (notes + generated questions). Diagrams: `drawAngles({ start, parts })` in `gen/angles.js` (parts anticlockwise,
+  adding to 360; `{ v, label?, right? }`) — used at runtime by `ANGLE_GENERATORS` (merged into `GENERATORS`: `ang-line`, `ang-point`,
+  `ang-right`, `ang-vert`, `ang-alg`, `ang-type`) and by `tools/build-maths-art.mjs` → `maths/hw71-*.svg` (edit the script, not the SVGs).
+  Answers are written "49°" (49 / 49° / 49 degrees all count).
+- **Maths homework from now on:** each sheet becomes a `sheet: true` topic (title "Homework N.N: …", its questions with the sheet's
+  numbers, drawings redrawn in `build-maths-art.mjs`, answers ours and said so in `source`) plus a notes topic with generated questions
+  for the same skill.
 - **State/records:** `store.vocab.maths7`; attempts subject `maths7` (Grown-ups "Maths revision (Year 7)", kept
   apart from SATs maths), modes `maths-practise` / `maths-test`; usage area `maths`.
 

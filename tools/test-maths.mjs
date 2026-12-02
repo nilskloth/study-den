@@ -6,7 +6,7 @@
    Usage: node tools/test-maths.mjs
    ========================================================= */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkMaths } from "../js/core/maths-match.js";
@@ -35,10 +35,12 @@ function checkQuestion(q, where) {
 const bank = JSON.parse(readFileSync(FILE, "utf8"));
 const ids = new Set();
 for (const t of bank.topics) {
+  for (const im of t.images || []) ok(existsSync(join(dirname(FILE), "maths", `${im.file}.svg`)), `topic ${t.id}: diagram ${im.file}.svg not found`);
   ok(t.id && t.title && t.summary && Array.isArray(t.images) && t.facts?.length && t.keywords?.length, `topic ${t.id}: fields`);
   for (const q of t.questions) {
     ok(!ids.has(q.id), `duplicate id ${q.id}`);
     ids.add(q.id);
+    if (q.image) ok(existsSync(join(dirname(FILE), "maths", `${q.image}.svg`)), `${q.id}: diagram ${q.image}.svg not found (node tools/build-maths-art.mjs)`);
     if (q.gen) { ok(GENERATORS[q.gen], `${q.id}: unknown generator ${q.gen}`); continue; }
     if (q.type === "explain") {
       const pts = q.markScheme?.acceptablePoints || [];
