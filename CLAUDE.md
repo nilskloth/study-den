@@ -343,12 +343,12 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
 
 ## Secondary: history revision (`views/secondary/revision.js` with `HISTORY`, `#/secondary/history[/learn/<id>|/label/<pic>|/explain[/<id>]]`)
 - **Source:** the teacher's revision booklet "Year 7 History – Independent Revision Lesson: Norman England and the Medieval
-  Church" (Dec 2026, the core of the assessment that week), the Battle of Hastings homework (story sheet + Source A, the
+  Church" (Dec 2026) = what the assessment on Thu 10 Dec 2026 covers, the Battle of Hastings homework (story sheet + Source A, the
   Tapestry scene) and Finn's history workbook (Sept–Dec 2026), plus the Mid-Point Knowledge assessment (27 Nov). Topics in the
   booklet's order: succession crisis, battles of 1066, Hastings (SMART, PEEL), castles, feudal system, Harrying of the North,
   Domesday Book, William and the Church (Lanfranc), the Medieval Church (hierarchy, Purgatory, tithe, monasteries, Doom
   paintings), using sources (7 skills + the booklet's sentence starters), methods of control; "Before 1066" (Romans,
-  Anglo-Saxons, Vikings from the workbook) is extra. Notes and questions are ours; the booklet's "Memory master" questions and
+  Anglo-Saxons, Vikings from the workbook) is `extra: true` (not in the assessment; starts unticked — the trainer skips `extra` topics in the default choice). Notes and questions are ours; the booklet's "Memory master" questions and
   "Correct the mistakes" statements are as printed (topic `booklet`, `prep: true` card covering every topic). `midpoint` is a
   Fix my test card (Humber, 185 miles, Fulford winner, Tapestry shows Harold crowned, provenance). Facts were checked against
   English Heritage's 1066 pages and the Seeing the Past article on the Coventry Doom (BBC Bitesize and The National Archives

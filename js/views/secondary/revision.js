@@ -361,7 +361,8 @@ function renderSetup(ctx) {
   if (!selected.size) {
     /* what's taught now, in the child's own school year (Year 8 = syllabus part 2) */
     const now = new Set((ctx.order || []).filter(o => o.status === "now").map(o => o.idea));
-    bank.topics.filter(t => !bank.ideas || !t.idea || (now.has(t.idea) && (!t.part || String(t.part) === ownYear)))
+    /* "extra": true topics (beyond what the coming test covers) start unticked */
+    bank.topics.filter(t => !t.extra && (!bank.ideas || !t.idea || (now.has(t.idea) && (!t.part || String(t.part) === ownYear))))
       .forEach(t => selected.add(t.id));
   }
 
