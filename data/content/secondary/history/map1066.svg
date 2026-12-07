@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 560" class="sci-fig" role="img" aria-label="Sketch map of England in 1066">
+  <style>
+    text { font-family: Andika, 'Comic Sans MS', system-ui, sans-serif; font-size: 14px; fill: #17181a; }
+    .cap { font-size: 12px; fill: #5c5f63; }
+    .lbl .leader { stroke: #3d4248; stroke-width: 1.3; fill: none; }
+    .lbl .dot { fill: #3d4248; }
+    .lbl .name { font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,0.9); stroke-width: 3px; }
+    .lbl .letter { display: none; }
+    .lbl .letter circle { fill: #17181a; }
+    .lbl .letter text { fill: #fff; font-weight: 700; font-size: 12px; }
+    .quiz .lbl .name { display: none; }
+    .quiz .lbl .letter { display: block; }
+    .lbl.ask .leader { stroke: #c0392b; stroke-width: 2.5; }
+    .lbl.ask .dot { fill: #c0392b; r: 6; }
+    .lbl.ask .letter circle { fill: #c0392b; }
+  </style>
+<rect width="620" height="560" fill="#cfe3f1"/><path d="M215,20 L300,22 L318,70 L350,120 L372,160 L400,205 L392,232 L420,250 L455,272 L470,300 L512,330 L525,360 L500,378 L470,385 L440,400 L398,410 L350,408 L300,415 L250,420 L205,428 L170,440 L130,452 L110,440 L150,420 L190,400 L215,370 L180,350 L150,345 L120,320 L150,300 L175,282 L160,255 L190,232 L215,210 L222,170 L205,130 L215,90 Z" fill="#e8e2c8" stroke="#8a8263" stroke-width="2"/><path d="M420,250 L380,238" stroke="#cfe3f1" stroke-width="7" stroke-linecap="round"/><path d="M300,545 L330,500 L380,488 L430,500 L470,492 L520,505 L560,490 L620,486 L620,560 L300,560 Z" fill="#e8e2c8" stroke="#8a8263" stroke-width="2"/><text x="470" y="535" text-anchor="middle" class="cap">NORMANDY (France)</text><text x="540" y="90" text-anchor="middle" class="cap">to Norway →</text><text x="200" y="60" class="cap">ENGLAND</text><circle cx="360" cy="218" r="5" fill="#2b2b2b"/><circle cx="378" cy="212" r="5" fill="#2b2b2b"/><circle cx="360" cy="228" r="5" fill="#2b2b2b"/><circle cx="418" cy="384" r="5" fill="#2b2b2b"/><circle cx="452" cy="380" r="5" fill="#2b2b2b"/><circle cx="398" cy="345" r="5" fill="#2b2b2b"/><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#555"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c0392b"/></marker></defs><path d="M560,110 C520,170 470,220 425,246" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m)"/><path d="M440,496 C440,450 425,420 420,396" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m)"/><path d="M398,345 C395,300 380,260 370,232" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#r)"/><path d="M372,226 C385,280 410,320 446,368" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="2 4" marker-end="url(#r)"/><text x="300" y="300" class="cap" fill="#c0392b">Harold's march</text>
+  <g class="lbl" data-part="humber">
+    <line class="leader" x1="471.4" y1="250" x2="415" y2="248"/>
+    <circle class="dot" cx="415" cy="248" r="3.5"/>
+    <text class="name" x="520" y="255" text-anchor="middle">River Humber</text>
+    <g class="letter"><circle cx="520" cy="250" r="10"/><text x="520" y="254.5" text-anchor="middle"></text></g>
+  </g>
+  <g class="lbl" data-part="fulford">
+    <line class="leader" x1="250" y1="240" x2="360" y2="228"/>
+    <circle class="dot" cx="360" cy="228" r="3.5"/>
+    <text class="name" x="250" y="255" text-anchor="middle">Fulford (York)</text>
+    <g class="letter"><circle cx="250" cy="250" r="10"/><text x="250" y="254.5" text-anchor="middle"></text></g>
+  </g>
+  <g class="lbl" data-part="stamford">
+    <line class="leader" x1="430" y1="178" x2="378" y2="212"/>
+    <circle class="dot" cx="378" cy="212" r="3.5"/>
+    <text class="name" x="430" y="173" text-anchor="middle">Stamford Bridge</text>
+    <g class="letter"><circle cx="430" cy="168" r="10"/><text x="430" y="172.5" text-anchor="middle"></text></g>
+  </g>
+  <g class="lbl" data-part="london">
+    <line class="leader" x1="325.8" y1="345" x2="398" y2="345"/>
+    <circle class="dot" cx="398" cy="345" r="3.5"/>
+    <text class="name" x="300" y="350" text-anchor="middle">London</text>
+    <g class="letter"><circle cx="300" cy="345" r="10"/><text x="300" y="349.5" text-anchor="middle"></text></g>
+  </g>
+  <g class="lbl" data-part="pevensey">
+    <line class="leader" x1="330" y1="430" x2="418" y2="384"/>
+    <circle class="dot" cx="418" cy="384" r="3.5"/>
+    <text class="name" x="330" y="445" text-anchor="middle">Pevensey</text>
+    <g class="letter"><circle cx="330" cy="440" r="10"/><text x="330" y="444.5" text-anchor="middle"></text></g>
+  </g>
+  <g class="lbl" data-part="hastings">
+    <line class="leader" x1="545" y1="410" x2="452" y2="380"/>
+    <circle class="dot" cx="452" cy="380" r="3.5"/>
+    <text class="name" x="545" y="425" text-anchor="middle">Hastings</text>
+    <g class="letter"><circle cx="545" cy="420" r="10"/><text x="545" y="424.5" text-anchor="middle"></text></g>
+  </g><text x="610" y="552" text-anchor="end" class="cap">sketch map — not to scale</text>
+</svg>

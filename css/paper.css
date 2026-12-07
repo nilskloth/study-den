@@ -16,6 +16,7 @@
 [data-subject="science"]  { --subject: var(--c-science); }
 [data-subject="geography"] { --subject: var(--c-geography); }
 [data-subject="rs"]       { --subject: var(--c-rs); }
+[data-subject="history"]  { --subject: var(--c-history); }
 [data-subject="phonics"]  { --subject: var(--c-phonics); }
 [data-subject="tricky"]   { --subject: var(--c-tricky); }
 

@@ -31,7 +31,7 @@ const TRACK_URL = "api/track.php";
 export const AREAS = {
   reading: "Reading", gps: "Grammar & punctuation", maths: "Maths", spelling: "Spelling",
   german: "German", french: "French", science: "Science",
-  phonics: "Phonics", tricky: "Tricky words", geography: "Geography", rs: "RS", menus: "Menus"
+  phonics: "Phonics", tricky: "Tricky words", geography: "Geography", rs: "RS", history: "History", menus: "Menus"
 };
 
 const PAPERS = {
@@ -74,6 +74,7 @@ export function activityFor(hash) {
     if (p[0] === "maths") return ["maths", p[1] === "learn" ? "Maths notes" : "Maths revision"];
     if (p[0] === "science") return ["science", p[1] === "learn" ? "Science notes" : p[1] === "label" ? "Science: name the parts" : p[1] === "explain" ? "Science: longer answers" : "Science revision"];
     if (p[0] === "geography") return ["geography", p[1] === "learn" ? "Geography notes" : p[1] === "label" ? "Geography: name the places" : "Geography revision"];
+    if (p[0] === "history") return ["history", p[1] === "learn" ? "History notes" : p[1] === "label" ? "History: name the parts" : p[1] === "explain" ? "History: longer answers" : "History revision"];
     if (p[0] === "rs") return ["rs", p[1] === "learn" ? "RS notes" : p[1] === "label" ? "RS: name the symbols" : p[1] === "explain" ? "RS: longer answers" : "RS revision"];
     const lang = LANG_AREA[p[0]];
     if (!lang) return ["menus", "Languages menu"];
@@ -235,6 +236,10 @@ function resultLabel(mode, paperId, area, act) {
   if (mode === "rs-practise") return "RS practice";
   if (mode === "rs-label") return "RS: name the symbols";
   if (mode === "rs-explain") return "RS: longer answer";
+  if (mode === "history-test") return "History test";
+  if (mode === "history-practise") return "History practice";
+  if (mode === "history-label") return "History: name the parts";
+  if (mode === "history-explain") return "History: longer answer";
   return act && act[0] === area ? act[1] : `${AREAS[area]} practice`;
 }
 

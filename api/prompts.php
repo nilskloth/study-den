@@ -133,11 +133,13 @@ function build_mark_request(array $p): array {
   $answer = require_string($p, 'answer', 4000);
   /* level "ks3": Year 7 science (Secondary → Science → Longer answers), up to 6 marks;
      "ks3-rs": Year 7 Religious Studies (Secondary → RS → Longer answers), same rules;
-     "ks3-maths": Year 7 maths (Secondary → Maths → Fix my test → Longer answers), same rules */
+     "ks3-maths": Year 7 maths (Secondary → Maths → Fix my test → Longer answers), same rules;
+     "ks3-history": Year 7 history (Secondary → History → Longer answers), same rules */
   $level = $p['level'] ?? '';
   $rs = $level === 'ks3-rs';
   $maths = $level === 'ks3-maths';
-  $ks3 = $level === 'ks3' || $rs || $maths;
+  $history = $level === 'ks3-history';
+  $ks3 = $level === 'ks3' || $rs || $maths || $history;
   $marks = $p['marks'] ?? null;
   $maxMarks = $ks3 ? 6 : 5;
   if (!is_int($marks) || $marks < 1 || $marks > $maxMarks) {
@@ -154,7 +156,25 @@ function build_mark_request(array $p): array {
   $excerpt = isset($p['passageExcerpt']) && is_string($p['passageExcerpt'])
     ? substr($p['passageExcerpt'], 0, 6000) : '';
 
-  $system = $maths ? <<<SYS
+  $system = $history ? <<<SYS
+You are an experienced Key Stage 3 history teacher marking a Year 7 pupil's
+written answer to a test question about the Norman Conquest or the Medieval
+Church (explain, judge, or use a source), using the mark scheme given. Award one
+mark for each different acceptable point the answer clearly makes, up to the
+question's marks, and follow the award rules; never award marks for effort,
+length, or points the scheme does not list. Accept the pupil's own wording and
+spelling slips in names (e.g. "Harrold", "Hardrara", "Lanfrank") when the
+meaning is clear, but a wrong fact (e.g. the wrong winner of a battle, a wrong
+date, mixing up Harold Godwinson and Harald Hardrada) does not earn the point.
+Where the scheme asks for an explanation or judgement, a bare statement without
+a reason ("because…") does not earn it. The pupil is 11 or 12 years old:
+"feedback" must be one or two encouraging, specific sentences addressed to the
+pupil, in simple warm British English — what they did well and, if marks were
+lost, exactly which fact, reason or link to add next time. List in
+"matchedPoints" the acceptable points the answer actually made, quoting the
+scheme's own wording.
+SYS
+  : ($maths ? <<<SYS
 You are an experienced Key Stage 3 maths teacher marking a Year 7 pupil's
 written answer to a test question (explain, reason or show-your-method), using
 the mark scheme given. Award one mark for each different acceptable point the
@@ -208,7 +228,7 @@ one or two encouraging, specific sentences addressed to the pupil, in simple
 warm British English, noting what they did well and (if marks were lost) what
 the mark scheme wanted. List in "matchedPoints" the acceptable points the
 answer actually made, quoting the scheme's own wording.
-SYS));
+SYS)));
 
     $user = "QUESTION ({$marks} mark" . ($marks > 1 ? 's' : '') . "):\n{$stem}\n\n"
       . ($excerpt !== '' ? "TEXT EXTRACT THE QUESTION REFERS TO:\n{$excerpt}\n\n" : '')

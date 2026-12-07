@@ -17,7 +17,7 @@ import { renderProgress } from "../views/progress.js";
 import { renderStart } from "../views/start.js";
 import { renderSecondary } from "../views/secondary/home.js";
 import { availableLangs } from "../views/secondary/langs.js";
-import { loadScience, loadMaths, loadGeography, loadRS } from "../views/secondary/revision.js";
+import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../views/secondary/revision.js";
 
 const ROUTES = [
   { path: "start", render: renderStart },
@@ -58,6 +58,7 @@ async function refreshLanguageNav() {
   const maths = await loadMaths().then(() => true).catch(() => false);
   const geography = await loadGeography().then(() => true).catch(() => false);
   const rs = await loadRS().then(() => true).catch(() => false);
+  const history = await loadHistory().then(() => true).catch(() => false);
   NAV.secondary = [
     NAV.secondary[0],
     ...langs.map(l => ({ href: `#/secondary/${l.code}`, label: l.label, match: `secondary/${l.code}` })),
@@ -65,6 +66,7 @@ async function refreshLanguageNav() {
     ...(science ? [{ href: "#/secondary/science", label: "Science", match: "secondary/science" }] : []),
     ...(geography ? [{ href: "#/secondary/geography", label: "Geography", match: "secondary/geography" }] : []),
     ...(rs ? [{ href: "#/secondary/rs", label: "RS", match: "secondary/rs" }] : []),
+    ...(history ? [{ href: "#/secondary/history", label: "History", match: "secondary/history" }] : []),
     NAV.secondary[NAV.secondary.length - 1]
   ];
   const { path, params } = parseHash();

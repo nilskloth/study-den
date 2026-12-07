@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 430" class="sci-fig" role="img" aria-label="The feudal system">
+  <style>
+    text { font-family: Andika, 'Comic Sans MS', system-ui, sans-serif; font-size: 14px; fill: #17181a; }
+    .cap { font-size: 12px; fill: #5c5f63; }
+    .lbl .leader { stroke: #3d4248; stroke-width: 1.3; fill: none; }
+    .lbl .dot { fill: #3d4248; }
+    .lbl .name { font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,0.9); stroke-width: 3px; }
+    .lbl .letter { display: none; }
+    .lbl .letter circle { fill: #17181a; }
+    .lbl .letter text { fill: #fff; font-weight: 700; font-size: 12px; }
+    .quiz .lbl .name { display: none; }
+    .quiz .lbl .letter { display: block; }
+    .lbl.ask .leader { stroke: #c0392b; stroke-width: 2.5; }
+    .lbl.ask .dot { fill: #c0392b; r: 6; }
+    .lbl.ask .letter circle { fill: #c0392b; }
+  </style>
+<path d="M250,30 L250,30 L302.5,120 L197.5,120 Z" fill="#f2d16b" stroke="#4a4a4a" stroke-width="2"/>
+  <g class="lbl" data-part="king">
+    <line class="leader" x1="526.6" y1="83" x2="250" y2="89"/>
+    <circle class="dot" cx="250" cy="89" r="3.5"/>
+    <text class="name" x="560" y="88" text-anchor="middle">The King</text>
+    <g class="letter"><circle cx="560" cy="83" r="10"/><text x="560" y="87.5" text-anchor="middle"></text></g>
+  </g><path d="M197.5,120 L302.5,120 L355,210 L145,210 Z" fill="#e9b87c" stroke="#4a4a4a" stroke-width="2"/><text x="250" y="187" text-anchor="middle" class="cap">land from the King</text>
+  <g class="lbl" data-part="barons">
+    <line class="leader" x1="534.2" y1="159" x2="250" y2="165"/>
+    <circle class="dot" cx="250" cy="165" r="3.5"/>
+    <text class="name" x="560" y="164" text-anchor="middle">Barons</text>
+    <g class="letter"><circle cx="560" cy="159" r="10"/><text x="560" y="163.5" text-anchor="middle"></text></g>
+  </g><path d="M145,210 L355,210 L407.5,300 L92.5,300 Z" fill="#c9d8a8" stroke="#4a4a4a" stroke-width="2"/><text x="250" y="277" text-anchor="middle" class="cap">land from a baron</text>
+  <g class="lbl" data-part="knights">
+    <line class="leader" x1="530.4" y1="249" x2="250" y2="255"/>
+    <circle class="dot" cx="250" cy="255" r="3.5"/>
+    <text class="name" x="560" y="254" text-anchor="middle">Knights</text>
+    <g class="letter"><circle cx="560" cy="249" r="10"/><text x="560" y="253.5" text-anchor="middle"></text></g>
+  </g><path d="M92.5,300 L407.5,300 L460,390 L40,390 Z" fill="#d8cfc0" stroke="#4a4a4a" stroke-width="2"/><text x="250" y="367" text-anchor="middle" class="cap">work the land</text>
+  <g class="lbl" data-part="peasants">
+    <line class="leader" x1="484.8" y1="339" x2="250" y2="345"/>
+    <circle class="dot" cx="250" cy="345" r="3.5"/>
+    <text class="name" x="560" y="344" text-anchor="middle">Peasants (villeins)</text>
+    <g class="letter"><circle cx="560" cy="339" r="10"/><text x="560" y="343.5" text-anchor="middle"></text></g>
+  </g>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6d4c2a"/></marker></defs>
+    <path d="M30,80 L30,360" stroke="#6d4c2a" stroke-width="2.5" marker-end="url(#ah)"/>
+    <text x="40" y="230" class="cap" transform="rotate(90 40 230)" text-anchor="middle">land and protection go down</text>
+    <path d="M470,360 L470,80" stroke="#6d4c2a" stroke-width="2.5" marker-end="url(#ah)"/>
+    <text x="490" y="230" class="cap" transform="rotate(-90 490 230)" text-anchor="middle">loyalty, service, taxes and food go up</text>
+</svg>

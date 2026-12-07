@@ -1,6 +1,6 @@
 /* =========================================================
-   Year 7 revision trainer (Secondary → Science, Maths, Geography).
-   One trainer, one config per subject (SCIENCE, MATHS, GEOGRAPHY, RS below):
+   Year 7 revision trainer (Secondary → Science, Maths, Geography, RS, History).
+   One trainer, one config per subject (SCIENCE, MATHS, GEOGRAPHY, RS, HISTORY below):
      #/secondary/<subj>                 setup: pick topics, mode, start
      #/secondary/<subj>/learn/<topic>   notes: diagram, key facts, key words
      #/secondary/science/label/<diagram> name the parts: label a whole
@@ -86,6 +86,13 @@ export const RS = {
   typeHint: "Type your answers — spelling slips are forgiven, but you'll see the proper spelling.",
   setupText: "Hinduism: each topic has key facts and key words; the gods' pictures show their symbols. Longer answers are marked like the test."
 };
+export const HISTORY = {
+  code: "history", label: "History", subject: "history", theme: "history",
+  route: "#/secondary/history", base: "data/content/secondary/history",
+  title: "History revision", noun: "history", mode: "history", paperId: "history", aiLevel: "ks3-history",
+  typeHint: "Type your answers — spelling slips are forgiven, but you'll see the proper spelling. Dates like 14 October 1066 or 1066.",
+  setupText: "Norman England and the Medieval Church: each topic has key facts, key words and pictures. Longer answers are marked like the test."
+};
 const TEST_LENGTHS = [10, 20, 30];
 
 const banks = {};
@@ -118,6 +125,7 @@ export async function loadIdeaOrder(bank) {
 export const loadMaths = () => loadRevision(MATHS);
 export const loadGeography = () => loadRevision(GEOGRAPHY);
 export const loadRS = () => loadRevision(RS);
+export const loadHistory = () => loadRevision(HISTORY);
 
 /* Diagrams are inlined so they use the page font and can be switched
    between names and letters. Cached as text; each subject keeps its
@@ -195,6 +203,7 @@ export const renderScience = (el, params) => renderRevision(el, params, SCIENCE)
 export const renderMaths = (el, params) => renderRevision(el, params, MATHS);
 export const renderGeography = (el, params) => renderRevision(el, params, GEOGRAPHY);
 export const renderRS = (el, params) => renderRevision(el, params, RS);
+export const renderHistory = (el, params) => renderRevision(el, params, HISTORY);
 
 async function renderRevision(el, params = [], S) {
   el.dataset.subject = S.theme;
@@ -565,7 +574,10 @@ const LABEL_NAMES = {
   "easter-island": ["Easter Island", "places"],
   compass: ["The compass", "directions"],
   brahma: ["Brahma's symbols", "symbols"], vishnu: ["Vishnu's symbols", "symbols"], shiva: ["Shiva's symbols", "symbols"],
-  ganesha: ["Ganesha's symbols", "symbols"], lakshmi: ["Lakshmi's symbols", "symbols"]
+  ganesha: ["Ganesha's symbols", "symbols"], lakshmi: ["Lakshmi's symbols", "symbols"],
+  castle: ["A motte-and-bailey castle", "parts"], feudal: ["The feudal system", "groups"],
+  church: ["The Church hierarchy", "levels"], map1066: ["The map of 1066", "places"],
+  doom: ["A Doom painting", "parts"]
 };
 
 /* Diagram sets under their big idea (science); one untitled group otherwise. */
