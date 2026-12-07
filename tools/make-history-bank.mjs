@@ -387,11 +387,12 @@ topics.push(topic("hs", {
     ]
   },
   facts: [
-    "**14 October 1066, Senlac Hill**, near Hastings. Harold's army stood at the top of the hill in a **shield wall** — rows of men shoulder to shoulder with overlapping shields. A very strong defence.",
+    "**14 October 1066, Senlac Hill**, about seven miles from Hastings (where Battle Abbey stands today). The battle began at about **9 in the morning** and lasted about **nine hours** — all day. Each army had roughly **5,000–7,000 men**. Harold's army stood along the top of the ridge in a **shield wall** — rows of men shoulder to shoulder with overlapping shields. A very strong defence.",
     "**Morning:** William's **archers** fired uphill but most arrows fell short or bounced off the shields. His **cavalry and infantry** charged uphill but were forced back.",
     "**The feigned retreat:** some Normans ran back down the hill. Parts of the English **fyrd** thought they were fleeing and chased them, **breaking holes in the shield wall**. The Normans turned and cut them down. William used this trick several times.",
-    "A rumour spread that **William was dead**. He **lifted his helmet** to show his face and shouted that he was alive — this **restored Norman morale**.",
-    "**Afternoon:** the archers fired **high**, so arrows rained down on the English while the cavalry and infantry attacked the front. The shield wall collapsed and **Harold was killed** — the Bayeux Tapestry seems to show an **arrow in the eye**, but some sources say Norman knights cut him down. The English fled.",
+    "A rumour spread that **William was dead** and some of his troops on one side panicked and fled. He **lifted his helmet** to show his face and shouted that he was alive — this **restored Norman morale**.",
+    "**Late afternoon, as the light faded:** Harold's brothers **Gyrth and Leofwine** were probably already dead. The archers fired **high**, so arrows rained down on the English while the cavalry and infantry attacked the front. The shield wall collapsed and **Harold was killed** — the Bayeux Tapestry seems to show an **arrow in the eye**, but some sources say Norman knights cut him down. The English fled.",
+    "**How did Harold die?** We can't be sure. One early account says he was **hacked down by William and three knights**; the **arrow-in-the-eye** story was written down later, and the Tapestry figure was changed when it was repaired (the arrow may once have been a spear). William later built **Battle Abbey** (about 1071), with its altar where Harold was said to have fallen.",
     "William was **crowned King on Christmas Day 1066** in **Westminster Abbey** (by Archbishop Ealdred of York).",
     "**Why William won — SMART:** **S**trong leadership · **M**ixed troops (cavalry, archers, infantry) · **A** clever tactic (the feigned retreat) · **R**ested and ready · **T**iming and luck (the wind, and Harold fighting the Vikings first).",
     "**Why Harold lost:** a tired army after Stamford Bridge and the march, many housecarls already lost, he didn't wait for more troops, the fyrd **lost discipline** and chased the Normans, and he was killed."
@@ -453,7 +454,13 @@ topics.push(topic("hs", {
       "the fyrd lost discipline and broke the shield wall chasing the Normans",
       "Harold was killed, so the English lost their leader and fled"],
     { "2": "one reason explained", "4": "two reasons explained" },
-    "First, Harold's army was exhausted: they had just fought at Stamford Bridge and marched about 185 miles north and then back south, losing many housecarls. Second, the fyrd lost discipline: when the Normans pretended to retreat, they chased them down the hill and broke the shield wall, so the Normans could attack through the gaps.")
+    "First, Harold's army was exhausted: they had just fought at Stamford Bridge and marched about 185 miles north and then back south, losing many housecarls. Second, the fyrd lost discipline: when the Normans pretended to retreat, they chased them down the hill and broke the shield wall, so the Normans could attack through the gaps."),
+  M("About how long did the Battle of Hastings last?", "about nine hours — all day", ["about one hour", "three days", "a week"], "It began at about 9am and was decided as darkness fell."),
+  M("Roughly how big was each army at Hastings?", "about 5,000–7,000 men", ["about 500 men", "about 50,000 men", "about 2 million men"], "Historians think the two armies were fairly evenly matched."),
+  M("Which of Harold's brothers died fighting at Hastings?", "Gyrth and Leofwine", ["Tostig and Edwin", "Odo and Robert", "Edwin and Morcar"], "Gyrth and Leofwine died at Hastings; Tostig had died fighting AGAINST Harold at Stamford Bridge."),
+  T("Historians are certain Harold was killed by an arrow in the eye.", false,
+    "False: one early account says knights hacked him down; the arrow story was written later, and the Tapestry was altered in repairs."),
+  M("Why did William build Battle Abbey?", "to remember his victory and as a penance for the killing, with its altar where Harold fell", ["as a castle to guard the coast", "as a market for Hastings", "to house the Domesday Book"], "A memorial and a penance, founded about 1071.")
 ]));
 
 /* ------------------------------------------------------------------ */
