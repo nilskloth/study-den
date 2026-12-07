@@ -1,0 +1,155 @@
+{
+  "note": "Extra practice sections (not on the chapter vocab sheets), appended to their chapter by tools/add-vocab-extras.mjs and by import-vocab.mjs. Words and short phrases from the class workbook (Übungsheft) pages and lesson slides; English and notes are ours.",
+  "chapters": {
+    "2": [
+      {
+        "id": "k2-x1",
+        "title": "Am ersten, am zweiten …",
+        "en": "Dates in words: 1st to 31st (workbook p. 18)",
+        "items": [
+          { "de": "am ersten", "en": "on the 1st" },
+          { "de": "am zweiten", "en": "on the 2nd" },
+          { "de": "am dritten", "en": "on the 3rd", "note": "dritten, not dreiten" },
+          { "de": "am vierten", "en": "on the 4th" },
+          { "de": "am fünften", "en": "on the 5th" },
+          { "de": "am sechsten", "en": "on the 6th" },
+          { "de": "am siebten", "en": "on the 7th", "note": "siebten, not siebenten" },
+          { "de": "am achten", "en": "on the 8th" },
+          { "de": "am neunten", "en": "on the 9th" },
+          { "de": "am zehnten", "en": "on the 10th" },
+          { "de": "am elften", "en": "on the 11th" },
+          { "de": "am zwölften", "en": "on the 12th" },
+          { "de": "am sechzehnten", "en": "on the 16th", "note": "sechzehn loses the s of sechs" },
+          { "de": "am siebzehnten", "en": "on the 17th", "note": "siebzehn loses the en of sieben" },
+          { "de": "am neunzehnten", "en": "on the 19th", "note": "1st–19th: add -ten" },
+          { "de": "am zwanzigsten", "en": "on the 20th", "note": "20th and up: add -sten" },
+          { "de": "am einundzwanzigsten", "en": "on the 21st" },
+          { "de": "am zweiundzwanzigsten", "en": "on the 22nd" },
+          { "de": "am dreiundzwanzigsten", "en": "on the 23rd" },
+          { "de": "am vierundzwanzigsten", "en": "on the 24th" },
+          { "de": "am neunundzwanzigsten", "en": "on the 29th" },
+          { "de": "am dreißigsten", "en": "on the 30th" },
+          { "de": "am einunddreißigsten", "en": "on the 31st" }
+        ]
+      },
+      {
+        "id": "k2-x2",
+        "title": "Wann hast du Geburtstag?",
+        "en": "Birthdays (workbook p. 18 and the Geburtstagsparty slides)",
+        "items": [
+          { "de": "am achten Mai", "en": "on 8 May" },
+          { "de": "am neunzehnten April", "en": "on 19 April" },
+          { "de": "am siebten September", "en": "on 7 September" },
+          { "de": "am ersten Juni", "en": "on 1 June" },
+          { "de": "am dritten Februar", "en": "on 3 February" },
+          { "de": "am zweiundzwanzigsten Dezember", "en": "on 22 December" },
+          { "de": "am neunundzwanzigsten November", "en": "on 29 November" },
+          { "de": "am zwölften Januar", "en": "on 12 January" },
+          { "de": "am dreißigsten März", "en": "on 30 March" },
+          { "de": "am siebzehnten Februar", "en": "on 17 February" },
+          { "de": "am elften April", "en": "on 11 April" },
+          { "de": "am einundzwanzigsten Juni", "en": "on 21 June" },
+          { "de": "Ich habe am ersten Mai Geburtstag.", "en": "My birthday is on 1 May." },
+          { "de": "Sabine hat am einundzwanzigsten November Geburtstag.", "en": "Sabine's birthday is on 21 November." },
+          { "de": "Mein Bruder hat auch im April Geburtstag.", "en": "My brother's birthday is in April too." },
+          { "de": "Das ist im Sommer.", "en": "That is in the summer." },
+          { "de": "Das finde ich nervig.", "en": "I find that annoying." },
+          { "de": "Am vierundzwanzigsten Dezember ist Weihnachten.", "en": "Christmas is on 24 December.", "note": "In Germany presents come on Christmas Eve, 24 December" },
+          { "de": "Am sechsten Dezember kommt der Nikolaus.", "en": "St Nicholas comes on 6 December." },
+          { "de": "Silvester", "en": "New Year's Eve", "note": "31 December (am einunddreißigsten Dezember)" }
+        ]
+      },
+      {
+        "id": "k2-x3",
+        "title": "Susi Schlange: Adjektive",
+        "en": "Adjectives from the snake puzzle (Wiederholung 1)",
+        "items": [
+          { "de": "frech", "en": "cheeky" },
+          { "de": "faul", "en": "lazy" },
+          { "de": "freundlich", "en": "friendly" },
+          { "de": "launisch", "en": "moody" },
+          { "de": "musikalisch", "en": "musical" },
+          { "de": "laut", "en": "loud" },
+          { "de": "lustig", "en": "funny" },
+          { "de": "dick", "en": "fat" },
+          { "de": "groß", "en": "tall/big" },
+          { "de": "niedlich", "en": "cute" },
+          { "de": "schlank", "en": "slim" },
+          { "de": "sportlich", "en": "sporty" },
+          { "de": "kreativ", "en": "creative" },
+          { "de": "Mein Vater ist faul.", "en": "My father is lazy." },
+          { "de": "Meine Mutter ist kreativ und musikalisch.", "en": "My mother is creative and musical." },
+          { "de": "Mein Freund ist dick, aber sportlich.", "en": "My friend is fat but sporty." },
+          { "de": "Meine Schwester ist sehr schlank.", "en": "My sister is very slim." },
+          { "de": "Ich bin laut, aber ziemlich niedlich.", "en": "I am loud but quite cute." }
+        ]
+      },
+      {
+        "id": "k2-x4",
+        "title": "Zwei Schlangen, drei Kaninchen",
+        "en": "Pets in the plural (Wiederholung 1)",
+        "items": [
+          { "de": "zwei Schlangen", "en": "two snakes", "context": { "de": "Ich habe …", "en": "I have …" }, "note": "eine Schlange → Schlangen (-n)" },
+          { "de": "drei Kaninchen", "en": "three rabbits", "context": { "de": "Ich habe …", "en": "I have …" }, "note": "ein Kaninchen → Kaninchen (no change)" },
+          { "de": "sechs Mäuse", "en": "six mice", "context": { "de": "Ich habe …", "en": "I have …" }, "note": "eine Maus → Mäuse" },
+          { "de": "vier Goldfische", "en": "four goldfish", "context": { "de": "Ich habe …", "en": "I have …" }, "note": "einen Goldfisch → Goldfische (-e)" },
+          { "de": "zwei Katzen", "en": "two cats", "context": { "de": "Ich habe …", "en": "I have …" }, "note": "eine Katze → Katzen (-n)" },
+          { "de": "fünf Pferde", "en": "five horses", "context": { "de": "Ich habe …", "en": "I have …" }, "note": "ein Pferd → Pferde (-e)" }
+        ]
+      },
+      {
+        "id": "k2-x5",
+        "title": "Beschreib deine Familie",
+        "en": "Describing someone (Geburtstagsparty slides)",
+        "items": [
+          { "de": "Ich habe einen Bruder.", "en": "I have a brother." },
+          { "de": "Er heißt Matt.", "en": "He is called Matt." },
+          { "de": "Er hat kurze, braune Haare und blaue Augen.", "en": "He has short, brown hair and blue eyes." },
+          { "de": "Er ist groß und schlank.", "en": "He is tall and slim." },
+          { "de": "Ich habe einen Bruder und eine Schwester.", "en": "I have a brother and a sister." },
+          { "de": "Ich habe mittellange, blonde Haare und blaue Augen.", "en": "I have mid-length, blond hair and blue eyes." },
+          { "de": "Ich habe ein Meerschweinchen.", "en": "I have a guinea pig." }
+        ]
+      },
+      {
+        "id": "k2-x6",
+        "title": "Sprechprüfung: die Fragen",
+        "en": "Speaking exam: the 11 questions (the teacher asks 5)",
+        "items": [
+          { "de": "Wie heißt du?", "en": "What are you called?/What's your name?" },
+          { "de": "Wie alt bist du?", "en": "How old are you?" },
+          { "de": "Wo wohnst du?", "en": "Where do you live?" },
+          { "de": "Wie bist du?", "en": "What are you like?", "note": "Give at least 2 adjectives" },
+          { "de": "Wann hast du Geburtstag?", "en": "When is your birthday?" },
+          { "de": "Hast du ein Haustier?", "en": "Have you got a pet?" },
+          { "de": "Wie ist dein Haustier?", "en": "What is your pet like?" },
+          { "de": "Hast du Geschwister?", "en": "Have you got brothers or sisters?" },
+          { "de": "Beschreib dich (Haare und Augen).", "en": "Describe yourself (hair and eyes)." },
+          { "de": "Was ist deine Lieblingsmusik?", "en": "What is your favourite music?" },
+          { "de": "Was ist dein Lieblingssport?", "en": "What is your favourite sport?" }
+        ]
+      },
+      {
+        "id": "k2-x7",
+        "title": "Sprechprüfung: die Antworten",
+        "en": "Speaking exam: how to answer (fill in your own words)",
+        "items": [
+          { "de": "Ich heiße …", "en": "I am called …" },
+          { "de": "Ich bin … Jahre alt.", "en": "I am … years old." },
+          { "de": "Ich wohne in … Das ist in England.", "en": "I live in … That is in England." },
+          { "de": "Ich bin … und …, aber nicht …", "en": "I am … and …, but not …" },
+          { "de": "Ich habe am … Geburtstag.", "en": "My birthday is on …", "note": "am + the date in words: am ersten Mai" },
+          { "de": "Ja, ich habe einen/eine/ein …", "en": "Yes, I have a …", "note": "einen for der words (einen Hund), eine for die words, ein for das words" },
+          { "de": "Mein/Meine … ist …", "en": "My … is …" },
+          { "de": "Nein, ich bin Einzelkind.", "en": "No, I am an only child." },
+          { "de": "Nein, ich habe keine Geschwister.", "en": "No, I haven't got any brothers or sisters." },
+          { "de": "Ich habe … Haare und … Augen.", "en": "I have … hair and … eyes." },
+          { "de": "Meine Lieblingsmusik ist …", "en": "My favourite music is …" },
+          { "de": "Das finde ich toll!", "en": "I think that's great!" },
+          { "de": "Mein Lieblingssport ist …", "en": "My favourite sport is …" },
+          { "de": "Das finde ich fantastisch!", "en": "I think that's fantastic!" }
+        ]
+      }
+    ]
+  }
+}

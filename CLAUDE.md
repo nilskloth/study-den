@@ -193,6 +193,12 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   wrapped English, rows whose target wraps mid-bracket or mid-sentence, repeated rows, footer
   junk (gives the chapter title) and a small per-language `CORRECTIONS` list for typos.
   Every entry is from the sheets — nothing added (verified both ways against the .doc files).
+- **Extra sections (`tools/vocab-extras/<lang>.json`):** practice beyond the vocab sheets — workbook (Übungsheft) pages,
+  lesson slides, the speaking exam — appended to their chapter with `extra: true` by `node tools/add-vocab-extras.mjs <lang>`
+  (and by the importer, so a re-import keeps them). Item ids `<lang>-k<N>x-<slug>`. German Kapitel 2 (Dec 2026):
+  `k2-x1…x7` — ordinals 1st–31st, birthdays/dates (workbook p. 18, Geburtstagsparty slides), the snake adjectives and pet
+  plurals (Wiederholung 1, p. 20), describing someone, and the **speaking exam**: 11 questions (the teacher asks 5) + answer
+  frames with "…". Edit the extras file, never these sections in de.json.
 - **Openers (`CONTEXT` in the importer):** entries whose form depends on the sheet's opener
   get `context: { <lang>: "Ich habe …", en: "I have …" }` — chosen by hand, only where case
   or endings change (einen iPod, in der Schweiz, schwarze Haare). Never infer these

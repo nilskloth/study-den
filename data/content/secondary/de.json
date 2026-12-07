@@ -1269,6 +1269,598 @@
               "en": "very"
             }
           ]
+        },
+        {
+          "id": "k2-x1",
+          "title": "Am ersten, am zweiten …",
+          "en": "Dates in words: 1st to 31st (workbook p. 18)",
+          "extra": true,
+          "items": [
+            {
+              "id": "de-k2x-am-ersten",
+              "de": "am ersten",
+              "en": "on the 1st"
+            },
+            {
+              "id": "de-k2x-am-zweiten",
+              "de": "am zweiten",
+              "en": "on the 2nd"
+            },
+            {
+              "id": "de-k2x-am-dritten",
+              "de": "am dritten",
+              "en": "on the 3rd",
+              "note": "dritten, not dreiten"
+            },
+            {
+              "id": "de-k2x-am-vierten",
+              "de": "am vierten",
+              "en": "on the 4th"
+            },
+            {
+              "id": "de-k2x-am-funften",
+              "de": "am fünften",
+              "en": "on the 5th"
+            },
+            {
+              "id": "de-k2x-am-sechsten",
+              "de": "am sechsten",
+              "en": "on the 6th"
+            },
+            {
+              "id": "de-k2x-am-siebten",
+              "de": "am siebten",
+              "en": "on the 7th",
+              "note": "siebten, not siebenten"
+            },
+            {
+              "id": "de-k2x-am-achten",
+              "de": "am achten",
+              "en": "on the 8th"
+            },
+            {
+              "id": "de-k2x-am-neunten",
+              "de": "am neunten",
+              "en": "on the 9th"
+            },
+            {
+              "id": "de-k2x-am-zehnten",
+              "de": "am zehnten",
+              "en": "on the 10th"
+            },
+            {
+              "id": "de-k2x-am-elften",
+              "de": "am elften",
+              "en": "on the 11th"
+            },
+            {
+              "id": "de-k2x-am-zwolften",
+              "de": "am zwölften",
+              "en": "on the 12th"
+            },
+            {
+              "id": "de-k2x-am-sechzehnten",
+              "de": "am sechzehnten",
+              "en": "on the 16th",
+              "note": "sechzehn loses the s of sechs"
+            },
+            {
+              "id": "de-k2x-am-siebzehnten",
+              "de": "am siebzehnten",
+              "en": "on the 17th",
+              "note": "siebzehn loses the en of sieben"
+            },
+            {
+              "id": "de-k2x-am-neunzehnten",
+              "de": "am neunzehnten",
+              "en": "on the 19th",
+              "note": "1st–19th: add -ten"
+            },
+            {
+              "id": "de-k2x-am-zwanzigsten",
+              "de": "am zwanzigsten",
+              "en": "on the 20th",
+              "note": "20th and up: add -sten"
+            },
+            {
+              "id": "de-k2x-am-einundzwanzigsten",
+              "de": "am einundzwanzigsten",
+              "en": "on the 21st"
+            },
+            {
+              "id": "de-k2x-am-zweiundzwanzigsten",
+              "de": "am zweiundzwanzigsten",
+              "en": "on the 22nd"
+            },
+            {
+              "id": "de-k2x-am-dreiundzwanzigsten",
+              "de": "am dreiundzwanzigsten",
+              "en": "on the 23rd"
+            },
+            {
+              "id": "de-k2x-am-vierundzwanzigsten",
+              "de": "am vierundzwanzigsten",
+              "en": "on the 24th"
+            },
+            {
+              "id": "de-k2x-am-neunundzwanzigsten",
+              "de": "am neunundzwanzigsten",
+              "en": "on the 29th"
+            },
+            {
+              "id": "de-k2x-am-dreissigsten",
+              "de": "am dreißigsten",
+              "en": "on the 30th"
+            },
+            {
+              "id": "de-k2x-am-einunddreissigsten",
+              "de": "am einunddreißigsten",
+              "en": "on the 31st"
+            }
+          ]
+        },
+        {
+          "id": "k2-x2",
+          "title": "Wann hast du Geburtstag?",
+          "en": "Birthdays (workbook p. 18 and the Geburtstagsparty slides)",
+          "extra": true,
+          "items": [
+            {
+              "id": "de-k2x-am-achten-mai",
+              "de": "am achten Mai",
+              "en": "on 8 May"
+            },
+            {
+              "id": "de-k2x-am-neunzehnten-april",
+              "de": "am neunzehnten April",
+              "en": "on 19 April"
+            },
+            {
+              "id": "de-k2x-am-siebten-september",
+              "de": "am siebten September",
+              "en": "on 7 September"
+            },
+            {
+              "id": "de-k2x-am-ersten-juni",
+              "de": "am ersten Juni",
+              "en": "on 1 June"
+            },
+            {
+              "id": "de-k2x-am-dritten-februar",
+              "de": "am dritten Februar",
+              "en": "on 3 February"
+            },
+            {
+              "id": "de-k2x-am-zweiundzwanzigsten-dezember",
+              "de": "am zweiundzwanzigsten Dezember",
+              "en": "on 22 December"
+            },
+            {
+              "id": "de-k2x-am-neunundzwanzigsten-november",
+              "de": "am neunundzwanzigsten November",
+              "en": "on 29 November"
+            },
+            {
+              "id": "de-k2x-am-zwolften-januar",
+              "de": "am zwölften Januar",
+              "en": "on 12 January"
+            },
+            {
+              "id": "de-k2x-am-dreissigsten-marz",
+              "de": "am dreißigsten März",
+              "en": "on 30 March"
+            },
+            {
+              "id": "de-k2x-am-siebzehnten-februar",
+              "de": "am siebzehnten Februar",
+              "en": "on 17 February"
+            },
+            {
+              "id": "de-k2x-am-elften-april",
+              "de": "am elften April",
+              "en": "on 11 April"
+            },
+            {
+              "id": "de-k2x-am-einundzwanzigsten-juni",
+              "de": "am einundzwanzigsten Juni",
+              "en": "on 21 June"
+            },
+            {
+              "id": "de-k2x-ich-habe-am-ersten-mai-geburtstag",
+              "de": "Ich habe am ersten Mai Geburtstag.",
+              "en": "My birthday is on 1 May."
+            },
+            {
+              "id": "de-k2x-sabine-hat-am-einundzwanzigsten-november",
+              "de": "Sabine hat am einundzwanzigsten November Geburtstag.",
+              "en": "Sabine's birthday is on 21 November."
+            },
+            {
+              "id": "de-k2x-mein-bruder-hat-auch-im-april-geburtstag",
+              "de": "Mein Bruder hat auch im April Geburtstag.",
+              "en": "My brother's birthday is in April too."
+            },
+            {
+              "id": "de-k2x-das-ist-im-sommer",
+              "de": "Das ist im Sommer.",
+              "en": "That is in the summer."
+            },
+            {
+              "id": "de-k2x-das-finde-ich-nervig",
+              "de": "Das finde ich nervig.",
+              "en": "I find that annoying."
+            },
+            {
+              "id": "de-k2x-am-vierundzwanzigsten-dezember-ist-weihn",
+              "de": "Am vierundzwanzigsten Dezember ist Weihnachten.",
+              "en": "Christmas is on 24 December.",
+              "note": "In Germany presents come on Christmas Eve, 24 December"
+            },
+            {
+              "id": "de-k2x-am-sechsten-dezember-kommt-der-nikolaus",
+              "de": "Am sechsten Dezember kommt der Nikolaus.",
+              "en": "St Nicholas comes on 6 December."
+            },
+            {
+              "id": "de-k2x-silvester",
+              "de": "Silvester",
+              "en": "New Year's Eve",
+              "note": "31 December (am einunddreißigsten Dezember)"
+            }
+          ]
+        },
+        {
+          "id": "k2-x3",
+          "title": "Susi Schlange: Adjektive",
+          "en": "Adjectives from the snake puzzle (Wiederholung 1)",
+          "extra": true,
+          "items": [
+            {
+              "id": "de-k2x-frech",
+              "de": "frech",
+              "en": "cheeky"
+            },
+            {
+              "id": "de-k2x-faul",
+              "de": "faul",
+              "en": "lazy"
+            },
+            {
+              "id": "de-k2x-freundlich",
+              "de": "freundlich",
+              "en": "friendly"
+            },
+            {
+              "id": "de-k2x-launisch",
+              "de": "launisch",
+              "en": "moody"
+            },
+            {
+              "id": "de-k2x-musikalisch",
+              "de": "musikalisch",
+              "en": "musical"
+            },
+            {
+              "id": "de-k2x-laut",
+              "de": "laut",
+              "en": "loud"
+            },
+            {
+              "id": "de-k2x-lustig",
+              "de": "lustig",
+              "en": "funny"
+            },
+            {
+              "id": "de-k2x-dick",
+              "de": "dick",
+              "en": "fat"
+            },
+            {
+              "id": "de-k2x-gross",
+              "de": "groß",
+              "en": "tall/big"
+            },
+            {
+              "id": "de-k2x-niedlich",
+              "de": "niedlich",
+              "en": "cute"
+            },
+            {
+              "id": "de-k2x-schlank",
+              "de": "schlank",
+              "en": "slim"
+            },
+            {
+              "id": "de-k2x-sportlich",
+              "de": "sportlich",
+              "en": "sporty"
+            },
+            {
+              "id": "de-k2x-kreativ",
+              "de": "kreativ",
+              "en": "creative"
+            },
+            {
+              "id": "de-k2x-mein-vater-ist-faul",
+              "de": "Mein Vater ist faul.",
+              "en": "My father is lazy."
+            },
+            {
+              "id": "de-k2x-meine-mutter-ist-kreativ-und-musikalisch",
+              "de": "Meine Mutter ist kreativ und musikalisch.",
+              "en": "My mother is creative and musical."
+            },
+            {
+              "id": "de-k2x-mein-freund-ist-dick-aber-sportlich",
+              "de": "Mein Freund ist dick, aber sportlich.",
+              "en": "My friend is fat but sporty."
+            },
+            {
+              "id": "de-k2x-meine-schwester-ist-sehr-schlank",
+              "de": "Meine Schwester ist sehr schlank.",
+              "en": "My sister is very slim."
+            },
+            {
+              "id": "de-k2x-ich-bin-laut-aber-ziemlich-niedlich",
+              "de": "Ich bin laut, aber ziemlich niedlich.",
+              "en": "I am loud but quite cute."
+            }
+          ]
+        },
+        {
+          "id": "k2-x4",
+          "title": "Zwei Schlangen, drei Kaninchen",
+          "en": "Pets in the plural (Wiederholung 1)",
+          "extra": true,
+          "items": [
+            {
+              "id": "de-k2x-zwei-schlangen",
+              "de": "zwei Schlangen",
+              "en": "two snakes",
+              "context": {
+                "de": "Ich habe …",
+                "en": "I have …"
+              },
+              "note": "eine Schlange → Schlangen (-n)"
+            },
+            {
+              "id": "de-k2x-drei-kaninchen",
+              "de": "drei Kaninchen",
+              "en": "three rabbits",
+              "context": {
+                "de": "Ich habe …",
+                "en": "I have …"
+              },
+              "note": "ein Kaninchen → Kaninchen (no change)"
+            },
+            {
+              "id": "de-k2x-sechs-mause",
+              "de": "sechs Mäuse",
+              "en": "six mice",
+              "context": {
+                "de": "Ich habe …",
+                "en": "I have …"
+              },
+              "note": "eine Maus → Mäuse"
+            },
+            {
+              "id": "de-k2x-vier-goldfische",
+              "de": "vier Goldfische",
+              "en": "four goldfish",
+              "context": {
+                "de": "Ich habe …",
+                "en": "I have …"
+              },
+              "note": "einen Goldfisch → Goldfische (-e)"
+            },
+            {
+              "id": "de-k2x-zwei-katzen",
+              "de": "zwei Katzen",
+              "en": "two cats",
+              "context": {
+                "de": "Ich habe …",
+                "en": "I have …"
+              },
+              "note": "eine Katze → Katzen (-n)"
+            },
+            {
+              "id": "de-k2x-funf-pferde",
+              "de": "fünf Pferde",
+              "en": "five horses",
+              "context": {
+                "de": "Ich habe …",
+                "en": "I have …"
+              },
+              "note": "ein Pferd → Pferde (-e)"
+            }
+          ]
+        },
+        {
+          "id": "k2-x5",
+          "title": "Beschreib deine Familie",
+          "en": "Describing someone (Geburtstagsparty slides)",
+          "extra": true,
+          "items": [
+            {
+              "id": "de-k2x-ich-habe-einen-bruder",
+              "de": "Ich habe einen Bruder.",
+              "en": "I have a brother."
+            },
+            {
+              "id": "de-k2x-er-heisst-matt",
+              "de": "Er heißt Matt.",
+              "en": "He is called Matt."
+            },
+            {
+              "id": "de-k2x-er-hat-kurze-braune-haare-und-blaue-auge",
+              "de": "Er hat kurze, braune Haare und blaue Augen.",
+              "en": "He has short, brown hair and blue eyes."
+            },
+            {
+              "id": "de-k2x-er-ist-gross-und-schlank",
+              "de": "Er ist groß und schlank.",
+              "en": "He is tall and slim."
+            },
+            {
+              "id": "de-k2x-ich-habe-einen-bruder-und-eine-schwester",
+              "de": "Ich habe einen Bruder und eine Schwester.",
+              "en": "I have a brother and a sister."
+            },
+            {
+              "id": "de-k2x-ich-habe-mittellange-blonde-haare-und-bl",
+              "de": "Ich habe mittellange, blonde Haare und blaue Augen.",
+              "en": "I have mid-length, blond hair and blue eyes."
+            },
+            {
+              "id": "de-k2x-ich-habe-ein-meerschweinchen",
+              "de": "Ich habe ein Meerschweinchen.",
+              "en": "I have a guinea pig."
+            }
+          ]
+        },
+        {
+          "id": "k2-x6",
+          "title": "Sprechprüfung: die Fragen",
+          "en": "Speaking exam: the 11 questions (the teacher asks 5)",
+          "extra": true,
+          "items": [
+            {
+              "id": "de-k2x-wie-heisst-du",
+              "de": "Wie heißt du?",
+              "en": "What are you called?/What's your name?"
+            },
+            {
+              "id": "de-k2x-wie-alt-bist-du",
+              "de": "Wie alt bist du?",
+              "en": "How old are you?"
+            },
+            {
+              "id": "de-k2x-wo-wohnst-du",
+              "de": "Wo wohnst du?",
+              "en": "Where do you live?"
+            },
+            {
+              "id": "de-k2x-wie-bist-du",
+              "de": "Wie bist du?",
+              "en": "What are you like?",
+              "note": "Give at least 2 adjectives"
+            },
+            {
+              "id": "de-k2x-wann-hast-du-geburtstag",
+              "de": "Wann hast du Geburtstag?",
+              "en": "When is your birthday?"
+            },
+            {
+              "id": "de-k2x-hast-du-ein-haustier",
+              "de": "Hast du ein Haustier?",
+              "en": "Have you got a pet?"
+            },
+            {
+              "id": "de-k2x-wie-ist-dein-haustier",
+              "de": "Wie ist dein Haustier?",
+              "en": "What is your pet like?"
+            },
+            {
+              "id": "de-k2x-hast-du-geschwister",
+              "de": "Hast du Geschwister?",
+              "en": "Have you got brothers or sisters?"
+            },
+            {
+              "id": "de-k2x-beschreib-dich-haare-und-augen",
+              "de": "Beschreib dich (Haare und Augen).",
+              "en": "Describe yourself (hair and eyes)."
+            },
+            {
+              "id": "de-k2x-was-ist-deine-lieblingsmusik",
+              "de": "Was ist deine Lieblingsmusik?",
+              "en": "What is your favourite music?"
+            },
+            {
+              "id": "de-k2x-was-ist-dein-lieblingssport",
+              "de": "Was ist dein Lieblingssport?",
+              "en": "What is your favourite sport?"
+            }
+          ]
+        },
+        {
+          "id": "k2-x7",
+          "title": "Sprechprüfung: die Antworten",
+          "en": "Speaking exam: how to answer (fill in your own words)",
+          "extra": true,
+          "items": [
+            {
+              "id": "de-k2x-ich-heisse",
+              "de": "Ich heiße …",
+              "en": "I am called …"
+            },
+            {
+              "id": "de-k2x-ich-bin-jahre-alt",
+              "de": "Ich bin … Jahre alt.",
+              "en": "I am … years old."
+            },
+            {
+              "id": "de-k2x-ich-wohne-in-das-ist-in-england",
+              "de": "Ich wohne in … Das ist in England.",
+              "en": "I live in … That is in England."
+            },
+            {
+              "id": "de-k2x-ich-bin-und-aber-nicht",
+              "de": "Ich bin … und …, aber nicht …",
+              "en": "I am … and …, but not …"
+            },
+            {
+              "id": "de-k2x-ich-habe-am-geburtstag",
+              "de": "Ich habe am … Geburtstag.",
+              "en": "My birthday is on …",
+              "note": "am + the date in words: am ersten Mai"
+            },
+            {
+              "id": "de-k2x-ja-ich-habe-einen-eine-ein",
+              "de": "Ja, ich habe einen/eine/ein …",
+              "en": "Yes, I have a …",
+              "note": "einen for der words (einen Hund), eine for die words, ein for das words"
+            },
+            {
+              "id": "de-k2x-mein-meine-ist",
+              "de": "Mein/Meine … ist …",
+              "en": "My … is …"
+            },
+            {
+              "id": "de-k2x-nein-ich-bin-einzelkind",
+              "de": "Nein, ich bin Einzelkind.",
+              "en": "No, I am an only child."
+            },
+            {
+              "id": "de-k2x-nein-ich-habe-keine-geschwister",
+              "de": "Nein, ich habe keine Geschwister.",
+              "en": "No, I haven't got any brothers or sisters."
+            },
+            {
+              "id": "de-k2x-ich-habe-haare-und-augen",
+              "de": "Ich habe … Haare und … Augen.",
+              "en": "I have … hair and … eyes."
+            },
+            {
+              "id": "de-k2x-meine-lieblingsmusik-ist",
+              "de": "Meine Lieblingsmusik ist …",
+              "en": "My favourite music is …"
+            },
+            {
+              "id": "de-k2x-das-finde-ich-toll",
+              "de": "Das finde ich toll!",
+              "en": "I think that's great!"
+            },
+            {
+              "id": "de-k2x-mein-lieblingssport-ist",
+              "de": "Mein Lieblingssport ist …",
+              "en": "My favourite sport is …"
+            },
+            {
+              "id": "de-k2x-das-finde-ich-fantastisch",
+              "de": "Das finde ich fantastisch!",
+              "en": "I think that's fantastic!"
+            }
+          ]
         }
       ],
       "strategy": {

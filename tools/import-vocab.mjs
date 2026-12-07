@@ -22,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyExtras } from "./add-vocab-extras.mjs";
 
 const [lang, label, dir] = process.argv.slice(2);
 if (!lang || !label || !dir) {
@@ -220,12 +221,12 @@ const chapters = files.map(({ f, n }) => {
   return chapter;
 });
 
-const out = {
+const out = applyExtras({
   language: lang,
   label,
   imported: new Date().toISOString().slice(0, 10),
   chapters
-};
+}, lang);
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dest = join(ROOT, "data", "content", "secondary", `${lang}.json`);
