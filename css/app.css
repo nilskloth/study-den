@@ -681,3 +681,15 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 .sci-order-done .sci-order-name { color: var(--ink-muted); }
 .sci-order select { font: inherit; padding: 2px var(--sp-1); }
 .sci-order button { padding: 2px var(--sp-2); }
+
+/* Leaderboard (views/board.js) */
+.board-areas { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.board-areas .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.board-areas .chip[data-subject]:not(.on) { border-color: var(--subject, var(--line)); }
+.board-table { width: 100%; border-collapse: collapse; font-size: var(--fs-1); }
+.board-table th { text-align: left; font-weight: 600; color: var(--ink-muted); font-size: var(--fs-0); padding: var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--line); }
+.board-table td { padding: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.board-table .num { text-align: right; white-space: nowrap; }
+.board-table .rank { width: 2.2em; text-align: center; }
+.board-table tr.you td { background: var(--surface); font-weight: 600; }
+.board-rules { font-size: var(--fs-0); max-width: 60ch; }

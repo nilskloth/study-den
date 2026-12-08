@@ -17,6 +17,9 @@
 <Files "activity.php">
   Require all denied
 </Files>
+<Files "kids.php">
+  Require all denied
+</Files>
 
 RewriteEngine On
 RewriteRule ^state/ - [F,L]

@@ -12,10 +12,13 @@
    Finn keeps the original key (ks2_sats_v2), so everything saved
    before profiles existed stays his.
 
-   GUESTS: other children, added on the device itself (first name
-   + Year 6 or Year 7). They live only in this browser
-   ("studyden_guests"); their first name goes with their activity
-   records so Grown-ups → Activity can show who practised.
+   GUESTS: other children (first name + Year 6 or Year 7). They join
+   with a passcode (an account on the server, api/kids.php — unique
+   name, same child on every device) and are listed in this browser
+   ("studyden_guests", account: true). Guests from before accounts
+   (no account flag) claim their name once, keeping their id and
+   progress. Their first name goes with their activity records so
+   Grown-ups → Activity and the leaderboard can show who practised.
    ========================================================= */
 
 /* The years a secondary child can pick after choosing their name:
@@ -74,15 +77,12 @@ export function cleanName(text) {
   return /^\p{L}[\p{L} '’-]*$/u.test(name) ? name : "";
 }
 
-export function addGuest(name, year) {
-  const y = GUEST_YEARS.find(x => x.year === year);
-  const clean = cleanName(name);
-  if (!y || !clean) return null;
-  const list = guests();
-  const same = list.find(g => g.name.toLowerCase() === clean.toLowerCase() && g.year === y.year);
-  if (same) return guestProfile(same);
-  const letters = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => String.fromCharCode(97 + (b % 26))).join("");
-  const g = { id: `g${letters}`, name: clean, year: y.year, added: Date.now() };
+/* A child with an account (api/kids.php), signed in on this device. Claiming an
+   old device-only guest (fromId) replaces that entry; their progress stays. */
+export function saveAccount({ id, name, year }, fromId = "") {
+  if (!/^g[a-z]{8}$/.test(id) || !GUEST_YEARS.some(y => y.year === year)) return null;
+  const list = guests().filter(g => g.id !== id && g.id !== fromId);
+  const g = { id, name, year, added: Date.now(), account: true };
   write(GUESTS_KEY, [...list, g]);
   return guestProfile(g);
 }
@@ -96,7 +96,7 @@ export function removeGuest(id) {
 function guestProfile(g) {
   const y = GUEST_YEARS.find(x => x.year === g.year) || GUEST_YEARS[1];
   return { id: g.id, name: g.name, year: y.year, stage: y.stage, stages: y.stages, years: y.years, key: `studyden_${g.id}`,
-    sub: y.sub, subject: y.subject, guest: true };
+    sub: y.sub, subject: y.subject, guest: true, account: !!g.account };
 }
 
 /* ---------- everyone on this device ---------- */

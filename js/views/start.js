@@ -1,15 +1,18 @@
 /* Start screen: who is practising? (core/profiles.js)
    #/start              Oskar, Finn, Guest
    #/start/<finn|oskar> PIN, once per device (checked by api/track.php op family)
-   #/start/guest        the guests saved on this device + New
-   #/start/guest/new    first name + Year 6 or Year 7
+   #/start/guest        the guests saved on this device + New + "I've been here before"
+   #/start/guest/new    first name + Year 6 or Year 7 + passcode → an account (api/kids.php)
+   #/start/guest/login  name + passcode: the same child on another device
+   #/start/guest/claim/<id>  a guest from before accounts sets a passcode (keeps their progress)
    #/start/year         the chosen child's years: "carry on" with the last used,
                         then Primary / Secondary school (only for children with more than one year)
    #/start/year/<stage> the years in that school (Year 7, Year 8)
    Each child has their own progress; the choice is remembered on this device. */
 
 import { setProfile, getProfile, currentYear, setYear } from "../core/store.js";
-import { FAMILY, GUEST_YEARS, familyOnDevice, addFamilyToDevice, guests, addGuest, cleanName, yearsOf } from "../core/profiles.js";
+import { FAMILY, GUEST_YEARS, familyOnDevice, addFamilyToDevice, guests, cleanName, yearsOf } from "../core/profiles.js";
+import { track, saveBoardToken, join, login } from "../core/kids.js";
 import { esc } from "../core/utils.js";
 
 const HOME = { year1: "#/year1", primary: "#/home", secondary: "#/secondary" };
@@ -34,7 +37,12 @@ function go(id) {
 
 export function renderStart(el, params = []) {
   if (params[0] === "year") return renderYear(el, params[1]);
-  if (params[0] === "guest") return params[1] === "new" || !guests().length ? renderNewGuest(el) : renderGuests(el);
+  if (params[0] === "guest") {
+    if (params[1] === "new") return renderNewGuest(el);
+    if (params[1] === "login") return renderLogin(el);
+    const old = params[1] === "claim" && guests().find(g => g.id === params[2] && !g.account);
+    return old ? renderClaim(el, old) : renderGuests(el);
+  }
   const fam = FAMILY.find(p => p.id === params[0]);
   if (fam && !familyOnDevice(fam.id)) return renderPin(el, fam);
 
@@ -48,7 +56,7 @@ export function renderStart(el, params = []) {
           href: familyOnDevice(p.id) ? next(p) : `#/start/${p.id}`, name: p.name, line: `${p.year} — ${p.sub}`,
           subject: p.subject, current: current?.id === p.id, attrs: familyOnDevice(p.id) ? `data-profile="${p.id}"` : ""
         })).join("")}
-        ${card({ href: "#/start/guest", name: "Guest", line: current?.guest ? `Now: ${current.name}` : "Someone else? Year 6 or Year 7",
+        ${card({ href: "#/start/guest", name: "Guest", line: current?.guest ? `Now: ${current.name}` : "Everyone else — Year 6 or Year 7",
           current: !!current?.guest })}
       </div>
       <p class="muted start-grownups"><a href="#/grown-ups">Grown-ups</a></p>
@@ -83,7 +91,8 @@ function renderPin(el, p) {
     if (!/^\d{4,8}$/.test(pin)) { msg.textContent = "The PIN is the number you were given."; return; }
     msg.textContent = "Checking…";
     try {
-      await checkPin(p.id, pin);
+      const { token } = await track("family", { child: p.id, pin });
+      saveBoardToken(p.id, token);
       addFamilyToDevice(p.id);
       go(p.id);
     } catch (err) {
@@ -94,35 +103,29 @@ function renderPin(el, p) {
   });
 }
 
-async function checkPin(child, pin) {
-  let res;
-  try {
-    res = await fetch("api/track.php", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ op: "family", child, pin })
-    });
-  } catch {
-    throw Object.assign(new Error("Can't reach the server — check the internet connection and try again."), { code: "offline" });
-  }
-  const body = await res.json().catch(() => null);
-  if (!body?.ok) throw Object.assign(new Error(body?.error?.message || "Something went wrong — try again."), { code: body?.error?.code });
-}
-
-/* The guests saved on this device, and New. */
+/* The guests saved on this device, New, and "I've been here before". */
 function renderGuests(el) {
   const current = getProfile();
   const years = Object.fromEntries(GUEST_YEARS.map(y => [y.year, y]));
   el.innerHTML = `
     <div class="start">
       <h2>Who's practising?</h2>
-      <p class="muted">Tap your name, or New if you haven't practised on this device before.</p>
+      <p class="muted">Tap your name. New here? Make your name with a passcode — then it works on any device.</p>
       <div class="level-grid">
-        ${guests().map(g => card({
-          href: next(years[g.year] || GUEST_YEARS[1]), name: g.name, line: `${g.year} — ${years[g.year]?.sub || ""}`,
-          subject: years[g.year]?.subject, current: current?.id === g.id, attrs: `data-guest="${g.id}"`
-        })).join("")}
+        ${guests().map(g => g.account
+          ? card({
+            href: next(years[g.year] || GUEST_YEARS[1]), name: g.name, line: `${g.year} — ${years[g.year]?.sub || ""}`,
+            subject: years[g.year]?.subject, current: current?.id === g.id, attrs: `data-guest="${g.id}"`
+          })
+          : card({
+            href: `#/start/guest/claim/${g.id}`, name: g.name, line: `${g.year} — tap to set your passcode and keep your name`,
+            subject: years[g.year]?.subject, current: current?.id === g.id
+          })).join("")}
         <a class="level-card level-card-new" href="#/start/guest/new">
-          <span class="level-card-body"><strong>+ New</strong><span>First time here</span></span>
+          <span class="level-card-body"><strong>+ New</strong><span>First time on Study Den</span></span>
+        </a>
+        <a class="level-card level-card-new" href="#/start/guest/login">
+          <span class="level-card-body"><strong>I've been here before</strong><span>On another device? Type your name and passcode</span></span>
         </a>
       </div>
       <p class="muted start-grownups"><a href="#/start">← Back</a></p>
@@ -130,7 +133,26 @@ function renderGuests(el) {
   el.querySelectorAll("[data-guest]").forEach(a => a.addEventListener("click", () => setProfile(a.dataset.guest)));
 }
 
-/* A new guest: first name and year. */
+const PASSCODE = (attr, label, hint = label) => `
+  <input class="start-input start-pin" ${attr} type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+    autocomplete="off" aria-label="${label}" placeholder="${hint}">`;
+
+const NOTE = `<p class="muted start-note">Your first name and your points show on the leaderboard to other children
+  signed in to Study Den — nothing else. The grown-ups who run Study Den can see first names and how long people
+  practise, never what you type. Forgot your passcode? Ask a grown-up to reset it.</p>`;
+
+/* Check the passcode boxes; returns the passcode or "" (message shown). */
+function passcodeFrom(el, msg) {
+  const pin = el.querySelector("[data-pin]").value.trim();
+  const again = el.querySelector("[data-pin2]").value.trim();
+  if (!/^\d{4,8}$/.test(pin)) { msg.textContent = "Pick a passcode of 4 to 8 numbers."; return ""; }
+  if (pin !== again) { msg.textContent = "The two passcodes don't match — type them again."; return ""; }
+  return pin;
+}
+
+const takenMsg = name => `Someone already has the name ${name}. Add the first letter of your surname (e.g. ${name} B).`;
+
+/* A new child: first name, year and passcode → an account. */
 function renderNewGuest(el) {
   el.innerHTML = `
     <div class="start start-narrow">
@@ -146,30 +168,110 @@ function renderNewGuest(el) {
               <span><strong>${esc(y.year)}</strong><span class="muted">${esc(y.sub)}</span></span>
             </label>`).join("")}
         </div>
+        <span class="start-label">Make up a passcode (4 to 8 numbers) and remember it</span>
+        ${PASSCODE("data-pin", "Passcode")}
+        ${PASSCODE("data-pin2", "Passcode again", "Again")}
         <button class="primary" type="submit">Start</button>
       </form>
       <p class="start-msg" data-msg role="status"></p>
-      <p class="muted start-note">Your name is saved on this device, so you can tap it next time.
-        The grown-ups who run Study Den can see first names and how long people practise — never what you type.</p>
-      <p class="muted"><a href="${guests().length ? "#/start/guest" : "#/start"}">← Back</a></p>
+      ${NOTE}
+      <p class="muted"><a href="#/start/guest">← Back</a></p>
     </div>`;
 
   const name = el.querySelector("[data-name]");
   const msg = el.querySelector("[data-msg]");
   name.focus();
-  el.querySelector("[data-new-form]").addEventListener("submit", e => {
+  el.querySelector("[data-new-form]").addEventListener("submit", async e => {
     e.preventDefault();
     const clean = cleanName(name.value);
     const year = el.querySelector('input[name="guest-year"]:checked')?.value;
     if (!clean) { msg.textContent = name.value.trim() ? "Just letters, please — your first name." : "Type your first name first."; name.focus(); return; }
-    if (FAMILY.some(p => p.name.toLowerCase() === clean.toLowerCase())) {
-      msg.textContent = `${clean} has their own card on the first screen — or add your surname's first letter (e.g. ${clean} B).`;
-      return;
-    }
+    if (FAMILY.some(p => p.name.toLowerCase() === clean.toLowerCase())) { msg.textContent = takenMsg(clean); return; }
     if (!year) { msg.textContent = "Which year are you in?"; return; }
-    const p = addGuest(clean, year);
-    if (!p) { msg.textContent = "Something went wrong — try again."; return; }
-    go(p.id);
+    const pin = passcodeFrom(el, msg);
+    if (!pin) return;
+    msg.textContent = "Saving…";
+    try {
+      go((await join(clean, year, pin)).id);
+    } catch (err) {
+      msg.textContent = err.code === "name_taken" ? takenMsg(clean) : err.message;
+    }
+  });
+}
+
+/* The same child on another device: name + passcode. */
+function renderLogin(el) {
+  el.innerHTML = `
+    <div class="start start-narrow">
+      <h2>Welcome back!</h2>
+      <form class="start-form start-form-stack" data-login-form>
+        <label class="start-label" for="login-name">Your name on Study Den</label>
+        <input class="start-input" id="login-name" data-name type="text" maxlength="20" autocomplete="username" autocapitalize="words" spellcheck="false">
+        <span class="start-label">Your passcode</span>
+        ${PASSCODE("data-pin", "Passcode")}
+        <button class="primary" type="submit">Go</button>
+      </form>
+      <p class="start-msg" data-msg role="status"></p>
+      <p class="muted start-note">Your points follow you to this device. What you've practised (which words you know)
+        stays on the device you used before.</p>
+      <p class="muted"><a href="#/start/guest">← Back</a></p>
+    </div>`;
+  const name = el.querySelector("[data-name]");
+  const pinEl = el.querySelector("[data-pin]");
+  const msg = el.querySelector("[data-msg]");
+  name.focus();
+  el.querySelector("[data-login-form]").addEventListener("submit", async e => {
+    e.preventDefault();
+    const clean = cleanName(name.value);
+    const pin = pinEl.value.trim();
+    if (!clean) { msg.textContent = "Type your name the way you made it."; name.focus(); return; }
+    if (!/^\d{4,8}$/.test(pin)) { msg.textContent = "Your passcode is 4 to 8 numbers."; pinEl.focus(); return; }
+    msg.textContent = "Checking…";
+    try {
+      go((await login(clean, pin)).id);
+    } catch (err) {
+      msg.textContent = err.code === "bad_pin" ? "That's not the right passcode. Have another go."
+        : err.code === "no_name" ? `Nobody called ${clean} yet — check the spelling, or go back and tap New.` : err.message;
+      pinEl.value = "";
+    }
+  });
+}
+
+/* A guest from before accounts: set a passcode to keep the name (and progress on this device). */
+function renderClaim(el, g) {
+  el.innerHTML = `
+    <div class="start start-narrow">
+      <h2>Hi ${esc(g.name)}!</h2>
+      <p class="muted">Study Den has a leaderboard now. Make up a passcode to keep your name — then you can use it on
+        any device, and everything you've practised here stays.</p>
+      <form class="start-form start-form-stack" data-claim-form>
+        <label class="start-label" for="claim-name">Your name</label>
+        <input class="start-input" id="claim-name" data-name type="text" maxlength="20" value="${esc(g.name)}" autocapitalize="words" spellcheck="false">
+        <span class="start-label">Make up a passcode (4 to 8 numbers) and remember it</span>
+        ${PASSCODE("data-pin", "Passcode")}
+        ${PASSCODE("data-pin2", "Passcode again", "Again")}
+        <button class="primary" type="submit">Keep my name</button>
+      </form>
+      <p class="start-msg" data-msg role="status"></p>
+      ${NOTE}
+      <p class="muted"><a href="#/start/guest">← Back</a></p>
+    </div>`;
+  const name = el.querySelector("[data-name]");
+  const msg = el.querySelector("[data-msg]");
+  el.querySelector("[data-pin]").focus();
+  el.querySelector("[data-claim-form]").addEventListener("submit", async e => {
+    e.preventDefault();
+    const clean = cleanName(name.value);
+    if (!clean) { msg.textContent = "Just letters, please — your first name."; name.focus(); return; }
+    if (FAMILY.some(p => p.name.toLowerCase() === clean.toLowerCase())) { msg.textContent = takenMsg(clean); name.focus(); return; }
+    const pin = passcodeFrom(el, msg);
+    if (!pin) return;
+    msg.textContent = "Saving…";
+    try {
+      go((await join(clean, g.year, pin, g.id)).id);
+    } catch (err) {
+      if (err.code === "name_taken") { msg.textContent = takenMsg(clean); name.focus(); name.select(); } else msg.textContent = err.message;
+    }
   });
 }
 

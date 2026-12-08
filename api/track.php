@@ -7,7 +7,11 @@
  *   {op:"grown-ups", password}          the Grown-ups area (upload password)
  *   {op:"science-order", password, order:[{idea, status}]}
  *                                       Grown-ups → Science order → data/uploads/science-order.json
- *   {op:"family", child, pin}           start screen: Finn/Oskar on a new device
+ *   {op:"family", child, pin}           start screen: Finn/Oskar on a new device (→ board token)
+ *   {op:"kid-join", name, year, pin, wantId?}   a new child's account (kids.php)
+ *   {op:"kid-login", name|id, pin}      the same child on another device
+ *   {op:"board", child, token}          the leaderboard of that child's year
+ *   {op:"kid-list"|"kid-reset"|"kid-remove", password, id?, pin?}   Grown-ups → Kids' accounts
  * Guards for the open "log": same-site Origin only, small bodies, a
  * per-address hourly limit, strict record checks (activity.php) and a
  * monthly size cap. Addresses are used for the limit only, never stored
@@ -19,6 +23,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/ratelimit.php';
 require __DIR__ . '/activity.php';
+require __DIR__ . '/kids.php';
 
 const TRACK_MAX_BODY = 65536;
 const TRACK_PER_HOUR = 300;                       // log posts per address
@@ -124,7 +129,21 @@ try {
     if (!in_array($child, ['finn', 'oskar'], true)) track_error(400, 'bad_request', 'Unknown child');
     $denied = sec_check_pin($child, $req['pin'] ?? null, require $configPath);
     if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
-    $data = ['child' => $child];
+    $data = ['child' => $child, 'token' => kids_token($child)];
+  } elseif (in_array($req['op'] ?? '', ['kid-join', 'kid-login', 'board'], true)) {
+    /* kids' accounts and the leaderboard (no key; own limits and lockouts in kids.php) */
+    $op = $req['op'];
+    $data = $op === 'kid-join' ? kids_join($req) : ($op === 'kid-login' ? kids_login($req) : board_for($req));
+    if (isset($data['error'])) track_error(...$data['error']);
+  } elseif (in_array($req['op'] ?? '', ['kid-list', 'kid-reset', 'kid-remove'], true)) {
+    /* Grown-ups → Kids' accounts (upload password) */
+    $configPath = __DIR__ . '/config.php';
+    if (!is_file($configPath)) track_error(500, 'server', 'Not configured');
+    $denied = sec_check_password($req['password'] ?? null, require $configPath);
+    if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
+    $op = $req['op'];
+    $data = $op === 'kid-list' ? kids_list() : ($op === 'kid-reset' ? kids_reset($req) : kids_remove($req));
+    if (isset($data['error'])) track_error(...$data['error']);
   } else {
     track_error(400, 'bad_request', 'Unknown operation');
   }

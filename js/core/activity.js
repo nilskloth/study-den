@@ -43,7 +43,7 @@ const LANG_AREA = { de: ["german", "German"], fr: ["french", "French"] };
 /* Route → [area, activity label], or null when it shouldn't count. */
 export function activityFor(hash) {
   const [path, ...p] = String(hash).replace(/^#\/?/, "").split("/").filter(Boolean);
-  if (!path || path === "start" || path === "grown-ups") return null;
+  if (!path || path === "start" || path === "grown-ups" || path === "board") return null;
   if (path === "home") return ["menus", "SATs home"];
   if (path === "year1") {
     if (p[0] === "sounds") return ["phonics", "Sounds"];

@@ -15,6 +15,7 @@ import { renderPractice } from "../views/practice.js";
 import { renderPapers } from "../views/paper.js";
 import { renderProgress } from "../views/progress.js";
 import { renderStart } from "../views/start.js";
+import { renderBoard } from "../views/board.js";
 import { renderSecondary } from "../views/secondary/home.js";
 import { availableLangs } from "../views/secondary/langs.js";
 import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../views/secondary/revision.js";
@@ -26,6 +27,7 @@ const ROUTES = [
   { path: "papers", level: "primary", render: renderPapers },
   { path: "practice", level: "primary", render: renderPractice },
   { path: "secondary", level: "secondary", render: renderSecondary },
+  { path: "board", render: renderBoard },
   { path: "grown-ups", render: renderProgress }
 ];
 
@@ -35,17 +37,20 @@ const NAV = {
     { href: "#/year1/sounds", label: "Sounds", match: "year1/sounds" },
     { href: "#/year1/read", label: "Read words", match: "year1/read" },
     { href: "#/year1/tricky", label: "Tricky words", match: "year1/tricky" },
+    { href: "#/board", label: "Leaderboard", match: "board" },
     { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
   ],
   primary: [
     { href: "#/home", label: "Home", match: "home" },
     { href: "#/papers", label: "Papers", match: "papers" },
     { href: "#/practice", label: "Practice", match: "practice" },
+    { href: "#/board", label: "Leaderboard", match: "board" },
     { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
   ],
   secondary: [
     { href: "#/secondary", label: "Home", match: "secondary" },
     /* one item per language with word lists — filled in by refreshLanguageNav() */
+    { href: "#/board", label: "Leaderboard", match: "board" },
     { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
   ]
 };
@@ -67,7 +72,7 @@ async function refreshLanguageNav() {
     ...(geography ? [{ href: "#/secondary/geography", label: "Geography", match: "secondary/geography" }] : []),
     ...(rs ? [{ href: "#/secondary/rs", label: "RS", match: "secondary/rs" }] : []),
     ...(history ? [{ href: "#/secondary/history", label: "History", match: "secondary/history" }] : []),
-    NAV.secondary[NAV.secondary.length - 1]
+    ...NAV.secondary.slice(-2)
   ];
   const { path, params } = parseHash();
   if (getStore().settings.level === "secondary") buildChrome("secondary", path, params);

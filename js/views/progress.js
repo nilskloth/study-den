@@ -12,6 +12,7 @@ import { esc } from "../core/utils.js";
 import { domainLabel } from "./paper.js";
 import { renderWordLists } from "./wordlists.js";
 import { renderActivity } from "./activity.js";
+import { renderKidsAdmin } from "./kids-admin.js";
 import { grownUpsPassword, unlockGrownUps } from "../core/grownups-lock.js";
 import { loadScience, loadIdeaOrder } from "./secondary/revision.js";
 
@@ -84,6 +85,7 @@ export function renderProgress(el, params = []) {
   if (!grownUpsPassword()) return renderLock(el, params);
   if (params[0] === "word-lists") return renderWordLists(el);
   if (params[0] === "activity") return renderActivity(el);
+  if (params[0] === "kids") return renderKidsAdmin(el);
   /* #/grown-ups/<child>: whose progress to show (this device's copy) */
   const here = deviceProfiles();
   const shown = profileById(params[0]) || getProfile() || here[here.length - 1] || null;
@@ -133,6 +135,10 @@ export function renderProgress(el, params = []) {
     <a class="card verb-link" href="#/grown-ups/activity">
       <strong>Activity →</strong>
       <span class="muted">How long and how often the trainer is used, on what, and how well — from all devices.</span>
+    </a>
+    <a class="card verb-link" href="#/grown-ups/kids">
+      <strong>Kids' accounts →</strong>
+      <span class="muted">Everyone who joined with a name and passcode (the leaderboard): reset a forgotten passcode, remove an account.</span>
     </a>
 
     ${sats ? `<div class="card" style="margin-bottom:var(--sp-4);">
