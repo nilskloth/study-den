@@ -84,8 +84,9 @@ const CHALLENGES = [
   { n: 5, title: "Prepare for extended writing", also: ["control"], text: "Explain why events happened and why they were important: the planning grid for William's methods of control." },
   { n: 6, title: "The final revision quiz", text: "15 questions, as printed — no notes." }
 ];
+const MEMORY_WRITTEN = ["What was a motte-and-bailey castle?", "What was the purpose of the Domesday Book?", "What was the Harrying of the North?", "What was a monastery?", "What was a tithe?"];
 const SECTIONS = [
-  [q => /^Name three/.test(q.stem) || (q.type !== "explain" && +q.id.slice(-2) <= 10), 1, "Memory master"],
+  [q => /^Name three/.test(q.stem) || +q.id.slice(-2) <= 10 || MEMORY_WRITTEN.includes(q.stem), 1, "Memory master"],
   [q => /^Key word/.test(q.stem), 2, "Key word challenge: write a definition"],
   [q => /^(Succession crisis|Battles of 1066|Battle of Hastings|Norman castles|Feudal system|Harrying of the North|Domesday Book|Norman Church):/.test(q.stem), 2, "The knowledge organiser"],
   [q => /^Which method of control do you think/.test(q.stem), 2, "Stretch and challenge"],
@@ -396,7 +397,28 @@ topics.push(topic("bk", {
       "the Church controlled baptism, marriage and burial, and church courts could punish them",
       "longer in Purgatory / their soul's future depended on obeying"],
     { "1": "one reason", "3": "three reasons, or two explained" },
-    "Medieval people believed that if they disobeyed the Church they would go to Hell — Doom paintings in every church showed devils punishing sinners. They could also be excommunicated, which meant they could not get to Heaven, and the Church controlled important moments like baptism, marriage and burial.")
+    "Medieval people believed that if they disobeyed the Church they would go to Hell — Doom paintings in every church showed devils punishing sinners. They could also be excommunicated, which meant they could not get to Heaven, and the Church controlled important moments like baptism, marriage and burial."),
+  /* Memory master Q5, 6, 7, 9, 10 written from memory, as the booklet asks (the pick versions stay for quick-fire) */
+  E("What was a motte-and-bailey castle?", 1,
+    ["an early Norman castle: a wooden keep/tower on a raised earth mound (motte) with a fenced yard (bailey)"],
+    { "1": "names the motte (mound + keep) and the bailey (yard)" },
+    "An early Norman castle: a wooden tower (keep) on a tall earth mound called the motte, above a fenced yard called the bailey."),
+  E("What was the purpose of the Domesday Book?", 1,
+    ["to record who owned land and property in England and what it was worth, so William knew what tax he could collect"],
+    { "1": "records land/property and its value, for tax" },
+    "To record who owned what land and property and what it was worth, so William knew how much tax he could collect."),
+  E("What was the Harrying of the North?", 1,
+    ["William's destruction of villages, crops and animals in the north (1069–70) to crush a rebellion"],
+    { "1": "destroying the north to crush rebellion (with a detail or date)" },
+    "In 1069–70 William's soldiers destroyed villages, crops and animals in the north of England to crush a rebellion; thousands died in the famine."),
+  E("What was a monastery?", 1,
+    ["a place where monks lived, prayed and worked together (following religious rules)"],
+    { "1": "a place where monks lived and prayed/worked" },
+    "A building where monks lived together, praying, working and studying under strict religious rules."),
+  E("What was a tithe?", 1,
+    ["a payment of a tenth (10%) of what people earned or produced, given to the Church"],
+    { "1": "a tenth of earnings/produce paid to the Church" },
+    "A tithe was a tenth of everything people earned or grew, paid to the Church.")
 ])));
 
 /* ------------------------------------------------------------------ */
@@ -1295,6 +1317,145 @@ topics.push(topic("bf", {
 ]));
 
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------
+   The booklet as a worksheet (#/secondary/history/booklet/<n>): every
+   challenge, task, instruction and box in the printed order, each box
+   pointing at the question that marks it. Instructions are as printed.
+   ------------------------------------------------------------------ */
+{
+  const bk = topics.find(t => t.id === "booklet");
+  const byStem = (stem, type) => {
+    const q = bk.questions.find(x => x.stem === stem && (!type || x.type === type));
+    if (!q) throw new Error(`worksheet: no booklet question “${stem}” (${type || "any"})`);
+    return q.id;
+  };
+  const starts = (prefix, type) => {
+    const q = bk.questions.find(x => x.stem.startsWith(prefix) && (!type || x.type === type));
+    if (!q) throw new Error(`worksheet: no booklet question starting “${prefix}”`);
+    return q.id;
+  };
+  const MEMORY = [
+    ["Who was King of England at the beginning of 1066?", "short"],
+    ["Name three people who wanted to become King of England in 1066.", "explain"],
+    ["Who won the Battle of Stamford Bridge?", "short"],
+    ["Who won the Battle of Hastings?", "short"],
+    ["What was a motte-and-bailey castle?", "explain"],
+    ["What was the purpose of the Domesday Book?", "explain"],
+    ["What was the Harrying of the North?", "explain"],
+    ["Who was the leader of the Catholic Church?", "short"],
+    ["What was a monastery?", "explain"],
+    ["What was a tithe?", "explain"]
+  ];
+  const ORGANISER = [
+    ["Succession crisis", "Why was there a succession crisis? Who were the main contenders? What were their claims?"],
+    ["Battles of 1066", "What happened at Fulford, Stamford Bridge and Hastings?"],
+    ["Battle of Hastings", "Why did William win? Why did Harold lose?"],
+    ["Norman castles", "What were their main features? How did they help William control England?"],
+    ["Feudal system", "Who was at the top and bottom? What did each group give and receive?"],
+    ["Harrying of the North", "Why did William do this? What happened? What were the consequences?"],
+    ["Domesday Book", "When was it completed? What information was collected? Why was it useful?"],
+    ["Norman Church", "Who was Lanfranc? How did William change the Church?"]
+  ];
+  const FACTORS = [
+    ["Religion", "What did medieval people believe about Heaven, Hell and Purgatory?"],
+    ["Wealth", "How did the Church become wealthy? What were tithes?"],
+    ["Education", "How did the Church help educate people?"],
+    ["Healthcare", "How did monasteries care for the sick and poor?"],
+    ["Power", "Why were the Pope and other Church leaders powerful?"],
+    ["Everyday life", "How did the Church influence people's lives from birth to death?"],
+    ["Monasteries", "What did monks do during their daily lives?"]
+  ];
+  const MISTAKES = ["Medieval people did not believe in life after death.", "The Pope was the least powerful member of the Church.",
+    "Monks spent all their time fighting in battles.", "A tithe was a payment made by the Church to peasants.",
+    "Monasteries were only used for praying.", "William allowed all Anglo-Saxon bishops to remain in power."];
+  const SOURCE_A = [["Observation", "Identify three things you can see in the source."], ["Inference", "What does the source suggest about medieval warfare?"],
+    ["Own knowledge", "What do you know about the Battle of Hastings that supports the source?"], ["Provenance", "Who is believed to have commissioned the tapestry?"],
+    ["Usefulness", "Why might the tapestry be useful to a historian?"], ["Limitation", "Why might it present events from a Norman perspective?"]];
+  const SOURCE_B = [["Observation", "Describe three things you can see in the painting."], ["Inference", "What does the painting suggest about medieval religious beliefs?"],
+    ["Own knowledge", "What do you know about medieval beliefs concerning Heaven and Hell?"], ["Purpose", "Why would the Church display a painting like this?"],
+    ["Usefulness", "How does the painting help historians understand medieval society?"]];
+  const QUIZ = [
+    ["1056", "1066", "1086", "1096"], ["William", "Edward the Confessor", "Harold Godwinson", "Bishop Odo"],
+    ["A pretend retreat", "A defensive wall", "A type of castle", "A religious ceremony"], ["Bailey", "Keep", "Moat", "Motte"],
+    ["Knights", "The King", "Peasants", "Barons"], ["To build monasteries", "To invade Scotland", "To crush resistance", "To collect the Domesday Book"],
+    ["1066", "1070", "1086", "1100"], ["Lanfranc", "Harald", "Edward", "Tostig"], ["A monk", "A priest", "A bishop", "The Pope"],
+    ["A castle", "A payment to the Church", "A religious painting", "A monastery"],
+    ["A monastery", "A place of eternal punishment", "A state of purification before Heaven", "A church tax"],
+    ["Monasteries", "Castles", "Manor houses", "Palaces"], ["Organising invasions", "Electing kings", "Building Norman armies", "Caring for the sick"],
+    ["To advertise markets", "To teach people about judgement and the afterlife", "To celebrate Norman castles", "To record taxes"],
+    ["It only controlled monks", "It had no influence outside churches", "It influenced beliefs, wealth and everyday life", "It was controlled by peasants"]
+  ];
+  const quizQs = bk.questions.filter(q => /^Quiz \d+\./.test(q.stem));
+  if (quizQs.length !== 15) throw new Error("worksheet: the quiz needs 15 questions");
+  quizQs.forEach((q, i) => {
+    if (!QUIZ[i].includes(q.answer) || QUIZ[i].length !== 4 || !q.choices.every(c => QUIZ[i].includes(c))) throw new Error(`worksheet: quiz ${i + 1} options differ from the bank`);
+  });
+
+  bk.worksheet = {
+    title: "Year 7 History – Independent Revision Lesson: Norman England and the Medieval Church",
+    intro: "Your mission is to demonstrate your knowledge of the Norman Conquest and the Medieval Church before your upcoming assessment. You must complete the revision challenges, testing both your historical knowledge and skills.",
+    challenges: [
+      { n: 1, title: "Memory master", tasks: [
+        { text: "Answer the following questions from memory. Do not worry if you cannot remember every answer.", kind: "list", numbered: true,
+          items: MEMORY.map(([stem, type]) => ({ id: byStem(stem, type) })),
+          after: "Once you have finished, check your answers using your previous lessons." }] },
+      { n: 2, title: "The Norman knowledge organiser", tasks: [
+        { text: "Complete the following knowledge organiser. Try to include at least three important facts for each topic. Use your previous lessons or the recommended websites to help you.",
+          kind: "table", head: ["Topic", "Questions to help you revise", "Your facts"],
+          items: ORGANISER.map(([label, prompt]) => ({ label, prompt, id: byStem(`${label}: ${prompt}`) })) },
+        { title: "Key word challenge", text: "Write a definition for each of the following words.", kind: "list",
+          items: KEYWORDS.map(([w]) => ({ label: w, id: byStem(`Key word — write a definition: ${w}`) })) },
+        { title: "Recommended revision websites", kind: "links", links: [
+          { title: "BBC Bitesize – KS3 History", url: "https://www.bbc.co.uk/bitesize/subjects/zk26n39" },
+          { title: "English Heritage – 1066 and the Norman Conquest", url: "https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/" },
+          { title: "The National Archives – Education", url: "https://www.nationalarchives.gov.uk/education/" }] },
+        { title: "Stretch and challenge", kind: "list", items: [{ id: byStem("Which method of control do you think was most effective for William? Explain your choice.") }] }] },
+      { n: 3, title: "The Medieval Church", tasks: [
+        { title: "Task A – The hierarchy of the Church", text: "Copy and complete the hierarchy of the Medieval Church by placing the following people in the correct order, from most powerful to least powerful.",
+          kind: "levels", id: "hi-bk-hierarchy", roles: ["Priests", "Pope", "Bishops", "Archbishops"], answer: ["Pope", "Archbishops", "Bishops", "Priests"],
+          explain: "The Pope leads the whole Church; archbishops (Canterbury and York in England) are above bishops; priests look after one parish." },
+        { title: "Task B – Why was the Church so important?", text: "Complete the table below using your own knowledge and research.",
+          images: ["doom", "monk"], kind: "table", head: ["Factor", "What do you need to find out?", "Your answer"],
+          items: FACTORS.map(([label, prompt]) => ({ label, prompt, id: byStem(`Why was the Church important — ${label}: ${prompt}`) })) },
+        { title: "Task C – Correct the historical mistakes", text: "Each statement contains a historical mistake. Rewrite it correctly.", kind: "list",
+          items: MISTAKES.map(m => ({ label: m, id: byStem(`Rewrite this correctly: “${m}”`) })) },
+        { title: "Stretch and challenge", kind: "list", items: [{ id: byStem("Why might medieval people have feared disobeying the Church?") }] }] },
+      { n: 4, title: "Historical detective", tasks: [
+        { text: "Historians use sources to investigate the past. Examine both sources below and answer the questions." },
+        { title: "Source A – The Battle of Hastings", images: ["tapestry-battle"],
+          text: "The Bayeux Tapestry, created in the years following the Norman Conquest. It is traditionally associated with Bishop Odo, William's half-brother.",
+          kind: "table", head: ["Historical skill", "Question", "Your answer"],
+          items: SOURCE_A.map(([label, prompt]) => ({ label, prompt, id: starts(`Source A (Bayeux Tapestry) — ${label}:`) })) },
+        { title: "Source B – Medieval beliefs", images: ["coventry-doom"],
+          text: "A medieval Doom painting depicting the Last Judgement. Paintings like these were displayed inside churches.",
+          kind: "table", head: ["Historical skill", "Question", "Your answer"],
+          items: SOURCE_B.map(([label, prompt]) => ({ label, prompt, id: starts(`Source B (Coventry Doom) — ${label}:`) })) },
+        { title: "Sentence starters", kind: "info", head: ["Skill", "Sentence starter"], rows: [
+          ["Observation", "In the source, I can see..."], ["Inference", "This suggests that..."], ["Own knowledge", "From my own knowledge, I know that..."],
+          ["Provenance", "The source was created by..."], ["Purpose", "The source may have been created to..."],
+          ["Usefulness", "This source is useful to a historian because..."], ["Limitation", "However, the source may be limited because..."]] }] },
+      { n: 5, title: "Prepare for extended writing", tasks: [
+        { text: "Your assessment will require you to do more than remember historical facts. You must also explain why events happened and why they were important." },
+        { title: "Task A – Build an explanation", text: "Complete the following planning grid.", kind: "grid",
+          head: ["Method of control", "What did William do?", "How did this help him control England?"],
+          items: ["Castles", "Feudal system", "Harrying of the North", "Domesday Book", "Changes to the Church"].map(label => ({ label, id: starts(`Method of control — ${label}:`) })) },
+        { title: "Extra practice (ours, not in the booklet): explain why it happened and why it was important", kind: "list", extra: true,
+          items: bk.questions.filter(q => /^Explain why/.test(q.stem)).map(q => ({ id: q.id })) }] },
+      { n: 6, title: "The final revision quiz", tasks: [
+        { text: "Complete the following quiz without using your notes or the internet.", kind: "quiz",
+          items: quizQs.map((q, i) => ({ id: q.id, stem: q.stem.replace(/^Quiz /, ""), options: QUIZ[i] })) }] }
+    ],
+    finalCheck: {
+      title: "FINAL CHECK: Am I assessment ready?",
+      text: "Rate your confidence in each of the following topics.",
+      scale: [["red", "Need to revise"], ["amber", "Some understanding"], ["green", "Confident"]],
+      topics: ["The succession crisis of 1066", "The battles of 1066", "Why William won at Hastings", "Norman castles", "The feudal system",
+        "The Harrying of the North", "The Domesday Book", "Norman changes to the Church", "Medieval religious beliefs", "The power of the Church",
+        "Life in a monastery", "Analysing historical sources", "Writing detailed explanations"]
+    }
+  };
+}
+
 const bank = {
   subject: "history",
   label: "History",

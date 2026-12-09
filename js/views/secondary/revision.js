@@ -45,6 +45,7 @@ import { esc, pickN, shuffle, normaliseText } from "../../core/utils.js";
 import { newStat, weightedPick, applyResult } from "../../core/adaptive.js";
 import { vocabState } from "./langs.js";
 import { seg } from "./vocab.js";
+import { renderBooklet } from "./booklet.js";
 import { checkMaths } from "../../core/maths-match.js";
 import { GENERATORS } from "../../gen/ks3maths.js";
 import { checkGeog } from "../../core/geog-match.js";
@@ -219,6 +220,7 @@ async function renderRevision(el, params = [], S) {
   const ctx = { el, bank, S, order: bank.ideas ? await loadIdeaOrder(bank) : null };
   if (params[0] === "learn" && params[1]) return renderLearn(ctx, params[1]);
   if (params[0] === "label" && params[1]) return renderLabel(ctx, params[1]);
+  if (params[0] === "booklet") return renderBooklet(ctx, params[1], { stateOf, mountFigure, judge: judgeOf(S) });
   if (params[0] === "explain") {
     if (!params[1]?.startsWith("t-")) return renderExplain(ctx, params[1]);
     const ch = /^c\d+$/.test(params[2] || "") ? Number(params[2].slice(1)) : null;
@@ -1215,7 +1217,13 @@ function prepTests(bank, S, t, prefs) {
   const all = ownQuick(t).length, every = cardPool(bank, t).length;
   const go = (kind, label) => `<button data-prep-test="${t.id}" data-kind="${kind}">${label}</button>`;
   return `
-    <h4 style="margin:var(--sp-4) 0 var(--sp-2);">${t.challenges ? "Each challenge, or all of it" : "All of it"}</h4>
+    ${t.worksheet ? `<div class="ws-cta" style="margin:var(--sp-4) 0 0;">
+      <h4 style="margin:0 0 var(--sp-1);">Do the booklet, exactly as the teacher set it</h4>
+      <p class="muted" style="margin:0 0 var(--sp-2);">Every challenge and task in order, filled in the way the booklet asks (tables, definitions, rewrite the mistakes, the planning grid, the sources, the quiz), then marked.</p>
+      <p class="sci-fix-actions" style="margin:0;">${t.worksheet.challenges.map(c => `<a class="btn${c.n === 1 ? " primary" : ""}" href="${S.route}/booklet/${c.n}">Challenge ${c.n}</a>`).join("")}
+        <a class="btn" href="${S.route}/booklet/check">Final check</a></p>
+    </div>` : ""}
+    <h4 style="margin:var(--sp-4) 0 var(--sp-2);">${t.challenges ? "Extra practice: each challenge, or all of it" : "All of it"}</h4>
     <div class="seg" role="radiogroup" aria-label="Practise or test" style="margin-bottom:var(--sp-1);">
       ${seg("prepmode", "practise", "Practise", mode)}${seg("prepmode", "test", "Test", mode)}
     </div>

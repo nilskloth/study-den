@@ -386,6 +386,14 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   then the explain questions of every covered topic. Bottom buttons: "The whole booklet" (its quick questions) and "Booklet + every
   topic" (= Practise all of it). Key words are both pick (mcq) and write-a-definition (1-mark explain);
   Challenge 5 adds "Explain why … was important" questions.
+  **The booklet as a worksheet (`views/secondary/booklet.js`, `#/secondary/history/booklet/<1-6>|check`):** `topic.worksheet`
+  (built at the end of the generator; every box points at a question id, instructions as printed, the build stops if a box
+  has no question) = the doc, challenge by challenge: Memory master typed (short auto / written 1-mark), knowledge organiser and
+  Task B and Sources A/B as tables (row label + prompt + box), key words and Task C as written lists, Task A hierarchy as four
+  "Level N – Choose a role" selects (4 marks), the planning grid with two boxes per row (marked together), the quiz as radio
+  buttons in the printed option order ("N/15"), the recommended websites, the sentence starters, and the red/amber/green Final
+  check. "Mark Challenge N" marks the page (AI or self-mark for written), score per challenge in `store.vocab.history.booklet`
+  (`drafts` keep every box, `results`, `check`); mode `history-booklet`. Extra practice beyond the doc is marked `extra`.
   Pictures: `tools/build-history-art.mjs` — our drawings (castle, feudal, church, map1066 = `.lbl` sets; timeline) and **photos
   of the real artworks** in `tools/history-art/` (credits + licences in `CREDITS.md`; embedded via `photo()`, labels scoped per
   picture): Bayeux Tapestry scenes (`tapestry` = homework Source A, `tapestry-battle` = booklet Source A, `-odo`, `-oath`,

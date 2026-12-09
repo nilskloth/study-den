@@ -1,0 +1,249 @@
+/* =========================================================
+   The revision booklet as a worksheet (history):
+     #/secondary/history/booklet[/<1-6>|/check]
+   Every challenge, task, instruction and box of the teacher's
+   booklet, in the printed order, filled in the way the booklet
+   asks: typed answers, definitions, tables, the hierarchy levels,
+   the planning grid (two columns), the source questions with the
+   source, the 15-question quiz with its printed options, and the
+   red/amber/green final check. Data: topic.worksheet (built by
+   tools/make-history-bank.mjs; each box points at a question id).
+
+   "Mark Challenge N" marks the whole page: quick answers at once,
+   written ones by AI (shared key) or the child's own ticks against
+   the mark scheme. Answers are kept as a draft per box
+   (store.vocab.history.booklet), so nothing typed is lost.
+   ========================================================= */
+
+import { saveStore, recordAttempt, getStore } from "../../core/store.js";
+import { markAI } from "../../core/ai.js";
+import { renderSelfMark } from "../../render/selfmark.js";
+import { esc } from "../../core/utils.js";
+import { newStat, applyResult } from "../../core/adaptive.js";
+
+const RAG = { red: "#c0392b", amber: "#d68910", green: "#1e8449" };
+
+export async function renderBooklet(ctx, which, h) {
+  const { el, bank, S } = ctx;
+  const topic = bank.topics.find(t => t.worksheet);
+  if (!topic) { location.hash = S.route; return; }
+  const ws = topic.worksheet;
+  const state = h.stateOf(S);
+  const book = state.booklet || (state.booklet = { drafts: {}, check: {}, results: {} });
+  const qById = id => topic.questions.find(q => q.id === id);
+  const n = which === "check" ? "check" : Math.min(Math.max(Number(which) || 1, 1), ws.challenges.length);
+  const url = x => `${S.route}/booklet/${x}`;
+
+  const tabs = `<nav class="ws-tabs" aria-label="Challenges">
+    ${ws.challenges.map(c => `<a class="btn${n === c.n ? " primary" : ""}" href="${url(c.n)}" title="${esc(c.title)}">${c.n}${book.results[c.n] ? ` <span class="ws-tab-score">${book.results[c.n].earned}/${book.results[c.n].possible}</span>` : ""}</a>`).join("")}
+    <a class="btn${n === "check" ? " primary" : ""}" href="${url("check")}">Final check</a>
+  </nav>`;
+
+  if (n === "check") return renderCheck();
+
+  const ch = ws.challenges.find(c => c.n === n);
+  const key = (id, part) => part == null ? id : `${id}|${part}`;
+  const draft = k => esc(book.drafts[k] || "");
+  let saveTimer = null;
+  const keep = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveStore, 400); };
+
+  /* ---------- one box per question ---------- */
+  const written = (id, label, rows) => `<div class="answer-line ws-answer"><textarea rows="${rows}" data-k="${key(id)}" aria-label="${esc(label)}" spellcheck="true">${draft(key(id))}</textarea></div>`;
+  const box = (q, label) => {
+    if (!q) return `<p class="muted">(missing question)</p>`;
+    if (q.type === "short") return `<div class="answer-line ws-answer"><input type="text" data-k="${key(q.id)}" value="${draft(key(q.id))}" aria-label="${esc(label)}" autocomplete="off" spellcheck="false"></div>`;
+    return written(q.id, label, Math.max(2, Math.min(7, (q.marks || 1) + 1)));
+  };
+  const marksTag = q => q ? ` <span class="muted sci-marks">(${q.marks || 1} mark${(q.marks || 1) === 1 ? "" : "s"})</span>` : "";
+  const result = id => `<div class="ws-result" data-result="${id}"></div>`;
+
+  const taskHtml = (t, ti) => {
+    const head = `${t.title ? `<h3 class="ws-task-title">${esc(t.title)}${t.extra ? "" : ""}</h3>` : ""}
+      ${t.text ? `<p class="ws-instr">${esc(t.text)}</p>` : ""}
+      ${(t.images || []).map((f, i) => `<div class="sci-figure-host ws-figure" data-fig="${esc(f)}"></div>`).join("")}`;
+    let body = "";
+    if (t.kind === "list") {
+      body = `<ol class="ws-list"${t.numbered ? "" : ` style="list-style:none;padding-left:0;"`}>${t.items.map(it => {
+        const q = qById(it.id);
+        const label = it.label ? (t.title?.startsWith("Task C") ? `“${it.label}”` : it.label) : q.stem;
+        return `<li class="ws-item"><p class="ws-q">${it.label && t.title === "Key word challenge" ? `<strong>${esc(label)}</strong>` : esc(label)}${marksTag(q)}</p>${box(q, label)}${result(it.id)}</li>`;
+      }).join("")}</ol>`;
+    } else if (t.kind === "table") {
+      body = `<p class="muted ws-head">${t.head.map(esc).join(" · ")}</p>${t.items.map(it => {
+        const q = qById(it.id);
+        return `<div class="ws-item ws-row"><p class="ws-q"><strong>${esc(it.label)}</strong>${marksTag(q)}<br>${esc(it.prompt)}</p>${box(q, `${it.label}: ${it.prompt}`)}${result(it.id)}</div>`;
+      }).join("")}`;
+    } else if (t.kind === "grid") {
+      body = t.items.map(it => {
+        const q = qById(it.id);
+        return `<div class="ws-item ws-row"><p class="ws-q"><strong>${esc(it.label)}</strong>${marksTag(q)}</p>
+          <p class="ws-sub">${esc(t.head[1])}</p><div class="answer-line ws-answer"><textarea rows="2" data-k="${key(it.id, "did")}" aria-label="${esc(it.label)}: ${esc(t.head[1])}">${draft(key(it.id, "did"))}</textarea></div>
+          <p class="ws-sub">${esc(t.head[2])}</p><div class="answer-line ws-answer"><textarea rows="2" data-k="${key(it.id, "helped")}" aria-label="${esc(it.label)}: ${esc(t.head[2])}">${draft(key(it.id, "helped"))}</textarea></div>
+          ${result(it.id)}</div>`;
+      }).join("");
+    } else if (t.kind === "levels") {
+      body = `<p class="ws-q">${t.roles.map(esc).join(" – ")} <span class="muted sci-marks">(4 marks)</span></p>
+        ${t.answer.map((_, i) => `<p class="ws-level"><label>Level ${i + 1} – <select data-k="${key(t.id, i)}">
+          <option value="">Choose a role</option>${t.roles.map(r => `<option${book.drafts[key(t.id, i)] === r ? " selected" : ""}>${esc(r)}</option>`).join("")}</select></label></p>`).join("")}
+        ${result(t.id)}`;
+    } else if (t.kind === "quiz") {
+      body = `<p class="muted">${esc(ch.title)} — <span data-quiz-score>0/${t.items.length}</span></p>${t.items.map(it => `
+        <fieldset class="ws-item ws-quiz"><legend class="ws-q">${esc(it.stem)}</legend>
+          ${it.options.map(o => `<label class="ws-opt"><input type="radio" name="${it.id}" value="${esc(o)}" data-k="${key(it.id)}"${book.drafts[key(it.id)] === o ? " checked" : ""}> <span>${esc(o)}</span></label>`).join("")}
+          ${result(it.id)}</fieldset>`).join("")}`;
+    } else if (t.kind === "links") {
+      body = `<ul>${t.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>`;
+    } else if (t.kind === "info") {
+      body = `<table class="word-list"><thead><tr>${t.head.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead>
+        <tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+    if (t.after) body += `<p class="ws-instr">${esc(t.after)}</p>`;
+    return `<section class="ws-task${t.extra ? " ws-extra" : ""}" data-task="${ti}">${head}${body}</section>`;
+  };
+
+  const markable = ch.tasks.some(t => ["list", "table", "grid", "levels", "quiz"].includes(t.kind));
+  const prev = book.results[n];
+  el.innerHTML = `
+    <div class="run-bar"><h2>The revision booklet</h2><a class="btn quiet" href="${S.route}">Back</a></div>
+    ${tabs}
+    <div class="paper-sheet sci-card ws-sheet" data-subject="${S.theme}">
+      ${n === 1 ? `<p class="muted" style="margin-top:0;">${esc(ws.intro)}</p>` : ""}
+      <h2 style="margin-top:0;">Challenge ${n}: ${esc(ch.title)}</h2>
+      ${prev ? `<p class="muted">Last marked: <strong>${prev.earned} / ${prev.possible}</strong>. Change any answer and mark again.</p>` : ""}
+      ${ch.tasks.map(taskHtml).join("")}
+      ${markable ? `<div class="vocab-actions ws-actions">
+        <button class="primary" data-mark>Mark Challenge ${n}</button>
+        <button class="quiet" data-clear>Clear my answers</button>
+      </div>` : ""}
+      <div data-total aria-live="polite"></div>
+    </div>
+    <p class="sci-fix-actions">${n > 1 ? `<a class="btn" href="${url(n - 1)}">← Challenge ${n - 1}</a>` : ""}
+      ${n < ws.challenges.length ? `<a class="btn" href="${url(n + 1)}">Challenge ${n + 1} →</a>` : `<a class="btn" href="${url("check")}">Final check →</a>`}</p>`;
+
+  el.querySelectorAll("[data-fig]").forEach(f => h.mountFigure(f, f.dataset.fig, { base: S.base }));
+  el.querySelectorAll("[data-k]").forEach(inp => {
+    const ev = inp.tagName === "SELECT" || inp.type === "radio" ? "change" : "input";
+    inp.addEventListener(ev, () => { if (inp.type !== "radio" || inp.checked) { book.drafts[inp.dataset.k] = inp.value; keep(); } });
+  });
+  el.querySelector("[data-clear]")?.addEventListener("click", () => {
+    el.querySelectorAll("[data-k]").forEach(inp => { delete book.drafts[inp.dataset.k]; });
+    delete book.results[n];
+    saveStore();
+    renderBooklet(ctx, n, h);
+  });
+  el.querySelector("[data-mark]")?.addEventListener("click", () => markChallenge());
+
+  /* ---------- marking ---------- */
+  async function markChallenge() {
+    const btn = el.querySelector("[data-mark]");
+    btn.disabled = true;
+    el.querySelectorAll("[data-k]").forEach(i => { i.disabled = true; });
+    const items = [];          // for recordAttempt
+    const scores = [];         // { earned, possible } once known
+    const pending = [];        // written answers still to mark
+    const aiOK = !!getStore().settings.proxyToken;
+    const stats = state.stats;
+    const stat = id => stats[id] || (stats[id] = newStat(id));
+    const best = state.explain || (state.explain = {});
+    const out = id => el.querySelector(`[data-result="${CSS.escape(id)}"]`);
+    let quizRight = 0;
+
+    for (const t of ch.tasks) {
+      if (t.kind === "levels") {
+        const got = t.answer.filter((a, i) => book.drafts[key(t.id, i)] === a).length;
+        scores.push({ earned: got, possible: 4 });
+        items.push({ qid: t.id, domain: topic.title, subject: S.subject, marks: 4, earned: got, marking: "auto" });
+        out(t.id).innerHTML = `<div class="mark-note ${got === 4 ? "correct" : got ? "partial" : "wrong"}"><strong>${got} / 4</strong> — ${t.answer.map((a, i) => `Level ${i + 1}: ${esc(a)}`).join(" · ")}<p style="margin:var(--sp-1) 0 0;">${esc(t.explain)}</p></div>`;
+        continue;
+      }
+      for (const it of t.items || []) {
+        const q = qById(it.id);
+        if (!q) continue;
+        if (t.kind === "grid") {
+          const did = (book.drafts[key(q.id, "did")] || "").trim(), helped = (book.drafts[key(q.id, "helped")] || "").trim();
+          pending.push({ q, answer: did || helped ? `What William did: ${did}\nHow this helped him control England: ${helped}` : "" });
+          continue;
+        }
+        const ans = (book.drafts[key(q.id)] || "").trim();
+        if (q.type === "explain") { pending.push({ q, answer: ans }); continue; }
+        const ok = q.type === "short" ? !!ans && h.judge(q, ans).ok : ans === q.answer;
+        if (t.kind === "quiz" && ok) quizRight++;
+        applyResult(stat(q.id), ok);
+        scores.push({ earned: ok ? 1 : 0, possible: 1 });
+        items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: 1, earned: ok ? 1 : 0, marking: "auto" });
+        out(q.id).innerHTML = `<div class="mark-note ${ok ? "correct" : "wrong"}">${ok ? "✓ Right" : ans ? "✗ Not quite" : "✗ No answer"}${ok && ans.toLowerCase() === String(q.answer).toLowerCase() ? "" : ` — <strong>${esc(q.answer)}</strong>`}${q.explain ? `<p style="margin:var(--sp-1) 0 0;">${esc(q.explain.replace(/\*\*/g, ""))}</p>` : ""}</div>`;
+      }
+    }
+    const quizScore = el.querySelector("[data-quiz-score]");
+    if (quizScore) quizScore.textContent = `${quizRight}/${ch.tasks.find(t => t.kind === "quiz").items.length}`;
+
+    const total = el.querySelector("[data-total]");
+    const finish = () => {
+      const earned = scores.reduce((a, s) => a + s.earned, 0), possible = scores.reduce((a, s) => a + s.possible, 0);
+      book.results[n] = { earned, possible, ts: Date.now() };
+      saveStore();
+      if (items.length) recordAttempt({ mode: `${S.mode}-booklet`, paperId: S.paperId, seconds: 0, items });
+      total.innerHTML = `<div class="mark-note ${earned === possible ? "correct" : earned ? "partial" : "wrong"}" style="margin-top:var(--sp-3);">
+        <strong>Challenge ${n}: ${earned} / ${possible} marks</strong>
+        <p style="margin:var(--sp-1) 0 0;">Read the feedback under each answer, then fix your answers and mark again.</p></div>
+        <div class="vocab-actions"><button class="primary" data-again>Change my answers and try again</button></div>`;
+      total.querySelector("[data-again]").addEventListener("click", () => renderBooklet(ctx, n, h));
+    };
+    const wrote = ({ q, answer }, earned, marking, feedback) => {
+      const prevBest = best[q.id];
+      best[q.id] = { best: Math.max(prevBest?.best || 0, earned), last: earned, ts: Date.now() };
+      applyResult(stat(q.id), earned >= Math.ceil(q.marks * 0.75));
+      scores.push({ earned, possible: q.marks });
+      items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: q.marks, earned, marking });
+      const cls = earned === q.marks ? "correct" : earned ? "partial" : "wrong";
+      out(q.id).innerHTML = `<div class="mark-note ${cls}"><strong>${earned} / ${q.marks}</strong>${answer ? "" : " — no answer yet"}
+        ${feedback ? `<p style="margin:var(--sp-1) 0 0;">${esc(feedback)}</p>` : ""}</div>
+        <details class="sci-model"><summary>Show a model answer</summary><p>${esc(q.markScheme.modelAnswer)}</p></details>`;
+    };
+
+    if (!pending.length) return finish();
+    total.innerHTML = `<p class="muted">${aiOK ? "Marking your written answers…" : "Now mark your written answers yourself: tick the points you made under each one."}</p>`;
+    let left = pending.length;
+    const oneDone = () => { if (--left === 0) finish(); };
+    for (const p of pending) {
+      if (!p.answer) { wrote(p, 0, "auto", ""); oneDone(); continue; }
+      if (aiOK) {
+        out(p.q.id).innerHTML = `<p class="muted">Marking…</p>`;
+        try {
+          const r = await markAI(p.q, p.answer, null, { level: S.aiLevel || "ks3" });
+          wrote(p, r.earned, "ai", r.feedback);
+          oneDone();
+          continue;
+        } catch { /* self-mark this one */ }
+      }
+      const host = out(p.q.id);
+      host.innerHTML = `<div class="paper-q-result"></div>`;
+      renderSelfMark(p.q, host, ({ earned }) => { wrote(p, earned, "self", ""); oneDone(); });
+    }
+  }
+
+  /* ---------- the final check: red / amber / green ---------- */
+  function renderCheck() {
+    const fc = ws.finalCheck;
+    el.innerHTML = `
+      <div class="run-bar"><h2>The revision booklet</h2><a class="btn quiet" href="${S.route}">Back</a></div>
+      ${tabs}
+      <div class="paper-sheet sci-card ws-sheet" data-subject="${S.theme}">
+        <h2 style="margin-top:0;">${esc(fc.title)}</h2>
+        <p class="ws-instr">${esc(fc.text)}</p>
+        <p class="muted">${fc.scale.map(([c, l]) => `<span style="color:${RAG[c]};font-weight:700;">${c[0].toUpperCase() + c.slice(1)}</span> = ${esc(l)}`).join(" · ")}</p>
+        ${fc.topics.map((tp, i) => `<fieldset class="ws-item ws-rag"><legend class="ws-q">${esc(tp)}</legend>
+          ${fc.scale.map(([c, l]) => `<label class="ws-opt ws-rag-${c}"><input type="radio" name="rag${i}" value="${c}"${book.check[tp] === c ? " checked" : ""} data-rag="${esc(tp)}"> <span>${esc(c[0].toUpperCase() + c.slice(1))}</span></label>`).join("")}
+        </fieldset>`).join("")}
+        <div data-summary></div>
+      </div>`;
+    const summary = () => {
+      const red = fc.topics.filter(tp => book.check[tp] === "red"), amber = fc.topics.filter(tp => book.check[tp] === "amber");
+      el.querySelector("[data-summary]").innerHTML = red.length || amber.length
+        ? `<h3>Revise next</h3><p>${[...red, ...amber].map(esc).join(" · ")}</p><p class="muted">Use “Read the notes” for each topic on the History page, then do the challenge again.</p>`
+        : "";
+    };
+    el.querySelectorAll("[data-rag]").forEach(r => r.addEventListener("change", () => { book.check[r.dataset.rag] = r.value; saveStore(); summary(); }));
+    summary();
+  }
+}

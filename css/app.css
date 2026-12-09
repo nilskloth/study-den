@@ -693,3 +693,28 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 .board-table .rank { width: 2.2em; text-align: center; }
 .board-table tr.you td { background: var(--surface); font-weight: 600; }
 .board-rules { font-size: var(--fs-0); max-width: 60ch; }
+
+/* history revision booklet as a worksheet (views/secondary/booklet.js) */
+.ws-tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+.ws-tabs .btn { min-width: 2.6em; text-align: center; }
+.ws-tab-score { font-weight: 400; font-size: 0.85em; opacity: 0.8; }
+.ws-task { margin: var(--sp-4) 0; }
+.ws-task-title { margin: 0 0 var(--sp-1); }
+.ws-instr { font-style: italic; margin: 0 0 var(--sp-2); }
+.ws-list { margin: 0; padding-left: 1.4em; }
+.ws-item { margin: 0 0 var(--sp-3); border: 0; padding: 0; }
+.ws-row { border-top: 1px solid var(--line, #ddd); padding-top: var(--sp-2); }
+.ws-q { margin: 0 0 var(--sp-1); }
+.ws-sub { margin: var(--sp-1) 0 0; font-size: 0.9em; color: var(--muted, #5c5f63); }
+.ws-answer { margin: 0; }
+.ws-answer input, .ws-answer textarea { width: 100%; box-sizing: border-box; }
+.ws-head { margin: 0 0 var(--sp-1); font-size: 0.85em; }
+.ws-level select { font: inherit; padding: 0.3em; margin-left: 0.3em; }
+.ws-opt { display: flex; gap: 0.5em; align-items: center; padding: 0.35em 0; cursor: pointer; }
+.ws-rag { display: flex; flex-wrap: wrap; gap: 0 1.2em; }
+.ws-rag legend { width: 100%; }
+.ws-rag-red span { color: #c0392b; font-weight: 700; } .ws-rag-amber span { color: #b9770e; font-weight: 700; } .ws-rag-green span { color: #1e8449; font-weight: 700; }
+.ws-extra { border-top: 2px dashed var(--line, #ccc); padding-top: var(--sp-3); }
+.ws-result:empty { display: none; }
+.ws-result { margin-top: var(--sp-1); }
+.ws-figure { margin: var(--sp-2) 0; }
