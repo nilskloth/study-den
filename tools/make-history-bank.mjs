@@ -1165,7 +1165,7 @@ topics.push(topic("ct", {
 topics.push(topic("bf", {
   id: "before1066", number: 12, extra: true,
   title: "Before 1066: Romans, Anglo-Saxons and Vikings (extra)",
-  source: "From Finn's workbook, September 2026 (the first history lessons: what history is, the Romans in Britain, Londinium fact sheet, the Anglo-Saxons and Old English, the Vikings and the Danelaw). Not in the revision booklet, so not in Thursday's assessment — extra, unticked to start with. The questions are ours.",
+  source: "From Finn's workbook, September 2026 (the first history lessons: what history is, the Romans in Britain, Londinium fact sheet, the Anglo-Saxons and Old English, the Vikings and the Danelaw). Not in the revision booklet, so not in Friday's assessment — extra, unticked to start with. The questions are ours.",
   summary: "The Romans invaded in AD 43 and ruled for nearly 400 years; then came the Anglo-Saxons, who brought Old English, and the Vikings, who settled the Danelaw.",
   images: [],
   table: {
@@ -1207,8 +1207,8 @@ topics.push(topic("bf", {
 const bank = {
   subject: "history",
   label: "History",
-  unit: "Year 7 — Norman England and the Medieval Church · assessment Thursday 10 December",
-  source: "For the assessment on Norman England and the Medieval Church on Thursday 10 December 2026 — it covers what is in the teacher's revision booklet. Built from the teacher's revision booklet (the core), the Battle of Hastings homework and Finn's history workbook (Sept–Dec 2026). The notes, questions and pictures are ours; the booklet's “Memory master” questions and “Correct the mistakes” statements are as printed. Topics the workbook pages don't show yet (Harrying of the North, Domesday Book, William and the Church, the Medieval Church) are written from the booklet's questions.",
+  unit: "Year 7 — Norman England and the Medieval Church · assessment Friday 11 December",
+  source: "For the assessment on Norman England and the Medieval Church on Friday 11 December 2026 — it covers what is in the teacher's revision booklet. Built from the teacher's revision booklet (the core), the Battle of Hastings homework and Finn's history workbook (Sept–Dec 2026). The notes, questions and pictures are ours; the booklet's questions (Memory master, key words, Correct the mistakes, the source questions and the final quiz) are as printed; the artworks are photos of the originals (public domain, Coventry Doom photo CC BY-SA 2.0). Topics the workbook pages don't show yet (Harrying of the North, Domesday Book, William and the Church, the Medieval Church) are written from the booklet's questions.",
   topics
 };
 writeFileSync(OUT, JSON.stringify(bank, null, 1) + "\n");

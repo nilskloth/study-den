@@ -361,7 +361,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
 
 ## Secondary: history revision (`views/secondary/revision.js` with `HISTORY`, `#/secondary/history[/learn/<id>|/label/<pic>|/explain[/<id>]]`)
 - **Source:** the teacher's revision booklet "Year 7 History – Independent Revision Lesson: Norman England and the Medieval
-  Church" (Dec 2026) = what the assessment on Thu 10 Dec 2026 covers, the Battle of Hastings homework (story sheet + Source A, the
+  Church" (Dec 2026) = what the assessment on Fri 11 Dec 2026 covers, the Battle of Hastings homework (story sheet + Source A, the
   Tapestry scene) and Finn's history workbook (Sept–Dec 2026), plus the Mid-Point Knowledge assessment (27 Nov). Topics in the
   booklet's order: succession crisis, battles of 1066, Hastings (SMART, PEEL), castles, feudal system, Harrying of the North,
   Domesday Book, William and the Church (Lanfranc), the Medieval Church (hierarchy, Purgatory, tithe, monasteries, Doom
