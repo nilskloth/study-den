@@ -222,28 +222,74 @@ export async function renderBooklet(ctx, which, h) {
     }
   }
 
-  /* ---------- the final check: red / amber / green ---------- */
+  /* ---------- the final check: red / amber / green ----------
+     Two columns per topic: the child's own rating (as the booklet asks) and
+     "your results" — measured from every answer given on the site: quick
+     questions by % right, written ones by the last mark out of the marks.
+     Fewer than 5 answered = not enough to say yet. */
+  function measure(ids) {
+    const qs = new Map(bank.topics.flatMap(t => t.questions.map(q => [q.id, q])));
+    const best = state.explain || {};
+    let tried = 0, sum = 0;
+    for (const id of ids) {
+      const q = qs.get(id);
+      if (!q) continue;
+      if (q.type === "explain") {
+        const b = best[id];
+        if (b) { tried++; sum += Math.min(1, (b.last ?? b.best) / (q.marks || 1)); }
+      } else {
+        const st = state.stats[id];
+        if (st?.attempts) { tried++; sum += st.correct / st.attempts; }
+      }
+    }
+    const pct = tried ? Math.round((sum / tried) * 100) : 0;
+    const rag = tried < 5 ? null : pct >= 80 ? "green" : pct >= 50 ? "amber" : "red";
+    return { tried, total: ids.length, pct, rag };
+  }
+
   function renderCheck() {
     const fc = ws.finalCheck;
+    const name = c => c[0].toUpperCase() + c.slice(1);
+    const dot = c => `<span class="ws-dot" style="background:${RAG[c]};"></span>`;
     el.innerHTML = `
       <div class="run-bar"><h2>The revision booklet</h2><a class="btn quiet" href="${S.route}">Back</a></div>
       ${tabs}
       <div class="paper-sheet sci-card ws-sheet" data-subject="${S.theme}">
         <h2 style="margin-top:0;">${esc(fc.title)}</h2>
         <p class="ws-instr">${esc(fc.text)}</p>
-        <p class="muted">${fc.scale.map(([c, l]) => `<span style="color:${RAG[c]};font-weight:700;">${c[0].toUpperCase() + c.slice(1)}</span> = ${esc(l)}`).join(" · ")}</p>
-        ${fc.topics.map((tp, i) => `<fieldset class="ws-item ws-rag"><legend class="ws-q">${esc(tp)}</legend>
-          ${fc.scale.map(([c, l]) => `<label class="ws-opt ws-rag-${c}"><input type="radio" name="rag${i}" value="${c}"${book.check[tp] === c ? " checked" : ""} data-rag="${esc(tp)}"> <span>${esc(c[0].toUpperCase() + c.slice(1))}</span></label>`).join("")}
-        </fieldset>`).join("")}
+        <p class="muted">${fc.scale.map(([c, l]) => `<span style="color:${RAG[c]};font-weight:700;">${name(c)}</span> = ${esc(l)}`).join(" · ")}</p>
+        <p class="muted">Next to your own rating, <strong>your results</strong> show how you've actually done on that topic's questions on this site
+          (green 80 % or more, amber 50–79 %, red under 50 %; at least 5 answers).</p>
+        ${fc.topics.map((tp, i) => {
+          const m = measure(fc.measure?.[tp] || []);
+          return `<fieldset class="ws-item ws-rag" data-line="${i}"><legend class="ws-q">${esc(tp)}</legend>
+          <span class="ws-sub" style="width:100%;margin:0;">Your rating:</span>
+          ${fc.scale.map(([c]) => `<label class="ws-opt ws-rag-${c}"><input type="radio" name="rag${i}" value="${c}"${book.check[tp] === c ? " checked" : ""} data-rag="${esc(tp)}"> <span>${name(c)}</span></label>`).join("")}
+          <p class="ws-measured">Your results: ${m.rag
+            ? `${dot(m.rag)} <strong style="color:${RAG[m.rag]};">${name(m.rag)}</strong> — ${m.pct} % right, ${m.tried} of ${m.total} questions answered`
+            : `<span class="muted">not enough answers yet (${m.tried} of ${m.total} answered)</span>`}
+            <span data-gap></span></p>
+        </fieldset>`;
+        }).join("")}
         <div data-summary></div>
       </div>`;
-    const summary = () => {
-      const red = fc.topics.filter(tp => book.check[tp] === "red"), amber = fc.topics.filter(tp => book.check[tp] === "amber");
-      el.querySelector("[data-summary]").innerHTML = red.length || amber.length
-        ? `<h3>Revise next</h3><p>${[...red, ...amber].map(esc).join(" · ")}</p><p class="muted">Use “Read the notes” for each topic on the History page, then do the challenge again.</p>`
-        : "";
+    const order = { red: 0, amber: 1, green: 2 };
+    const results = Object.fromEntries(fc.topics.map(tp => [tp, measure(fc.measure?.[tp] || [])]));
+    const refresh = () => {
+      fc.topics.forEach((tp, i) => {
+        const own = book.check[tp], m = results[tp];
+        el.querySelector(`[data-line="${i}"] [data-gap]`).innerHTML = own && m.rag && own !== m.rag
+          ? `<br><em>${order[own] > order[m.rag] ? `You said ${own}, but your results say ${m.rag} — worth another look.` : `You said ${own}, but your results say ${m.rag} — you know more than you think!`}</em>`
+          : "";
+      });
+      const worst = tp => Math.min(order[book.check[tp]] ?? 3, results[tp].rag ? order[results[tp].rag] : 3);
+      const next = fc.topics.filter(tp => worst(tp) <= 1).sort((a, b) => worst(a) - worst(b));
+      const untried = fc.topics.filter(tp => !results[tp].rag);
+      el.querySelector("[data-summary]").innerHTML = `
+        ${next.length ? `<h3>Revise next</h3><p>${next.map(tp => `${dot(worst(tp) === 0 ? "red" : "amber")} ${esc(tp)}`).join("<br>")}</p>` : ""}
+        ${untried.length ? `<p class="muted">Not enough answers yet to measure: ${untried.map(esc).join(", ")}. Do the challenges and the practice to fill these in.</p>` : ""}`;
     };
-    el.querySelectorAll("[data-rag]").forEach(r => r.addEventListener("change", () => { book.check[r.dataset.rag] = r.value; saveStore(); summary(); }));
-    summary();
+    el.querySelectorAll("[data-rag]").forEach(r => r.addEventListener("change", () => { book.check[r.dataset.rag] = r.value; saveStore(); refresh(); }));
+    refresh();
   }
 }

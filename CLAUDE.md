@@ -394,6 +394,10 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   buttons in the printed option order ("N/15"), the recommended websites, the sentence starters, and the red/amber/green Final
   check. "Mark Challenge N" marks the page (AI or self-mark for written), score per challenge in `store.vocab.history.booklet`
   (`drafts` keep every box, `results`, `check`); mode `history-booklet`. Extra practice beyond the doc is marked `extra`.
+  Final check: the child's own red/amber/green per line **and "your results"** measured from every answer on the site — the
+  question ids per line are `finalCheck.measure` (built from `FINAL` in the generator: topic ids + stem tests); quick questions
+  count % right, written ones last mark / marks; ≥ 80 % green, 50–79 amber, < 50 red, fewer than 5 answered = not measured;
+  a mismatch with the child's rating is pointed out, and "Revise next" lists the weaker of the two.
   Pictures: `tools/build-history-art.mjs` — our drawings (castle, feudal, church, map1066 = `.lbl` sets; timeline) and **photos
   of the real artworks** in `tools/history-art/` (credits + licences in `CREDITS.md`; embedded via `photo()`, labels scoped per
   picture): Bayeux Tapestry scenes (`tapestry` = homework Source A, `tapestry-battle` = booklet Source A, `-odo`, `-oath`,

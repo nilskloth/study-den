@@ -718,3 +718,5 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 .ws-result:empty { display: none; }
 .ws-result { margin-top: var(--sp-1); }
 .ws-figure { margin: var(--sp-2) 0; }
+.ws-measured { width: 100%; margin: var(--sp-1) 0 0; font-size: 0.95em; }
+.ws-dot { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; vertical-align: -0.05em; }

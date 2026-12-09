@@ -1391,6 +1391,27 @@ topics.push(topic("bf", {
     if (!QUIZ[i].includes(q.answer) || QUIZ[i].length !== 4 || !q.choices.every(c => QUIZ[i].includes(c))) throw new Error(`worksheet: quiz ${i + 1} options differ from the bank`);
   });
 
+  /* each line of the final check → which questions measure it (topic id, stem) */
+  const inB = (re) => (tid, q) => tid === "booklet" && re.test(q.stem);
+  const any = (...tests) => (tid, q) => tests.some(f => f(tid, q));
+  const topicIs = (...ids) => tid => ids.includes(tid);
+  const mc = re => (tid, q) => tid === "medieval-church" && re.test(q.stem);
+  const FINAL = [
+    ["The succession crisis of 1066", any(topicIs("succession"), inB(/^Succession crisis|King of England at the beginning|^Name three|“(succession|heir)”|definition: (succession|heir)$/))],
+    ["The battles of 1066", any(topicIs("battles", "midpoint"), inB(/^Battles of 1066|Stamford Bridge|Harald Hardrada\?|Hastings take place/))],
+    ["Why William won at Hastings", any(topicIs("hastings"), inB(/^Battle of Hastings:|Who won the Battle of Hastings|feigned retreat|shield wall|Hastings was important/))],
+    ["Norman castles", any(topicIs("castles"), inB(/castle|motte|bailey|Method of control — Castles/i))],
+    ["The feudal system", any(topicIs("feudal"), inB(/feudal|patronage/i))],
+    ["The Harrying of the North", any(topicIs("harrying"), inB(/Harrying/))],
+    ["The Domesday Book", any(topicIs("domesday"), inB(/Domesday/))],
+    ["Norman changes to the Church", any(topicIs("norman-church"), inB(/Lanfranc|^Norman Church|Anglo-Saxon bishops|Changes to the Church|changed? the Church|archbishop/i))],
+    ["Medieval religious beliefs", any(mc(/Heaven|Hell|Purgatory|Doom|judge|\{L\}/), inB(/Heaven|Hell|Purgatory|Doom|life after death|— Religion/))],
+    ["The power of the Church", any(mc(/Pope|tithe|wealth|power|excommunicat|feared|educate|hierarchy|Rome/i), inB(/Pope|tithe|Wealth|Power|power|Everyday life|Education|feared|order, from most|Catholic Church/))],
+    ["Life in a monastery", any(mc(/monk|monaster/i), inB(/monk|monaster|Healthcare|caring for the sick/i))],
+    ["Analysing historical sources", any(topicIs("sources"), inB(/^Source [AB]/))],
+    ["Writing detailed explanations", (tid, q) => q.type === "explain" && q.marks >= 4]
+  ];
+
   bk.worksheet = {
     title: "Year 7 History – Independent Revision Lesson: Norman England and the Medieval Church",
     intro: "Your mission is to demonstrate your knowledge of the Norman Conquest and the Medieval Church before your upcoming assessment. You must complete the revision challenges, testing both your historical knowledge and skills.",
@@ -1449,9 +1470,13 @@ topics.push(topic("bf", {
       title: "FINAL CHECK: Am I assessment ready?",
       text: "Rate your confidence in each of the following topics.",
       scale: [["red", "Need to revise"], ["amber", "Some understanding"], ["green", "Confident"]],
-      topics: ["The succession crisis of 1066", "The battles of 1066", "Why William won at Hastings", "Norman castles", "The feudal system",
-        "The Harrying of the North", "The Domesday Book", "Norman changes to the Church", "Medieval religious beliefs", "The power of the Church",
-        "Life in a monastery", "Analysing historical sources", "Writing detailed explanations"]
+      topics: FINAL.map(([title]) => title),
+      /* "your results": the questions (any topic) whose answers measure each line */
+      measure: Object.fromEntries(FINAL.map(([title, test]) => {
+        const ids = topics.flatMap(t => t.questions.filter(q => test(t.id, q)).map(q => q.id));
+        if (ids.length < 5) throw new Error(`final check “${title}”: only ${ids.length} questions`);
+        return [title, ids];
+      }))
     }
   };
 }
