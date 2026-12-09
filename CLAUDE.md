@@ -376,8 +376,13 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   **The whole booklet is in the `booklet` topic (9 Dec):** Memory master, key word challenge (12 mcq), knowledge organiser
   (8 explain), Task A hierarchy, Task B (7 explain), Task C as true/false + "Rewrite this correctly" (1-mark explain), Challenge 4
   Source A / Source B questions (explain with `image` — the explain page shows the picture), the planning grid (5 explain) and
-  the 15-question final quiz (stems "Quiz N.", choices as printed). The prep card has "Test yourself": the final quiz in printed
-  order (`ordered` run) and every booklet question as a test; its "Longer answers" opens `#/…/explain/t-booklet` (that topic only).
+  the 15-question final quiz (stems "Quiz N.", choices as printed). Every booklet question carries `challenge` (1–6) and
+  `group` (section), set by `SECTIONS` in the generator (an unmatched booklet question stops the build); the topic's
+  `challenges: [{ n, title, text, also? }]` drive the card's "Test each challenge on its own": a Quick test (its quick questions +
+  the quick questions of its `also` topics; challenge 6 = the printed quiz, in order, pick-from-4) and Written answers
+  (`#/…/explain/t-booklet/c<N>`). The card's "Longer answers" (`/explain/t-booklet`) = all booklet written questions by section,
+  then the explain questions of every covered topic. Key words are both pick (mcq) and write-a-definition (1-mark explain);
+  Challenge 5 adds "Explain why … was important" questions.
   Pictures: `tools/build-history-art.mjs` — our drawings (castle, feudal, church, map1066 = `.lbl` sets; timeline) and **photos
   of the real artworks** in `tools/history-art/` (credits + licences in `CREDITS.md`; embedded via `photo()`, labels scoped per
   picture): Bayeux Tapestry scenes (`tapestry` = homework Source A, `tapestry-battle` = booklet Source A, `-odo`, `-oath`,
