@@ -529,10 +529,19 @@ function renderSetup(ctx) {
   }));
   el.querySelectorAll("[data-prep-test]").forEach(b => b.addEventListener("click", () => {
     const t = topicById(bank, b.dataset.prepTest);
-    const c = (t.challenges || []).find(x => `c${x.n}` === b.dataset.kind);
-    const qs = c ? challengeQuick(bank, t, c) : ownQuick(t);
+    const kind = b.dataset.kind;
+    const c = (t.challenges || []).find(x => `c${x.n}` === kind);
+    const qs = c ? challengeQuick(bank, t, c) : kind === "every" ? cardPool(bank, t) : ownQuick(t);
     const quiz = c && c.n === 6;   /* the printed quiz: in order, pick from the printed choices */
-    startRun(ctx, { pool: qs, style: quiz ? "choose" : prefs.style || "type", test: qs.length, ordered: quiz });
+    const test = prefs.prepMode === "test";
+    startRun(ctx, { pool: qs, style: quiz ? "choose" : prefs.style || "type", test: test ? qs.length : 0, ordered: quiz && test });
+  }));
+  el.querySelectorAll('input[name="prepmode"]').forEach(r => r.addEventListener("change", () => {
+    prefs.prepMode = r.value;
+    saveStore();
+    el.querySelectorAll("[data-prepmode-hint]").forEach(h => { h.textContent = r.value === "test"
+      ? "Test: no right or wrong until the end — then your score and every answer."
+      : "Practise: see right (green) or wrong (red) after each answer, with why."; });
   }));
   el.querySelector("[data-start]").addEventListener("click", () => {
     const qs = pool();
@@ -1199,25 +1208,36 @@ function challengeQuick(bank, t, c) {
   return [...ownQuick(t).filter(q => q.challenge === c.n),
     ...(c.also || []).flatMap(id => { const x = topicById(bank, id); return x ? ownQuick(x) : []; })];
 }
-function prepTests(bank, S, t) {
-  const all = ownQuick(t).length;
-  if (!t.challenges) return `<p style="margin:var(--sp-2) 0 0;" class="sci-fix-actions">
-      <button data-prep-test="${t.id}" data-kind="all">Test me on all of it (${all})</button></p>`;
+/* One Practise | Test switch for the whole card (prefs.prepMode): every set below
+   can be practised (right/wrong straight away) or tested (marks at the end). */
+function prepTests(bank, S, t, prefs) {
+  const mode = prefs.prepMode === "test" ? "test" : "practise";
+  const all = ownQuick(t).length, every = cardPool(bank, t).length;
+  const go = (kind, label) => `<button data-prep-test="${t.id}" data-kind="${kind}">${label}</button>`;
   return `
-    <h4 style="margin:var(--sp-4) 0 var(--sp-1);">Test each challenge on its own</h4>
-    <ol class="prep-challenges" style="padding-left:1.4em;margin:0;">
+    <h4 style="margin:var(--sp-4) 0 var(--sp-2);">${t.challenges ? "Each challenge, or all of it" : "All of it"}</h4>
+    <div class="seg" role="radiogroup" aria-label="Practise or test" style="margin-bottom:var(--sp-1);">
+      ${seg("prepmode", "practise", "Practise", mode)}${seg("prepmode", "test", "Test", mode)}
+    </div>
+    <p class="muted" data-prepmode-hint style="margin:0 0 var(--sp-3);">${mode === "test"
+      ? "Test: no right or wrong until the end — then your score and every answer."
+      : "Practise: see right (green) or wrong (red) after each answer, with why."}</p>
+    ${t.challenges ? `<ol class="prep-challenges" style="padding-left:1.4em;margin:0;">
       ${t.challenges.map(c => {
         const k = challengeQuick(bank, t, c).length;
         const m = t.questions.filter(q => !quick(q) && q.challenge === c.n).length;
         return `<li value="${c.n}" style="margin-bottom:var(--sp-3);"><strong>${esc(c.title)}</strong>
           <span class="muted"> — ${esc(c.text)}</span>
           <span class="sci-fix-actions" style="margin-top:var(--sp-1);">
-            ${k ? `<button data-prep-test="${t.id}" data-kind="c${c.n}">Quick test (${k})</button>` : ""}
+            ${k ? go(`c${c.n}`, `Quick questions (${k})`) : ""}
             ${m ? `<a class="btn" href="${S.route}/explain/t-${t.id}/c${c.n}">Written answers (${m})</a>` : ""}
           </span></li>`;
       }).join("")}
-    </ol>
-    <p class="sci-fix-actions" style="margin:0;"><button data-prep-test="${t.id}" data-kind="all">All the quick questions (${all})</button></p>`;
+    </ol>` : ""}
+    <p class="sci-fix-actions" style="margin:0;">
+      ${t.challenges ? go("all", `The whole booklet (${all})`) : ""}
+      ${go("every", `${t.challenges ? "Booklet + every topic" : "Everything"} (${every})`)}
+    </p>`;
 }
 
 function fixCards(bank, S, state, which = () => true) {
@@ -1240,7 +1260,7 @@ function fixCards(bank, S, state, which = () => true) {
           ${ex ? `<a class="btn" href="${S.route}/explain${t.prep ? `/t-${t.id}` : ""}">Longer answers (${ex})</a>` : ""}
           <span class="muted">${known}/${qs.length} mastered</span>
         </p>
-        ${t.prep ? prepTests(bank, S, t) : ""}
+        ${t.prep ? prepTests(bank, S, t, state.prefs || {}) : ""}
         ${linkList(t)}
       </div>`;
     }).join("")}

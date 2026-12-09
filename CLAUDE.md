@@ -378,10 +378,13 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   Source A / Source B questions (explain with `image` — the explain page shows the picture), the planning grid (5 explain) and
   the 15-question final quiz (stems "Quiz N.", choices as printed). Every booklet question carries `challenge` (1–6) and
   `group` (section), set by `SECTIONS` in the generator (an unmatched booklet question stops the build); the topic's
-  `challenges: [{ n, title, text, also? }]` drive the card's "Test each challenge on its own": a Quick test (its quick questions +
+  `challenges: [{ n, title, text, also? }]` drive the card's challenge list; one **Practise | Test** switch on the card (`prefs.prepMode`, also on science
+  checkpoints) decides how every set below it runs (practise = green/red + why after each answer; test = review at the end).
+  Per challenge: Quick questions (its quick questions +
   the quick questions of its `also` topics; challenge 6 = the printed quiz, in order, pick-from-4) and Written answers
   (`#/…/explain/t-booklet/c<N>`). The card's "Longer answers" (`/explain/t-booklet`) = all booklet written questions by section,
-  then the explain questions of every covered topic. Key words are both pick (mcq) and write-a-definition (1-mark explain);
+  then the explain questions of every covered topic. Bottom buttons: "The whole booklet" (its quick questions) and "Booklet + every
+  topic" (= Practise all of it). Key words are both pick (mcq) and write-a-definition (1-mark explain);
   Challenge 5 adds "Explain why … was important" questions.
   Pictures: `tools/build-history-art.mjs` — our drawings (castle, feudal, church, map1066 = `.lbl` sets; timeline) and **photos
   of the real artworks** in `tools/history-art/` (credits + licences in `CREDITS.md`; embedded via `photo()`, labels scoped per
