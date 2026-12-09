@@ -219,7 +219,11 @@ async function renderRevision(el, params = [], S) {
   const ctx = { el, bank, S, order: bank.ideas ? await loadIdeaOrder(bank) : null };
   if (params[0] === "learn" && params[1]) return renderLearn(ctx, params[1]);
   if (params[0] === "label" && params[1]) return renderLabel(ctx, params[1]);
-  if (params[0] === "explain") return params[1]?.startsWith("t-") ? renderExplain(ctx, params[2], params[1].slice(2)) : renderExplain(ctx, params[1]);
+  if (params[0] === "explain") {
+    if (!params[1]?.startsWith("t-")) return renderExplain(ctx, params[1]);
+    const ch = /^c\d+$/.test(params[2] || "") ? Number(params[2].slice(1)) : null;
+    return renderExplain(ctx, ch ? params[3] : params[2], params[1].slice(2), ch);
+  }
   renderSetup(ctx);
 }
 
@@ -525,8 +529,9 @@ function renderSetup(ctx) {
   }));
   el.querySelectorAll("[data-prep-test]").forEach(b => b.addEventListener("click", () => {
     const t = topicById(bank, b.dataset.prepTest);
-    const quiz = b.dataset.kind === "quiz";
-    const qs = quiz ? printedQuiz(t) : ownQuick(t);
+    const c = (t.challenges || []).find(x => `c${x.n}` === b.dataset.kind);
+    const qs = c ? challengeQuick(bank, t, c) : ownQuick(t);
+    const quiz = c && c.n === 6;   /* the printed quiz: in order, pick from the printed choices */
     startRun(ctx, { pool: qs, style: quiz ? "choose" : prefs.style || "type", test: qs.length, ordered: quiz });
   }));
   el.querySelector("[data-start]").addEventListener("click", () => {
@@ -1186,17 +1191,33 @@ function cardPool(bank, t) {
     .flatMap(x => x.questions.filter(quick).map(q => ({ ...q, topic: x })));
 }
 
-/* A checkpoint's own questions as a test: all of them, and its printed
-   quiz ("Quiz N." stems) in the printed order. */
+/* A checkpoint's own questions as a test. With "challenges" (the history booklet),
+   one row per challenge: a quick test of its questions (plus the quick questions of
+   any "also" topics) and its written answers. The final quiz runs in printed order. */
 const ownQuick = t => t.questions.filter(quick).map(q => ({ ...q, topic: t }));
-const printedQuiz = t => ownQuick(t).filter(q => /^Quiz \d+\./.test(q.stem));
-function prepTests(t) {
-  const all = ownQuick(t).length, quiz = printedQuiz(t).length;
-  return `<p style="margin:var(--sp-2) 0 0;" class="sci-fix-actions">
-      <span>Test yourself:</span>
-      ${quiz ? `<button data-prep-test="${t.id}" data-kind="quiz">The booklet's final quiz (${quiz})</button>` : ""}
-      <button data-prep-test="${t.id}" data-kind="all">Every booklet question (${all})</button>
-    </p>`;
+function challengeQuick(bank, t, c) {
+  return [...ownQuick(t).filter(q => q.challenge === c.n),
+    ...(c.also || []).flatMap(id => { const x = topicById(bank, id); return x ? ownQuick(x) : []; })];
+}
+function prepTests(bank, S, t) {
+  const all = ownQuick(t).length;
+  if (!t.challenges) return `<p style="margin:var(--sp-2) 0 0;" class="sci-fix-actions">
+      <button data-prep-test="${t.id}" data-kind="all">Test me on all of it (${all})</button></p>`;
+  return `
+    <h4 style="margin:var(--sp-4) 0 var(--sp-1);">Test each challenge on its own</h4>
+    <ol class="prep-challenges" style="padding-left:1.4em;margin:0;">
+      ${t.challenges.map(c => {
+        const k = challengeQuick(bank, t, c).length;
+        const m = t.questions.filter(q => !quick(q) && q.challenge === c.n).length;
+        return `<li value="${c.n}" style="margin-bottom:var(--sp-3);"><strong>${esc(c.title)}</strong>
+          <span class="muted"> — ${esc(c.text)}</span>
+          <span class="sci-fix-actions" style="margin-top:var(--sp-1);">
+            ${k ? `<button data-prep-test="${t.id}" data-kind="c${c.n}">Quick test (${k})</button>` : ""}
+            ${m ? `<a class="btn" href="${S.route}/explain/t-${t.id}/c${c.n}">Written answers (${m})</a>` : ""}
+          </span></li>`;
+      }).join("")}
+    </ol>
+    <p class="sci-fix-actions" style="margin:0;"><button data-prep-test="${t.id}" data-kind="all">All the quick questions (${all})</button></p>`;
 }
 
 function fixCards(bank, S, state, which = () => true) {
@@ -1207,7 +1228,8 @@ function fixCards(bank, S, state, which = () => true) {
     ${fixes.map(t => {
       const qs = cardPool(bank, t);
       const known = qs.filter(q => mastered(state.stats[q.id])).length;
-      const ex = t.questions.filter(q => !quick(q)).length;
+      const ex = t.questions.filter(q => !quick(q)).length
+        + (t.prep ? (t.covers || []).reduce((n, id) => n + (topicById(bank, id)?.questions.filter(q => !quick(q)).length || 0), 0) : 0);
       return `
       <div class="card setup-card sci-fix">
         <h3>${esc(t.title)}</h3>
@@ -1218,7 +1240,7 @@ function fixCards(bank, S, state, which = () => true) {
           ${ex ? `<a class="btn" href="${S.route}/explain${t.prep ? `/t-${t.id}` : ""}">Longer answers (${ex})</a>` : ""}
           <span class="muted">${known}/${qs.length} mastered</span>
         </p>
-        ${t.prep ? prepTests(t) : ""}
+        ${t.prep ? prepTests(bank, S, t) : ""}
         ${linkList(t)}
       </div>`;
     }).join("")}
@@ -1234,12 +1256,21 @@ function fixCards(bank, S, state, which = () => true) {
    Longer answers: one "explain" question at a time, marked out of its marks
 ========================= */
 
-async function renderExplain(ctx, qid, onlyTopic = null) {
+async function renderExplain(ctx, qid, onlyTopic = null, onlyChallenge = null) {
   const { el, bank, S } = ctx;
   /* "t-<topicId>": just that topic's questions (the booklet card's "Longer answers") */
   const only = onlyTopic ? topicById(bank, onlyTopic) : null;
-  const all = explainQs(bank).filter(x => !only || x.topic.id === only.id);
-  const listUrl = `${S.route}/explain${only ? `/t-${only.id}` : ""}`;
+  /* a checkpoint's list = its own questions (by booklet section), then the big
+     "explain" questions of every topic it covers */
+  const chal = only && onlyChallenge ? (only.challenges || []).find(c => c.n === onlyChallenge) : null;
+  const all = chal
+    ? explainQs(bank).filter(x => x.topic.id === only.id && x.challenge === chal.n)
+    : only
+    ? [...explainQs(bank).filter(x => x.topic.id === only.id),
+      ...(only.covers || []).flatMap(id => explainQs(bank).filter(x => x.topic.id === id))
+        .map(x => ({ ...x, group: `More practice: ${topicLabel(x.topic)}` }))]
+    : explainQs(bank);
+  const listUrl = `${S.route}/explain${only ? `/t-${only.id}` : ""}${chal ? `/c${chal.n}` : ""}`;
   const state = stateOf(S);
   const best = state.explain || (state.explain = {});
   const q = all.find(x => x.id === qid);
@@ -1247,15 +1278,16 @@ async function renderExplain(ctx, qid, onlyTopic = null) {
     const total = all.reduce((n, x) => n + x.marks, 0);
     const got = all.reduce((n, x) => n + (best[x.id]?.best || 0), 0);
     el.innerHTML = `
-      <div class="run-bar"><h2>Longer answers${only ? ` <span class="muted" style="font-weight:400;">· ${esc(only.title)}</span>` : ""}</h2><a class="btn quiet" href="${S.route}">Back</a></div>
+      <div class="run-bar"><h2>${chal ? `Challenge ${chal.n}: ${esc(chal.title)}` : "Longer answers"}${only && !chal ? ` <span class="muted" style="font-weight:400;">· ${esc(only.title)}</span>` : ""}</h2><a class="btn quiet" href="${S.route}">Back</a></div>
       <div class="card">
         <p style="margin-top:0;">Describe and explain questions, marked like a test: one mark for each point the mark scheme wants.
           <strong>Count the marks</strong> — 2 marks means two points.</p>
         <p class="muted">${getStore().settings.proxyToken ? "Your answer is marked by AI, with tips on what to add." : "You'll mark your answer yourself with the mark scheme (AI marking needs the shared key in Grown-ups)."}
           Best marks so far: <strong>${got} / ${total}</strong>.</p>
         <table class="word-list sci-explain-list"><tbody>
-          ${all.map(x => `
-            <tr><td><a href="${listUrl}/${x.id}">${esc(x.stem)}</a><br><span class="muted">${esc(topicLabel(x.topic))}</span></td>
+          ${all.map((x, i) => `
+            ${only && x.group && x.group !== all[i - 1]?.group ? `<tr><th colspan="2" style="text-align:left;padding-top:var(--sp-3);">${esc(x.group)}</th></tr>` : ""}
+            <tr><td><a href="${listUrl}/${x.id}">${esc(x.stem)}</a>${only && x.topic.id === only.id ? "" : `<br><span class="muted">${esc(topicLabel(x.topic))}</span>`}</td>
               <td class="sci-explain-marks">${best[x.id] ? `<strong>${best[x.id].best}</strong> / ${x.marks}` : `<span class="muted">${x.marks} mark${x.marks === 1 ? "" : "s"}</span>`}</td></tr>`).join("")}
         </tbody></table>
       </div>`;
@@ -1271,7 +1303,7 @@ async function renderExplain(ctx, qid, onlyTopic = null) {
       <a class="btn quiet" href="${listUrl}">All questions</a>
     </div>
     <div class="paper-sheet sci-card" data-subject="${S.theme}">
-      <p class="vocab-context muted">${esc(topicLabel(q.topic))}</p>
+      <p class="vocab-context muted">${esc(q.group || topicLabel(q.topic))}</p>
       <div class="sci-prompt">${esc(q.stem)} <span class="muted sci-marks">(${q.marks} mark${q.marks === 1 ? "" : "s"})</span></div>
       ${q.tip ? `<p class="muted" style="margin-top:0;">${esc(q.tip)}</p>` : ""}
       ${q.image ? `<div class="sci-figure-host" data-figure></div>` : ""}

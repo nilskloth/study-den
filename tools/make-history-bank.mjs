@@ -58,11 +58,63 @@ const KEYWORDS = [
   ["archbishop", "the most senior bishop in an area (Canterbury or York)"]
 ];
 
+/* what a 1-mark definition must contain (the marker's point); otherwise the KEYWORDS meaning */
+const DEF_POINTS = {
+  succession: "who becomes the next ruler (takes the throne) when a king or queen dies",
+  heir: "the person with the right to inherit / become the next king (or take over)",
+  conquest: "taking over a country or land by force",
+  "shield wall": "soldiers standing in a line with shields overlapping to protect each other",
+  "feigned retreat": "pretending to run away so the enemy chases you and breaks formation",
+  rebellion: "an uprising / fighting against the ruler or people in power",
+  motte: "the raised earth mound of a castle (with the keep on top)",
+  bailey: "the enclosed yard/courtyard of a castle, surrounded by a fence (palisade)",
+  "feudal system": "a system where land was given in return for loyalty and service (king → barons → knights → peasants)",
+  patronage: "giving land, jobs or rewards to loyal supporters (to keep their loyalty)",
+  "Domesday Book": "William's survey (1086) recording who owned land and what it was worth, for tax",
+  archbishop: "the most senior bishop, in charge of the other bishops in a large area (Canterbury or York)"
+};
+
+/* The booklet's six challenges: every booklet question gets its challenge and section, so the
+   assessment card can test each challenge on its own (quick test + written answers). */
+const CHALLENGES = [
+  { n: 1, title: "Memory master", text: "Answer from memory: ten quick questions on 1066, castles, Domesday, the Harrying and the Church." },
+  { n: 2, title: "The Norman knowledge organiser", text: "Three facts for each topic, plus the key word challenge: write a definition for each word." },
+  { n: 3, title: "The Medieval Church", text: "The hierarchy, why the Church was so important, and correct the historical mistakes." },
+  { n: 4, title: "Historical detective", also: ["sources"], text: "Source A (the Bayeux Tapestry) and Source B (the Coventry Doom): observation, inference, own knowledge, provenance, purpose, usefulness, limitation." },
+  { n: 5, title: "Prepare for extended writing", also: ["control"], text: "Explain why events happened and why they were important: the planning grid for William's methods of control." },
+  { n: 6, title: "The final revision quiz", text: "15 questions, as printed — no notes." }
+];
+const SECTIONS = [
+  [q => /^Name three/.test(q.stem) || (q.type !== "explain" && +q.id.slice(-2) <= 10), 1, "Memory master"],
+  [q => /^Key word/.test(q.stem), 2, "Key word challenge: write a definition"],
+  [q => /^(Succession crisis|Battles of 1066|Battle of Hastings|Norman castles|Feudal system|Harrying of the North|Domesday Book|Norman Church):/.test(q.stem), 2, "The knowledge organiser"],
+  [q => /^Which method of control do you think/.test(q.stem), 2, "Stretch and challenge"],
+  [q => /^Put the Church in order/.test(q.stem), 3, "Task A: the hierarchy of the Church"],
+  [q => /^Why was the Church important/.test(q.stem), 3, "Task B: why was the Church so important?"],
+  [q => /^Rewrite this correctly/.test(q.stem) || q.type === "tf", 3, "Task C: correct the historical mistakes"],
+  [q => /^Why might medieval people have feared/.test(q.stem), 3, "Stretch and challenge"],
+  [q => /^Source A/.test(q.stem), 4, "Source A: the Bayeux Tapestry"],
+  [q => /^Source B/.test(q.stem), 4, "Source B: the Coventry Doom"],
+  [q => /^Method of control/.test(q.stem), 5, "Task A: build an explanation (the planning grid)"],
+  [q => /^Explain why/.test(q.stem), 5, "Explain why it happened and why it was important"],
+  [q => /^Quiz \d+\./.test(q.stem), 6, "The final revision quiz"]
+];
+/* (array order only changes list order; ids were given when written, so progress is kept) */
+const grouped = qs => {
+  const at = q => SECTIONS.findIndex(([test]) => test(q));
+  const out = qs.filter(Boolean).map(q => {
+    const i = at(q);
+    if (i < 0) throw new Error(`booklet question without a challenge: ${q.id} ${q.stem}`);
+    return { ...q, challenge: SECTIONS[i][1], group: `Challenge ${SECTIONS[i][1]} · ${SECTIONS[i][2]}` };
+  });
+  return out.map((q, k) => [q, k]).sort(([a, i], [b, j]) => (a.challenge - b.challenge) || (at(a) - at(b)) || (i - j)).map(([q]) => q);
+};
+
 const topics = [];
 
 /* ------------------------------------------------------------------ */
 topics.push(topic("bk", {
-  id: "booklet", sheet: true, prep: true,
+  id: "booklet", sheet: true, prep: true, challenges: CHALLENGES,
   covers: ["succession", "battles", "hastings", "castles", "feudal", "harrying", "domesday", "norman-church", "medieval-church", "sources", "control"],
   title: "Assessment: Norman England and the Medieval Church",
   source: "From the teacher's revision booklet (Year 7 History – Independent Revision Lesson): every challenge — Memory master, the knowledge organiser and key words, the Medieval Church (hierarchy, Task B, correct the mistakes), Historical detective (Source A the Bayeux Tapestry, Source B the Coventry Doom), the planning grid and the 15-question final quiz — with the questions as printed. The answers are ours. “Practise all of it” mixes these with every topic the booklet lists.",
@@ -94,7 +146,7 @@ topics.push(topic("bk", {
     "**Extended writing:** don't just remember facts — explain **why** things happened and **why they mattered**. Use PEEL: **P**oint, **E**vidence, **E**xplain, **L**ink back to the question."
   ],
   keywords: KEYWORDS
-}, () => [
+}, () => grouped([
   /* Challenge 1: Memory master, as printed */
   S("Who was King of England at the beginning of 1066?", "Edward the Confessor", ["Harold Godwinson", "William of Normandy", "Edgar Aetheling"],
     "Edward the Confessor was king until he died on 5 January 1066, with no children — which started the succession crisis.",
@@ -305,8 +357,47 @@ topics.push(topic("bk", {
   E("Method of control — Changes to the Church: What did William do? How did this help him control England?", 2,
     ["did: made Lanfranc Archbishop of Canterbury (1070) and replaced Saxon bishops with Normans; built stone cathedrals", "helped: the Church, which taught everyone every week, was run by loyal Normans and taught obedience to the king"],
     { "1": "what he did", "2": "what he did and how it helped" },
-    "William made Lanfranc Archbishop of Canterbury in 1070 and replaced Saxon bishops with Normans. Because priests spoke to everyone every week, a loyal Church helped people accept William as king.")
-]));
+    "William made Lanfranc Archbishop of Canterbury in 1070 and replaced Saxon bishops with Normans. Because priests spoke to everyone every week, a loyal Church helped people accept William as king."),
+  /* ---- added 9 Dec (2): "Write a definition for each of the following words" — written, not picked ---- */
+  ...KEYWORDS.map(([w, d]) => E(`Key word — write a definition: ${w}`, 1, [DEF_POINTS[w] || d],
+    { "1": "a correct definition in your own words" }, `${w[0].toUpperCase() + w.slice(1)}: ${d}.`,
+    "One clear sentence. Say what it is, not just an example.")),
+  /* ---- Challenge 5: "explain why events happened and why they were important" ---- */
+  E("Explain why the Battle of Hastings was important.", 6,
+    ["Harold, the last Anglo-Saxon king, was killed — England had no strong leader left", "William was crowned king on Christmas Day 1066 — the start of Norman rule", "Anglo-Saxon nobles lost their land to Normans (the feudal system)", "castles, the Domesday Book and a Norman Church followed — England changed for ever", "the Normans brought French words, stone buildings and new rulers for centuries", "a judgement on which consequence mattered most, explained"],
+    { "2": "describes what happened at Hastings or one result", "4": "explains two results with detail", "6": "explains several results and why they mattered, with a judgement" },
+    "The Battle of Hastings was important because Harold, the last Anglo-Saxon king, was killed, so England had no leader to stop William, who was crowned on Christmas Day 1066. This led to the end of Anglo-Saxon England: the Saxon nobles lost their land to Norman barons, and William built castles, took control of the Church and later made the Domesday Book. The most important result was that a new Norman ruling class took over, which changed England's language, buildings and government for centuries.",
+    "“Important” = what happened BECAUSE of it. Use “This led to…” and “This mattered because…”."),
+  E("Explain why William faced rebellions after 1066.", 4,
+    ["only about 10,000 Normans ruled about 2 million English people", "the English lost their land and power to Normans and resented it", "Edgar Aetheling and English earls (Edwin and Morcar) still had supporters", "the Danes / Scots helped rebels, especially in the north (1069)", "Norman castles and taxes were hated"],
+    { "1": "one reason", "2": "one reason explained", "3": "two reasons", "4": "two reasons fully explained" },
+    "William faced rebellions because only about 10,000 Normans were trying to rule about 2 million English people, who resented losing their land and power to foreigners. There were still English leaders, like Edgar Aetheling and the earls Edwin and Morcar, who people would follow, and in 1069 the Danes sent ships to help the northern rebels."),
+  E("Explain why the Harrying of the North was important.", 4,
+    ["it ended the big rebellions in the north — William's control was secure", "it showed what happened to anyone who rebelled (fear)", "about 100,000 people may have died; the north was “waste” for years (Domesday 1086)", "even Normans like Orderic Vitalis criticised William for it — it damaged his reputation"],
+    { "1": "one result", "2": "one result explained", "3": "two results", "4": "two results explained with detail" },
+    "The Harrying of the North was important because it ended the big rebellions: after 1069–70 the north never rose against William on that scale again, because people had seen what happened to rebels. But it came at a terrible cost — perhaps 100,000 people died in the famine, and many villages were still “waste” in the Domesday Book in 1086."),
+  E("Explain why the Domesday Book was important.", 4,
+    ["William knew exactly what land and wealth there was — he could tax it fully", "he knew who held land and who owed him knights", "it settled arguments over who owned land — the book was final (“doomsday”)", "it showed Norman control: by 1086 almost all land was held by Normans", "it is still a unique record for historians today"],
+    { "1": "one reason", "2": "one reason explained", "3": "two reasons", "4": "two reasons fully explained" },
+    "The Domesday Book was important because William knew exactly what every area was worth, so he could collect as much tax as possible and knew who owed him knights. It also settled arguments about land, because what the book said was final, and it showed that by 1086 the Normans owned almost all of England. Today it is a unique record for historians."),
+  E("Explain why William changed the Church, and why this was important.", 4,
+    ["why: the Church reached everyone every week — a powerful way to control people", "why: Saxon churchmen like Stigand might stay loyal to the English", "what: Lanfranc archbishop (1070), Norman bishops, stone cathedrals", "important: priests taught obedience to the king; the Church supported Norman rule", "important: cathedrals and castles showed Norman power for centuries"],
+    { "1": "one point", "2": "why OR why important explained", "3": "why and why important", "4": "both fully explained with detail" },
+    "William changed the Church because it spoke to everyone every week, and Saxon leaders like Archbishop Stigand might have turned people against him. He made Lanfranc Archbishop of Canterbury in 1070 and replaced Saxon bishops with Normans. This was important because the Church then taught people to obey William, and the huge new stone cathedrals showed that the Normans were in charge."),
+  E("Explain why the Church was so powerful in medieval England, and why people obeyed it.", 6,
+    ["people believed the Church decided whether they went to Heaven or Hell", "fear of Hell and Purgatory — Doom paintings showed what would happen", "excommunication: being shut out of the Church meant Hell", "wealth: tithes and land made the Church very rich", "it was part of every stage of life — baptism, marriage, burial, Sunday Mass", "it ran schools and hospitals, and Church leaders advised the king"],
+    { "2": "one or two reasons described", "4": "two or three reasons explained", "6": "several reasons explained and linked to why people obeyed" },
+    "The Church was so powerful because people believed it held the key to Heaven. Doom paintings showed sinners being dragged to Hell, so people were terrified of disobeying, and anyone who was excommunicated was cut off from God. The Church was also very rich from tithes and land, and it was part of every stage of life, from baptism to burial. Because people's souls, money and daily lives all depended on it, they obeyed it.",
+    "Two parts: WHY it was powerful, and WHY people obeyed. Use “because…” for each."),
+  /* Challenge 3 stretch, as printed (also in the Medieval Church topic) */
+  E("Why might medieval people have feared disobeying the Church?", 3,
+    ["they believed sinners would go to Hell (Doom paintings showed terrible punishments)",
+      "they could be excommunicated — thrown out of the Church, meaning no way to Heaven",
+      "the Church controlled baptism, marriage and burial, and church courts could punish them",
+      "longer in Purgatory / their soul's future depended on obeying"],
+    { "1": "one reason", "3": "three reasons, or two explained" },
+    "Medieval people believed that if they disobeyed the Church they would go to Hell — Doom paintings in every church showed devils punishing sinners. They could also be excommunicated, which meant they could not get to Heaven, and the Church controlled important moments like baptism, marriage and burial.")
+])));
 
 /* ------------------------------------------------------------------ */
 topics.push(topic("fx", {
