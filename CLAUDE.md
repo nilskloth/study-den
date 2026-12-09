@@ -373,8 +373,16 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   can't be fetched from here); where sources disagree (length of Harold's march) the class figure is kept and flagged.
   Nothing personal from the workbook or the assessment (scores, teacher names/comments) goes on the site.
 - **Edit `tools/make-history-bank.mjs`, not history.json** (ids `hi-<prefix>-NN` per topic: add at the end, `skip()` to retire).
-  Pictures: `tools/build-history-art.mjs` (castle, feudal, church, map1066, doom are `.lbl` "Name the parts" sets; timeline
-  plain; `tapestry` embeds `tools/history-art/tapestry-harold-death.jpg`, the public-domain 1070s embroidery). Harold/Harald
+  **The whole booklet is in the `booklet` topic (9 Dec):** Memory master, key word challenge (12 mcq), knowledge organiser
+  (8 explain), Task A hierarchy, Task B (7 explain), Task C as true/false + "Rewrite this correctly" (1-mark explain), Challenge 4
+  Source A / Source B questions (explain with `image` — the explain page shows the picture), the planning grid (5 explain) and
+  the 15-question final quiz (stems "Quiz N.", choices as printed). The prep card has "Test yourself": the final quiz in printed
+  order (`ordered` run) and every booklet question as a test; its "Longer answers" opens `#/…/explain/t-booklet` (that topic only).
+  Pictures: `tools/build-history-art.mjs` — our drawings (castle, feudal, church, map1066 = `.lbl` sets; timeline) and **photos
+  of the real artworks** in `tools/history-art/` (credits + licences in `CREDITS.md`; embedded via `photo()`, labels scoped per
+  picture): Bayeux Tapestry scenes (`tapestry` = homework Source A, `tapestry-battle` = booklet Source A, `-odo`, `-oath`,
+  `-funeral`, `-crowned`, `-motte`), `doom` = the Bedford Hours Last Judgement (labelled), `coventry-doom` = booklet Source B
+  (labelled; photo CC BY-SA 2.0 Philip Halling — keep the credit in captions), `domesday`, `monk`. Harold/Harald
   are a slip apart: keep the `reject`s.
 - **Longer answers** AI level `ks3-history` (history-teacher prompt in `api/prompts.php`), else self-mark.
 - **Tests:** `node tools/test-science.mjs --bank history`. State `store.vocab.history`; attempts subject `history`, modes

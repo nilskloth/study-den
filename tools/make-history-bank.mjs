@@ -34,12 +34,29 @@ const E = (stem, marks, points, award, modelAnswer, tip) => ({
   id: id(), type: "explain", marks, stem,
   markScheme: { acceptablePoints: points.map(point => ({ point })), award, modelAnswer }, ...(tip ? { tip } : {})
 });
+const EI = (image, ...args) => ({ ...E(...args), image });
 const topic = (p, t, qs) => { prefix = p; n = 0; return { ...t, questions: qs().filter(Boolean) }; };
 
 /* the same names come up again and again */
 const HAROLD = { accept: ["Harold", "King Harold", "Harold II", "Harold Godwinson (Earl of Wessex)"], reject: ["Harald", "Harald Hardrada"] };
 const HARALD = { accept: ["Hardrada", "Harald", "Harald Sigurdsson", "King Harald of Norway"], reject: ["Harold", "Harold Godwinson"] };
 const WILLIAM = { accept: ["William", "William of Normandy", "Duke William", "William the Conqueror", "William I"] };
+
+/* the booklet's key word challenge (Challenge 2) */
+const KEYWORDS = [
+  ["succession", "who takes over as ruler when the king or queen dies"],
+  ["heir", "the person who has the right to take over (the throne) next"],
+  ["conquest", "taking control of a country by force"],
+  ["shield wall", "rows of soldiers shoulder to shoulder with overlapping shields"],
+  ["feigned retreat", "pretending to run away to trick the enemy into chasing"],
+  ["rebellion", "fighting against the people in charge"],
+  ["motte", "the tall earth mound of a castle, with the keep on top"],
+  ["bailey", "the yard of a castle, inside a fence, where soldiers lived"],
+  ["feudal system", "land given in return for loyalty and service, from the king down to the peasants"],
+  ["patronage", "giving land, jobs or rewards to loyal supporters (and taking them away)"],
+  ["Domesday Book", "William's 1086 survey of who owned what in England"],
+  ["archbishop", "the most senior bishop in an area (Canterbury or York)"]
+];
 
 const topics = [];
 
@@ -48,9 +65,9 @@ topics.push(topic("bk", {
   id: "booklet", sheet: true, prep: true,
   covers: ["succession", "battles", "hastings", "castles", "feudal", "harrying", "domesday", "norman-church", "medieval-church", "sources", "control"],
   title: "Assessment: Norman England and the Medieval Church",
-  source: "From the teacher's revision booklet (Year 7 History – Independent Revision Lesson): Challenge 1 “Memory master” and Challenge 3 “The Medieval Church” as printed. The answers are ours. “Practise all of it” mixes these with every topic the booklet lists.",
+  source: "From the teacher's revision booklet (Year 7 History – Independent Revision Lesson): every challenge — Memory master, the knowledge organiser and key words, the Medieval Church (hierarchy, Task B, correct the mistakes), Historical detective (Source A the Bayeux Tapestry, Source B the Coventry Doom), the planning grid and the 15-question final quiz — with the questions as printed. The answers are ours. “Practise all of it” mixes these with every topic the booklet lists.",
   summary: "Everything the booklet says to revise: the succession crisis, the battles of 1066, why William won, castles, the feudal system, the Harrying of the North, the Domesday Book, the Church, and using sources.",
-  images: [{ file: "timeline", caption: "The big dates, 1066 to 1087." }],
+  images: [{ file: "timeline", caption: "The big dates, 1066 to 1087." }, { file: "tapestry-battle", caption: "Source A (the booklet): the Bayeux Tapestry, 1070s — Norman knights on horseback charge the English shield wall; the dead lie in the border below. (Public domain.)" }, { file: "coventry-doom", caption: "Source B (the booklet): the Coventry Doom, Holy Trinity Church, Coventry (about 1435), painted above the chancel arch so everyone saw it during services. Photo © Philip Halling, CC BY-SA 2.0." }],
   table: {
     title: "Am I assessment ready? (the booklet's checklist)",
     head: ["Topic", "Can I…"],
@@ -76,20 +93,7 @@ topics.push(topic("bk", {
     "**Sources:** for the **Bayeux Tapestry** and **Doom paintings**, practise all seven skills with the sentence starters: “In the source, I can see…”, “This suggests that…”, “From my own knowledge, I know that…”, “The source was created by…”, “The source may have been created to…”, “This source is useful to a historian because…”, “However, the source may be limited because…”.",
     "**Extended writing:** don't just remember facts — explain **why** things happened and **why they mattered**. Use PEEL: **P**oint, **E**vidence, **E**xplain, **L**ink back to the question."
   ],
-  keywords: [
-    ["succession", "who takes over as ruler when the king or queen dies"],
-    ["heir", "the person who has the right to take over (the throne) next"],
-    ["conquest", "taking control of a country by force"],
-    ["shield wall", "rows of soldiers shoulder to shoulder with overlapping shields"],
-    ["feigned retreat", "pretending to run away to trick the enemy into chasing"],
-    ["rebellion", "fighting against the people in charge"],
-    ["motte", "the tall earth mound of a castle, with the keep on top"],
-    ["bailey", "the yard of a castle, inside a fence, where soldiers lived"],
-    ["feudal system", "land given in return for loyalty and service, from the king down to the peasants"],
-    ["patronage", "giving land, jobs or rewards to loyal supporters (and taking them away)"],
-    ["Domesday Book", "William's 1086 survey of who owned what in England"],
-    ["archbishop", "the most senior bishop in an area (Canterbury or York)"]
-  ]
+  keywords: KEYWORDS
 }, () => [
   /* Challenge 1: Memory master, as printed */
   S("Who was King of England at the beginning of 1066?", "Edward the Confessor", ["Harold Godwinson", "William of Normandy", "Edgar Aetheling"],
@@ -145,7 +149,163 @@ topics.push(topic("bk", {
       "reaches a clear judgement linked back to the question (why it was the MOST effective)"],
     { "2": "a method described", "4": "a method explained with evidence", "6": "explained with evidence, compared with another method, and a clear judgement" },
     "I think castles were the most effective. William built about 500 castles, starting with quick motte-and-bailey castles in towns and by rivers and roads. Norman soldiers lived in them, so they could crush a rebellion before it spread, and the tall keeps reminded the Saxons who was in charge. The Harrying of the North also stopped rebellion, but only in one area and only through fear, while castles worked everywhere and for years. So castles were the most effective, because they gave William control all over England all the time.",
-    "Pick ONE method, then compare: “…was more effective than … because …”.")
+    "Pick ONE method, then compare: “…was more effective than … because …”."),
+  /* ---- added 9 Dec: the rest of the booklet, so every task can be practised ---- */
+  /* Challenge 2: key word challenge (12 words, as listed) */
+  ...KEYWORDS.map(([w, d], i) => M(`Key word: what does “${w}” mean?`, d,
+    KEYWORDS.filter((_, j) => j !== i).sort((a, b) => ((a[0].length * 7 + i * 3) % 11) - ((b[0].length * 7 + i * 3) % 11)).slice(0, 3).map(x => x[1]),
+    `${w[0].toUpperCase() + w.slice(1)}: ${d}.`)),
+  /* Challenge 6: the final revision quiz, as printed */
+  M("Quiz 1. In which year did the Battle of Hastings take place?", "1066", ["1056", "1086", "1096"], "14 October 1066."),
+  M("Quiz 2. Who defeated Harald Hardrada?", "Harold Godwinson", ["William", "Edward the Confessor", "Bishop Odo"], "Harold Godwinson, at Stamford Bridge on 25 September 1066."),
+  M("Quiz 3. What was a feigned retreat?", "A pretend retreat", ["A defensive wall", "A type of castle", "A religious ceremony"], "The Normans pretended to run away; English soldiers chased them down the hill and were cut down."),
+  M("Quiz 4. What was the raised mound of a Norman castle called?", "Motte", ["Bailey", "Keep", "Moat"], "The motte is the mound; the bailey is the yard; the keep is the tower on the motte."),
+  M("Quiz 5. Who was at the top of the feudal system?", "The King", ["Knights", "Peasants", "Barons"], "King → barons → knights → peasants."),
+  M("Quiz 6. Why did William carry out the Harrying of the North?", "To crush resistance", ["To build monasteries", "To invade Scotland", "To collect the Domesday Book"], "To crush the northern rebellion of 1069 and stop any more."),
+  M("Quiz 7. When was the Domesday Book completed?", "1086", ["1066", "1070", "1100"], "Ordered at Christmas 1085, completed in 1086."),
+  M("Quiz 8. Who became William's Archbishop of Canterbury in 1070?", "Lanfranc", ["Harald", "Edward", "Tostig"], "Lanfranc, an Italian-born monk from Normandy, replaced Stigand."),
+  M("Quiz 9. Who was the head of the Catholic Church?", "The Pope", ["A monk", "A priest", "A bishop"], "The Pope, in Rome."),
+  M("Quiz 10. What was a tithe?", "A payment to the Church", ["A castle", "A religious painting", "A monastery"], "A tenth of what you earned or grew, paid to the Church."),
+  M("Quiz 11. What was Purgatory believed to be?", "A state of purification before Heaven", ["A monastery", "A place of eternal punishment", "A church tax"], "Souls were cleansed of their sins in Purgatory before going to Heaven. Hell was the eternal punishment."),
+  M("Quiz 12. Where did monks live?", "Monasteries", ["Castles", "Manor houses", "Palaces"], "Monks lived, prayed and worked in monasteries."),
+  M("Quiz 13. Which was a role of medieval monasteries?", "Caring for the sick", ["Organising invasions", "Electing kings", "Building Norman armies"], "Monasteries cared for the sick and poor, taught, copied books and gave travellers shelter."),
+  M("Quiz 14. Why were Doom paintings displayed in churches?", "To teach people about judgement and the afterlife", ["To advertise markets", "To celebrate Norman castles", "To record taxes"], "Most people couldn't read, so pictures taught them what would happen on Judgement Day."),
+  M("Quiz 15. Which statement best explains the power of the Medieval Church?", "It influenced beliefs, wealth and everyday life", ["It only controlled monks", "It had no influence outside churches", "It was controlled by peasants"], "The Church shaped what people believed, took a tenth of their wealth and was part of every stage of life."),
+  /* Challenge 2: the knowledge organiser (the booklet's questions; at least three facts each) */
+  E("Succession crisis: Why was there a succession crisis? Who were the main contenders? What were their claims?", 4,
+    ["Edward the Confessor died in January 1066 with no children (no heir)", "Harold Godwinson: the most powerful earl, chosen by the Witan, Edward named him on his deathbed", "William of Normandy: Edward's cousin; said Edward promised him the throne and Harold swore an oath (1064)", "Harald Hardrada: King of Norway; a deal between earlier kings (Magnus and Harthacnut), backed by Tostig", "Edgar Aetheling: closest blood relative, but only a teenager"],
+    { "1": "one reason or claimant", "2": "why + one claim", "3": "why + two claims", "4": "why + three claims explained" },
+    "There was a succession crisis because Edward the Confessor died in January 1066 without an heir. Harold Godwinson was the most powerful earl, was chosen by the Witan and said Edward named him on his deathbed. William of Normandy said Edward had promised him the throne and that Harold had sworn an oath on holy relics to support him. Harald Hardrada, King of Norway, claimed it through an old deal between Viking kings and was backed by Harold's brother Tostig."),
+  E("Battles of 1066: What happened at Fulford, Stamford Bridge and Hastings?", 4,
+    ["Fulford, 20 September: Hardrada and Tostig beat the northern earls Edwin and Morcar near York", "Stamford Bridge, 25 September: Harold marched north, surprised the Vikings; Hardrada and Tostig killed", "William landed at Pevensey on 28 September while Harold was in the north", "Hastings, 14 October: William beat Harold's tired army; Harold killed", "William crowned on Christmas Day 1066"],
+    { "1": "one battle described", "2": "two battles", "3": "all three battles", "4": "all three, with dates or winners and how they link" },
+    "At Fulford on 20 September 1066 Harald Hardrada and Tostig beat Edwin and Morcar near York. Harold Godwinson marched north and surprised them at Stamford Bridge on 25 September, where Hardrada and Tostig were killed. Three days later William landed at Pevensey, so Harold had to rush south. At Hastings on 14 October William's army beat Harold's tired soldiers and Harold was killed."),
+  E("Battle of Hastings: Why did William win? Why did Harold lose?", 4,
+    ["William's army was well prepared: archers, infantry and cavalry (knights)", "the feigned retreat broke the shield wall", "Harold's army was tired after Stamford Bridge and the march south", "Harold rushed into battle instead of waiting for more troops", "luck: the wind delayed William until Harold was in the north; Harold was killed"],
+    { "1": "one reason", "2": "two reasons", "3": "reasons for both sides", "4": "reasons for both sides, explained with detail" },
+    "William won because his army had archers, foot soldiers and knights on horseback, and the feigned retreat tricked the English into leaving the shield wall. Harold lost partly because his men were exhausted after Stamford Bridge and the long march south, and he attacked quickly instead of waiting for more soldiers. Luck helped too: the wind kept William in Normandy until Harold was fighting in the north."),
+  E("Norman castles: What were their main features? How did they help William control England?", 4,
+    ["features: motte (mound), keep (tower), bailey (yard), palisade (fence), ditch/moat", "quick to build from wood and earth (about a week)", "built in towns, by rivers and roads — strategic places", "housed soldiers to crush rebellions quickly", "a symbol of Norman power that frightened the Saxons; later rebuilt in stone"],
+    { "1": "one feature", "2": "features described", "3": "features + one way it helped", "4": "features + two ways it helped, explained" },
+    "A motte-and-bailey castle had a keep on a tall earth mound (the motte) and a yard (the bailey) inside a wooden palisade, with a ditch round it. They could be built in about a week. William built them in towns and by rivers and roads, so Norman soldiers could ride out and crush rebellions quickly. They also showed the Saxons that the Normans were in charge."),
+  E("Feudal system: Who was at the top and bottom? What did each group give and receive?", 4,
+    ["the King at the top, peasants (villeins) at the bottom", "the King gave land to barons; barons gave loyalty, taxes and knights", "barons gave land to knights; knights gave military service (40 days a year)", "knights let peasants farm land; peasants gave work, food and services", "everyone swore loyalty (fealty) to the person above"],
+    { "1": "top and bottom named", "2": "one exchange", "3": "two exchanges", "4": "the whole chain of give and receive" },
+    "The King was at the top and the peasants at the bottom. The King gave land to barons, who gave him loyalty, taxes and knights. The barons gave land to knights, who promised to fight for 40 days a year. Knights let peasants farm small strips of land, and in return the peasants worked the knight's land and gave food. Everyone swore loyalty to the person above them."),
+  E("Harrying of the North: Why did William do this? What happened? What were the consequences?", 4,
+    ["why: the north rebelled in 1069, helped by the Danes; rebels killed Normans and took York", "what: in winter 1069–70 soldiers burned villages, crops, animals and tools between York and Durham", "consequence: famine — perhaps 100,000 died (Orderic Vitalis)", "consequence: no more big rebellions in the north; land still “waste” in 1086"],
+    { "1": "why, what or a consequence", "2": "two of these", "3": "why, what and a consequence", "4": "all three, with detail" },
+    "William did it because the north rebelled in 1069 with help from the Danes and killed Norman soldiers in York. In the winter of 1069–70 his men burned villages, crops and animals so that nobody could live there. Thousands starved — the monk Orderic Vitalis said 100,000 died — and many villages were still listed as “waste” in the Domesday Book. But there were no more big rebellions in the north."),
+  E("Domesday Book: When was it completed? What information was collected? Why was it useful?", 4,
+    ["completed in 1086 (ordered at Christmas 1085)", "recorded who owned land, how many people, animals, ploughs, mills and what it was worth", "commissioners visited every area and asked local juries", "useful: William knew how much tax he could collect and who owed him service", "useful: settled arguments about land; showed William's total control"],
+    { "1": "date or what was collected", "2": "date and what was collected", "3": "plus one use", "4": "plus two uses explained" },
+    "The Domesday Book was completed in 1086. Commissioners recorded who owned the land, how many people lived there, their animals, ploughs and mills, and what everything was worth. It was useful because William knew exactly how much tax he could collect and who owed him soldiers, and it settled arguments about who owned what."),
+  E("Norman Church: Who was Lanfranc? How did William change the Church?", 4,
+    ["Lanfranc: an Italian-born Norman monk, made Archbishop of Canterbury in 1070", "replaced the Saxon archbishop Stigand", "Saxon bishops and abbots replaced by Normans (only one English bishop by 1087)", "new stone cathedrals and churches (e.g. Durham, Canterbury)", "Church courts and stricter rules; the Church taught loyalty to the king"],
+    { "1": "who Lanfranc was", "2": "Lanfranc + one change", "3": "Lanfranc + two changes", "4": "plus how it helped William" },
+    "Lanfranc was a Norman monk, born in Italy, whom William made Archbishop of Canterbury in 1070 in place of the Saxon Stigand. William replaced Saxon bishops and abbots with Normans, so by 1087 only one English bishop was left. The Normans rebuilt cathedrals and churches in stone. This meant the Church, which spoke to everyone every week, was run by men loyal to William."),
+  /* Challenge 3 Task B: why was the Church so important? */
+  E("Why was the Church important — Religion: What did medieval people believe about Heaven, Hell and Purgatory?", 3,
+    ["Heaven: where good souls went to be with God for ever", "Hell: eternal punishment for sinners", "Purgatory: where souls were cleansed of sins before Heaven", "prayers, Masses and good deeds could shorten time in Purgatory"],
+    { "1": "one belief", "2": "two beliefs", "3": "all three explained" },
+    "People believed that after death good souls went to Heaven, sinners to Hell for ever, and most people to Purgatory first, to be cleansed of their sins before Heaven. Prayers and good deeds could shorten their time there."),
+  E("Why was the Church important — Wealth: How did the Church become wealthy? What were tithes?", 3,
+    ["the tithe: everyone gave a tenth of what they earned or grew", "the Church owned huge amounts of land (about a quarter of England)", "fees for baptisms, marriages and burials; gifts and land left in wills"],
+    { "1": "one source of wealth", "2": "tithe explained + one more", "3": "three sources" },
+    "The Church collected the tithe — a tenth of everyone's crops or earnings. It also owned a lot of land, charged for services like burials, and people left it money and land in their wills to help their souls."),
+  E("Why was the Church important — Education: How did the Church help educate people?", 3,
+    ["monasteries and cathedrals ran schools", "monks copied books by hand in the scriptorium", "priests and monks were among the few who could read and write (Latin)", "boys trained to become priests; universities grew from Church schools"],
+    { "1": "one way", "2": "two ways", "3": "three ways" },
+    "Monasteries and cathedrals ran the only schools, and monks copied books by hand, keeping learning alive. Most people who could read and write were churchmen."),
+  E("Why was the Church important — Healthcare: How did monasteries care for the sick and poor?", 3,
+    ["infirmaries (hospitals) run by monks and nuns", "herb gardens for medicines", "gave food and alms to the poor", "gave travellers and pilgrims a place to stay"],
+    { "1": "one way", "2": "two ways", "3": "three ways" },
+    "Monasteries had infirmaries where monks and nuns looked after the sick using herbs from their gardens. They gave food to the poor at the gate and shelter to travellers."),
+  E("Why was the Church important — Power: Why were the Pope and other Church leaders powerful?", 3,
+    ["the Pope led the whole Church in western Europe, even above kings in religious matters", "could excommunicate people (and kings) — shut them out of Heaven", "huge wealth and land", "bishops and archbishops advised the king; Church courts"],
+    { "1": "one reason", "2": "two reasons", "3": "three reasons" },
+    "The Pope led the Church across Europe and could excommunicate even kings, which people believed would send them to Hell. The Church was very rich, and archbishops and bishops advised the king."),
+  E("Why was the Church important — Everyday life: How did the Church influence people's lives from birth to death?", 3,
+    ["baptism at birth, marriage, and burial in the churchyard", "Mass on Sundays; holy days were the holidays", "church bells set the hours of the day", "confession and penance for sins; the tithe"],
+    { "1": "one way", "2": "two ways", "3": "three ways from birth to death" },
+    "Babies were baptised, couples married and the dead buried by the Church. Everyone went to Mass on Sundays, holy days were the only holidays, and church bells marked the time of day."),
+  E("Why was the Church important — Monasteries: What did monks do during their daily lives?", 3,
+    ["prayed in church about eight times a day, starting in the night", "worked: farming, gardening, crafts", "studied and copied books in the scriptorium", "cared for the sick and poor; lived by vows of poverty, chastity and obedience"],
+    { "1": "one activity", "2": "two activities", "3": "three activities" },
+    "Monks went to church to pray about eight times a day, even in the night. In between they worked in the fields and gardens, copied books in the scriptorium and looked after the sick and poor."),
+  /* Challenge 3 Task C: rewrite the statements correctly */
+  E("Rewrite this correctly: “Medieval people did not believe in life after death.”", 1, ["Medieval people DID believe in life after death (Heaven, Hell and Purgatory)"], { "1": "the corrected statement" }, "Medieval people believed in life after death: Heaven, Hell and Purgatory."),
+  E("Rewrite this correctly: “The Pope was the least powerful member of the Church.”", 1, ["The Pope was the MOST powerful member of the Church"], { "1": "the corrected statement" }, "The Pope was the most powerful member of the Church."),
+  E("Rewrite this correctly: “Monks spent all their time fighting in battles.”", 1, ["Monks spent their time praying, working and studying (not fighting)"], { "1": "the corrected statement" }, "Monks spent their time praying, working, studying and copying books."),
+  E("Rewrite this correctly: “A tithe was a payment made by the Church to peasants.”", 1, ["A tithe was a payment (a tenth) made BY peasants/people TO the Church"], { "1": "the corrected statement" }, "A tithe was a payment of a tenth of what people earned or grew, made by peasants to the Church."),
+  E("Rewrite this correctly: “Monasteries were only used for praying.”", 1, ["Monasteries were also used for caring for the sick/poor, education/copying books or shelter for travellers"], { "1": "the corrected statement" }, "Monasteries were used for praying, but also for caring for the sick and poor, teaching and copying books."),
+  E("Rewrite this correctly: “William allowed all Anglo-Saxon bishops to remain in power.”", 1, ["William replaced most Anglo-Saxon bishops with Normans"], { "1": "the corrected statement" }, "William replaced most Anglo-Saxon bishops with Normans."),
+  /* Challenge 4: Historical detective — Source A, the Bayeux Tapestry */
+  EI("tapestry-battle", "Source A (Bayeux Tapestry) — Observation: Identify three things you can see in the source.", 3,
+    ["Norman knights on horseback (cavalry) charging", "English soldiers on foot in a shield wall with shields overlapping", "spears/lances being thrown or held", "dead soldiers lying in the bottom border", "helmets with nose guards and chain-mail armour", "Latin words along the top"],
+    { "1": "one thing", "2": "two things", "3": "three things" },
+    "In the source, I can see Norman knights on horseback charging with spears, English foot soldiers standing in a shield wall, and dead soldiers lying in the border at the bottom."),
+  EI("tapestry-battle", "Source A (Bayeux Tapestry) — Inference: What does the source suggest about medieval warfare?", 2,
+    ["it was violent / bloody — many were killed", "cavalry (knights on horses) were important to the Normans", "the English fought on foot in a shield wall", "soldiers used spears, swords, shields and chain mail; fighting was close up"],
+    { "1": "one inference", "2": "two inferences, linked to the source" },
+    "This suggests that medieval warfare was very violent, because the border is full of dead bodies. It also suggests that knights on horseback were important to the Normans, while the English fought on foot behind a wall of shields."),
+  EI("tapestry-battle", "Source A (Bayeux Tapestry) — Own knowledge: What do you know about the Battle of Hastings that supports the source?", 2,
+    ["the English formed a shield wall on Senlac Hill", "Norman knights charged uphill again and again", "the feigned retreat drew the English out", "the battle lasted all day (about nine hours) and thousands were killed", "14 October 1066; Harold was killed"],
+    { "1": "one relevant fact", "2": "two facts linked to what the source shows" },
+    "From my own knowledge, I know that the English stood in a shield wall at the top of Senlac Hill on 14 October 1066 and the Norman knights charged it again and again, which is what the source shows. The fighting lasted about nine hours and thousands died."),
+  EI("tapestry-odo", "Source A (Bayeux Tapestry) — Provenance: Who is believed to have commissioned the tapestry?", 1,
+    ["Bishop Odo of Bayeux, William's half-brother"], { "1": "Bishop Odo (William's half-brother)" },
+    "The source was created for Bishop Odo of Bayeux, William's half-brother, in the years after 1066 (probably embroidered in England in the 1070s)."),
+  EI("tapestry-battle", "Source A (Bayeux Tapestry) — Usefulness: Why might the tapestry be useful to a historian?", 3,
+    ["made soon after 1066 (1070s), close to the events — a primary source", "shows details of weapons, armour, horses, ships and how the battle was fought", "tells the whole story from Harold's oath to his death", "shows how the Normans wanted the Conquest remembered"],
+    { "1": "one reason", "2": "two reasons", "3": "two reasons with detail from the source" },
+    "This source is useful to a historian because it was made only a few years after 1066, so the makers knew what armour, weapons and horses looked like. It shows the knights charging the shield wall, and it tells the whole story of 1066. It also shows us how the Normans wanted the Conquest to be remembered."),
+  EI("tapestry-odo", "Source A (Bayeux Tapestry) — Limitation: Why might it present events from a Norman perspective?", 3,
+    ["it was made for Bishop Odo, William's half-brother, who fought at Hastings", "it shows Harold breaking his oath, so William looks like the rightful king", "it was made to celebrate the Norman victory — propaganda", "it leaves out the English side (e.g. Harold's claim, Stamford Bridge); some parts like the arrow may be later repairs"],
+    { "1": "one reason", "2": "two reasons", "3": "two reasons explained with provenance" },
+    "However, the source may be limited because it was made for Bishop Odo, William's half-brother, so it tells the Norman side. It shows Harold swearing an oath to William and then taking the crown, so Harold looks like an oath-breaker and William the rightful king. It celebrates the Norman victory and leaves out the English point of view."),
+  /* Challenge 4: Source B, the Coventry Doom */
+  EI("coventry-doom", "Source B (Coventry Doom) — Observation: Describe three things you can see in the painting.", 3,
+    ["Jesus sitting as judge in the centre", "apostles/saints sitting either side of Jesus", "the dead rising from their graves", "the saved climbing up to Heaven on the left", "sinners dragged by devils to Hell on the right"],
+    { "1": "one thing", "2": "two things", "3": "three things" },
+    "In the painting, I can see Jesus sitting in the centre as the judge, the dead climbing out of their graves at the bottom, and on the right devils dragging sinners down to Hell."),
+  EI("coventry-doom", "Source B (Coventry Doom) — Inference: What does the painting suggest about medieval religious beliefs?", 2,
+    ["people believed in a Judgement Day when everyone would be judged", "they believed in Heaven and Hell (life after death)", "they feared Hell and punishment for sins", "Jesus/God was all-powerful; sins like cheating would be punished"],
+    { "1": "one inference", "2": "two inferences linked to the painting" },
+    "This suggests that medieval people believed everyone would be judged by Jesus after death and sent to Heaven or Hell. The devils dragging sinners suggests they were very afraid of being punished for their sins."),
+  EI("coventry-doom", "Source B (Coventry Doom) — Own knowledge: What do you know about medieval beliefs concerning Heaven and Hell?", 2,
+    ["Heaven for the good, Hell for ever for sinners", "Purgatory: most souls cleansed there first", "prayers, Masses, pilgrimages and good deeds could help your soul", "the Church taught that disobeying it could send you to Hell (excommunication)"],
+    { "1": "one relevant belief", "2": "two beliefs" },
+    "From my own knowledge, I know that people believed good souls went to Heaven and sinners to Hell for ever, and that most souls went to Purgatory first to be cleansed. They prayed, went on pilgrimages and gave to the Church to help their souls."),
+  EI("coventry-doom", "Source B (Coventry Doom) — Purpose: Why would the Church display a painting like this?", 2,
+    ["to teach people who couldn't read (and services were in Latin)", "to warn people to obey the Church and not sin", "to frighten people about Hell", "it was over the chancel arch so everyone saw it every week"],
+    { "1": "one reason", "2": "two reasons explained" },
+    "The source may have been created to teach ordinary people, who couldn't read and didn't understand the Latin services, what would happen on Judgement Day. It warned them to obey the Church and stop sinning, or they would be dragged to Hell."),
+  EI("coventry-doom", "Source B (Coventry Doom) — Usefulness: How does the painting help historians understand medieval society?", 3,
+    ["shows what ordinary people believed about death and judgement", "shows how powerful the Church was / how it controlled people through fear", "shows everyday sins (e.g. cheating alewives) and that even kings and bishops could be judged", "it's a primary source from the time (about 1435), seen by the whole town"],
+    { "1": "one way", "2": "two ways", "3": "two ways with detail from the painting" },
+    "This source is useful to a historian because it shows what ordinary people in Coventry believed: that Jesus would judge everyone and sinners would go to Hell. It shows how the Church used fear to make people obey, and it even shows everyday sins, like alewives who cheated their customers."),
+  /* Challenge 5: the planning grid — what did William do, how did it help? */
+  E("Method of control — Castles: What did William do? How did this help him control England?", 2,
+    ["did: built about 500 motte-and-bailey castles, in towns and by rivers and roads", "helped: soldiers based there crushed rebellions quickly and the castles frightened the Saxons"],
+    { "1": "what he did", "2": "what he did and how it helped" },
+    "William built about 500 motte-and-bailey castles. Norman soldiers lived in them, so they could crush rebellions quickly, and they showed the Saxons who was in charge."),
+  E("Method of control — Feudal system: What did William do? How did this help him control England?", 2,
+    ["did: took land from Saxons and gave it to loyal Norman barons in return for loyalty, taxes and knights", "helped: everyone owed loyalty to the person above, so William always had soldiers and money"],
+    { "1": "what he did", "2": "what he did and how it helped" },
+    "William gave land to loyal Norman barons in return for loyalty, taxes and knights. Everyone owed service to the person above, so William always had soldiers and money and the Saxon lords lost their power."),
+  E("Method of control — Harrying of the North: What did William do? How did this help him control England?", 2,
+    ["did: in 1069–70 burned villages, crops and animals in the north after a rebellion", "helped: fear and famine meant the north never rebelled on that scale again"],
+    { "1": "what he did", "2": "what he did and how it helped" },
+    "After the northern rebellion of 1069, William's soldiers burned villages, crops and animals. Thousands starved, and the fear meant there were no more big rebellions in the north."),
+  E("Method of control — Domesday Book: What did William do? How did this help him control England?", 2,
+    ["did: in 1085–86 had every area surveyed — land, people, animals and their value", "helped: he knew what he could tax and who owed him soldiers; it showed his total control"],
+    { "1": "what he did", "2": "what he did and how it helped" },
+    "In 1086 William had all of England surveyed for the Domesday Book. He knew exactly what everyone owned, so he could collect the right taxes and knew who owed him soldiers."),
+  E("Method of control — Changes to the Church: What did William do? How did this help him control England?", 2,
+    ["did: made Lanfranc Archbishop of Canterbury (1070) and replaced Saxon bishops with Normans; built stone cathedrals", "helped: the Church, which taught everyone every week, was run by loyal Normans and taught obedience to the king"],
+    { "1": "what he did", "2": "what he did and how it helped" },
+    "William made Lanfranc Archbishop of Canterbury in 1070 and replaced Saxon bishops with Normans. Because priests spoke to everyone every week, a loyal Church helped people accept William as king.")
 ]));
 
 /* ------------------------------------------------------------------ */
@@ -221,7 +381,7 @@ topics.push(topic("sc", {
   title: "The succession crisis of 1066",
   source: "From the revision booklet (Challenge 2: succession crisis) and Finn's workbook (9 Oct “Who should be the next King of England in 1066?”, the claimants' strengths and weaknesses; 14 Oct key words). The notes and questions are ours.",
   summary: "Edward the Confessor died with no children. Four men claimed the throne: Harold Godwinson, William of Normandy, Harald Hardrada and Edgar Aetheling.",
-  images: [],
+  images: [{ file: "tapestry-oath", caption: "The Bayeux Tapestry: Harold swears an oath to William on holy relics (1064) — the Normans' proof that Harold broke his promise. (Public domain.)" }, { file: "tapestry-funeral", caption: "The Bayeux Tapestry: Edward the Confessor's body is carried to Westminster Abbey (January 1066). (Public domain.)" }, { file: "tapestry-crowned", caption: "The Bayeux Tapestry: “HIC RESIDET HAROLD REX ANGLORUM” — Harold sits on the throne as King of the English, with Archbishop Stigand. (Public domain.)" }],
   table: {
     title: "The claimants",
     head: ["Claimant", "Claim", "Strengths", "Weaknesses"],
@@ -376,7 +536,7 @@ topics.push(topic("hs", {
   title: "The Battle of Hastings: why William won",
   source: "From the revision booklet (Challenge 2: Battle of Hastings), the homework sheet “What happened at the Battle of Hastings?” and Finn's workbook (16 Oct, 4 Nov the two armies, 13 Nov SMART and PEEL, the storyboard). The notes and questions are ours.",
   summary: "On 14 October 1066 Harold's shield wall held Senlac Hill all morning, but William's feigned retreats, mixed army and leadership broke it. Harold was killed.",
-  images: [],
+  images: [{ file: "tapestry-battle", caption: "Source A (the booklet): the Bayeux Tapestry, 1070s — Norman knights on horseback charge the English shield wall; the dead lie in the border below. (Public domain.)" }, { file: "tapestry-odo", caption: "The Bayeux Tapestry: “HIC ODO EPS(copus)” — Bishop Odo, William's half-brother, holding a club and urging on the young soldiers. Odo is believed to have commissioned the Tapestry. (Public domain.)" }, { file: "tapestry", caption: "Source A (the homework): the Bayeux Tapestry, 1070s. The Latin says “HIC HAROLD REX INTERFECTUS EST” — “Here King Harold was killed”." }],
   table: {
     title: "The two armies",
     head: ["", "Harold (English / Anglo-Saxon)", "William (Norman)"],
@@ -469,7 +629,7 @@ topics.push(topic("cs", {
   title: "Norman castles",
   source: "From the revision booklet (Challenge 2: Norman castles) and Finn's workbook (18 Nov: motte and bailey, labelled castle, the video questions, strategic / defensive / symbolic). The notes and questions are ours.",
   summary: "William built about 500 castles. The first were quick motte-and-bailey castles; later ones were stone. They housed soldiers to crush rebellions and reminded the Saxons who was in charge.",
-  images: [{ file: "castle", caption: "A motte-and-bailey castle." }],
+  images: [{ file: "castle", caption: "A motte-and-bailey castle (our drawing)." }, { file: "tapestry-motte", caption: "The Bayeux Tapestry: Norman knights attack the wooden castle on a motte at Dinan, in Brittany — a real motte-and-bailey castle, 1060s. (Public domain.)" }],
   table: {
     title: "Why castles helped William control England",
     head: ["Reason", "How"],
@@ -650,7 +810,7 @@ topics.push(topic("db", {
   title: "The Domesday Book",
   source: "From the revision booklet (Challenge 2: Domesday Book). Not yet in the workbook pages we've seen — the notes and questions are ours.",
   summary: "In 1085 William ordered a survey of England. Completed in 1086, the Domesday Book recorded who held the land and what it was worth — so he knew what to tax and who owed him what.",
-  images: [],
+  images: [{ file: "domesday", caption: "The Domesday Book: Great Domesday (large) and Little Domesday (small), now kept at The National Archives in Kew (19th-century engraving, public domain)." }],
   table: {
     title: "The Domesday Book",
     head: ["Question", "Answer"],
@@ -763,7 +923,7 @@ topics.push(topic("mc", {
   title: "The Medieval Church",
   source: "From the revision booklet (Challenge 3: the hierarchy, why the Church was so important — religion, wealth, education, healthcare, power, everyday life, monasteries; Challenge 4 Source B, Doom paintings). Not yet in the workbook pages we've seen — the notes and questions are ours.",
   summary: "The Catholic Church, led by the Pope, shaped everyone's life from birth to death: beliefs about Heaven, Hell and Purgatory, the tithe, monasteries, schools and care for the sick.",
-  images: [{ file: "church", caption: "The hierarchy of the Medieval Church." }, { file: "doom", caption: "A Doom painting of the Last Judgement (our drawing, laid out like the Coventry Doom): Heaven on Jesus's right, Hell on his left." }],
+  images: [{ file: "church", caption: "The hierarchy of the Medieval Church." }, { file: "doom", caption: "The Last Judgement from the Bedford Hours (a prayer book, about 1420, British Library) — the same picture as a Doom painting, easier to see: Jesus the judge, Mary pleading, angels' trumpets, devils and the mouth of Hell. (Public domain.)" }, { file: "coventry-doom", caption: "Source B (the booklet): the Coventry Doom, Holy Trinity Church, Coventry (about 1435), painted above the chancel arch so everyone saw it during services. Photo © Philip Halling, CC BY-SA 2.0." }, { file: "monk", caption: "A monk copying a book by hand in a monastery's scriptorium (19th-century engraving of a medieval picture, public domain)." }],
   table: {
     title: "Why was the Church so important?",
     head: ["Factor", "What to know"],
@@ -841,19 +1001,21 @@ topics.push(topic("mc", {
     { "1": "one reason", "3": "three reasons, or two explained" },
     "Medieval people believed that if they disobeyed the Church they would go to Hell — Doom paintings in every church showed devils punishing sinners. They could also be excommunicated, which meant they could not get to Heaven, and the Church controlled important moments like baptism, marriage and burial."),
   S("In the Doom painting, who is {L}?", "Jesus", ["St Peter", "the Pope", "an angel"], "Jesus, the judge, in the centre.", { image: "doom", part: "jesus", accept: ["Jesus the judge", "Christ", "Jesus Christ", "God"] }),
-  S("In the Doom painting, who is {L}?", "St Peter", ["Jesus", "Mary", "a devil"], "St Peter, with the key to the gates of Heaven.", { image: "doom", part: "peter", accept: ["Peter", "Saint Peter", "St Peter, key", "St Peter's key"] }),
+  skip(),   /* St Peter: not clear on the real paintings (the drawing was replaced by the Bedford Hours and Coventry Doom) */
   S("In the Doom painting, who is {L}?", "Mary", ["St Peter", "an angel", "a devil"], "Mary, Jesus's mother, begging him to save the sinners.", { image: "doom", part: "mary", accept: ["Mary pleads", "Virgin Mary", "the Virgin Mary", "Jesus's mother"] }),
   S("In the Doom painting, what is {L}?", "the mouth of Hell", ["Heaven", "a grave", "the world"], "Hell, drawn as the open mouth of a monster.", { image: "doom", part: "hell", accept: ["Hell", "mouth of Hell", "hell mouth", "hellmouth", "Hell's mouth"] }),
-  S("In the Doom painting, what is {L}?", "Heaven", ["Hell", "a castle", "a grave"], "The gate of Heaven, where the saved go.", { image: "doom", part: "heaven", accept: ["heaven", "the gate of Heaven", "Heaven's gate"] }),
+  S("In the Coventry Doom, where are the people at {L} going?", "Heaven", ["Hell", "a castle", "their graves"], "On Jesus's right (our left) the saved climb up to the gate of Heaven.", { image: "coventry-doom", part: "heaven", accept: ["heaven", "the gate of Heaven", "Heaven's gate", "up to Heaven", "the saved go up to Heaven", "to Heaven"] }),
   S("In the Doom painting, who is {L}?", "a devil", ["an angel", "St Peter", "Mary"], "A devil dragging sinners to Hell.", { image: "doom", part: "devil", accept: ["devil", "devils", "demon", "the Devil"] }),
-  S("In the Doom painting, what is happening at {L}?", "the dead rise from their graves", ["peasants dig a field", "soldiers build a castle", "monks pray"], "The dead climbing out of their graves to be judged.", { image: "doom", part: "graves", accept: ["the dead rise", "dead rising", "rising from graves", "the dead rising from their graves", "people rising from their graves"] }),
+  S("In the Coventry Doom, what is happening at {L}?", "the dead rise from their graves", ["peasants dig a field", "soldiers build a castle", "monks pray"], "The dead climbing out of their graves to be judged.", { image: "coventry-doom", part: "graves", accept: ["the dead rise", "dead rising", "rising from graves", "the dead rising from their graves", "people rising from their graves"] }),
   S("In the Doom painting, what is {L}?", "an angel blowing a trumpet", ["a devil with a pitchfork", "St Peter's key", "a knight's horn"], "An angel blowing the last trumpet to wake the dead.", { image: "doom", part: "angel", accept: ["angel", "angel's trumpet", "an angel", "trumpet", "angel with a trumpet"] }),
   M("Why do Doom paintings show kings, queens and bishops among the people being judged?", "to show everyone is judged the same — being rich or important won't save you",
     ["because only kings were allowed in church", "to show kings always go to Heaven", "because the painter was paid by the king"], "Equal before God: some important people are even shown going to Hell."),
   M("Why did pictures matter so much in medieval churches?", "most people couldn't read, and the Bible was in Latin", ["paper had not been invented", "the Pope banned books", "priests could not speak"], "Pictures taught the Church's message to people who couldn't read."),
   M("What happened to many Doom paintings during the Reformation?", "they were whitewashed (painted over)", ["they were sold to France", "they were moved into castles", "they were made bigger"], "Protestant rulers had them covered; some were rediscovered centuries later, like Coventry's in 1831."),
   M("In the Coventry Doom, why are some alewives shown being taken to Hell?", "they cheated customers by selling watered-down ale", ["they refused to pay the tithe", "they fought at Hastings", "they built castles"], "A warning to ordinary people that everyday cheating was a sin."),
-  M("In a Doom painting, what does the book of evidence suggest?", "nobody can hide their sins — they are all recorded", ["people should learn to read", "the Church is wealthy", "the Bible was written in English"], "Every sin is written down for Judgement Day.")
+  M("In a Doom painting, what does the book of evidence suggest?", "nobody can hide their sins — they are all recorded", ["people should learn to read", "the Church is wealthy", "the Bible was written in English"], "Every sin is written down for Judgement Day."),
+  S("In the Coventry Doom, who is {L}?", "Jesus", ["St Peter", "the Pope", "a devil"], "Jesus the judge sits in the centre, with the apostles either side.", { image: "coventry-doom", part: "jesus", accept: ["Jesus the judge", "Christ", "Jesus Christ", "God"] }),
+  S("In the Coventry Doom, what is happening at {L}?", "sinners are dragged to Hell", ["the saved go up to Heaven", "the dead rise from their graves", "monks pray"], "On Jesus's left (our right) devils drag sinners — among them the cheating alewives — down to Hell.", { image: "coventry-doom", part: "hell", accept: ["sinners dragged to Hell", "sinners going to Hell", "people dragged to Hell", "devils drag sinners to Hell", "going to Hell", "Hell", "the damned go to Hell"] })
 ]));
 
 /* ------------------------------------------------------------------ */
@@ -862,7 +1024,7 @@ topics.push(topic("sr", {
   title: "Using sources",
   source: "From the revision booklet (Challenge 4 “Historical detective”: the Bayeux Tapestry and the Coventry Doom painting, with the sentence starters), the homework sheet “What happened at the Battle of Hastings?” (Source A) and Finn's workbook (definitions; AO3/AO4 source work). The notes and questions are ours.",
   summary: "Historians use sources to find out about the past. For any source: what can I see, what does it suggest, what do I already know, who made it and why, how is it useful, and what are its limits?",
-  images: [{ file: "tapestry", caption: "Source A (the homework): the Bayeux Tapestry, 1070s. The Latin says “HIC HAROLD REX INTERFECTUS EST” — “Here King Harold was killed”." }],
+  images: [{ file: "tapestry-battle", caption: "Source A (the booklet): the Bayeux Tapestry, 1070s — Norman knights on horseback charge the English shield wall; the dead lie in the border below. (Public domain.)" }, { file: "tapestry-odo", caption: "The Bayeux Tapestry: “HIC ODO EPS(copus)” — Bishop Odo, William's half-brother, holding a club and urging on the young soldiers. Odo is believed to have commissioned the Tapestry. (Public domain.)" }, { file: "tapestry", caption: "Source A (the homework): the Bayeux Tapestry, 1070s. The Latin says “HIC HAROLD REX INTERFECTUS EST” — “Here King Harold was killed”." }, { file: "coventry-doom", caption: "Source B (the booklet): the Coventry Doom, Holy Trinity Church, Coventry (about 1435), painted above the chancel arch so everyone saw it during services. Photo © Philip Halling, CC BY-SA 2.0." }],
   table: {
     title: "The seven skills and sentence starters",
     head: ["Skill", "Ask yourself", "Start with…"],

@@ -219,7 +219,7 @@ async function renderRevision(el, params = [], S) {
   const ctx = { el, bank, S, order: bank.ideas ? await loadIdeaOrder(bank) : null };
   if (params[0] === "learn" && params[1]) return renderLearn(ctx, params[1]);
   if (params[0] === "label" && params[1]) return renderLabel(ctx, params[1]);
-  if (params[0] === "explain") return renderExplain(ctx, params[1]);
+  if (params[0] === "explain") return params[1]?.startsWith("t-") ? renderExplain(ctx, params[2], params[1].slice(2)) : renderExplain(ctx, params[1]);
   renderSetup(ctx);
 }
 
@@ -523,6 +523,12 @@ function renderSetup(ctx) {
     const t = topicById(bank, b.dataset.fix);
     startRun(ctx, { pool: cardPool(bank, t), style: prefs.style || "type", test: 0 });
   }));
+  el.querySelectorAll("[data-prep-test]").forEach(b => b.addEventListener("click", () => {
+    const t = topicById(bank, b.dataset.prepTest);
+    const quiz = b.dataset.kind === "quiz";
+    const qs = quiz ? printedQuiz(t) : ownQuick(t);
+    startRun(ctx, { pool: qs, style: quiz ? "choose" : prefs.style || "type", test: qs.length, ordered: quiz });
+  }));
   el.querySelector("[data-start]").addEventListener("click", () => {
     const qs = pool();
     if (!qs.length) return;
@@ -578,7 +584,7 @@ const LABEL_NAMES = {
   ganesha: ["Ganesha's symbols", "symbols"], lakshmi: ["Lakshmi's symbols", "symbols"],
   castle: ["A motte-and-bailey castle", "parts"], feudal: ["The feudal system", "groups"],
   church: ["The Church hierarchy", "levels"], map1066: ["The map of 1066", "places"],
-  doom: ["A Doom painting", "parts"]
+  doom: ["A Doom painting (Bedford Hours)", "parts"], "coventry-doom": ["The Coventry Doom", "parts"]
 };
 
 /* Diagram sets under their big idea (science); one untitled group otherwise. */
@@ -852,7 +858,7 @@ function startRun(ctx, cfg) {
 
   const run = {
     results: [],            // { q, answer, ok, near, tip, letter, marking }
-    queue: cfg.test ? pickN(cfg.pool, cfg.test) : null,
+    queue: cfg.test ? (cfg.ordered ? cfg.pool.slice(0, cfg.test) : pickN(cfg.pool, cfg.test)) : null,
     current: null, lastId: null, committed: false, startedAt: Date.now()
   };
   const topics = [...new Set(cfg.pool.map(q => q.topic.title))];
@@ -1180,6 +1186,19 @@ function cardPool(bank, t) {
     .flatMap(x => x.questions.filter(quick).map(q => ({ ...q, topic: x })));
 }
 
+/* A checkpoint's own questions as a test: all of them, and its printed
+   quiz ("Quiz N." stems) in the printed order. */
+const ownQuick = t => t.questions.filter(quick).map(q => ({ ...q, topic: t }));
+const printedQuiz = t => ownQuick(t).filter(q => /^Quiz \d+\./.test(q.stem));
+function prepTests(t) {
+  const all = ownQuick(t).length, quiz = printedQuiz(t).length;
+  return `<p style="margin:var(--sp-2) 0 0;" class="sci-fix-actions">
+      <span>Test yourself:</span>
+      ${quiz ? `<button data-prep-test="${t.id}" data-kind="quiz">The booklet's final quiz (${quiz})</button>` : ""}
+      <button data-prep-test="${t.id}" data-kind="all">Every booklet question (${all})</button>
+    </p>`;
+}
+
 function fixCards(bank, S, state, which = () => true) {
   const fixes = bank.topics.filter(t => (t.fix || t.prep) && which(t));
   const longer = explainQs(bank);
@@ -1196,9 +1215,10 @@ function fixCards(bank, S, state, which = () => true) {
         <p style="margin-bottom:0;" class="sci-fix-actions">
           <button class="primary" data-fix="${t.id}">${t.prep ? "Practise all of it" : "Practise the mix-ups"}</button>
           <a class="btn" href="${S.route}/learn/${t.id}">What to remember</a>
-          ${ex ? `<a class="btn" href="${S.route}/explain">Longer answers (${ex})</a>` : ""}
+          ${ex ? `<a class="btn" href="${S.route}/explain${t.prep ? `/t-${t.id}` : ""}">Longer answers (${ex})</a>` : ""}
           <span class="muted">${known}/${qs.length} mastered</span>
         </p>
+        ${t.prep ? prepTests(t) : ""}
         ${linkList(t)}
       </div>`;
     }).join("")}
@@ -1214,9 +1234,12 @@ function fixCards(bank, S, state, which = () => true) {
    Longer answers: one "explain" question at a time, marked out of its marks
 ========================= */
 
-async function renderExplain(ctx, qid) {
+async function renderExplain(ctx, qid, onlyTopic = null) {
   const { el, bank, S } = ctx;
-  const all = explainQs(bank);
+  /* "t-<topicId>": just that topic's questions (the booklet card's "Longer answers") */
+  const only = onlyTopic ? topicById(bank, onlyTopic) : null;
+  const all = explainQs(bank).filter(x => !only || x.topic.id === only.id);
+  const listUrl = `${S.route}/explain${only ? `/t-${only.id}` : ""}`;
   const state = stateOf(S);
   const best = state.explain || (state.explain = {});
   const q = all.find(x => x.id === qid);
@@ -1224,7 +1247,7 @@ async function renderExplain(ctx, qid) {
     const total = all.reduce((n, x) => n + x.marks, 0);
     const got = all.reduce((n, x) => n + (best[x.id]?.best || 0), 0);
     el.innerHTML = `
-      <div class="run-bar"><h2>Longer answers</h2><a class="btn quiet" href="${S.route}">Back</a></div>
+      <div class="run-bar"><h2>Longer answers${only ? ` <span class="muted" style="font-weight:400;">· ${esc(only.title)}</span>` : ""}</h2><a class="btn quiet" href="${S.route}">Back</a></div>
       <div class="card">
         <p style="margin-top:0;">Describe and explain questions, marked like a test: one mark for each point the mark scheme wants.
           <strong>Count the marks</strong> — 2 marks means two points.</p>
@@ -1232,7 +1255,7 @@ async function renderExplain(ctx, qid) {
           Best marks so far: <strong>${got} / ${total}</strong>.</p>
         <table class="word-list sci-explain-list"><tbody>
           ${all.map(x => `
-            <tr><td><a href="${S.route}/explain/${x.id}">${esc(x.stem)}</a><br><span class="muted">${esc(topicLabel(x.topic))}</span></td>
+            <tr><td><a href="${listUrl}/${x.id}">${esc(x.stem)}</a><br><span class="muted">${esc(topicLabel(x.topic))}</span></td>
               <td class="sci-explain-marks">${best[x.id] ? `<strong>${best[x.id].best}</strong> / ${x.marks}` : `<span class="muted">${x.marks} mark${x.marks === 1 ? "" : "s"}</span>`}</td></tr>`).join("")}
         </tbody></table>
       </div>`;
@@ -1245,18 +1268,21 @@ async function renderExplain(ctx, qid) {
   el.innerHTML = `
     <div class="run-bar">
       <h2>Longer answer <span class="muted" style="font-weight:400;">· ${i + 1} of ${all.length}</span></h2>
-      <a class="btn quiet" href="${S.route}/explain">All questions</a>
+      <a class="btn quiet" href="${listUrl}">All questions</a>
     </div>
     <div class="paper-sheet sci-card" data-subject="${S.theme}">
       <p class="vocab-context muted">${esc(topicLabel(q.topic))}</p>
       <div class="sci-prompt">${esc(q.stem)} <span class="muted sci-marks">(${q.marks} mark${q.marks === 1 ? "" : "s"})</span></div>
       ${q.tip ? `<p class="muted" style="margin-top:0;">${esc(q.tip)}</p>` : ""}
+      ${q.image ? `<div class="sci-figure-host" data-figure></div>` : ""}
       <div class="answer-line"><textarea rows="${Math.max(3, q.marks + 1)}" data-answer aria-label="Your answer" spellcheck="true"></textarea></div>
       <div class="vocab-actions"><button class="primary" data-mark>Mark my answer</button></div>
       <div data-result aria-live="polite"></div>
     </div>`;
   const box = el.querySelector("[data-result]");
   const input = el.querySelector("[data-answer]");
+  /* a source question shows its source (the original picture) */
+  if (q.image) mountFigure(el.querySelector("[data-figure]"), q.image, { base: S.base });
   input.focus();
 
   const done = (earned, marking, feedback, matched) => {
@@ -1284,10 +1310,10 @@ async function renderExplain(ctx, qid) {
       <details class="sci-model"><summary>Show a model answer</summary><p>${esc(q.markScheme.modelAnswer)}</p></details>
       <div class="vocab-actions">
         <button class="primary" data-again>Try again</button>
-        <a class="btn" href="${S.route}/explain/${next.id}">Next question</a>
+        <a class="btn" href="${listUrl}/${next.id}">Next question</a>
         <a class="btn quiet" href="${S.route}/learn/${q.topic.id}">Read the notes</a>
       </div>`;
-    box.querySelector("[data-again]").addEventListener("click", () => renderExplain(ctx, q.id));
+    box.querySelector("[data-again]").addEventListener("click", () => renderExplain(ctx, q.id, onlyTopic));
   };
 
   el.querySelector("[data-mark]").addEventListener("click", async () => {

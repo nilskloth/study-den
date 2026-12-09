@@ -8,7 +8,7 @@
    Our own simple drawings: a motte-and-bailey castle, the feudal
    system and the Church hierarchy (pyramids), a sketch map of 1066
    and a timeline, plus the Bayeux Tapestry scene from the homework
-   (tools/history-art/, a photo of the 1070s embroidery). Labelled parts use the science-diagram format
+   and photos of the real artworks (tools/history-art/, credits in CREDITS.md: Bayeux Tapestry scenes, the Bedford Hours and Coventry Doom paintings, the Domesday Book, a monk). Labelled parts use the science-diagram format
    (<g class="lbl" data-part="…">: leader, dot, name, empty letter
    badge), so the trainer can ask "which part is C?" and each one
    becomes a "Name the parts" set. The timeline is plain.
@@ -209,60 +209,52 @@ function pyramid(levels, colours, extra = "") {
   files.timeline = svg(b, W, H, "Timeline 1066 to 1087");
 }
 
-/* ---------------- A Doom painting (our own simple drawing, laid out like the Coventry Doom) ----------------
-   Jesus in judgement in the middle; on his right (our left) the saved rise from their graves and
-   climb to Heaven, where St Peter waits with the key; on his left (our right) devils drag sinners
-   to the mouth of Hell. Mary pleads for the sinners; an angel blows the last trumpet. */
-{
-  const W = 700, H = 420;
-  let b = `<rect width="${W}" height="${H}" fill="#e9dcc0"/>`;
-  b += `<path d="M0,420 L0,300 Q350,230 700,300 L700,420 Z" fill="#cdbb93"/>`;
-  const person = (x, y, s = 1, col = "#f0d9b5") => `<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-26" r="7" fill="${col}" stroke="#5a4630"/><path d="M-7,-18 L7,-18 L9,8 L-9,8 Z" fill="${col}" stroke="#5a4630"/></g>`;
-  const halo = (x, y, r = 11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e3b23c" opacity="0.8"/>`;
-  /* Jesus on a rainbow, the world at his feet */
-  b += `<path d="M250,150 Q350,60 450,150" fill="none" stroke="#c0392b" stroke-width="6"/><path d="M262,152 Q350,78 438,152" fill="none" stroke="#e3b23c" stroke-width="6"/>`;
-  b += halo(350, 70, 20) + `<circle cx="350" cy="72" r="13" fill="#f0d9b5" stroke="#5a4630"/>`;
-  b += `<path d="M330,88 L370,88 L390,170 L310,170 Z" fill="#b3412f" stroke="#5a4630"/>`;
-  b += `<path d="M330,96 L300,70 M370,96 L400,70" stroke="#5a4630" stroke-width="6" stroke-linecap="round"/>`;
-  b += `<circle cx="350" cy="190" r="18" fill="#9cc3dd" stroke="#5a4630"/><path d="M332,190 H368 M350,172 V208" stroke="#5a4630"/>`;
-  /* apostles either side */
-  for (const x of [215, 245, 455, 485]) b += halo(x, 106) + person(x, 132, 0.95, "#d8c39a");
-  /* Mary pleading (on Jesus's right, our left) */
-  b += halo(275, 186) + person(275, 212, 1, "#7a93c4");
-  /* angel with trumpet, top left */
-  b += `<path d="M90,70 L140,52 L144,64 Z" fill="#e3b23c" stroke="#8a6b1f"/>` + person(78, 92, 1, "#fff") + `<path d="M62,70 Q50,50 66,52 M92,70 Q104,50 90,52" stroke="#bbb" fill="none" stroke-width="5"/>`;
-  /* Heaven: a gateway with St Peter and his key, people climbing steps */
-  b += `<rect x="20" y="150" width="70" height="110" fill="#f6efdc" stroke="#8a6b1f" stroke-width="2"/><path d="M20,150 L55,120 L90,150" fill="#e3b23c" stroke="#8a6b1f"/>`;
-  b += halo(105, 192) + person(105, 218, 1, "#e8c46a") + `<path d="M118,206 l14,-6 m-4,2 v6 m4,-8 v6" stroke="#8a6b1f" stroke-width="3"/>`;
-  for (let i = 0; i < 4; i++) b += `<rect x="${92 + i * 22}" y="${262 - i * 14}" width="26" height="8" fill="#b89a6a"/>`;
-  b += person(150, 246, 0.8) + person(172, 270, 0.8);
-  /* the dead rising from their graves */
-  for (const [x, y] of [[150, 360], [230, 375], [320, 360], [400, 378]]) b += `<rect x="${x - 26}" y="${y - 6}" width="52" height="16" fill="#5a4630"/>` + person(x, y - 4, 0.75);
-  /* Hell: the open mouth of a monster, devils, sinners */
-  b += `<path d="M560,250 Q650,200 690,290 Q700,380 620,400 Q560,410 540,350 Z" fill="#4b5d3a" stroke="#2b3520" stroke-width="2"/>`;
-  b += `<path d="M560,300 Q620,280 660,320 Q640,380 580,372 Q556,340 560,300 Z" fill="#d35400"/><circle cx="640" cy="250" r="9" fill="#fff"/><circle cx="642" cy="250" r="4" fill="#000"/>`;
-  b += `<path d="M562,302 l8,10 l8,-10 l8,10 l8,-10 l8,10 l8,-10" fill="none" stroke="#fff" stroke-width="3"/>`;
-  const devil = (x, y) => `<g transform="translate(${x},${y})"><circle cx="0" cy="-26" r="8" fill="#3d2b2b"/><path d="M-6,-32 l-4,-8 M6,-32 l4,-8" stroke="#3d2b2b" stroke-width="3"/><path d="M-8,-18 L8,-18 L10,8 L-10,8 Z" fill="#3d2b2b"/><path d="M10,0 q14,4 8,16" stroke="#3d2b2b" fill="none" stroke-width="2"/></g>`;
-  b += devil(520, 250) + person(500, 252, 0.85) + devil(470, 300) + person(450, 300, 0.85);
-  b += label("jesus", "Jesus the judge", [350, 120], [350, 18]);
-  b += label("mary", "Mary pleads", [275, 200], [230, 262]);
-  b += label("angel", "Angel's trumpet", [130, 60], [180, 28]);
-  b += label("peter", "St Peter, key", [105, 205], [70, 300]);
-  b += label("heaven", "Heaven", [55, 200], [55, 105]);
-  b += label("graves", "The dead rise", [230, 370], [300, 410]);
-  b += label("devil", "Devil", [470, 285], [430, 232]);
-  b += label("hell", "Mouth of Hell", [610, 340], [610, 196]);
-  files.doom = svg(b, W, H, "A Doom painting of the Last Judgement");
+/* ---------------- Original pictures (photos of the real artworks) ----------------
+   JPEGs in tools/history-art/ (credits in tools/history-art/CREDITS.md), embedded in an SVG so the
+   page needs no other file and labelled parts work as on the drawings. All public domain except the
+   Coventry Doom photo (Philip Halling, CC BY-SA 2.0 — keep the credit in its caption). */
+const ART = join(dirname(fileURLToPath(import.meta.url)), "history-art");
+/* label text scaled to the photo's width, so it reads the same on a phone; scoped to this picture
+   (the SVG is inlined into the page, so an unscoped <style> would restyle every diagram on it) */
+const photoStyle = (name, w) => {
+  const k = w / 480, c = `.ph-${name} .lbl`;
+  return `<style>${c} .name { font-size: ${Math.round(17 * k)}px; stroke-width: ${Math.round(4 * k)}px; }
+    ${c} .leader { stroke-width: ${(1.6 * k).toFixed(1)}; stroke: #fff; }
+    ${c} .dot { r: ${Math.round(4 * k)}; fill: #fff; stroke: #17181a; }
+    ${c} .letter circle { r: ${Math.round(15 * k)}; stroke: #fff; stroke-width: ${(1.5 * k).toFixed(1)}; }
+    ${c} .letter text { font-size: ${Math.round(17 * k)}px; dominant-baseline: central; transform: translateY(-4.5px); transform-box: fill-box; }</style>`;
+};
+function photo(name, file, w, h, alt, labels = "") {
+  const jpg = readFileSync(join(ART, `${file}.jpg`)).toString("base64");
+  files[name] = svg(`${labels ? photoStyle(name, w) : ""}<g class="ph-${name}"><image href="data:image/jpeg;base64,${jpg}" x="0" y="0" width="${w}" height="${h}"/>${labels}</g>`, w, h, alt);
 }
 
-/* ---------------- Source: the Bayeux Tapestry (public-domain artwork, 1070s) ----------------
-   The scene from the Battle of Hastings homework ("Source A"): HIC HAROLD REX INTERFECTUS EST.
-   The photo lives in tools/history-art/ and is embedded, so the page needs no other file. */
-{
-  const jpg = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "history-art", "tapestry-harold-death.jpg")).toString("base64");
-  files.tapestry = svg(`<image href="data:image/jpeg;base64,${jpg}" x="0" y="0" width="1000" height="424"/>`, 1000, 424,
-    "The Bayeux Tapestry: the death of King Harold");
-}
+/* The Last Judgement from the Bedford Hours (about 1410–30, British Library Add MS 18850): the clearest
+   Doom picture — Jesus the judge, Mary pleading, angels' trumpets, devils and the mouth of Hell. */
+photo("doom", "bedford-doom", 480, 800, "The Last Judgement, Bedford Hours (about 1420)",
+  label("jesus", "Jesus the judge", [245, 190], [245, 30]) +
+  label("mary", "Mary pleads", [100, 240], [78, 345]) +
+  label("angel", "Angel's trumpet", [150, 150], [120, 70]) +
+  label("devil", "Devil", [240, 520], [370, 470]) +
+  label("hell", "Mouth of Hell", [200, 700], [300, 775]));
+
+/* The Coventry Doom (Holy Trinity Church, Coventry, about 1435) — Source B in the booklet. */
+photo("coventry-doom", "coventry-doom", 1024, 768, "The Coventry Doom painting, Holy Trinity Church",
+  label("jesus", "Jesus the judge", [563, 250], [563, 118]) +
+  label("heaven", "The saved go up to Heaven", [235, 400], [250, 150]) +
+  label("graves", "The dead rise from their graves", [180, 560], [300, 700]) +
+  label("hell", "Sinners dragged to Hell", [880, 420], [860, 640]));
+
+/* The Bayeux Tapestry (1070s, public domain). "tapestry" = the homework's Source A (Harold's death). */
+photo("tapestry", "tapestry-harold-death", 1000, 424, "The Bayeux Tapestry: the death of King Harold");
+photo("tapestry-battle", "tapestry-battle", 1024, 768, "The Bayeux Tapestry: Norman knights charge the English shield wall");
+photo("tapestry-odo", "tapestry-odo", 1100, 798, "The Bayeux Tapestry: Bishop Odo at the Battle of Hastings");
+photo("tapestry-crowned", "tapestry-crowned", 1300, 576, "The Bayeux Tapestry: Harold crowned king");
+photo("tapestry-oath", "tapestry-oath", 1300, 545, "The Bayeux Tapestry: Harold's oath to William");
+photo("tapestry-funeral", "tapestry-funeral", 732, 357, "The Bayeux Tapestry: Edward the Confessor's funeral");
+photo("tapestry-motte", "tapestry-motte", 1300, 461, "The Bayeux Tapestry: the motte-and-bailey castle at Dinan");
+photo("domesday", "domesday", 1100, 592, "The Domesday Book (19th-century engraving)");
+photo("monk", "monk", 900, 844, "A monk copying a book in a scriptorium (19th-century engraving)");
 
 for (const [name, text] of Object.entries(files)) writeFileSync(join(OUT, `${name}.svg`), text);
 console.log(`Wrote ${Object.keys(files).length} pictures to ${OUT}`);
