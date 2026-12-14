@@ -8,6 +8,7 @@
 
 import { esc } from "../core/utils.js";
 import { canSpeak, speakWord } from "../core/speech.js";
+import { flagHtml, wireFlags } from "../core/tickets.js";
 
 export function renderQuestion(q, num) {
   const el = document.createElement("div");
@@ -299,7 +300,19 @@ export function showResult(q, el, result, opts = {}) {
       <strong>${earned} / ${possible}${marker}</strong>
       ${feedback}
       ${model && earned < possible ? `<p style="margin:var(--sp-1) 0 0;" class="muted">Answer: ${model}</p>` : ""}
-    </div>`;
+    </div>
+    <div class="flag-line">${flagHtml()}</div>`;
+  const plain = html => { const d = document.createElement("div"); d.innerHTML = String(html ?? ""); return d.textContent.replace(/\s+/g, " ").trim(); };
+  const expected = model || [q.answer, q.answers, q.accept].find(x => x !== undefined && x !== null && x !== "");
+  wireFlags(box, () => ({
+    bank: q.subject || "sats", qid: q.id, area: q.subject || "", prompt: plain(q.stem).slice(0, 100),
+    snapshot: {
+      where: "SATs (Year 6)", topic: q.domain ? `domain ${q.domain}` : "", mode: opts.marking ? `${opts.marking}-marked` : "auto-marked",
+      prompt: plain(q.stem).slice(0, 1500), type: q.type,
+      correct: typeof expected === "string" ? plain(expected) : expected === undefined ? "" : JSON.stringify(expected).slice(0, 500),
+      given: `${earned} / ${possible} marks`
+    }
+  }));
 
   el.querySelectorAll("input, textarea, select").forEach(i => { i.disabled = true; });
   el.querySelectorAll(".token").forEach(t => { t.style.pointerEvents = "none"; });

@@ -16,6 +16,8 @@ import { renderPapers } from "../views/paper.js";
 import { renderProgress } from "../views/progress.js";
 import { renderStart } from "../views/start.js";
 import { renderBoard } from "../views/board.js";
+import { renderFeedback } from "../views/feedback.js";
+import { startTickets, unreadCount } from "./tickets.js";
 import { renderSecondary } from "../views/secondary/home.js";
 import { availableLangs } from "../views/secondary/langs.js";
 import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../views/secondary/revision.js";
@@ -28,6 +30,7 @@ const ROUTES = [
   { path: "practice", level: "primary", render: renderPractice },
   { path: "secondary", level: "secondary", render: renderSecondary },
   { path: "board", render: renderBoard },
+  { path: "feedback", render: renderFeedback },
   { path: "grown-ups", render: renderProgress }
 ];
 
@@ -38,6 +41,7 @@ const NAV = {
     { href: "#/year1/read", label: "Read words", match: "year1/read" },
     { href: "#/year1/tricky", label: "Tricky words", match: "year1/tricky" },
     { href: "#/board", label: "Leaderboard", match: "board" },
+    { href: "#/feedback", label: "Tell us", match: "feedback" },
     { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
   ],
   primary: [
@@ -45,12 +49,14 @@ const NAV = {
     { href: "#/papers", label: "Papers", match: "papers" },
     { href: "#/practice", label: "Practice", match: "practice" },
     { href: "#/board", label: "Leaderboard", match: "board" },
+    { href: "#/feedback", label: "Tell us", match: "feedback" },
     { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
   ],
   secondary: [
     { href: "#/secondary", label: "Home", match: "secondary" },
     /* one item per language with word lists — filled in by refreshLanguageNav() */
     { href: "#/board", label: "Leaderboard", match: "board" },
+    { href: "#/feedback", label: "Tell us", match: "feedback" },
     { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
   ]
 };
@@ -72,7 +78,7 @@ async function refreshLanguageNav() {
     ...(geography ? [{ href: "#/secondary/geography", label: "Geography", match: "secondary/geography" }] : []),
     ...(rs ? [{ href: "#/secondary/rs", label: "RS", match: "secondary/rs" }] : []),
     ...(history ? [{ href: "#/secondary/history", label: "History", match: "secondary/history" }] : []),
-    ...NAV.secondary.slice(-2)
+    ...NAV.secondary.slice(-3)
   ];
   const { path, params } = parseHash();
   if (getStore().settings.level === "secondary") buildChrome("secondary", path, params);
@@ -101,6 +107,9 @@ function buildChrome(level, path, params) {
     const a = document.createElement("a");
     a.href = i.href;
     a.textContent = i.label;
+    if (i.match === "feedback" && unreadCount(profile.id)) {
+      a.insertAdjacentHTML("beforeend", ` <span class="nav-dot" aria-label="new reply">●</span>`);
+    }
     if (i === active) a.classList.add("active");
     nav.appendChild(a);
   });
@@ -150,12 +159,19 @@ function route() {
   try {
     initStore();
     startActivity();
+    startTickets();
     view.innerHTML = `<div class="card"><p class="muted">Getting your questions ready…</p></div>`;
     await loadContent();
     window.addEventListener("hashchange", route);
     route();
     refreshLanguageNav();
     window.addEventListener("langs-changed", refreshLanguageNav);   // after a word-list upload
+    window.addEventListener("tickets-changed", () => {              // a grown-up replied: dot on Tell us
+      const a = document.querySelector('.app-nav a[href="#/feedback"]');
+      if (!a) return;
+      a.querySelector(".nav-dot")?.remove();
+      if (getProfile() && unreadCount(getProfile().id)) a.insertAdjacentHTML("beforeend", ` <span class="nav-dot" aria-label="new reply">●</span>`);
+    });
     console.log("Study Den ready");
   } catch (err) {
     console.error("Failed to start:", err);

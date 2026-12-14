@@ -19,6 +19,7 @@ import { checkVerbForm, verbPronoun, verbPhrase, speakable } from "../../core/vo
 import { canSpeak, speak } from "../../core/speech.js";
 import { LANGS, loadVerbs, vocabState } from "./langs.js";
 import { hearBtn, seg } from "./vocab.js";
+import { flagHtml, wireFlags } from "../../core/tickets.js";
 
 const PERSONS = [0, 1, 2, 3, 4, 5];
 const isMastered = s => (s?.mastery || 0) >= 0.8;
@@ -316,7 +317,15 @@ function startRun(ctx, cfg) {
         <div class="vocab-actions">
           <button class="primary" data-next>Next verb</button>
           ${canSpeak() ? `<button type="button" class="quiet" data-hear-all>Hear the table</button>` : ""}
-        </div>`;
+        </div>
+        <div class="flag-line">${flagHtml()}</div>`;
+      const given = inputs.map(inp => inp.value.trim());
+      wireFlags($("[data-feedback]"), () => ({
+        bank: `${code}-verbs`, qid: verb.id, area: lang.subject, prompt: `${verb.inf} (${verb.en}) — whole table`, answer: given.join(", "),
+        snapshot: { where: `${lang.label} verb tables`, topic: `${verb.inf} = ${verb.en}`, mode: "fill the table",
+          prompt: `Present tense of ${verb.inf}`, correct: PERSONS.map(i => verbPhrase(data.persons, verb, i)).join(" · "),
+          given: given.join(" · "), explain: verb.note || "" }
+      }));
       $("[data-answer]").querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => say(lang, b.dataset.say)));
       $("[data-hear-all]")?.addEventListener("click", () =>
         say(lang, PERSONS.map(i => verbPhrase(data.persons, verb, i)).join(". "), { slow: true }));
@@ -365,7 +374,13 @@ function startRun(ctx, cfg) {
           <p class="muted" style="margin:var(--sp-1) 0 0;">= ${esc(verb.formsEn[i])}</p>
           ${!r.ok && verb.note ? `<p class="muted vocab-note" style="margin:var(--sp-1) 0 0;">💡 ${esc(verb.note)}</p>` : ""}
         </div>
-        <div class="vocab-actions"><button class="primary" data-next>Next</button></div>`;
+        <div class="vocab-actions"><button class="primary" data-next>Next</button></div>
+        <div class="flag-line">${flagHtml()}</div>`;
+      wireFlags($("[data-feedback]"), () => ({
+        bank: `${code}-verbs`, qid: `${verb.id}|${i}`, area: lang.subject, prompt: `${verb.inf}: ${data.persons[i]} …`, answer: answer.trim(),
+        snapshot: { where: `${lang.label} verb tables`, topic: `${verb.inf} = ${verb.en}`, mode: "one at a time",
+          prompt: `${data.persons[i]} … (${verb.inf})`, correct: phrase, given: answer.trim(), explain: verb.note || "" }
+      }));
       $("[data-feedback] [data-hear]")?.addEventListener("click", () => say(lang, phrase));
       if (!r.ok) say(lang, phrase);
       const next = $("[data-next]");

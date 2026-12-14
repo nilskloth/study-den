@@ -20,6 +20,9 @@
 <Files "kids.php">
   Require all denied
 </Files>
+<Files "ticketdb.php">
+  Require all denied
+</Files>
 
 RewriteEngine On
 RewriteRule ^state/ - [F,L]

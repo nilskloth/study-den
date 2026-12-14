@@ -17,6 +17,7 @@ import { grownUpsPassword } from "../core/grownups-lock.js";
 import { proxyCall, ping } from "../core/ai.js";
 import { getStore } from "../core/store.js";
 import { esc } from "../core/utils.js";
+import { parseSize, prepareFiles } from "../core/files.js";
 import { LANGS, loadBank, forgetBank } from "./secondary/langs.js";
 
 const DRAFT_KEY = "ks2_vocab_draft";
@@ -24,6 +25,11 @@ const IMPORT_TIMEOUT_MS = 300000;
 const MAX_FILES = 8;
 
 let password = "";
+
+/* A child's uploaded sheet (Grown-ups → Messages → "Read it in Word lists"):
+   its pages, already shrunk, wait here until Read with Claude. */
+let pending = null;
+export function setPendingSheet(sheet) { pending = sheet; }
 
 const slug = s => s.toLowerCase()
   .normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -122,6 +128,8 @@ function renderWork(root, box) {
         <label>Language <select data-lang class="wl-input">${langOptions}</select></label>
         <label>Chapter number <input type="number" min="1" max="99" data-number class="wl-input" style="width:5em;" placeholder="auto"></label>
       </p>
+      ${pending ? `<p class="mark-note info" style="margin-top:0;">From the children's messages: <strong>${esc(pending.label)}</strong> —
+        ${pending.files.length} page${pending.files.length === 1 ? "" : "s"} ready. Check the language and press Read with Claude.</p>` : ""}
       <p>
         <label class="btn" style="display:inline-block;">Choose photos or a PDF
           <input type="file" data-files accept="image/*,application/pdf" multiple class="visually-hidden">
@@ -139,6 +147,7 @@ function renderWork(root, box) {
     </div>`;
 
   const filesIn = box.querySelector("[data-files]");
+  if (pending) box.querySelector("[data-lang]").value = pending.lang;
   filesIn.addEventListener("change", () => {
     const n = filesIn.files.length;
     box.querySelector("[data-file-list]").textContent = n
@@ -153,7 +162,8 @@ function renderWork(root, box) {
     const numberIn = Number(box.querySelector("[data-number]").value) || 0;
     const text = box.querySelector("[data-text]").value.trim();
     const files = [...filesIn.files];
-    if (!files.length && !text) { st.textContent = "Choose a photo or PDF, or paste some text."; return; }
+    const fromKids = !files.length && !text && pending ? pending.files.map(({ media_type, data }) => ({ media_type, data })) : null;
+    if (!files.length && !text && !fromKids) { st.textContent = "Choose a photo or PDF, or paste some text."; return; }
     if (files.length > MAX_FILES) { st.textContent = `Only ${MAX_FILES} files at a time.`; return; }
 
     btn.disabled = true;
@@ -162,7 +172,8 @@ function renderWork(root, box) {
       st.textContent = "Preparing the pages…";
       const info = await ping().catch(() => null);
       const budget = Math.min(parseSize(info?.uploads?.postMax) || 8e6, 13e6) * 0.85;
-      const prepared = await prepareFiles(files, budget);
+      const prepared = fromKids || await prepareFiles(files, budget);
+      if (fromKids && prepared.reduce((n, f) => n + f.data.length, 0) > budget) throw new Error("Those pages are too large together for one read — download them from the message and choose fewer.");
 
       const started = Date.now();
       const tick = () => { st.textContent = `Claude is reading the pages… ${Math.round((Date.now() - started) / 1000)} s (usually about a minute)`; };
@@ -171,6 +182,7 @@ function renderWork(root, box) {
       const data = await proxyCall("import-vocab", { password, lang, files: prepared, text }, IMPORT_TIMEOUT_MS);
       clearInterval(timer);
 
+      if (fromKids) pending = null;
       const draft = fromClaude(lang, data, numberIn);
       if (!draft.sections.length) { st.textContent = "Claude didn't find a word list on those pages. Try clearer photos."; return; }
       saveDraft(draft);
@@ -182,57 +194,6 @@ function renderWork(root, box) {
       btn.disabled = false;
     }
   });
-}
-
-function parseSize(s) {
-  const m = String(s || "").trim().match(/^(\d+)\s*([KMG]?)/i);
-  if (!m) return 0;
-  return Number(m[1]) * ({ "": 1, K: 1024, M: 1024 ** 2, G: 1024 ** 3 }[m[2].toUpperCase()]);
-}
-
-/* Photos are shrunk to JPEG; PDFs go as they are. Total base64 must fit the server's limit. */
-async function prepareFiles(files, budget) {
-  const pdfs = files.filter(f => f.type === "application/pdf");
-  const images = files.filter(f => f.type !== "application/pdf");
-  const pdfData = await Promise.all(pdfs.map(async f => ({ media_type: "application/pdf", data: await toBase64(f) })));
-  const pdfSize = pdfData.reduce((s, f) => s + f.data.length, 0);
-  if (pdfSize > budget) throw new Error("That PDF is too large for the server — take photos of the pages instead.");
-
-  for (const [maxSide, quality] of [[2000, 0.85], [1600, 0.75], [1200, 0.7]]) {
-    const imgData = [];
-    for (const f of images) imgData.push({ media_type: "image/jpeg", data: await shrink(f, maxSide, quality) });
-    const total = pdfSize + imgData.reduce((s, f) => s + f.data.length, 0);
-    if (total <= budget) return [...pdfData, ...imgData];
-  }
-  throw new Error("Those pages are too large together — try fewer at a time.");
-}
-
-function toBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(String(r.result).split(",")[1]);
-    r.onerror = () => reject(new Error(`Couldn't read ${blob.name || "a file"}`));
-    r.readAsDataURL(blob);
-  });
-}
-
-async function shrink(file, maxSide, quality) {
-  const img = await new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const i = new Image();
-    i.onload = () => { URL.revokeObjectURL(url); resolve(i); };
-    i.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`${file.name} isn't a photo this browser can open — try JPEG or PDF.`)); };
-    i.src = url;
-  });
-  const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(img.naturalWidth * scale);
-  canvas.height = Math.round(img.naturalHeight * scale);
-  const g = canvas.getContext("2d");
-  g.fillStyle = "#fff";
-  g.fillRect(0, 0, canvas.width, canvas.height);
-  g.drawImage(img, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", quality).split(",")[1];
 }
 
 /* Claude's answer → the editor's draft. */

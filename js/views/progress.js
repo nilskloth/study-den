@@ -13,6 +13,7 @@ import { domainLabel } from "./paper.js";
 import { renderWordLists } from "./wordlists.js";
 import { renderActivity } from "./activity.js";
 import { renderKidsAdmin } from "./kids-admin.js";
+import { renderTicketsAdmin, newMessageCount } from "./tickets-admin.js";
 import { grownUpsPassword, unlockGrownUps } from "../core/grownups-lock.js";
 import { loadScience, loadIdeaOrder } from "./secondary/revision.js";
 
@@ -86,6 +87,7 @@ export function renderProgress(el, params = []) {
   if (params[0] === "word-lists") return renderWordLists(el);
   if (params[0] === "activity") return renderActivity(el);
   if (params[0] === "kids") return renderKidsAdmin(el);
+  if (params[0] === "messages") return renderTicketsAdmin(el, params.slice(1));
   /* #/grown-ups/<child>: whose progress to show (this device's copy) */
   const here = deviceProfiles();
   const shown = profileById(params[0]) || getProfile() || here[here.length - 1] || null;
@@ -132,6 +134,10 @@ export function renderProgress(el, params = []) {
       ${here.map(p => `<a href="#/grown-ups/${p.id}" role="tab" class="${p.id === shown?.id ? "active" : ""}" aria-selected="${p.id === shown?.id}">${esc(p.name)} <span class="muted">${esc(p.year)}${p.guest ? " · guest" : ""}</span></a>`).join("")}`
         : `<span class="muted">Nobody practises on this device yet — progress shows here once someone has picked their name on the start screen.</span>`}
     </div>
+    <a class="card verb-link" href="#/grown-ups/messages">
+      <strong>Messages → <span class="count" data-new-messages hidden></span></strong>
+      <span class="muted">What the children sent: flagged questions, every “I was right”, problems, ideas, feedback and school sheets waiting for your approval.</span>
+    </a>
     <a class="card verb-link" href="#/grown-ups/activity">
       <strong>Activity →</strong>
       <span class="muted">How long and how often the trainer is used, on what, and how well — from all devices.</span>
@@ -205,6 +211,11 @@ export function renderProgress(el, params = []) {
         ${shown.guest ? "Removing a guest takes their name off the start screen here and deletes their progress on this device (their past activity stays in the Activity report)." : ""}</p>
     </div>` : ""}
   `;
+
+  newMessageCount().then(n => {
+    const badge = el.querySelector("[data-new-messages]");
+    if (badge && n) { badge.textContent = `${n} new`; badge.hidden = false; }
+  }).catch(() => { /* no SQLite yet, or offline */ });
 
   const statusEl = el.querySelector("[data-ai-status]");
   const usageEl = el.querySelector("[data-usage]");

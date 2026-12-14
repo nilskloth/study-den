@@ -19,6 +19,7 @@
    sees it under the language, by chapter.
    ========================================================= */
 
+import { flagHtml, wireFlags, reportOverrule } from "../../core/tickets.js";
 import { saveStore, recordAttempt } from "../../core/store.js";
 import { esc, pickN, shuffle } from "../../core/utils.js";
 import { newStat, weightedPick, applyResult } from "../../core/adaptive.js";
@@ -392,6 +393,22 @@ function startRun(ctx, cfg) {
 
   const $ = s => el.querySelector(s);
 
+  /* what a grown-up needs to check a word the child flagged or overruled */
+  const report = r => {
+    const { item } = r;
+    const q = item._q || {};
+    const prompt = `${q.promptOpener ? `${q.promptOpener} ` : ""}${q.promptText || ""}`;
+    return {
+      bank: code, qid: item.id, area: lang.subject, prompt: prompt.slice(0, 100), answer: r.answer || "",
+      snapshot: {
+        where: `${lang.label} vocabulary`, topic: `${lang.chapterWord} ${item.section?.chapter?.number ?? ""} · ${item.section?.title ?? ""}`,
+        mode: `${cfg.test ? "test" : "practise"}, ${cfg.dir}, ${cfg.style}`, prompt,
+        correct: `${q.answerOpener ? `${q.answerOpener} → ` : ""}${q.expected || ""}`, given: r.answer || "",
+        explain: item.note || ""
+      }
+    };
+  };
+
   /* Leaving mid-run still saves what was answered. */
   const onLeave = () => commit();
   window.addEventListener("hashchange", onLeave, { once: true });
@@ -605,7 +622,9 @@ function startRun(ctx, cfg) {
       <div class="vocab-actions">
         <button class="primary" data-next>Next</button>
         ${!result.ok && result.answer && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
-      </div>`;
+      </div>
+      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the word too.</p>` : ""}
+      <div class="flag-line">${flagHtml()}</div>`;
 
     $("[data-feedback] [data-hear]")?.addEventListener("click", () => speakTarget(lang, spoken));
     if (cfg.dir !== "to-en" && !result.ok) speakTarget(lang, spoken);
@@ -617,12 +636,14 @@ function startRun(ctx, cfg) {
       overrule(result);
       showFeedback(result);
     });
+    wireFlags($("[data-feedback]"), () => report(result));
     if (result.ok && !result.tip) setTimeout(() => { if (run.current === item && document.activeElement === next) ask(); }, 1100);
   }
 
   /* Count a typed answer as right. In practise mode the stat was
      already updated as wrong: undo that by re-applying as right. */
   function overrule(result) {
+    if (result.marking !== "self") reportOverrule(report(result));   // a grown-up checks it later
     result.ok = true;
     result.near = null;
     result.tip = null;
@@ -662,7 +683,7 @@ function startRun(ctx, cfg) {
                   <td ${toEn ? `lang="${code}"` : ""}>${cfg.dir === "listen" ? "🔊" : `${isHeard(cfg.dir) ? "🔊 " : ""}${r.item._q.promptOpener ? `<span class="vocab-opener">${esc(r.item._q.promptOpener)}</span> ` : ""}${esc(r.item._q.promptText)}`}</td>
                   <td>${r.answer ? esc(r.answer) : `<span class="muted">—</span>`}${r.tip && !r.ok ? `<br><span class="muted">${esc(r.tip)}</span>` : ""}</td>
                   <td ${r.item._q.answerLang !== "en" ? `lang="${code}"` : ""}>${r.item._q.answerOpener ? `<span class="vocab-opener">${esc(openerLead(r.item._q.answerOpener))}</span> ` : ""}${esc(r.item._q.expected)}</td>
-                  <td>${!r.ok && r.answer && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule="${i}">I was right</button>` : ""}</td>
+                  <td>${!r.ok && r.answer && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule="${i}">I was right</button>` : ""}${flagHtml(i, "⚑")}</td>
                 </tr>`).join("")}
             </tbody>
           </table>
@@ -676,6 +697,7 @@ function startRun(ctx, cfg) {
         overrule(run.results[Number(b.dataset.overrule)]);
         draw();
       }));
+      wireFlags($("[data-summary]"), i => report(run.results[Number(i)]));
       $("[data-home]").addEventListener("click", goHome);
       const missed = run.results.filter(r => !r.ok).map(r => r.item);
       const again = $("[data-again]");

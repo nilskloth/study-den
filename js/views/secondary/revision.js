@@ -46,6 +46,7 @@ import { newStat, weightedPick, applyResult } from "../../core/adaptive.js";
 import { vocabState } from "./langs.js";
 import { seg } from "./vocab.js";
 import { renderBooklet } from "./booklet.js";
+import { flagHtml, wireFlags, reportOverrule } from "../../core/tickets.js";
 import { checkMaths } from "../../core/maths-match.js";
 import { GENERATORS } from "../../gen/ks3maths.js";
 import { checkGeog } from "../../core/geog-match.js";
@@ -278,7 +279,15 @@ async function renderLearn({ el, bank, S }, topicId) {
       <button class="primary" data-practise>Practise this topic</button>
       <span class="muted">${topic.questions.length} questions · ${known} mastered</span>
       ${topic.questions.some(q => !quick(q)) ? `<a class="btn" href="${S.route}/explain">Longer answers →</a>` : ""}
-    </div>`;
+    </div>
+    <div class="flag-line">${flagHtml("", "⚑ Something wrong on this page?")}</div>`;
+
+  wireFlags(el.querySelector(".flag-line"), () => ({
+    bank: S.code, qid: `notes:${topic.id}`, area: S.theme, prompt: `Notes: ${topicLabel(topic)}`,
+    reasons: ["fact", "drawing", "spelling", "other"],
+    snapshot: { where: S.title, topic: topic.title, mode: "notes page", prompt: `The notes page for “${topic.title}”`,
+      image: topic.images[0] ? `${S.base}/${topic.images[0].file}` : "" }
+  }));
 
   topic.images.forEach(async (im, i) => {
     const host = el.querySelector(`[data-host="${i}"]`);
@@ -872,6 +881,22 @@ function startRun(ctx, cfg) {
   };
   const keep = q => { const s = statFor(q); stats[q.id] = s; return s; };
 
+  /* what a grown-up needs to check a question the child flagged or overruled */
+  const report = r => {
+    const { q } = r;
+    const given = r.answer === "" || r.answer == null ? "" : String(r.answer);
+    const prompt = q.stem.replace("{L}", r.letter || "?");
+    return {
+      bank: S.code, qid: q.id, area: S.theme, prompt: prompt.slice(0, 100), answer: given,
+      snapshot: {
+        where: S.title, topic: q.topic.title, mode: `${cfg.test ? "test" : "practise"}, ${q.type === "short" && cfg.style === "type" ? "typed" : "picked"}`,
+        prompt, type: q.type, correct: answerText(q), accept: q.accept || [], choices: q.choices || [],
+        explain: q.explain || "", image: q.image ? `${S.base}/${q.image}` : "", part: q.part || "", letter: r.letter || "",
+        svg: typeof q.svg === "string" && q.svg.length < 60000 ? q.svg : "", given, gen: q.gen || ""
+      }
+    };
+  };
+
   const run = {
     results: [],            // { q, answer, ok, near, tip, letter, marking }
     queue: cfg.test ? (cfg.ordered ? cfg.pool.slice(0, cfg.test) : pickN(cfg.pool, cfg.test)) : null,
@@ -1049,14 +1074,19 @@ function startRun(ctx, cfg) {
         <button class="primary" data-next>Next</button>
         ${!result.ok && !result.everyday && result.answer && q.type === "short" && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
         <a class="btn quiet" href="${S.route}/learn/${q.topic.id}">Read the notes</a>
-      </div>`;
+      </div>
+      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the question too.</p>` : ""}
+      <div class="flag-line">${flagHtml()}</div>`;
     const next = $("[data-next]");
     next.focus();
     next.addEventListener("click", ask);
     $("[data-overrule]")?.addEventListener("click", () => { overrule(result); showFeedback(result); });
+    wireFlags($("[data-feedback]"), () => report(result));
   }
 
+  /* "I was right": counts now, and goes to a grown-up to check (Grown-ups → Messages) */
   function overrule(result) {
+    if (result.marking !== "self") reportOverrule(report(result));
     result.ok = true; result.near = null; result.tip = null; result.marking = "self";
     if (!cfg.test) {
       const s = keep(result.q);
@@ -1093,6 +1123,7 @@ function startRun(ctx, cfg) {
                            ${r.everyday ? `<div class="muted">That's the everyday name — use the scientific name.</div>` : ""}`}
                     </div>
                     ${!r.ok && !r.everyday && r.answer && r.q.type === "short" && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule="${i}">I was right</button>` : ""}
+                    ${flagHtml(i, "⚑")}
                   </td>
                 </tr>`).join("")}
             </tbody>
@@ -1105,6 +1136,7 @@ function startRun(ctx, cfg) {
       $("[data-summary]").querySelectorAll("[data-overrule]").forEach(b => b.addEventListener("click", () => {
         overrule(run.results[Number(b.dataset.overrule)]); draw();
       }));
+      wireFlags($("[data-summary]"), i => report(run.results[Number(i)]));
       $("[data-home]").addEventListener("click", goHome);
       const missed = run.results.filter(r => !r.ok).map(r => r.q);
       const again = $("[data-again]");
