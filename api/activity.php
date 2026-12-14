@@ -11,6 +11,11 @@
  *   both may carry name: a guest's first name (Finn and Oskar have none)
  * child: profile id ("oskar", "finn", or a guest's "g" + 8 letters); records
  * from before profiles have none (shown as Finn's).
+ * Sessions arrive with the child's board token (tok); it is checked here and
+ * never stored: v = 1 when it matched, 0 when not, rcv = when it arrived.
+ * Only v = 1 sessions (and old lines from before this check, which have no v)
+ * count on the leaderboard — anyone can post to the open log, so a session
+ * claiming to be someone without their token earns no points.
  * A session is sent again as it grows; the newest line per id wins.
  * Nothing typed by the child (answers, words) is ever sent.
  */
@@ -49,6 +54,15 @@ function act_name($v): string {
   return preg_match("/^\\p{L}[\\p{L} '’-]*$/u", $n) ? $n : '';
 }
 
+/* 1 when the board token belongs to this child (checked once per child per request). */
+function act_verified(string $child, $tok): int {
+  static $seen = [];
+  if ($child === '' || !is_string($tok) || $tok === '' || !function_exists('kids_check_token')) return 0;
+  $k = $child . '|' . $tok;
+  if (!isset($seen[$k])) $seen[$k] = kids_check_token($child, $tok) ? 1 : 0;
+  return $seen[$k];
+}
+
 function act_clean($r): ?array {
   if (!is_array($r)) return null;
   $id = act_str($r['id'] ?? '', 80);
@@ -72,7 +86,8 @@ function act_clean($r): ?array {
       'name' => act_name($r['name'] ?? ''),
       'start' => $start, 'end' => $end, 'active' => act_int($r['active'] ?? 0, 0, 86400),
       'open' => act_int($r['open'] ?? 0, 0, 86400),
-      'parts' => (object) $parts, 'tally' => (object) $tally];
+      'parts' => (object) $parts, 'tally' => (object) $tally,
+      'v' => act_verified(act_child($r['child'] ?? ''), $r['tok'] ?? null), 'rcv' => time()];
   }
 
   if (($r['kind'] ?? '') === 'result') {

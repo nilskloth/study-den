@@ -18,6 +18,7 @@
    ========================================================= */
 
 import { activeProfileId, profileById } from "./profiles.js";
+import { boardToken } from "./kids.js";
 
 const KEY = "ks2_activity";
 const TICK_MS = 5000;
@@ -134,8 +135,11 @@ function currentSession(now) {
   return s;
 }
 
+/* A session goes with the child's board token, so its answers can count on the
+   leaderboard (the server checks it and doesn't keep it). */
 function queue(record) {
-  state.outbox[record.id] = { ...record, parts: record.parts && { ...record.parts }, tally: record.tally && { ...record.tally } };
+  const tok = record.kind === "session" && record.child ? boardToken(record.child) : "";
+  state.outbox[record.id] = { ...record, parts: record.parts && { ...record.parts }, tally: record.tally && { ...record.tally }, ...(tok ? { tok } : {}) };
 }
 
 function tick() {

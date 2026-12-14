@@ -133,7 +133,10 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   Grown-ups can still remove a guest from a device (deletes their progress there).
 - **Leaderboard** (`#/board[/<week|all>/<area>]`, `views/board.js`, nav "Leaderboard" in every stage; not counted as
   learning time): the child's **year league** (Year 1 / 6 / 7), per subject + All subjects, This week (from Monday,
-  Europe/London) or All time. Only signed-in children: a **board token** (HMAC of id|gen, `state/kids-secret.txt`) comes
+  Europe/London) or All time. **Only sessions sent with the child's own board token count** (`core/activity.js` adds `tok`
+  to each session; `api/activity.php` checks it, stores `v` 1/0 + `rcv`, never the token; sessions sent > 7 days after they
+  started don't count; old lines without `v` still do) — the log is open, so without this anyone could post points for anyone.
+  A device without a token (an old family device) earns no points until the PIN is typed on the board page. Only signed-in children: a **board token** (HMAC of id|gen, `state/kids-secret.txt`) comes
   from joining/signing in, or Finn/Oskar's PIN (devices let in before ask for the PIN once on the board page); kept in
   `studyden_tokens`. Worked out server-side from the usage monitor's sessions (op `board`, cached 60 s in
   `state/board-cache.json`): per child, subject and day **points = right answers (≤ 100) + 10 for a day with ≥ 10

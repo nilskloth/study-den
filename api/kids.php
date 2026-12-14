@@ -34,6 +34,7 @@ const BOARD_CACHE_SECS = 60;
 const BOARD_DAY_CAP = 100;
 const BOARD_DAY_BONUS = 10;
 const BOARD_DAY_MIN = 10;
+const BOARD_LATE_SECS = 7 * 86400;      // a session sent later than this after it started doesn't count
 const BOARD_AREAS = ['reading', 'gps', 'maths', 'spelling', 'german', 'french', 'science', 'phonics', 'tricky', 'geography', 'rs', 'history'];
 
 function kids_fail(int $status, string $code, string $message): array {
@@ -254,6 +255,9 @@ function board_days(array $members): array {
   foreach ($latest as $r) {
     $child = ($r['child'] ?? '') === '' ? 'finn' : $r['child'];
     if (!isset($members[$child])) continue;
+    /* only sessions sent with the child's own token count (old lines have no v);
+       and none sent in more than a week after they happened (no back-dating) */
+    if (array_key_exists('v', $r) && ((int) $r['v'] !== 1 || (int) ($r['rcv'] ?? 0) - intdiv((int) $r['start'], 1000) > BOARD_LATE_SECS)) continue;
     $day = (new DateTime('@' . intdiv((int) $r['start'], 1000)))->setTimezone($tz)->format('Y-m-d');
     $tally = is_array($r['tally'] ?? null) ? $r['tally'] : [];
     $answered = array_sum(array_map(fn($t) => (int) ($t[0] ?? 0), $tally));
