@@ -5,8 +5,8 @@
    Setup  → pick chapters/topics, direction, answer style, mode
    Run    → Practise: adaptive, feedback after every word
             Test:     fixed set, no feedback until the end,
-                      then a review where answers can be
-                      overruled ("I was right")
+                      then a review where "I was right" sends an
+                      answer to a grown-up to check
    Directions: to-en (target → English), to-target
    (English → target), listen (hear it, write it), listen-en
    (hear it, write the English), listen-target (hear the English,
@@ -621,9 +621,9 @@ function startRun(ctx, cfg) {
       </div>
       <div class="vocab-actions">
         <button class="primary" data-next>Next</button>
-        ${!result.ok && result.answer && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
+        ${!result.ok && !result.asked && result.answer && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
       </div>
-      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the word too. (No leaderboard point for it.)</p>` : ""}
+      ${result.asked ? `<p class="muted flag-note">Sent to a grown-up to check. If you were right, it counts as right after they've checked it (Tell us → My messages).</p>` : ""}
       <div class="flag-line">${flagHtml()}</div>`;
 
     $("[data-feedback] [data-hear]")?.addEventListener("click", () => speakTarget(lang, spoken));
@@ -640,23 +640,13 @@ function startRun(ctx, cfg) {
     if (result.ok && !result.tip) setTimeout(() => { if (run.current === item && document.activeElement === next) ask(); }, 1100);
   }
 
-  /* Count a typed answer as right. In practise mode the stat was
-     already updated as wrong: undo that by re-applying as right. */
+  /* "I was right": goes to a grown-up (Grown-ups → Messages). The answer stays wrong —
+     score, stats, leaderboard — until they approve it; then core/tickets.js applyCredits()
+     counts it right in the stats on this device. */
   function overrule(result) {
-    if (result.marking !== "self") reportOverrule(report(result));   // a grown-up checks it later
-    result.ok = true;
-    result.near = null;
-    result.tip = null;
-    result.marking = "self";
-    if (!cfg.test) {
-      const s = keep(result.item);
-      s.wrong = Math.max(0, s.wrong - 1);
-      s.wrongStreak = 0;
-      s.attempts = Math.max(0, s.attempts - 1);
-      applyResult(s, true);
-      saveStore();
-    }
-    progress();
+    if (result.asked) return;
+    result.asked = true;
+    reportOverrule(report(result), { store: code, key: `${result.item.id}|${cfg.dir}` });
   }
 
   /* --- end of a test: review, then save --- */
@@ -683,7 +673,7 @@ function startRun(ctx, cfg) {
                   <td ${toEn ? `lang="${code}"` : ""}>${cfg.dir === "listen" ? "🔊" : `${isHeard(cfg.dir) ? "🔊 " : ""}${r.item._q.promptOpener ? `<span class="vocab-opener">${esc(r.item._q.promptOpener)}</span> ` : ""}${esc(r.item._q.promptText)}`}</td>
                   <td>${r.answer ? esc(r.answer) : `<span class="muted">—</span>`}${r.tip && !r.ok ? `<br><span class="muted">${esc(r.tip)}</span>` : ""}</td>
                   <td ${r.item._q.answerLang !== "en" ? `lang="${code}"` : ""}>${r.item._q.answerOpener ? `<span class="vocab-opener">${esc(openerLead(r.item._q.answerOpener))}</span> ` : ""}${esc(r.item._q.expected)}</td>
-                  <td>${!r.ok && r.answer && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule="${i}">I was right</button>` : ""}${flagHtml(i, "⚑")}</td>
+                  <td>${!r.ok && r.answer && cfg.style === "type" ? (r.asked ? `<span class="muted">Sent to check</span> ` : `<button type="button" class="quiet" data-overrule="${i}">I was right</button>`) : ""}${flagHtml(i, "⚑")}</td>
                 </tr>`).join("")}
             </tbody>
           </table>
@@ -737,7 +727,7 @@ function startRun(ctx, cfg) {
         marks: 1,
         earned: r.ok ? 1 : 0,
         marking: r.marking,
-        ...(r.marking === "self" ? { overruled: true } : {})      // "I was right": no leaderboard points until checked
+        ...(r.asked ? { asked: true } : {})                        // "I was right" sent: still wrong until a grown-up approves
       }))
     });
   }

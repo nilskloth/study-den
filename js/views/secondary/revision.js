@@ -1093,10 +1093,10 @@ function startRun(ctx, cfg) {
       </div>
       <div class="vocab-actions">
         <button class="primary" data-next>Next</button>
-        ${!result.ok && !result.everyday && result.answer && q.type === "short" && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
+        ${!result.ok && !result.asked && !result.everyday && result.answer && q.type === "short" && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
         <a class="btn quiet" href="${S.route}/learn/${q.topic.id}">Read the notes</a>
       </div>
-      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the question too. (No leaderboard point for it.)</p>` : ""}
+      ${result.asked ? `<p class="muted flag-note">Sent to a grown-up to check. If you were right, it counts as right after they've checked it (Tell us → My messages).</p>` : ""}
       <div class="flag-line">${flagHtml()}</div>`;
     const next = $("[data-next]");
     next.focus();
@@ -1105,17 +1105,13 @@ function startRun(ctx, cfg) {
     wireFlags($("[data-feedback]"), () => report(result));
   }
 
-  /* "I was right": counts now, and goes to a grown-up to check (Grown-ups → Messages) */
+  /* "I was right": goes to a grown-up (Grown-ups → Messages). The answer stays wrong —
+     score, stats, leaderboard — until they approve it; then core/tickets.js applyCredits()
+     counts it right in the stats on this device. */
   function overrule(result) {
-    if (result.marking !== "self") reportOverrule(report(result));
-    result.ok = true; result.near = null; result.tip = null; result.marking = "self";
-    if (!cfg.test) {
-      const s = keep(result.q);
-      s.wrong = Math.max(0, s.wrong - 1); s.wrongStreak = 0; s.attempts = Math.max(0, s.attempts - 1);
-      applyResult(s, true);
-      saveStore();
-    }
-    progress();
+    if (result.asked) return;
+    result.asked = true;
+    reportOverrule(report(result), { store: S.code, key: result.q.id });
   }
 
   function showTestReview() {
@@ -1143,7 +1139,7 @@ function startRun(ctx, cfg) {
                            · <span class="muted">Answer:</span> <strong>${esc(answerText(r.q))}</strong>
                            ${r.everyday ? `<div class="muted">That's the everyday name — use the scientific name.</div>` : ""}`}
                     </div>
-                    ${!r.ok && !r.everyday && r.answer && r.q.type === "short" && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule="${i}">I was right</button>` : ""}
+                    ${!r.ok && !r.everyday && r.answer && r.q.type === "short" && cfg.style === "type" ? (r.asked ? `<span class="muted">Sent to a grown-up to check</span>` : `<button type="button" class="quiet" data-overrule="${i}">I was right</button>`) : ""}
                     ${flagHtml(i, "⚑")}
                   </td>
                 </tr>`).join("")}
@@ -1188,7 +1184,7 @@ function startRun(ctx, cfg) {
       items: run.results.map(r => ({
         qid: r.q.id, domain: r.q.topic.title, subject: S.subject,
         marks: 1, earned: r.ok ? 1 : 0, marking: r.marking,
-        ...(r.marking === "self" ? { overruled: true } : {})      // "I was right": no leaderboard points until checked
+        ...(r.asked ? { asked: true } : {})                        // "I was right" sent: still wrong until a grown-up approves
       }))
     });
   }

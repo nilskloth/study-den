@@ -17,7 +17,7 @@ import { renderProgress } from "../views/progress.js";
 import { renderStart } from "../views/start.js";
 import { renderBoard } from "../views/board.js";
 import { renderFeedback } from "../views/feedback.js";
-import { startTickets, unreadCount } from "./tickets.js";
+import { startTickets, unreadCount, refreshMine } from "./tickets.js";
 import { renderSecondary } from "../views/secondary/home.js";
 import { availableLangs } from "../views/secondary/langs.js";
 import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../views/secondary/revision.js";
@@ -129,6 +129,7 @@ function route() {
   const profile = getProfile();
   let { path, params } = parseHash();
   if (!profile && path !== "start" && path !== "grown-ups") { location.replace("#/start"); return; }
+  if (profile) refreshMine().catch(() => {});   // at most every 5 min; approved "I was right"s count from now
   const allowed = stagesOf(profile);
   let level = allowed.includes(store.settings.level) ? store.settings.level : profile?.stage;
 

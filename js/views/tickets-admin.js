@@ -26,7 +26,8 @@ const STATUS = {
 };
 /* what each status means for each kind (shown in the status menu) */
 const STATUS_HINT = {
-  overrule: { done: "Done — the child was right (question fixed)", declined: "Declined — the child's answer was wrong" },
+  overrule: { approved: "Approved — the child was right (counts for them now; add it to the answers)",
+    done: "Done — the child was right and the answer is in the bank", declined: "Declined — the child's answer was wrong (stays wrong)" },
   flag: { done: "Done — fixed", declined: "Declined — nothing wrong" },
   sheet: { approved: "Approved — to be added", done: "Done — added to the site", declined: "Declined — not added" },
   idea: { planned: "Planned", done: "Done — built", declined: "Declined — not now" }
@@ -63,8 +64,9 @@ export async function renderTicketsAdmin(el, params = []) {
   el.innerHTML = `
     <div class="run-bar"><h2>Messages</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
     <div class="card">
-      <p class="muted" style="margin-top:0;">What the children sent: questions they flagged or overruled with “I was right”, problems, ideas, feedback
-        and school sheets. Nothing from a sheet goes on the site until you approve and add it. ${newCount ? `<strong>${newCount} new.</strong>` : ""}</p>
+      <p class="muted" style="margin-top:0;">What the children sent: questions they flagged, answers they think were right (“I was right” — these
+        stay wrong until you approve them), problems, ideas, feedback and school sheets. Nothing from a sheet goes on the
+        site until you approve and add it. ${newCount ? `<strong>${newCount} new.</strong>` : ""}</p>
       <div class="ticket-filters">
         <span class="seg">
           ${[["open", "To do"], ["new", "New"], ["closed", "Done / declined"], ["", "All"]].map(([v, l]) =>
@@ -205,6 +207,10 @@ async function renderTicket(el, id) {
       <a class="btn quiet" href="#/grown-ups/messages">Back</a></div>
     <div class="card">
       <h3 style="margin-top:0;">${esc(t.title)}</h3>
+      ${t.kind === "overrule" ? `<p class="ticket-verdict"><strong>The child's answer counts as wrong until you decide.</strong>
+        <strong>Approved</strong> or <strong>Done</strong> = they were right: it turns right in their practice next time their device
+        is online (score and leaderboard don't change). <strong>Declined</strong> = it stays wrong. Adding the answer to the
+        question bank for everyone is a separate step: Copy for Claude.</p>` : ""}
       <p class="muted">${t.qid ? `${esc(t.bank)} · <code>${esc(t.qid)}</code> · ` : ""}${t.reason ? `${esc(reasonLabel(t.reason))} · ` : ""}${t.area ? `${esc(t.area)} · ` : ""}first sent ${esc(when(t.created))}${t.route ? ` · from <a href="${esc(t.route.startsWith("#/") ? t.route : "#")}">${esc(t.route)}</a>` : ""}</p>
       ${snapshotHtml(t.snapshot)}
       <h3>From ${t.reports.length === 1 ? "" : `${t.reports.length} sends`}</h3>

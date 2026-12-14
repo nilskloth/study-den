@@ -8,13 +8,15 @@
    and go with the next one, or at the next visit.
 
      submitTicket(t)            → {id, joined} (throws on failure)
-     reportOverrule(info)       "I was right" → a ticket, never blocks
+     reportOverrule(info, credit) "I was right" → a ticket, never blocks; the answer stays
+                                wrong until a grown-up approves it (applyCredits)
      flagHtml() + wireFlags()   the "Something wrong?" button + form
      refreshMine()              statuses and replies from the server
      unreadCount(childId)       new replies since Tell us was opened
    ========================================================= */
 
-import { getProfile, currentYear } from "./store.js";
+import { getProfile, currentYear, getStore, saveStore } from "./store.js";
+import { applyResult } from "./adaptive.js";
 import { boardToken } from "./kids.js";
 import { esc } from "./utils.js";
 
@@ -49,6 +51,8 @@ window.addEventListener("hashchange", e => {
 export const lastPage = () => previousHash;
 
 async function post(op, payload = {}) {
+  const { _credit, ...sendable } = payload;        // what the device keeps for itself never leaves it
+  payload = sendable;
   let res;
   try {
     res = await fetch(ENDPOINT, {
@@ -79,7 +83,8 @@ function remember(t, data) {
   const mine = read(MINE_KEY, []);
   mine.push({
     id: data.id, key: data.key, child: t.child || "", kind: t.kind, title: t.title || "",
-    ts: Date.now(), status: "new", reply: "", updated: ""
+    ts: Date.now(), status: "new", reply: "", updated: "",
+    ...(t._credit ? { credit: t._credit } : {})
   });
   write(MINE_KEY, mine.slice(-300));
 }
@@ -124,13 +129,44 @@ export async function flushQueue() {
 
 const clip = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 
-/* "I was right": the answer counts now; a grown-up checks the question later. */
-export function reportOverrule(info) {
+/* "I was right": nothing counts yet. A grown-up checks it in Grown-ups → Messages; when
+   they approve it ("approved" or "done"), applyCredits() turns that answer right in the
+   child's practice stats on this device — once. Declined = it stays wrong. The answer is
+   only added to the question bank by fixing the bank (Copy for Claude), never from here.
+   credit = { store: vocab-state code, key: stat key } */
+export function reportOverrule(info, credit) {
+  const p = getProfile();
   return submitLater({
     kind: "overrule", bank: info.bank, qid: info.qid, area: info.area, answer: clip(info.answer, 300),
-    title: clip(`“${clip(info.answer, 40)}” counted as right — ${info.prompt || info.qid}`, 160),
-    snapshot: info.snapshot
+    title: clip(`“${clip(info.answer, 40)}” — I was right? ${info.prompt || info.qid}`, 160),
+    snapshot: info.snapshot,
+    ...(credit && p ? { _credit: { child: p.id, store: credit.store, key: credit.key } } : {})
   });
+}
+
+const APPROVED = ["approved", "done"];
+/* Approved "I was right"s for the child in use: count that answer as right now. */
+export function applyCredits() {
+  const p = getProfile();
+  if (!p) return 0;
+  const mine = read(MINE_KEY, []);
+  let n = 0;
+  mine.forEach(t => {
+    if (t.kind !== "overrule" || !t.credit || t.credited || t.credit.child !== p.id) return;
+    if (t.status === "declined") { t.credited = "no"; return; }
+    if (!APPROVED.includes(t.status)) return;
+    const s = getStore().vocab?.[t.credit.store]?.stats?.[t.credit.key];
+    if (!s) return;                       // not saved yet (a test still open): try again later
+    s.wrong = Math.max(0, (s.wrong || 0) - 1);
+    s.attempts = Math.max(0, (s.attempts || 0) - 1);
+    s.wrongStreak = 0;
+    applyResult(s, true);
+    n++;
+    t.credited = Date.now();
+  });
+  if (n) saveStore();
+  write(MINE_KEY, mine);
+  return n;
 }
 
 /* ---------- the "Something wrong?" button on a question ---------- */
@@ -194,7 +230,7 @@ export const myTickets = childId => read(MINE_KEY, []).filter(t => !childId || t
 let lastRefresh = 0;
 export async function refreshMine(force = false) {
   const mine = read(MINE_KEY, []);
-  if (!mine.length || (!force && Date.now() - lastRefresh < 5 * 60 * 1000)) return mine;
+  if (!mine.length || (!force && Date.now() - lastRefresh < 5 * 60 * 1000)) { applyCredits(); return mine; }
   lastRefresh = Date.now();
   const { tickets } = await post("mine", { tickets: mine.map(t => ({ id: t.id, key: t.key })) });
   const byId = new Map(tickets.map(t => [t.id, t]));
@@ -206,6 +242,7 @@ export async function refreshMine(force = false) {
     Object.assign(t, { status: s.status, reply: s.reply, updated: s.updated, reporters: s.reporters });
   });
   write(MINE_KEY, now);
+  applyCredits();
   window.dispatchEvent(new Event("tickets-changed"));
   return now;
 }

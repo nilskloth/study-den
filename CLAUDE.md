@@ -143,7 +143,7 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   with ≥ 10 answers**; a session's answers are capped at 30 a minute of active time. Points are the session tally's third
   value `[answered, right, points]` (`pointsFor()` in `core/activity.js`, tested by `tools/test-points.mjs`): a question
   (qid) earns its marks once a day per child — again only marks beyond today's best (so re-marking a written answer or
-  repeating easy questions scores nothing) — and items with `overruled: true` ("I was right") earn none. The server cuts
+  repeating easy questions scores nothing) — and "I was right" answers stay wrong, so they earn none. The server cuts
   points to ≤ right; old lines without a third value count right answers. Rows: first name, points, active time,
   % right. Records with no child count as Finn's; device-only guests aren't on it.
 - **School years (`years` on a profile, `yearsOf(p)`):** Finn and Year 7 guests have Year 7 · Year 8 · Year 6 (primary).
@@ -242,7 +242,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
 - **Data:** `{ language, label, chapters: [{ id:"k1", number, title, pages, strategy?,
   sections: [{ id:"k1-s1", title, en, items: [{ id, <lang>, en, context? }] }] }] }`
 - **Modes:** Practise (adaptive via `core/adaptive.js`, feedback each word, "I was right"
-  overrule) and Test 10/20/30 (no feedback until a review screen with overrules).
+  sends it to a grown-up — stays wrong until approved) and Test 10/20/30 (no feedback until a review screen, same button).
   Directions `to-en`, `to-target` (read it) and `listen-en` (hear target → write English),
   `listen-target` (hear English → write target), `listen` (dictation) — heard directions
   only use items whose spoken side has no "/" or "…"; answer by typing
@@ -482,7 +482,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   bone/muscle question that has a common name.
 - **Marking:** typed answers normalised (`the`/`a` dropped, punctuation/× stripped); exact match to
   `answer`/`accept` is right (either side of a bracket counts: "Tibia (shin bone)", "shin bone (tibia)"); a spelling slip (edit distance 1, or 2 for long words) counts as right
-  with the correct spelling shown; numbers must be exact. "I was right" overrule as in vocab.
+  with the correct spelling shown; numbers must be exact. "I was right" goes to a grown-up as in vocab (Messages).
 - **Modes/state:** Practise (adaptive, `store.vocab.science.stats` keyed by question id, 80 % = mastered)
   and Test 10/20/30 with a review. Runs are `recordAttempt` (subject `science`, domain = topic title,
   mode `science-practise` / `science-test`); area `science` in the usage monitor (`--viz-7`).
@@ -577,13 +577,19 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   reply; the device keeps `{id, key}` per send in `studyden_tickets`; a red dot on Tell us when a reply arrives).
   **⚑ Something wrong?** after every answer in the revision trainer (+ test review rows + notes pages, qid `notes:<topic>`),
   vocab (+ review), verb tables and SATs results (`showResult`): reason + optional text, with a snapshot of the question
-  (stem, expected answer, accept, choices, picture path or generated SVG, child's answer). **"I was right"** still counts at
-  once and also files an `overrule` ticket (`reportOverrule`, queued in `studyden_ticket_queue` when offline).
-  When adding a new trainer: give its feedback a `flagHtml()` + `wireFlags()` and call `reportOverrule` in its overrule.
+  (stem, expected answer, accept, choices, picture path or generated SVG, child's answer). **"I was right" never counts by
+  itself** (parent's rule, Dec 2026 — kids mustn't bypass marking): it files an `overrule` ticket
+  (`reportOverrule(info, { store, key })`, queued in `studyden_ticket_queue` when offline) and the answer stays wrong in
+  the score, stats, attempt and leaderboard (`result.asked`, item `asked: true`). The device keeps which stat it was
+  (`credit` on its entry in `studyden_tickets`, never sent); when the grown-up sets the ticket **Approved** or **Done**,
+  `applyCredits()` (run by `refreshMine`, at most every 5 min from the router) turns that stat right once, for that child
+  only; **Declined** = stays wrong. Score and leaderboard aren't changed afterwards. Nothing ever goes into a question
+  bank from here — only by fixing the bank (Copy for Claude). Tested by `node tools/test-overrule.mjs`.
+  When adding a new trainer: give its feedback a `flagHtml()` + `wireFlags()` and call `reportOverrule` in its "I was right".
 - **Grown-ups → Messages** (`#/grown-ups/messages`, upload password): filters (To do / New / Done / All × kind), the question
   as the child saw it, every sender, photos, status, reply to the child, private note, history, related tickets on the same
   question, delete. **Copy open question reports for Claude** = plain-text list (bank, qid, question, expected, answers,
-  messages) to paste into Claude Code and fix in the banks (then mark Done; for an overrule, Declined = the child was wrong).
+  messages) to paste into Claude Code and fix in the banks (then mark Done; for an overrule: Approved = the child was right, Done = and the bank is fixed, Declined = wrong).
   German/French sheets: **Read it in Word lists →** hands the photos to the Word lists import. Other sheets: approve,
   download, ask Claude Code to build the topic, mark Done. Export = JSON of everything. New messages (not overrules) email
   `alert_email` at most once an hour.

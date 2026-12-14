@@ -87,8 +87,8 @@ function mineHtml(p) {
 }
 
 function statusText(t) {
-  if (t.kind === "overrule" && t.status === "done") return "Checked — you were right ✓";
-  if (t.kind === "overrule" && t.status === "declined") return "Checked — the answer was different";
+  if (t.kind === "overrule" && (t.status === "done" || t.status === "approved")) return "Checked — you were right ✓ It counts now.";
+  if (t.kind === "overrule" && t.status === "declined") return "Checked — the answer was different, so it stays wrong";
   if (t.kind === "sheet" && t.status === "done") return "Added to the site ✓";
   return STATUS_KID[t.status] || "Sent";
 }

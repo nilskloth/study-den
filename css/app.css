@@ -782,3 +782,4 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 .setup-about { margin-top: var(--sp-5); }
 .setup-about > summary { color: var(--ink-muted); }
 .setup-class { display: flex; gap: var(--sp-2); align-items: flex-start; margin-top: var(--sp-3); }
+.ticket-verdict { background: var(--surface); border-radius: 10px; padding: var(--sp-3); }
