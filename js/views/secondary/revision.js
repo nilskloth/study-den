@@ -38,7 +38,7 @@
    = topic) so Grown-ups shows them.
    ========================================================= */
 
-import { saveStore, recordAttempt, getStore, currentYear, setYear } from "../../core/store.js";
+import { saveStore, recordAttempt, getStore, getProfile, currentYear, setYear } from "../../core/store.js";
 import { markAI } from "../../core/ai.js";
 import { renderSelfMark } from "../../render/selfmark.js";
 import { esc, pickN, shuffle, normaliseText } from "../../core/utils.js";
@@ -207,6 +207,26 @@ export const renderGeography = (el, params) => renderRevision(el, params, GEOGRA
 export const renderRS = (el, params) => renderRevision(el, params, RS);
 export const renderHistory = (el, params) => renderRevision(el, params, HISTORY);
 
+/* Class material (sheet/test/checkpoint topics: `sheet: true`) comes from one class —
+   Finn's. Other children only see it if they say they're in that class (settings.classSheets,
+   asked at the bottom of each subject page); everyone else gets the syllabus topics. */
+export const CLASS_NAME = "Finn's class";
+export const seesClassSheets = () => {
+  const own = getStore().settings.classSheets;
+  return typeof own === "boolean" ? own : getProfile()?.id === "finn";
+};
+const classOK = t => !t.sheet || seesClassSheets();
+
+/* A checkpoint is past the day after its date; a "Fix my test" card six weeks after the test.
+   Past ones fold into "Past tests" (still there to look back at). date: "YYYY-MM-DD" or "YYYY-MM". */
+const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+export function pastTest(t, today = localToday()) {
+  if (!t.date) return false;
+  const d = t.date.length === 7 ? `${t.date}-28` : t.date;
+  if (t.prep) return today > d;
+  return (Date.parse(today) - Date.parse(d)) / 864e5 > 42;
+}
+
 async function renderRevision(el, params = [], S) {
   el.dataset.subject = S.theme;
   el.innerHTML = `<div class="card"><p class="muted">Loading the ${S.noun} notes…</p></div>`;
@@ -363,8 +383,8 @@ function renderSetup(ctx) {
     sci: SCIENCES.some(([k]) => k === prefs.sci) ? prefs.sci : "all"
   } : null;
   const sciOf = Object.fromEntries((bank.ideas || []).map(i => [i.id, i.science || null]));
-  const shown = t => !view || ((!t.part || String(t.part) === view.year)
-    && (view.sci === "all" || !t.idea || !sciOf[t.idea] || sciOf[t.idea] === view.sci));
+  const shown = t => classOK(t) && (!view || ((!t.part || String(t.part) === view.year)
+    && (view.sci === "all" || !t.idea || !sciOf[t.idea] || sciOf[t.idea] === view.sci)));
   /* a new order from Grown-ups: start again from what's taught now */
   if (ctx.order?.updated && prefs.orderSeen !== ctx.order.updated) { prefs.topics = []; prefs.orderSeen = ctx.order.updated; }
   let selected = new Set((prefs.topics || []).filter(id => valid.has(id)));
@@ -385,8 +405,6 @@ function renderSetup(ctx) {
 
   el.innerHTML = `<div data-setup>
     <div class="run-bar"><h2>${esc(S.title)}</h2><span class="muted">${esc(bank.unit)}</span></div>
-    ${bank.source ? `<p class="sci-source">${esc(bank.source)}</p>` : ""}
-
     ${fixCards(bank, S, state, t => (!t.idea || t.prep) && shown(t))}
 
     ${!bank.ideas && labelSets(bank).length ? `
@@ -455,7 +473,10 @@ function renderSetup(ctx) {
       <button class="primary" data-start>Start</button>
       <span class="muted" data-count></span>
     </div>
+
+    ${aboutHtml(bank)}
   </div>`;
+  wireAbout(el, () => renderSetup(ctx));
 
   ["style:type", "mode:practise"].forEach(d => {
     const [name, value] = d.split(":");
@@ -1282,11 +1303,24 @@ function prepTests(bank, S, t, prefs) {
 }
 
 function fixCards(bank, S, state, which = () => true) {
-  const fixes = bank.topics.filter(t => (t.fix || t.prep) && which(t));
+  const fixes = bank.topics.filter(t => (t.fix || t.prep) && classOK(t) && which(t));
   const longer = explainQs(bank);
   const best = state.explain || {};
+  const past = fixes.filter(t => pastTest(t));
   return `
-    ${fixes.map(t => {
+    ${fixes.filter(t => !pastTest(t)).map(card).join("")}
+    ${past.length ? `<details class="card setup-card past-tests">
+      <summary><strong>Past tests</strong> <span class="muted">— ${past.map(t => esc(t.title)).join(" · ")}</span></summary>
+      ${past.map(card).join("")}
+    </details>` : ""}
+    ${longer.length && !bank.topics.some(t => t.fix) ? `
+      <div class="card setup-card">
+        <h3>Longer answers</h3>
+        <p class="muted" style="margin:0;"><a href="${S.route}/explain">Describe and explain questions, marked like a test →</a>
+          ${Object.keys(best).length} of ${longer.length} tried.</p>
+      </div>` : ""}`;
+
+  function card(t) {
       const qs = cardPool(bank, t);
       const known = qs.filter(q => mastered(state.stats[q.id])).length;
       const ex = t.questions.filter(q => !quick(q)).length
@@ -1304,13 +1338,28 @@ function fixCards(bank, S, state, which = () => true) {
         ${t.prep ? prepTests(bank, S, t, state.prefs || {}) : ""}
         ${linkList(t)}
       </div>`;
-    }).join("")}
-    ${longer.length && !bank.topics.some(t => t.fix) ? `
-      <div class="card setup-card">
-        <h3>Longer answers</h3>
-        <p class="muted" style="margin:0;"><a href="${S.route}/explain">Describe and explain questions, marked like a test →</a>
-          ${Object.keys(best).length} of ${longer.length} tried.</p>
-      </div>` : ""}`;
+  }
+}
+
+/* Bottom of a subject page: where the notes come from, and the class-sheets choice. */
+function aboutHtml(bank) {
+  const hasClass = bank.topics.some(t => t.sheet);
+  const p = getProfile();
+  if (!bank.source && !hasClass) return "";
+  return `
+    <details class="card setup-card setup-about">
+      <summary>Where these notes come from${hasClass ? " · class sheets and tests" : ""}</summary>
+      ${bank.source ? `<p class="sci-source">${esc(bank.source)}</p>` : ""}
+      ${hasClass && p?.id !== "finn" ? `<label class="setup-class"><input type="checkbox" data-class-sheets${seesClassSheets() ? " checked" : ""}>
+        Show the class sheets, homework and tests from ${CLASS_NAME} — tick this if you're in that class</label>` : ""}
+    </details>`;
+}
+function wireAbout(el, redraw) {
+  el.querySelector("[data-class-sheets]")?.addEventListener("change", e => {
+    getStore().settings.classSheets = e.target.checked;
+    saveStore();
+    redraw();
+  });
 }
 
 /* =========================
@@ -1330,7 +1379,7 @@ async function renderExplain(ctx, qid, onlyTopic = null, onlyChallenge = null) {
     ? [...explainQs(bank).filter(x => x.topic.id === only.id),
       ...(only.covers || []).flatMap(id => explainQs(bank).filter(x => x.topic.id === id))
         .map(x => ({ ...x, group: `More practice: ${topicLabel(x.topic)}` }))]
-    : explainQs(bank);
+    : explainQs(bank).filter(x => classOK(x.topic));
   const listUrl = `${S.route}/explain${only ? `/t-${only.id}` : ""}${chal ? `/c${chal.n}` : ""}`;
   const state = stateOf(S);
   const best = state.explain || (state.explain = {});
@@ -1455,7 +1504,7 @@ function topicPicker(bank, S, selected, masteredIn, state, order, shown = () => 
       <span class="muted section-meta" data-meta="${t.id}">${masteredIn(t)}/${t.questions.length} mastered</span>
       <a class="section-look" href="${S.route}/learn/${t.id}">Read the notes</a>
     </div>`;
-  const sheets = bank.topics.filter(t => t.sheet && !(bank.ideas && t.idea));
+  const sheets = bank.topics.filter(t => t.sheet && classOK(t) && !(bank.ideas && t.idea));
   const sheetHtml = sheets.length ? `<p class="section-group muted" style="border-top:0;padding-top:0;">From your class sheets and tests</p>${sheets.map(t => row(t)).join("")}` : "";
 
   if (!bank.ideas) {

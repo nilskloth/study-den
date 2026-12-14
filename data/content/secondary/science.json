@@ -536,6 +536,7 @@
   },
   {
    "id": "test1",
+   "date": "2026-11",
    "sheet": true,
    "fix": true,
    "title": "Fix my test: Part 1 test",
@@ -17798,6 +17799,7 @@
   },
   {
    "id": "check-matter",
+   "date": "2026-11-24",
    "idea": "matter",
    "part": 1,
    "sheet": true,

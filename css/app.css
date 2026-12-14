@@ -774,3 +774,11 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 .ticket-files img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
 .ticket-file-host { min-height: 60px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--line); border-radius: 6px; }
 .ticket-history { font-size: var(--fs-0); }
+
+/* ---------- Past tests fold, "where these notes come from" ---------- */
+.past-tests > summary, .setup-about > summary { cursor: pointer; padding: var(--sp-1) 0; }
+.past-tests[open] > summary { margin-bottom: var(--sp-3); }
+.past-tests .sci-fix { box-shadow: none; border: 1px solid var(--line-soft); }
+.setup-about { margin-top: var(--sp-5); }
+.setup-about > summary { color: var(--ink-muted); }
+.setup-class { display: flex; gap: var(--sp-2); align-items: flex-start; margin-top: var(--sp-3); }

@@ -115,7 +115,7 @@ const topics = [];
 
 /* ------------------------------------------------------------------ */
 topics.push(topic("bk", {
-  id: "booklet", sheet: true, prep: true, challenges: CHALLENGES,
+  id: "booklet", sheet: true, prep: true, date: "2026-12-11", challenges: CHALLENGES,
   covers: ["succession", "battles", "hastings", "castles", "feudal", "harrying", "domesday", "norman-church", "medieval-church", "sources", "control"],
   title: "Assessment: Norman England and the Medieval Church",
   source: "From the teacher's revision booklet (Year 7 History – Independent Revision Lesson): every challenge — Memory master, the knowledge organiser and key words, the Medieval Church (hierarchy, Task B, correct the mistakes), Historical detective (Source A the Bayeux Tapestry, Source B the Coventry Doom), the planning grid and the 15-question final quiz — with the questions as printed. The answers are ours. “Practise all of it” mixes these with every topic the booklet lists.",
@@ -423,7 +423,7 @@ topics.push(topic("bk", {
 
 /* ------------------------------------------------------------------ */
 topics.push(topic("fx", {
-  id: "midpoint", sheet: true, fix: true,
+  id: "midpoint", sheet: true, fix: true, date: "2026-11-27",
   title: "Fix my test: Mid-point assessment",
   source: "From the Mid-Point Knowledge assessment on the Norman Conquest (27 Nov) and the teacher's comments in Finn's workbook — aimed at the marks that got away. The questions are ours.",
   summary: "The four slips from the mid-point quiz (where the Vikings landed, how far Harold marched, who won at Fulford, what the Tapestry shows) plus dates and judging a source.",
@@ -1486,7 +1486,7 @@ topics.push(topic("bf", {
 const bank = {
   subject: "history",
   label: "History",
-  unit: "Year 7 — Norman England and the Medieval Church · assessment Friday 11 December",
+  unit: "Year 7 — Norman England and the Medieval Church",
   source: "For the assessment on Norman England and the Medieval Church on Friday 11 December 2026 — it covers what is in the teacher's revision booklet. Built from the teacher's revision booklet (the core), the Battle of Hastings homework and Finn's history workbook (Sept–Dec 2026). The notes, questions and pictures are ours; the booklet's questions (Memory master, key words, Correct the mistakes, the source questions and the final quiz) are as printed; the artworks are photos of the originals (public domain, Coventry Doom photo CC BY-SA 2.0). Topics the workbook pages don't show yet (Harrying of the North, Domesday Book, William and the Church, the Medieval Church) are written from the booklet's questions.",
   topics
 };

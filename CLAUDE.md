@@ -498,6 +498,12 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   chemistry checkpoint Tue 24 Nov 2026 (Arbor list: particle model … solutions, Activate lessons 1–8 + Solutions); covers
   mt-particles, mt-changes, mt-diffusion, mt-inside (Inside particles, added for it), mt-solutions. Remove `prep` (or the
   topic) once the checkpoint is past, or turn it into a Fix my test when it comes back marked.
+- **Class material is per class (Dec 2026):** `sheet: true` topics (class sheets, homework, Fix my test, checkpoints) are
+  Finn's class's. Other children don't see them (cards, topic list, longer-answer list) unless they tick "Show the class
+  sheets … from Finn's class" under **Where these notes come from** at the bottom of the subject page (`settings.classSheets`;
+  Finn defaults to yes) — `seesClassSheets()` / `classOK()` in revision.js. The bank's `source` paragraph lives in that fold too.
+- **Past tests fold away:** fix/prep topics carry `date` ("YYYY-MM-DD" or "YYYY-MM"); a checkpoint (`prep`) is past the day
+  after, a Fix my test six weeks after (`pastTest()`), and moves into a "Past tests" fold. Give every new one a `date`.
 - **Teacher links (`links: [{ title, url, note? }]` on a fix/prep/sheet topic):** the BBC Bitesize / BBC Teach pages the
   teacher set for that milestone, shown as "Watch and read" on its card and notes page (https only, new tab). Only links
   the school gave, kept with their milestone (not on the syllabus topics), so each test has its own list.
