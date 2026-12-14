@@ -1,0 +1,21 @@
+/* Leaderboard points per question (core/activity.js pointsFor): node tools/test-points.mjs */
+import { pointsFor } from "../js/core/activity.js";
+let fail = 0;
+const eq = (name, got, want) => { if (got !== want) { fail++; console.log(`✗ ${name}: got ${got}, want ${want}`); } };
+const c = {};
+eq("first right", pointsFor(c, "finn", "science", { qid: "q1", earned: 1 }), 1);
+eq("same question again today", pointsFor(c, "finn", "science", { qid: "q1", earned: 1 }), 0);
+eq("another question", pointsFor(c, "finn", "science", { qid: "q2", earned: 1 }), 1);
+eq("wrong earns nothing", pointsFor(c, "finn", "science", { qid: "q3", earned: 0 }), 0);
+eq("then right", pointsFor(c, "finn", "science", { qid: "q3", earned: 1 }), 1);
+eq("overruled earns nothing", pointsFor(c, "finn", "german", { qid: "w1", earned: 1, overruled: true }), 0);
+eq("overruled word right later", pointsFor(c, "finn", "german", { qid: "w1", earned: 1 }), 1);
+eq("written 2 of 6", pointsFor(c, "finn", "history", { qid: "e1", earned: 2 }), 2);
+eq("re-marked same", pointsFor(c, "finn", "history", { qid: "e1", earned: 2 }), 0);
+eq("improved to 5", pointsFor(c, "finn", "history", { qid: "e1", earned: 5 }), 3);
+eq("worse later", pointsFor(c, "finn", "history", { qid: "e1", earned: 1 }), 0);
+eq("other child, same question", pointsFor(c, "gabc", "science", { qid: "q1", earned: 1 }), 1);
+eq("no qid counts as is", pointsFor(c, "finn", "spelling", { earned: 1 }), 1);
+eq("no qid again", pointsFor(c, "finn", "spelling", { earned: 1 }), 1);
+console.log(fail ? `${fail} failed` : "All passed.");
+process.exit(fail ? 1 : 0);

@@ -623,7 +623,7 @@ function startRun(ctx, cfg) {
         <button class="primary" data-next>Next</button>
         ${!result.ok && result.answer && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
       </div>
-      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the word too.</p>` : ""}
+      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the word too. (No leaderboard point for it.)</p>` : ""}
       <div class="flag-line">${flagHtml()}</div>`;
 
     $("[data-feedback] [data-hear]")?.addEventListener("click", () => speakTarget(lang, spoken));
@@ -736,7 +736,8 @@ function startRun(ctx, cfg) {
         subject: lang.subject,
         marks: 1,
         earned: r.ok ? 1 : 0,
-        marking: r.marking
+        marking: r.marking,
+        ...(r.marking === "self" ? { overruled: true } : {})      // "I was right": no leaderboard points until checked
       }))
     });
   }

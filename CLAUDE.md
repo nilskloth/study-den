@@ -139,8 +139,12 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   A device without a token (an old family device) earns no points until the PIN is typed on the board page. Only signed-in children: a **board token** (HMAC of id|gen, `state/kids-secret.txt`) comes
   from joining/signing in, or Finn/Oskar's PIN (devices let in before ask for the PIN once on the board page); kept in
   `studyden_tokens`. Worked out server-side from the usage monitor's sessions (op `board`, cached 60 s in
-  `state/board-cache.json`): per child, subject and day **points = right answers (≤ 100) + 10 for a day with ≥ 10
-  answers**; a session's answers are capped at 30 a minute of active time. Rows: first name, points, active time,
+  `state/board-cache.json`): per child, subject and day **points = marks on questions new that day (≤ 100) + 10 for a day
+  with ≥ 10 answers**; a session's answers are capped at 30 a minute of active time. Points are the session tally's third
+  value `[answered, right, points]` (`pointsFor()` in `core/activity.js`, tested by `tools/test-points.mjs`): a question
+  (qid) earns its marks once a day per child — again only marks beyond today's best (so re-marking a written answer or
+  repeating easy questions scores nothing) — and items with `overruled: true` ("I was right") earn none. The server cuts
+  points to ≤ right; old lines without a third value count right answers. Rows: first name, points, active time,
   % right. Records with no child count as Finn's; device-only guests aren't on it.
 - **School years (`years` on a profile, `yearsOf(p)`):** Finn and Year 7 guests have Year 7 · Year 8 · Year 6 (primary).
   Choosing such a child goes to `#/start/year`: the last used year first ("Year 7 — carry on"), then **Primary school** /

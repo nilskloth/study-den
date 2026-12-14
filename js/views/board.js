@@ -3,9 +3,11 @@
    year league, per subject and overall, this week (from Monday)
    or all time. Only signed-in children see it (board token from
    their passcode, or Finn/Oskar's PIN). Worked out on the server
-   from the usage monitor (api/kids.php): points = right answers
-   (at most 100 a day per subject) + 10 for each day with at least
-   10 answers in a subject. Time and % right are shown beside.
+   from the usage monitor (api/kids.php): points = marks on questions
+   new that day, none for "I was right" (the tally's third value,
+   core/activity.js pointsFor; at most 100 a day per subject) + 10
+   for each day with at least 10 answers in a subject. Time and %
+   right are shown beside.
    ========================================================= */
 
 import { getProfile } from "../core/store.js";
@@ -81,10 +83,12 @@ function draw(el, p, data, period, area) {
         : `<p class="muted">Nobody has points here ${period === "week" ? "this week" : "yet"} — be the first!</p>`}
       ${rows.length && me < 0 ? `<p class="muted">You're not on this board yet — every right answer is a point.</p>` : ""}
     </div>
-    <p class="muted board-rules">How points work: 1 point for every right answer (up to ${rules.dayCap} a day in each subject),
-      plus ${rules.dayBonus} for each day you answer at least ${rules.dayMin} questions in a subject. So a little practice every day
-      beats one long go. The week starts again every Monday. Time = time spent practising; Right = how many answers were right.
-      Points can take a minute or two to show up.</p>`;
+    ${rows.length && rows.length < 3 ? `<p class="muted">Only ${rows.length === 1 ? "you" : "two of you"} in ${esc(data.year)} so far — race your own score from last week.</p>` : ""}
+    <p class="muted board-rules">How points work: 1 point for each mark on a question you get right — a question counts once a day,
+      so learning new ones scores more than repeating easy ones (up to ${rules.dayCap} a day in each subject), plus ${rules.dayBonus}
+      for each day you answer at least ${rules.dayMin} questions in a subject. “I was right” answers score after a grown-up has
+      checked them. A little practice every day beats one long go. The week starts again every Monday. Time = time spent
+      practising; Right = how many answers were right. Points can take a minute or two to show up.</p>`;
 
   el.querySelectorAll('input[name="period"]').forEach(r => r.addEventListener("change", () => {
     location.hash = `#/board/${r.value}/${area}`;

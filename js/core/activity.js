@@ -199,15 +199,17 @@ export function noteAttempt({ mode, paperId, items }) {
   const now = Date.now();
   const s = currentSession(now);
   const byArea = {};
+  const credit = creditBook(now);
   items.forEach(it => {
     const a = areaOfSubject(it.subject);
-    const t = byArea[a] || (byArea[a] = [0, 0]);
+    const t = byArea[a] || (byArea[a] = [0, 0, 0]);
     t[0] += it.marks || 0;
     t[1] += it.earned || 0;
+    t[2] += pointsFor(credit, s.child || "", a, it);
   });
-  Object.entries(byArea).forEach(([a, [n, ok]]) => {
+  Object.entries(byArea).forEach(([a, [n, ok, pts]]) => {
     const t = s.tally[a] || [0, 0];
-    s.tally[a] = [t[0] + n, t[1] + ok];
+    s.tally[a] = [t[0] + n, t[1] + ok, (t[2] ?? t[1]) + pts];
   });
   queue(s);
   const area = Object.keys(byArea)[0];
@@ -248,12 +250,31 @@ function resultLabel(mode, paperId, area, act) {
   return act && act[0] === area ? act[1] : `${AREAS[area]} practice`;
 }
 
+/* Leaderboard points (the tally's third value): a question earns its marks once a day —
+   answering it again, or marking the same written answer again, adds only marks beyond the
+   best already credited today — and "I was right" earns none until a grown-up has checked it.
+   Items without a qid count as they are. */
+const localDay = ts => { const d = new Date(ts); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function creditBook(now) {
+  const day = localDay(now);
+  if (state.credit?.day !== day) state.credit = { day, ids: {} };
+  return state.credit.ids;
+}
+export function pointsFor(credit, child, area, it) {
+  const earned = it.overruled ? 0 : Math.max(0, it.earned || 0);
+  if (!it.qid) return earned;
+  const k = `${child}|${area}|${it.qid}`;
+  const had = credit[k] || 0;
+  if (earned > had) credit[k] = earned;
+  return Math.max(0, earned - had);
+}
+
 /* One answer outside a recorded run (the spelling trainer). */
 export function noteAnswer(area, ok) {
   if (!state) return;
   const s = currentSession(Date.now());
   const t = s.tally[area] || [0, 0];
-  s.tally[area] = [t[0] + 1, t[1] + (ok ? 1 : 0)];
+  s.tally[area] = [t[0] + 1, t[1] + (ok ? 1 : 0), (t[2] ?? t[1]) + (ok ? 1 : 0)];
   queue(s);
   save();
 }

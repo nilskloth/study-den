@@ -5,7 +5,7 @@
  * Activity (op report, upload password).
  *
  * Records, one JSON object per line in state/activity/<YYYY-MM>.jsonl:
- *   session  {kind, id, dev, child, start, end, active, open, parts:{key: seconds}, tally:{area: [answered, right]}}
+ *   session  {kind, id, dev, child, start, end, active, open, parts:{key: seconds}, tally:{area: [answered, right, points?]}}
  *            (active = learning seconds, open = seconds on screen; see js/core/activity.js)
  *   result   {kind, id, ts, area, child, mode, label, earned, marks}
  *   both may carry name: a guest's first name (Finn and Oskar have none)
@@ -80,7 +80,11 @@ function act_clean($r): ?array {
     $tally = [];
     foreach (array_slice(is_array($r['tally'] ?? null) ? $r['tally'] : [], 0, 12, true) as $k => $t) {
       $area = act_str((string) $k, 20);
-      if ($area !== '' && is_array($t)) $tally[$area] = [act_int($t[0] ?? 0, 0, 100000), act_int($t[1] ?? 0, 0, 100000)];
+      if ($area === '' || !is_array($t)) continue;
+      $tally[$area] = [act_int($t[0] ?? 0, 0, 100000), act_int($t[1] ?? 0, 0, 100000)];
+      /* third value (Dec 2026): leaderboard points — right answers on questions not already
+         credited that day, none for "I was right"; never more than right */
+      if (isset($t[2])) $tally[$area][] = min($tally[$area][1], act_int($t[2], 0, 100000));
     }
     return ['kind' => 'session', 'id' => $id, 'dev' => act_str($r['dev'] ?? '', 40), 'child' => act_child($r['child'] ?? ''),
       'name' => act_name($r['name'] ?? ''),

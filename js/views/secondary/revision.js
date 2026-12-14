@@ -1096,7 +1096,7 @@ function startRun(ctx, cfg) {
         ${!result.ok && !result.everyday && result.answer && q.type === "short" && cfg.style === "type" ? `<button type="button" class="quiet" data-overrule>I was right</button>` : ""}
         <a class="btn quiet" href="${S.route}/learn/${q.topic.id}">Read the notes</a>
       </div>
-      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the question too.</p>` : ""}
+      ${result.marking === "self" ? `<p class="muted flag-note">Counted as right — a grown-up will check the question too. (No leaderboard point for it.)</p>` : ""}
       <div class="flag-line">${flagHtml()}</div>`;
     const next = $("[data-next]");
     next.focus();
@@ -1187,7 +1187,8 @@ function startRun(ctx, cfg) {
       seconds: Math.round((Date.now() - run.startedAt) / 1000),
       items: run.results.map(r => ({
         qid: r.q.id, domain: r.q.topic.title, subject: S.subject,
-        marks: 1, earned: r.ok ? 1 : 0, marking: r.marking
+        marks: 1, earned: r.ok ? 1 : 0, marking: r.marking,
+        ...(r.marking === "self" ? { overruled: true } : {})      // "I was right": no leaderboard points until checked
       }))
     });
   }

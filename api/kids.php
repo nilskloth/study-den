@@ -267,7 +267,9 @@ function board_days(array $members): array {
       if (!in_array($area, BOARD_AREAS, true)) continue;
       $cell = &$days[$child][$area][$day];
       $cell = $cell ?? [0, 0, 0];
-      $cell[0] += (int) floor(min((int) ($t[1] ?? 0), (int) ($t[0] ?? 0)) * $scale);
+      /* points: the third value when the device sent one (new questions only, no overrules), else right answers */
+      $pts = isset($t[2]) ? min((int) $t[2], (int) ($t[1] ?? 0)) : (int) ($t[1] ?? 0);
+      $cell[0] += (int) floor(min($pts, (int) ($t[0] ?? 0)) * $scale);
       $cell[1] += (int) floor((int) ($t[0] ?? 0) * $scale);
       unset($cell);
     }
