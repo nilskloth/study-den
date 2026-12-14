@@ -551,8 +551,8 @@ function renderSetup(ctx) {
     prefs.prepMode = r.value;
     saveStore();
     el.querySelectorAll("[data-prepmode-hint]").forEach(h => { h.textContent = r.value === "test"
-      ? "Test: no right or wrong until the end — then your score and every answer."
-      : "Practise: see right (green) or wrong (red) after each answer, with why."; });
+      ? "Test: no right or wrong until the end — then your score and every answer. (Quick questions only: written answers are always marked straight away.)"
+      : "Practise: see right (green) or wrong (red) after each answer, with why. (Quick questions only: written answers are always marked straight away.)"; });
   }));
   el.querySelector("[data-start]").addEventListener("click", () => {
     const qs = pool();
@@ -1242,8 +1242,9 @@ function challengeQuick(bank, t, c) {
   return [...ownQuick(t).filter(q => q.challenge === c.n),
     ...(c.also || []).flatMap(id => { const x = topicById(bank, id); return x ? ownQuick(x) : []; })];
 }
-/* One Practise | Test switch for the whole card (prefs.prepMode): every set below
-   can be practised (right/wrong straight away) or tested (marks at the end). */
+/* One Practise | Test switch for the whole card (prefs.prepMode): every set of quick
+   questions below is practised (right/wrong straight away) or tested (marks at the end).
+   Written answers (and the booklet worksheet) are always marked straight away. */
 function prepTests(bank, S, t, prefs) {
   const mode = prefs.prepMode === "test" ? "test" : "practise";
   const all = ownQuick(t).length, every = cardPool(bank, t).length;
@@ -1256,12 +1257,12 @@ function prepTests(bank, S, t, prefs) {
         <a class="btn" href="${S.route}/booklet/check">Final check</a></p>
     </div>` : ""}
     <h4 style="margin:var(--sp-4) 0 var(--sp-2);">${t.challenges ? "Extra practice: each challenge, or all of it" : "All of it"}</h4>
-    <div class="seg" role="radiogroup" aria-label="Practise or test" style="margin-bottom:var(--sp-1);">
+    <div class="seg" role="radiogroup" aria-label="Quick questions: practise or test" style="margin-bottom:var(--sp-1);">
       ${seg("prepmode", "practise", "Practise", mode)}${seg("prepmode", "test", "Test", mode)}
     </div>
     <p class="muted" data-prepmode-hint style="margin:0 0 var(--sp-3);">${mode === "test"
-      ? "Test: no right or wrong until the end — then your score and every answer."
-      : "Practise: see right (green) or wrong (red) after each answer, with why."}</p>
+      ? "Test: no right or wrong until the end — then your score and every answer. (Quick questions only: written answers are always marked straight away.)"
+      : "Practise: see right (green) or wrong (red) after each answer, with why. (Quick questions only: written answers are always marked straight away.)"}</p>
     ${t.challenges ? `<ol class="prep-challenges" style="padding-left:1.4em;margin:0;">
       ${t.challenges.map(c => {
         const k = challengeQuick(bank, t, c).length;

@@ -397,10 +397,17 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   "Level N – Choose a role" selects (4 marks), the planning grid with two boxes per row (marked together), the quiz as radio
   buttons in the printed option order ("N/15"), the recommended websites, the sentence starters, and the red/amber/green Final
   check. "Mark Challenge N" marks the page (AI or self-mark for written), score per challenge in `store.vocab.history.booklet`
-  (`drafts` keep every box, `results`, `check`); mode `history-booklet`. Extra practice beyond the doc is marked `extra`.
+  (`drafts` keep every box, `results`, `check`, `marked` = the answer each box was last marked with); mode `history-booklet`.
+  **Marking rules** (Dec 2026 review): an empty box scores 0 in the challenge total but is never an attempt (no stats, no final
+  check, no leaderboard); marking again records only boxes whose answer changed (`settle()`), unchanged written answers keep
+  their mark with no new AI call; a marking run keeps saving if the child leaves (DOM only touched while still showing; Clear
+  locked meanwhile). The hierarchy task's 4 marks go to `explain["hi-bk-hierarchy"]` (`of: 4`) and count for "The power of
+  the Church". Tested by `node tools/test-booklet.mjs`. Extra practice beyond the doc is marked `extra`.
   Final check: the child's own red/amber/green per line **and "your results"** measured from every answer on the site — the
-  question ids per line are `finalCheck.measure` (built from `FINAL` in the generator: topic ids + stem tests); quick questions
-  count % right, written ones last mark / marks; ≥ 80 % green, 50–79 amber, < 50 red, fewer than 5 answered = not measured;
+  question ids per line are `finalCheck.measure` (built from `FINAL` in the generator: topic ids + stem tests); `measureLine()`
+  uses the latest answers — quick questions the last 3 tries (`stat.recent`, kept by `applyResult`; older stats: lifetime %),
+  written ones the last mark; ≥ 80 % green, 50–79 amber, < 50 red; a colour needs max(5, 30 %) of the line answered and green
+  also 60 % coverage (else amber "going well"); accuracy and coverage are shown separately;
   a mismatch with the child's rating is pointed out, and "Revise next" lists the weaker of the two.
   Pictures: `tools/build-history-art.mjs` — our drawings (castle, feudal, church, map1066 = `.lbl` sets; timeline) and **photos
   of the real artworks** in `tools/history-art/` (credits + licences in `CREDITS.md`; embedded via `photo()`, labels scoped per
@@ -408,6 +415,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   `-funeral`, `-crowned`, `-motte`), `doom` = the Bedford Hours Last Judgement (labelled), `coventry-doom` = booklet Source B
   (labelled; photo CC BY-SA 2.0 Philip Halling — keep the credit in captions), `domesday`, `monk`. Harold/Harald
   are a slip apart: keep the `reject`s.
+- The card's Practise | Test switch covers quick questions only (said on the card); written answers are always marked at once.
 - **Longer answers** AI level `ks3-history` (history-teacher prompt in `api/prompts.php`), else self-mark.
 - **Tests:** `node tools/test-science.mjs --bank history`. State `store.vocab.history`; attempts subject `history`, modes
   `history-practise` / `-test` / `-label` / `-explain`; usage area `history` (`--viz-12`); colour `--c-history`.

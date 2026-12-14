@@ -13,6 +13,16 @@
    written ones by AI (shared key) or the child's own ticks against
    the mark scheme. Answers are kept as a draft per box
    (store.vocab.history.booklet), so nothing typed is lost.
+
+   Marking rules (so the results can be trusted):
+   - an empty box scores 0 in the challenge total but is NOT an
+     attempt: it never touches the practice stats or the final check
+   - an answer is recorded once: marking again only records boxes
+     whose answer changed since they were last marked
+     (book.marked[id] = { a, earned, possible, marking, feedback });
+     unchanged written answers keep their mark (no new AI call)
+   - marking keeps going if the child leaves the page: results are
+     saved first, the page is only updated while it is still showing
    ========================================================= */
 
 import { saveStore, recordAttempt, getStore } from "../../core/store.js";
@@ -23,6 +33,9 @@ import { newStat, applyResult } from "../../core/adaptive.js";
 
 const RAG = { red: "#c0392b", amber: "#d68910", green: "#1e8449" };
 
+/* one marking at a time; a newer render or marking makes older ones "not showing" */
+let markSession = 0;
+
 export async function renderBooklet(ctx, which, h) {
   const { el, bank, S } = ctx;
   const topic = bank.topics.find(t => t.worksheet);
@@ -30,6 +43,7 @@ export async function renderBooklet(ctx, which, h) {
   const ws = topic.worksheet;
   const state = h.stateOf(S);
   const book = state.booklet || (state.booklet = { drafts: {}, check: {}, results: {} });
+  const marked = book.marked || (book.marked = {});
   const qById = id => topic.questions.find(q => q.id === id);
   const n = which === "check" ? "check" : Math.min(Math.max(Number(which) || 1, 1), ws.challenges.length);
   const url = x => `${S.route}/booklet/${x}`;
@@ -87,7 +101,10 @@ export async function renderBooklet(ctx, which, h) {
           <option value="">Choose a role</option>${t.roles.map(r => `<option${book.drafts[key(t.id, i)] === r ? " selected" : ""}>${esc(r)}</option>`).join("")}</select></label></p>`).join("")}
         ${result(t.id)}`;
     } else if (t.kind === "quiz") {
-      body = `<p class="muted">${esc(ch.title)} — <span data-quiz-score>0/${t.items.length}</span></p>${t.items.map(it => `
+      const done = t.items.filter(it => marked[it.id] && marked[it.id].a === (book.drafts[key(it.id)] || "").trim());
+      const quizNow = done.length === t.items.length
+        ? `${done.reduce((a, it) => a + marked[it.id].earned, 0)}/${t.items.length}` : "not marked yet";
+      body = `<p class="muted">${esc(ch.title)} — <span data-quiz-score>${quizNow}</span></p>${t.items.map(it => `
         <fieldset class="ws-item ws-quiz"><legend class="ws-q">${esc(it.stem)}</legend>
           ${it.options.map(o => `<label class="ws-opt"><input type="radio" name="${it.id}" value="${esc(o)}" data-k="${key(it.id)}"${book.drafts[key(it.id)] === o ? " checked" : ""}> <span>${esc(o)}</span></label>`).join("")}
           ${result(it.id)}</fieldset>`).join("")}`;
@@ -126,6 +143,7 @@ export async function renderBooklet(ctx, which, h) {
     inp.addEventListener(ev, () => { if (inp.type !== "radio" || inp.checked) { book.drafts[inp.dataset.k] = inp.value; keep(); } });
   });
   el.querySelector("[data-clear]")?.addEventListener("click", () => {
+    if (el.querySelector("[data-mark]")?.disabled) return;          // not while marking
     el.querySelectorAll("[data-k]").forEach(inp => { delete book.drafts[inp.dataset.k]; });
     delete book.results[n];
     saveStore();
@@ -136,24 +154,37 @@ export async function renderBooklet(ctx, which, h) {
   /* ---------- marking ---------- */
   async function markChallenge() {
     const btn = el.querySelector("[data-mark]");
+    const session = ++markSession;
+    /* still on this page, and no newer marking started? (then the page may be updated) */
+    const live = () => session === markSession && btn.isConnected;
     btn.disabled = true;
+    el.querySelector("[data-clear]").disabled = true;
     el.querySelectorAll("[data-k]").forEach(i => { i.disabled = true; });
-    const items = [];          // for recordAttempt
-    const scores = [];         // { earned, possible } once known
+    const items = [];          // changed answers only → recordAttempt
+    const scores = [];         // { earned, possible } for the challenge total (empty boxes = 0)
     const pending = [];        // written answers still to mark
     const aiOK = !!getStore().settings.proxyToken;
     const stats = state.stats;
     const stat = id => stats[id] || (stats[id] = newStat(id));
     const best = state.explain || (state.explain = {});
-    const out = id => el.querySelector(`[data-result="${CSS.escape(id)}"]`);
-    let quizRight = 0;
+    const show = (id, html) => { if (live()) { const o = el.querySelector(`[data-result="${CSS.escape(id)}"]`); if (o) o.innerHTML = html; } };
+    const host = id => (live() ? el.querySelector(`[data-result="${CSS.escape(id)}"]`) : null);
+    let quizRight = 0, quizAll = 0, answered = 0;
 
     for (const t of ch.tasks) {
       if (t.kind === "levels") {
-        const got = t.answer.filter((a, i) => book.drafts[key(t.id, i)] === a).length;
+        const picks = t.answer.map((_, i) => book.drafts[key(t.id, i)] || "");
+        const got = t.answer.filter((a, i) => picks[i] === a).length;
         scores.push({ earned: got, possible: 4 });
-        items.push({ qid: t.id, domain: topic.title, subject: S.subject, marks: 4, earned: got, marking: "auto" });
-        out(t.id).innerHTML = `<div class="mark-note ${got === 4 ? "correct" : got ? "partial" : "wrong"}"><strong>${got} / 4</strong> — ${t.answer.map((a, i) => `Level ${i + 1}: ${esc(a)}`).join(" · ")}<p style="margin:var(--sp-1) 0 0;">${esc(t.explain)}</p></div>`;
+        const a = picks.join("|");
+        const how = settle(marked, t.id, picks.some(Boolean) ? a : "", got, 4);
+        if (how !== "empty") answered++;
+        if (how === "new") {
+          /* partial marks, kept like a written answer so the final check can use them */
+          best[t.id] = { best: Math.max(best[t.id]?.best || 0, got), last: got, of: 4, ts: Date.now() };
+          items.push({ qid: t.id, domain: topic.title, subject: S.subject, marks: 4, earned: got, marking: "auto" });
+        }
+        show(t.id, `<div class="mark-note ${got === 4 ? "correct" : got ? "partial" : "wrong"}"><strong>${got} / 4</strong>${picks.some(Boolean) ? "" : " — no answer"} — ${t.answer.map((x, i) => `Level ${i + 1}: ${esc(x)}`).join(" · ")}<p style="margin:var(--sp-1) 0 0;">${esc(t.explain)}</p></div>`);
         continue;
       }
       for (const it of t.items || []) {
@@ -166,49 +197,74 @@ export async function renderBooklet(ctx, which, h) {
         }
         const ans = (book.drafts[key(q.id)] || "").trim();
         if (q.type === "explain") { pending.push({ q, answer: ans }); continue; }
+        if (t.kind === "quiz") quizAll++;
         const ok = q.type === "short" ? !!ans && h.judge(q, ans).ok : ans === q.answer;
         if (t.kind === "quiz" && ok) quizRight++;
-        applyResult(stat(q.id), ok);
         scores.push({ earned: ok ? 1 : 0, possible: 1 });
-        items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: 1, earned: ok ? 1 : 0, marking: "auto" });
-        out(q.id).innerHTML = `<div class="mark-note ${ok ? "correct" : "wrong"}">${ok ? "✓ Right" : ans ? "✗ Not quite" : "✗ No answer"}${ok && ans.toLowerCase() === String(q.answer).toLowerCase() ? "" : ` — <strong>${esc(q.answer)}</strong>`}${q.explain ? `<p style="margin:var(--sp-1) 0 0;">${esc(q.explain.replace(/\*\*/g, ""))}</p>` : ""}</div>`;
+        const how = settle(marked, q.id, ans, ok ? 1 : 0, 1);  // empty: 0 here, but not an attempt
+        if (how !== "empty") answered++;
+        if (how === "new") {                                  // new or changed: one attempt
+          applyResult(stat(q.id), ok);
+          items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: 1, earned: ok ? 1 : 0, marking: "auto" });
+        }
+        show(q.id, `<div class="mark-note ${ok ? "correct" : "wrong"}">${ok ? "✓ Right" : ans ? "✗ Not quite" : "✗ No answer"}${ok && ans.toLowerCase() === String(q.answer).toLowerCase() ? "" : ` — <strong>${esc(q.answer)}</strong>`}${q.explain ? `<p style="margin:var(--sp-1) 0 0;">${esc(q.explain.replace(/\*\*/g, ""))}</p>` : ""}</div>`);
       }
     }
-    const quizScore = el.querySelector("[data-quiz-score]");
-    if (quizScore) quizScore.textContent = `${quizRight}/${ch.tasks.find(t => t.kind === "quiz").items.length}`;
+    if (live()) {
+      const quizScore = el.querySelector("[data-quiz-score]");
+      if (quizScore) quizScore.textContent = `${quizRight}/${quizAll}`;
+    }
 
-    const total = el.querySelector("[data-total]");
+    let abandoned = false;     // a self-marked answer couldn't be marked because the page was left
     const finish = () => {
-      const earned = scores.reduce((a, s) => a + s.earned, 0), possible = scores.reduce((a, s) => a + s.possible, 0);
-      book.results[n] = { earned, possible, ts: Date.now() };
       saveStore();
       if (items.length) recordAttempt({ mode: `${S.mode}-booklet`, paperId: S.paperId, seconds: 0, items });
+      if (abandoned) return;
+      const earned = scores.reduce((a, x) => a + x.earned, 0), possible = scores.reduce((a, x) => a + x.possible, 0);
+      book.results[n] = { earned, possible, answered, ts: Date.now() };
+      saveStore();
+      if (!live()) return;
+      const total = el.querySelector("[data-total]");
       total.innerHTML = `<div class="mark-note ${earned === possible ? "correct" : earned ? "partial" : "wrong"}" style="margin-top:var(--sp-3);">
         <strong>Challenge ${n}: ${earned} / ${possible} marks</strong>
-        <p style="margin:var(--sp-1) 0 0;">Read the feedback under each answer, then fix your answers and mark again.</p></div>
+        <p style="margin:var(--sp-1) 0 0;">Read the feedback under each answer, then fix your answers and mark again${items.length ? "" : " (nothing had changed since you last marked it)"}.</p></div>
         <div class="vocab-actions"><button class="primary" data-again>Change my answers and try again</button></div>`;
       total.querySelector("[data-again]").addEventListener("click", () => renderBooklet(ctx, n, h));
     };
-    const wrote = ({ q, answer }, earned, marking, feedback) => {
-      const prevBest = best[q.id];
-      best[q.id] = { best: Math.max(prevBest?.best || 0, earned), last: earned, ts: Date.now() };
+    const showWritten = ({ q, answer }, earned, feedback) => show(q.id, `<div class="mark-note ${earned === q.marks ? "correct" : earned ? "partial" : "wrong"}"><strong>${earned} / ${q.marks}</strong>${answer ? "" : " — no answer yet"}
+        ${feedback ? `<p style="margin:var(--sp-1) 0 0;">${esc(feedback)}</p>` : ""}</div>
+        <details class="sci-model"><summary>Show a model answer</summary><p>${esc(q.markScheme.modelAnswer)}</p></details>`);
+    const wrote = (p, earned, marking, feedback) => {
+      const { q, answer } = p;
+      best[q.id] = { best: Math.max(best[q.id]?.best || 0, earned), last: earned, ts: Date.now() };
       applyResult(stat(q.id), earned >= Math.ceil(q.marks * 0.75));
       scores.push({ earned, possible: q.marks });
       items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: q.marks, earned, marking });
-      const cls = earned === q.marks ? "correct" : earned ? "partial" : "wrong";
-      out(q.id).innerHTML = `<div class="mark-note ${cls}"><strong>${earned} / ${q.marks}</strong>${answer ? "" : " — no answer yet"}
-        ${feedback ? `<p style="margin:var(--sp-1) 0 0;">${esc(feedback)}</p>` : ""}</div>
-        <details class="sci-model"><summary>Show a model answer</summary><p>${esc(q.markScheme.modelAnswer)}</p></details>`;
+      marked[q.id] = { a: answer, earned, possible: q.marks, marking, feedback: feedback || "" };
+      saveStore();
+      showWritten(p, earned, feedback);
     };
 
     if (!pending.length) return finish();
-    total.innerHTML = `<p class="muted">${aiOK ? "Marking your written answers…" : "Now mark your written answers yourself: tick the points you made under each one."}</p>`;
+    if (live()) el.querySelector("[data-total]").innerHTML = `<p class="muted">${aiOK ? "Marking your written answers…" : "Now mark your written answers yourself: tick the points you made under each one."}</p>`;
     let left = pending.length;
     const oneDone = () => { if (--left === 0) finish(); };
     for (const p of pending) {
-      if (!p.answer) { wrote(p, 0, "auto", ""); oneDone(); continue; }
+      if (!p.answer) {                                        // empty: 0 marks, not an attempt
+        delete marked[p.q.id];
+        scores.push({ earned: 0, possible: p.q.marks });
+        showWritten(p, 0, "");
+        oneDone(); continue;
+      }
+      answered++;
+      const was = marked[p.q.id];
+      if (was && was.a === p.answer) {                        // unchanged: keep its mark, no new attempt
+        scores.push({ earned: was.earned, possible: p.q.marks });
+        showWritten(p, was.earned, was.feedback);
+        oneDone(); continue;
+      }
       if (aiOK) {
-        out(p.q.id).innerHTML = `<p class="muted">Marking…</p>`;
+        show(p.q.id, `<p class="muted">Marking…</p>`);
         try {
           const r = await markAI(p.q, p.answer, null, { level: S.aiLevel || "ks3" });
           wrote(p, r.earned, "ai", r.feedback);
@@ -216,36 +272,24 @@ export async function renderBooklet(ctx, which, h) {
           continue;
         } catch { /* self-mark this one */ }
       }
-      const host = out(p.q.id);
-      host.innerHTML = `<div class="paper-q-result"></div>`;
-      renderSelfMark(p.q, host, ({ earned }) => { wrote(p, earned, "self", ""); oneDone(); });
+      const where = host(p.q.id);
+      if (!where) { abandoned = true; oneDone(); continue; }  // left the page: can't self-mark here
+      where.innerHTML = `<div class="paper-q-result"></div>`;
+      renderSelfMark(p.q, where, ({ earned }) => { wrote(p, earned, "self", ""); oneDone(); });
     }
   }
 
   /* ---------- the final check: red / amber / green ----------
      Two columns per topic: the child's own rating (as the booklet asks) and
-     "your results" — measured from every answer given on the site: quick
-     questions by % right, written ones by the last mark out of the marks.
-     Fewer than 5 answered = not enough to say yet. */
-  function measure(ids) {
-    const qs = new Map(bank.topics.flatMap(t => t.questions.map(q => [q.id, q])));
-    const best = state.explain || {};
-    let tried = 0, sum = 0;
-    for (const id of ids) {
-      const q = qs.get(id);
-      if (!q) continue;
-      if (q.type === "explain") {
-        const b = best[id];
-        if (b) { tried++; sum += Math.min(1, (b.last ?? b.best) / (q.marks || 1)); }
-      } else {
-        const st = state.stats[id];
-        if (st?.attempts) { tried++; sum += st.correct / st.attempts; }
-      }
-    }
-    const pct = tried ? Math.round((sum / tried) * 100) : 0;
-    const rag = tried < 5 ? null : pct >= 80 ? "green" : pct >= 50 ? "amber" : "red";
-    return { tried, total: ids.length, pct, rag };
-  }
+     "your results", measured from answers given anywhere on the site, the same
+     way for every kind of question — how it's going NOW:
+       quick questions: the last 3 answers to each (older progress: lifetime %)
+       written answers and the hierarchy: the last mark out of the marks
+     Accuracy and coverage are separate: a colour needs at least 30 % of the
+     line's questions answered (5 at least), and green also needs 60 % covered —
+     5 right out of 35 is "going well so far", not "ready". Empty boxes are never
+     counted as answered. */
+  const measure = ids => measureLine(bank, state, ids);
 
   function renderCheck() {
     const fc = ws.finalCheck;
@@ -258,16 +302,17 @@ export async function renderBooklet(ctx, which, h) {
         <h2 style="margin-top:0;">${esc(fc.title)}</h2>
         <p class="ws-instr">${esc(fc.text)}</p>
         <p class="muted">${fc.scale.map(([c, l]) => `<span style="color:${RAG[c]};font-weight:700;">${name(c)}</span> = ${esc(l)}`).join(" · ")}</p>
-        <p class="muted">Next to your own rating, <strong>your results</strong> show how you've actually done on that topic's questions on this site
-          (green 80 % or more, amber 50–79 %, red under 50 %; at least 5 answers).</p>
+        <p class="muted">Next to your own rating, <strong>your results</strong> show how you're doing now on that topic's questions on this site
+          (your latest answers: green 80 % or more, amber 50–79 %, red under 50 %). A colour needs about a third of the questions answered,
+          and green needs most of them — empty boxes don't count.</p>
         ${fc.topics.map((tp, i) => {
           const m = measure(fc.measure?.[tp] || []);
           return `<fieldset class="ws-item ws-rag" data-line="${i}"><legend class="ws-q">${esc(tp)}</legend>
           <span class="ws-sub" style="width:100%;margin:0;">Your rating:</span>
           ${fc.scale.map(([c]) => `<label class="ws-opt ws-rag-${c}"><input type="radio" name="rag${i}" value="${c}"${book.check[tp] === c ? " checked" : ""} data-rag="${esc(tp)}"> <span>${name(c)}</span></label>`).join("")}
           <p class="ws-measured">Your results: ${m.rag
-            ? `${dot(m.rag)} <strong style="color:${RAG[m.rag]};">${name(m.rag)}</strong> — ${m.pct} % right, ${m.tried} of ${m.total} questions answered`
-            : `<span class="muted">not enough answers yet (${m.tried} of ${m.total} answered)</span>`}
+            ? `${dot(m.rag)} <strong style="color:${RAG[m.rag]};">${name(m.rag)}</strong> — ${m.pct} % right on your latest answers · ${m.tried} of ${m.total} questions answered (${m.cover} %)${m.capped ? ` <span class="muted">— going well; answer more of this topic to reach green</span>` : ""}`
+            : `<span class="muted">not enough answers yet (${m.tried} of ${m.total} answered — ${m.need} needed)</span>`}
             <span data-gap></span></p>
         </fieldset>`;
         }).join("")}
@@ -292,4 +337,40 @@ export async function renderBooklet(ctx, which, h) {
     el.querySelectorAll("[data-rag]").forEach(r => r.addEventListener("change", () => { book.check[r.dataset.rag] = r.value; saveStore(); refresh(); }));
     refresh();
   }
+}
+
+export function measureLine(bank, state, ids) {
+  const qs = new Map(bank.topics.flatMap(t => t.questions.map(q => [q.id, q])));
+  const best = state.explain || {};
+  let tried = 0, sum = 0;
+  for (const id of ids) {
+    const q = qs.get(id);
+    const b = best[id];
+    if (!q || q.type === "explain") {
+      const of = q?.marks || b?.of;
+      if (b && of) { tried++; sum += Math.min(1, (b.last ?? b.best) / of); }
+    } else {
+      const st = state.stats[id];
+      if (!st?.attempts) continue;
+      tried++;
+      sum += Array.isArray(st.recent) && st.recent.length ? st.recent.reduce((a, x) => a + x, 0) / st.recent.length : st.correct / st.attempts;
+    }
+  }
+  const total = ids.length;
+  const pct = tried ? Math.round((sum / tried) * 100) : 0;
+  const cover = total ? Math.round((tried / total) * 100) : 0;
+  const need = Math.min(total, Math.max(5, Math.ceil(total * 0.3)));
+  let rag = tried < need ? null : pct >= 80 ? "green" : pct >= 50 ? "amber" : "red";
+  const capped = rag === "green" && cover < 60;
+  if (capped) rag = "amber";
+  return { tried, total, pct, cover, need, rag, capped };
+}
+
+/* One box at marking time: "empty" (forgotten — no attempt), "same" (marked
+   before with this answer — not recorded again) or "new" (record it). */
+export function settle(marked, id, answer, earned, possible, marking = "auto", feedback = "") {
+  if (!answer) { delete marked[id]; return "empty"; }
+  if (marked[id]?.a === answer) return "same";
+  marked[id] = { a: answer, earned, possible, marking, ...(feedback ? { feedback } : {}) };
+  return "new";
 }

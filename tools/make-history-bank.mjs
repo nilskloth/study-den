@@ -1474,6 +1474,8 @@ topics.push(topic("bf", {
       /* "your results": the questions (any topic) whose answers measure each line */
       measure: Object.fromEntries(FINAL.map(([title, test]) => {
         const ids = topics.flatMap(t => t.questions.filter(q => test(t.id, q)).map(q => q.id));
+        /* Task A (the hierarchy levels) isn't a question: its 4 marks are kept under its own id */
+        if (title === "The power of the Church") ids.push("hi-bk-hierarchy");
         if (ids.length < 5) throw new Error(`final check “${title}”: only ${ids.length} questions`);
         return [title, ids];
       }))

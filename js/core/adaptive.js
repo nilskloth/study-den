@@ -43,6 +43,8 @@ export function applyResult(stat, ok) {
   stat.attempts++;
   stat.lastSeenAt = Date.now();
   stat.lastResult = ok;
+  /* the last three results: "how is it going now" (readiness), next to the lifetime counts */
+  stat.recent = [...(Array.isArray(stat.recent) ? stat.recent : []), ok ? 1 : 0].slice(-3);
   if (ok) {
     stat.correct++;
     stat.wrongStreak = 0;
