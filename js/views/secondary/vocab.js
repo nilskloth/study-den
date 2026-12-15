@@ -718,7 +718,7 @@ function startRun(ctx, cfg) {
     if (cfg.test) run.results.forEach(r => applyResult(keep(r.item), r.ok));
     recordAttempt({
       mode: cfg.test ? "vocab-test" : "vocab-practise",
-      paperId: `${code}:${cfg.dir}`,
+      paperId: `${code}:${cfg.dir}`, style: cfg.style,
       seconds: Math.round((Date.now() - run.startedAt) / 1000),
       items: run.results.map(r => ({
         qid: r.item.id,

@@ -815,7 +815,7 @@ async function renderLabel(ctx, file) {
       saveStore();
       recordAttempt({
         mode: `${S.mode}-label`,
-        paperId: S.paperId,
+        paperId: S.paperId, style: pick ? "choose" : "type",
         seconds: Math.round((Date.now() - startedAt) / 1000),
         items: rows.map(r => ({
           qid: r.q.id, domain: r.q.topic.title, subject: S.subject,
@@ -1179,7 +1179,7 @@ function startRun(ctx, cfg) {
     if (cfg.test) run.results.forEach(r => applyResult(keep(r.q), r.ok));
     recordAttempt({
       mode: cfg.test ? `${S.mode}-test` : `${S.mode}-practise`,
-      paperId: S.paperId,
+      paperId: S.paperId, style: cfg.style,
       seconds: Math.round((Date.now() - run.startedAt) / 1000),
       items: run.results.map(r => ({
         qid: r.q.id, domain: r.q.topic.title, subject: S.subject,

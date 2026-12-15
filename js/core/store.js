@@ -12,6 +12,7 @@
    ========================================================= */
 
 import { noteAttempt } from "./activity.js";
+import { learnFromAttempt } from "./learning/store.js";
 import { deviceProfiles, profileById, activeProfileId, rememberProfile, yearsOf } from "./profiles.js";
 
 const FIRST_KEY = "ks2_sats_v2";          // Finn's — everything from before profiles
@@ -186,11 +187,11 @@ export function resetProfile(id) {
    items: [{ qid, domain, subject, marks, earned, marking }] */
 const EWMA_ALPHA = 0.3;
 
-export function recordAttempt({ mode, paperId, seconds, items }) {
+export function recordAttempt({ mode, paperId, seconds, items, style }) {
   const attempt = {
     id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     ts: Date.now(),
-    mode, paperId, seconds, items
+    mode, paperId, seconds, items, ...(style ? { style } : {})
   };
   store.attempts.push(attempt);
 
@@ -208,5 +209,6 @@ export function recordAttempt({ mode, paperId, seconds, items }) {
 
   saveStore();
   noteAttempt(attempt);
+  learnFromAttempt(attempt, profile?.id);          // the learning model's answer events (core/learning/)
   return attempt;
 }

@@ -182,7 +182,7 @@ export async function renderBooklet(ctx, which, h) {
         if (how === "new") {
           /* partial marks, kept like a written answer so the final check can use them */
           best[t.id] = { best: Math.max(best[t.id]?.best || 0, got), last: got, of: 4, ts: Date.now() };
-          items.push({ qid: t.id, domain: topic.title, subject: S.subject, marks: 4, earned: got, marking: "auto" });
+          items.push({ qid: t.id, domain: topic.title, subject: S.subject, marks: 4, earned: got, marking: "auto", ev: "choice" });
         }
         show(t.id, `<div class="mark-note ${got === 4 ? "correct" : got ? "partial" : "wrong"}"><strong>${got} / 4</strong>${picks.some(Boolean) ? "" : " — no answer"} — ${t.answer.map((x, i) => `Level ${i + 1}: ${esc(x)}`).join(" · ")}<p style="margin:var(--sp-1) 0 0;">${esc(t.explain)}</p></div>`);
         continue;
@@ -205,7 +205,7 @@ export async function renderBooklet(ctx, which, h) {
         if (how !== "empty") answered++;
         if (how === "new") {                                  // new or changed: one attempt
           applyResult(stat(q.id), ok);
-          items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: 1, earned: ok ? 1 : 0, marking: "auto" });
+          items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: 1, earned: ok ? 1 : 0, marking: "auto", ev: q.type === "short" ? "typed" : "choice" });
         }
         show(q.id, `<div class="mark-note ${ok ? "correct" : "wrong"}">${ok ? "✓ Right" : ans ? "✗ Not quite" : "✗ No answer"}${ok && ans.toLowerCase() === String(q.answer).toLowerCase() ? "" : ` — <strong>${esc(q.answer)}</strong>`}${q.explain ? `<p style="margin:var(--sp-1) 0 0;">${esc(q.explain.replace(/\*\*/g, ""))}</p>` : ""}</div>`);
       }
@@ -239,7 +239,7 @@ export async function renderBooklet(ctx, which, h) {
       best[q.id] = { best: Math.max(best[q.id]?.best || 0, earned), last: earned, ts: Date.now() };
       applyResult(stat(q.id), earned >= Math.ceil(q.marks * 0.75));
       scores.push({ earned, possible: q.marks });
-      items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: q.marks, earned, marking });
+      items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: q.marks, earned, marking, ev: "written" });
       marked[q.id] = { a: answer, earned, possible: q.marks, marking, feedback: feedback || "" };
       saveStore();
       showWritten(p, earned, feedback);

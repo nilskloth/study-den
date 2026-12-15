@@ -6,11 +6,12 @@
    ========================================================= */
 
 import { getData } from "../core/loader.js";
-import { getStore, saveStore } from "../core/store.js";
+import { getStore, saveStore, getProfile } from "../core/store.js";
 import { esc, normaliseText } from "../core/utils.js";
 import { speakWord } from "../core/speech.js";
 import { newStat, weightedPick, applyResult } from "../core/adaptive.js";
 import { noteAnswer } from "../core/activity.js";
+import { learnSpelling } from "../core/learning/store.js";
 
 /* --- per-word stats (v1 shape, keyed by word) --- */
 
@@ -114,6 +115,7 @@ export function renderSpelling(el) {
     const ok = normaliseText(input.value) === normaliseText(cur.item.word);
     recordResult(cur.stat, ok);
     noteAnswer("spelling", ok);
+    learnSpelling(cur.item.word, ok, getProfile()?.id);
     session.score.total++;
     if (ok) session.score.right++;
     scoreEl.textContent = `${session.score.right} / ${session.score.total} this session`;
