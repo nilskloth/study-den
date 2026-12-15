@@ -265,6 +265,34 @@ function kids_remove(array $req): array {
   });
 }
 
+/* A child changes their own passcode: the old one first (same lockout as signing in). Bumps gen, so other
+   devices are signed out of the board and sync; this device gets the new token. */
+function kids_change_pin(array $req): array {
+  if (!kids_rate_ok('login', 60)) return kids_fail(429, 'rate_limited', 'Too many tries from here — try again later');
+  $id = (string) ($req['id'] ?? '');
+  $pin = $req['pin'] ?? null;
+  $new = $req['newPin'] ?? null;
+  if (!kids_pin_ok($new)) return kids_fail(400, 'bad_new_pin', 'The new passcode is 4 to 8 numbers');
+  return kids_update(function (array &$d) use ($id, $pin, $new) {
+    if (!isset($d['kids'][$id])) return kids_fail(404, 'no_name', 'No such account');
+    $k = &$d['kids'][$id];
+    $now = time();
+    if (($k['lockUntil'] ?? 0) > $now) {
+      return kids_fail(429, 'locked', 'Too many wrong passcodes — try again in ' . ceil(($k['lockUntil'] - $now) / 60) . ' minutes, or ask a grown-up');
+    }
+    if (!kids_pin_ok($pin) || !password_verify($pin, $k['hash'])) {
+      $k['fails'] = array_values(array_filter($k['fails'] ?? [], fn($t) => $now - $t < SEC_WINDOW));
+      $k['fails'][] = $now;
+      if (count($k['fails']) >= SEC_MAX_FAILS) { $k['lockUntil'] = $now + SEC_LOCK; $k['fails'] = []; }
+      return kids_fail(401, 'bad_pin', 'That old passcode is wrong');
+    }
+    $k['hash'] = password_hash($new, PASSWORD_DEFAULT);
+    $k['gen'] = (int) ($k['gen'] ?? 0) + 1;
+    $k['fails'] = [];
+    return kids_public($k);
+  });
+}
+
 /* Grown-ups: remove every kids' account at once (Finn and Oskar aren't accounts). Needs confirm "remove all";
    the file is copied to state/backups/ first, so it can be put back by hand. Returns the removed ids. */
 function kids_remove_all(array $req): array {

@@ -12,6 +12,7 @@
  *   {op:"family", child, pin}           start screen: Finn/Oskar on a new device (→ board token)
  *   {op:"kid-join", name, year, pin, wantId?}   a new child's account (kids.php)
  *   {op:"kid-login", name|id, pin}      the same child on another device
+ *   {op:"kid-passcode", id, pin, newPin} a child changes their own passcode (signs out their other devices)
  *   {op:"board", child, token}          the leaderboard of that child's year
  *   {op:"kid-list"|"kid-reset"|"kid-remove"|"kid-rename", password, id?, pin?, name?}
  *   {op:"kid-remove-all", password, confirm:"remove all"}   every kids' account (backup in state/backups/ first)   Grown-ups → Kids' accounts
@@ -77,6 +78,13 @@ function track_allow(): bool {
   }
 }
 
+/* The schools (server-side only: a school next to a child's id would say where they go). A school with a class
+   list only takes those names; one with null takes any class name. */
+const SCHOOLS = [
+  'Anglo European School' => ['7A', '7N', '7T', '7C', '7S', '7P', '7E', '7M'],
+  'Willow Brook Primary' => null,
+];
+
 /* Classes (Grown-ups → Classes): id, name, member child ids. data/uploads/classes.json, read by every device. */
 function classes_save($list): array {
   if (!is_array($list) || !$list || count($list) > 20) track_error(400, 'bad_request', 'Between 1 and 20 classes');
@@ -91,7 +99,8 @@ function classes_save($list): array {
       if (is_string($m) && preg_match('/^[a-z][a-z0-9_-]{1,30}$/', $m) && !in_array($m, $members, true)) $members[] = $m;
     }
     $school = trim(preg_replace('/\s+/', ' ', (string) ($c['school'] ?? '')));
-    if (mb_strlen($school) > 60 || preg_match('/[<>]/', $school)) track_error(400, 'bad_request', 'A school name is up to 60 letters');
+    if ($school !== '' && !array_key_exists($school, SCHOOLS)) track_error(400, 'bad_request', 'Choose the school from the list');
+    if ($school !== '' && SCHOOLS[$school] !== null && !in_array($name, SCHOOLS[$school], true)) track_error(400, 'bad_request', "$school classes are " . implode(', ', SCHOOLS[$school]));
     $clean[$id] = ['id' => $id, 'school' => $school, 'name' => $name, 'members' => array_slice($members, 0, 60)];
   }
   $out = ['updated' => gmdate('c'), 'classes' => array_values($clean)];
@@ -103,13 +112,13 @@ function classes_save($list): array {
     || @file_put_contents(STATE_DIR . '/classes.json', json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) === false) {
     track_error(500, 'server', 'The server could not save the classes');
   }
-  return $out;
+  return $out + ['schools' => SCHOOLS];
 }
 
 /* Grown-ups: the full list, schools included (state/, never public). */
 function classes_get(): array {
   $d = json_decode((string) @file_get_contents(STATE_DIR . '/classes.json'), true);
-  return ['classes' => is_array($d['classes'] ?? null) ? $d['classes'] : null];
+  return ['classes' => is_array($d['classes'] ?? null) ? $d['classes'] : null, 'schools' => SCHOOLS];
 }
 
 /* The science big ideas in teaching order, each now / next / done; every device reads the file. */
@@ -175,6 +184,10 @@ try {
     $denied = sec_check_pin($child, $req['pin'] ?? null, require $configPath);
     if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
     $data = ['child' => $child, 'token' => kids_family_token($child)];
+  } elseif (($req['op'] ?? '') === 'kid-passcode') {
+    /* a child changes their own passcode (old one needed; kids.php) */
+    $data = kids_change_pin($req);
+    if (isset($data['error'])) track_error(...$data['error']);
   } elseif (in_array($req['op'] ?? '', ['kid-join', 'kid-login', 'board'], true)) {
     /* kids' accounts and the leaderboard (no key; own limits and lockouts in kids.php) */
     $op = $req['op'];

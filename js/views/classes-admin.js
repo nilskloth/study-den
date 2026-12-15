@@ -16,8 +16,8 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^
 
 export async function renderClassesAdmin(el) {
   el.innerHTML = `<div class="card"><p class="muted">Loading the classes…</p></div>`;
-  let list;
-  try { list = (await track("classes", { password: grownUpsPassword() })).classes; } catch { list = null; }
+  let list, schools = {};
+  try { const r = await track("classes", { password: grownUpsPassword() }); list = r.classes; schools = r.schools || {}; } catch { list = null; }
   if (!list) list = JSON.parse(JSON.stringify(await loadClasses({ fresh: true })));
   let kids = [];
   try { ({ kids } = await track("kid-list", { password: grownUpsPassword() })); } catch { /* offline: family + this device */ }
@@ -39,9 +39,15 @@ export async function renderClassesAdmin(el) {
         <div class="card" data-class="${ci}">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);">
             <label class="muted">School
-              <input class="start-input" data-school value="${esc(c.school || "")}" maxlength="60" placeholder="Our school" style="display:block;width:100%;margin-top:4px;"></label>
+              <select class="start-input" data-school style="display:block;width:100%;margin-top:4px;">
+                <option value="">Our school</option>
+                ${Object.keys(schools).map(n => `<option${n === c.school ? " selected" : ""}>${esc(n)}</option>`).join("")}
+              </select></label>
             <label class="muted">Class
-              <input class="start-input" data-name value="${esc(c.name)}" maxlength="60" style="display:block;width:100%;margin-top:4px;"></label>
+              ${Array.isArray(schools[c.school]) ? `<select class="start-input" data-name style="display:block;width:100%;margin-top:4px;">
+                  <option value="">Choose…</option>
+                  ${schools[c.school].map(n => `<option${n === c.name ? " selected" : ""}>${esc(n)}</option>`).join("")}
+                </select>` : `<input class="start-input" data-name value="${esc(c.name)}" maxlength="60" style="display:block;width:100%;margin-top:4px;">`}</label>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-1);margin-top:var(--sp-2);">
             ${[...people].map(([id, label]) => `<label><input type="checkbox" data-member="${esc(id)}"${c.members.includes(id) ? " checked" : ""}> ${esc(label)}</label>`).join("")}
@@ -61,6 +67,7 @@ export async function renderClassesAdmin(el) {
       c.school = box.querySelector("[data-school]").value.trim();
       c.members = [...box.querySelectorAll("[data-member]")].filter(x => x.checked).map(x => x.dataset.member);
     });
+    el.querySelectorAll("[data-school]").forEach(sel => sel.addEventListener("change", () => { read(); draw(); }));
     el.querySelector("[data-add]").addEventListener("click", () => {
       read();
       let id = "class", n = 2;

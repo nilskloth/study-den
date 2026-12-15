@@ -171,6 +171,20 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   never are — they stay on their device, in the activity log (behind the upload password) and on the
   leaderboard (signed-in children only, first names only).
 
+## Structure: tabs and profile (Phase 3, Dec 2026)
+- **Four tabs** for primary and secondary (`TABS` in `core/app.js`; a bottom bar on phones, `body.has-tabs`): **Today** (`#/today`,
+  `views/today.js`: coming-up checkpoints/tests, carry on from the latest runs, the subjects — the recommended session comes in
+  Phase 4), **Subjects** (`#/subjects`, `views/subjects.js`: every subject, last practised first; subject pages keep their routes),
+  **Progress** (`#/progress`, `views/my-progress.js`: days/answers/minutes this week, topics per subject — learning-model states
+  later), **League** (`#/board`). Year 1 keeps its own home and no League tab (decision Dec 2026). `HOME` = `#/today`.
+- **Subject list** `core/subjects.js` (`subjectList`, `recentWork`, `carryOnHref`, `comingUp`, `lastPractised`): add a new subject there.
+- **The avatar → `#/me`** (`views/me.js`): picture (`#/me/avatar`, an animal + colour from `core/avatar.js`, saved in
+  `settings.avatar` on the device — never photos), switch year, My messages / Tell us, **Change my passcode** (`#/me/passcode`,
+  accounts only: old passcode first, same lockout as signing in, `track.php` op `kid-passcode` bumps `gen` so other devices sign in
+  again), League, switch child, Grown-ups. Names are changed by a grown-up only.
+- **Schools** are a fixed list in `api/track.php` `SCHOOLS` (server-only): Anglo European School (classes 7A 7N 7T 7C 7S 7P 7E 7M only)
+  and Willow Brook Primary (any class name). Grown-ups → Classes picks from it.
+
 ## Year 1 (`views/year1/`, `#/year1[/sounds|read|alien|listen|tricky[/find|build]]`)
 - **Words are stored as their sounds:** `"g": ["sh","i","p"]`; a split friend is `"a-" … "-e"`
   (`m|a-|k|-e`). `wordHtml()` draws **sound buttons** as taught in class: a dot under a one-letter

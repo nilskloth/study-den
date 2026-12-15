@@ -72,6 +72,13 @@ export async function loginId(id, pin) {
   return keep(await track("kid-login", { id, pin }));
 }
 
+/* The child's own passcode change: old passcode first; the new board token replaces the old one here. */
+export async function changePasscode(id, pin, newPin) {
+  const k = await track("kid-passcode", { id, pin, newPin });
+  saveBoardToken(k.id, k.token);
+  return k;
+}
+
 export async function fetchBoard() {
   const child = activeProfileId();
   const data = await track("board", { child, token: boardToken(child) });

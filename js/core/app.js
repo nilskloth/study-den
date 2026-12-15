@@ -16,12 +16,16 @@ import { renderPapers } from "../views/paper.js";
 import { renderProgress } from "../views/progress.js";
 import { renderStart } from "../views/start.js";
 import { renderBoard } from "../views/board.js";
+import { renderToday } from "../views/today.js";
+import { renderSubjects } from "../views/subjects.js";
+import { renderMyProgress } from "../views/my-progress.js";
+import { renderMe } from "../views/me.js";
+import { avatarHtml } from "./avatar.js";
+import { esc } from "./utils.js";
 import { renderFeedback } from "../views/feedback.js";
 import { startTickets, unreadCount, refreshMine } from "./tickets.js";
 import { startLearning } from "./learning/boot.js";
 import { renderSecondary } from "../views/secondary/home.js";
-import { availableLangs } from "../views/secondary/langs.js";
-import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../views/secondary/revision.js";
 
 const ROUTES = [
   { path: "start", render: renderStart },
@@ -30,62 +34,40 @@ const ROUTES = [
   { path: "papers", level: "primary", render: renderPapers },
   { path: "practice", level: "primary", render: renderPractice },
   { path: "secondary", level: "secondary", render: renderSecondary },
+  { path: "today", render: renderToday },
+  { path: "subjects", render: renderSubjects },
+  { path: "progress", render: renderMyProgress },
+  { path: "me", render: renderMe },
   { path: "board", render: renderBoard },
   { path: "feedback", render: renderFeedback },
   { path: "grown-ups", render: renderProgress }
 ];
 
+/* Phase 3 structure: four tabs (Today · Subjects · Progress · League) and the child's avatar → #/me.
+   Year 1 keeps its own big-button home and has no League by default. The subject pages, papers and
+   trainers sit under Subjects (their routes are unchanged). */
+const TABS = [
+  { href: "#/today", label: "Today", match: ["today"], icon: "M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" },
+  { href: "#/subjects", label: "Subjects", match: ["subjects", "secondary", "home", "papers", "practice"], icon: "M4 5h16M4 12h16M4 19h10" },
+  { href: "#/progress", label: "Progress", match: ["progress"], icon: "M5 20V12M12 20V5M19 20v-7" },
+  { href: "#/board", label: "League", match: ["board"], icon: "M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4" }
+];
 const NAV = {
   year1: [
-    { href: "#/year1", label: "Home", match: "year1" },
-    { href: "#/year1/sounds", label: "Sounds", match: "year1/sounds" },
-    { href: "#/year1/read", label: "Read words", match: "year1/read" },
-    { href: "#/year1/tricky", label: "Tricky words", match: "year1/tricky" },
-    { href: "#/board", label: "Leaderboard", match: "board" },
-    { href: "#/feedback", label: "Tell us", match: "feedback" },
-    { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
+    { href: "#/year1", label: "Home", match: ["year1"], icon: "M4 11 12 4l8 7M6 10v10h12V10" }
   ],
-  primary: [
-    { href: "#/home", label: "Home", match: "home" },
-    { href: "#/papers", label: "Papers", match: "papers" },
-    { href: "#/practice", label: "Practice", match: "practice" },
-    { href: "#/board", label: "Leaderboard", match: "board" },
-    { href: "#/feedback", label: "Tell us", match: "feedback" },
-    { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
-  ],
-  secondary: [
-    { href: "#/secondary", label: "Home", match: "secondary" },
-    /* one item per language with word lists — filled in by refreshLanguageNav() */
-    { href: "#/board", label: "Leaderboard", match: "board" },
-    { href: "#/feedback", label: "Tell us", match: "feedback" },
-    { href: "#/grown-ups", label: "Grown-ups", match: "grown-ups" }
-  ]
+  primary: TABS,
+  secondary: TABS
 };
 
-/* Languages appear in the nav once they have word lists (built in or uploaded);
-   Maths, Science, Geography and RS once their question files are there. */
-async function refreshLanguageNav() {
-  const langs = await availableLangs();
-  const science = await loadScience().then(() => true).catch(() => false);
-  const maths = await loadMaths().then(() => true).catch(() => false);
-  const geography = await loadGeography().then(() => true).catch(() => false);
-  const rs = await loadRS().then(() => true).catch(() => false);
-  const history = await loadHistory().then(() => true).catch(() => false);
-  NAV.secondary = [
-    NAV.secondary[0],
-    ...langs.map(l => ({ href: `#/secondary/${l.code}`, label: l.label, match: `secondary/${l.code}` })),
-    ...(maths ? [{ href: "#/secondary/maths", label: "Maths", match: "secondary/maths" }] : []),
-    ...(science ? [{ href: "#/secondary/science", label: "Science", match: "secondary/science" }] : []),
-    ...(geography ? [{ href: "#/secondary/geography", label: "Geography", match: "secondary/geography" }] : []),
-    ...(rs ? [{ href: "#/secondary/rs", label: "RS", match: "secondary/rs" }] : []),
-    ...(history ? [{ href: "#/secondary/history", label: "History", match: "secondary/history" }] : []),
-    ...NAV.secondary.slice(-3)
-  ];
+/* The nav no longer lists subjects (they're under Subjects); re-drawn after a word-list upload or a new avatar. */
+function refreshLanguageNav() {
   const { path, params } = parseHash();
-  if (getStore().settings.level === "secondary") buildChrome("secondary", path, params);
+  const level = getStore().settings.level;
+  if (level) buildChrome(level, path, params);
 }
 
-const HOME = { year1: "#/year1", primary: "#/home", secondary: "#/secondary" };
+const HOME = { year1: "#/year1", primary: "#/today", secondary: "#/today" };
 
 function parseHash() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -96,33 +78,26 @@ function buildChrome(level, path, params) {
   const nav = document.querySelector(".app-nav");
   nav.innerHTML = "";
   const profile = getProfile();
-  if (!level || !profile || path === "start") return;
-
-  const here = [path, ...params].join("/");
-  const items = NAV[level];
-  /* longest matching prefix wins, so "secondary/de" beats "secondary" */
-  const active = items.filter(i => here === i.match || here.startsWith(i.match + "/"))
-    .sort((a, b) => b.match.length - a.match.length)[0];
-
+  if (!level || !profile || path === "start") { document.body.classList.remove("has-tabs"); return; }
+  const items = NAV[level] || TABS;
+  const active = items.find(i => i.match.includes(path));
   items.forEach(i => {
     const a = document.createElement("a");
     a.href = i.href;
-    a.textContent = i.label;
-    if (i.match === "feedback" && unreadCount(profile.id)) {
-      a.insertAdjacentHTML("beforeend", ` <span class="nav-dot" aria-label="new reply">●</span>`);
-    }
-    if (i === active) a.classList.add("active");
+    a.className = "tab";
+    a.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${i.icon}"/></svg><span>${i.label}</span>`;
+    if (i === active) { a.classList.add("active"); a.setAttribute("aria-current", "page"); }
     nav.appendChild(a);
   });
+  document.body.classList.toggle("has-tabs", items.length > 1);
 
-  const sw = document.createElement("a");
-  /* children with several years go to their years (which has "Not Finn?"); others to Who's practising */
-  const many = yearsOf(profile).length > 1;
-  sw.href = many ? "#/start/year" : "#/start";
-  sw.className = "level-switch";
-  sw.textContent = `${profile.name} · ${currentYear()} ⇄`;
-  sw.title = many ? "Change year (or someone else practising?)" : "Someone else practising? Switch here";
-  nav.appendChild(sw);
+  const me = document.createElement("a");
+  me.href = "#/me";
+  me.className = `me-link${path === "me" ? " active" : ""}`;
+  me.title = `${profile.name} · ${currentYear()} — your profile`;
+  me.innerHTML = `${avatarHtml(profile, 34)}<span class="me-name">${esc(profile.name.split(" ")[0])}</span>`;
+  if (unreadCount(profile.id)) me.insertAdjacentHTML("beforeend", `<span class="nav-dot" aria-label="new reply">●</span>`);
+  nav.appendChild(me);
 }
 
 function route() {
@@ -169,12 +144,8 @@ function route() {
     route();
     refreshLanguageNav();
     window.addEventListener("langs-changed", refreshLanguageNav);   // after a word-list upload
-    window.addEventListener("tickets-changed", () => {              // a grown-up replied: dot on Tell us
-      const a = document.querySelector('.app-nav a[href="#/feedback"]');
-      if (!a) return;
-      a.querySelector(".nav-dot")?.remove();
-      if (getProfile() && unreadCount(getProfile().id)) a.insertAdjacentHTML("beforeend", ` <span class="nav-dot" aria-label="new reply">●</span>`);
-    });
+    window.addEventListener("tickets-changed", refreshLanguageNav);  // a grown-up replied: dot on the avatar
+    window.addEventListener("avatar-changed", refreshLanguageNav);
     console.log("Study Den ready");
   } catch (err) {
     console.error("Failed to start:", err);
