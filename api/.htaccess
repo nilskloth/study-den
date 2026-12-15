@@ -23,6 +23,9 @@
 <Files "ticketdb.php">
   Require all denied
 </Files>
+<Files "learningdb.php">
+  Require all denied
+</Files>
 
 RewriteEngine On
 RewriteRule ^state/ - [F,L]

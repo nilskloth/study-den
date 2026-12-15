@@ -86,7 +86,7 @@ function kids_token(string $id, int $gen = 0): string {
 /* A token for this child, or null when it doesn't match (unknown child, old token after a reset). */
 function kids_check_token(string $id, $token): bool {
   if (!is_string($token) || $token === '') return false;
-  if (isset(KIDS_FAMILY[$id])) return hash_equals(kids_token($id), $token);
+  if (isset(KIDS_FAMILY[$id])) return hash_equals(kids_token($id, kids_family_gen($id)), $token);
   $k = kids_all()[$id] ?? null;
   return $k !== null && hash_equals(kids_token($id, (int) ($k['gen'] ?? 0)), $token);
 }
@@ -200,6 +200,25 @@ function kids_list(): array {
 }
 
 /* Grown-ups: a new passcode (signs the child out of the board on their other devices). */
+/* Finn and Oskar: a generation in kids.json `family`, so "sign out everywhere" can end old tokens.
+   Gen 0 = the tokens handed out before this existed, which keep working until the first sign-out. */
+function kids_family_gen(string $id): int {
+  $d = json_decode((string) @file_get_contents(KIDS_FILE), true);
+  return (int) ($d['family'][$id]['gen'] ?? 0);
+}
+function kids_family_token(string $id): string {
+  return kids_token($id, kids_family_gen($id));
+}
+function kids_family_signout(array $req): array {
+  $id = (string) ($req['id'] ?? '');
+  if (!isset(KIDS_FAMILY[$id])) return kids_fail(404, 'no_name', 'No such child');
+  return kids_update(function (array &$d) use ($id) {
+    $d['family'][$id]['gen'] = (int) ($d['family'][$id]['gen'] ?? 0) + 1;
+    @unlink(BOARD_CACHE_FILE);
+    return ['id' => $id, 'gen' => $d['family'][$id]['gen']];
+  });
+}
+
 function kids_reset(array $req): array {
   $id = (string) ($req['id'] ?? '');
   $pin = $req['pin'] ?? null;

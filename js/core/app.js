@@ -18,6 +18,7 @@ import { renderStart } from "../views/start.js";
 import { renderBoard } from "../views/board.js";
 import { renderFeedback } from "../views/feedback.js";
 import { startTickets, unreadCount, refreshMine } from "./tickets.js";
+import { startLearning } from "./learning/boot.js";
 import { renderSecondary } from "../views/secondary/home.js";
 import { availableLangs } from "../views/secondary/langs.js";
 import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../views/secondary/revision.js";
@@ -161,6 +162,7 @@ function route() {
     initStore();
     startActivity();
     startTickets();
+    startLearning(() => getProfile()?.id);
     view.innerHTML = `<div class="card"><p class="muted">Getting your questions ready…</p></div>`;
     await loadContent();
     window.addEventListener("hashchange", route);
