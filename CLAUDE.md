@@ -182,7 +182,7 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   `settings.avatar` on the device — never photos), switch year, My messages / Tell us, **Change my passcode** (`#/me/passcode`,
   accounts only: old passcode first, same lockout as signing in, `track.php` op `kid-passcode` bumps `gen` so other devices sign in
   again), League, switch child, Grown-ups. Names are changed by a grown-up only.
-- **Schools** are a fixed list in `api/track.php` `SCHOOLS` (server-only): Anglo European School (classes 7A 7N 7T 7C 7S 7P 7E 7M only)
+- **Schools** are a fixed list in `api/track.php` `SCHOOLS` (server-only): Anglo European School (forms year 7–11 + A C E M N P S T — A C E M the X side, N P S T the Y side — and L6 / U6; `SCHOOL_LANGUAGES` keeps the Year 7 language links, unused so far)
   and Willow Brook Primary (any class name). Grown-ups → Classes picks from it.
 
 ## Year 1 (`views/year1/`, `#/year1[/sounds|read|alien|listen|tricky[/find|build]]`)

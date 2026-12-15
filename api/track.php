@@ -81,9 +81,15 @@ function track_allow(): bool {
 /* The schools (server-side only: a school next to a child's id would say where they go). A school with a class
    list only takes those names; one with null takes any class name. */
 const SCHOOLS = [
-  'Anglo European School' => ['7A', '7N', '7T', '7C', '7S', '7P', '7E', '7M'],
+  /* forms: year + letter (A C E M N P S T; A C E M = X side, N P S T = Y side), sixth form L6 / U6 */
+  'Anglo European School' => ['7A', '7C', '7E', '7M', '7N', '7P', '7S', '7T', '8A', '8C', '8E', '8M', '8N', '8P', '8S', '8T',
+    '9A', '9C', '9E', '9M', '9N', '9P', '9S', '9T', '10A', '10C', '10E', '10M', '10N', '10P', '10S', '10T',
+    '11A', '11C', '11E', '11M', '11N', '11P', '11S', '11T', 'L6', 'U6'],
   'Willow Brook Primary' => null,
 ];
+/* Year 7 language links at Anglo European (for showing a form its own languages later; Spanish and Mandarin
+   aren't on the site yet): 7A French/German, 7C Mandarin Excellence Programme, 7E French/Spanish, 7M German/Spanish. */
+const SCHOOL_LANGUAGES = ['Anglo European School' => ['7A' => ['fr', 'de'], '7C' => ['zh'], '7E' => ['fr', 'es'], '7M' => ['de', 'es']]];
 
 /* Classes (Grown-ups → Classes): id, name, member child ids. data/uploads/classes.json, read by every device. */
 function classes_save($list): array {
