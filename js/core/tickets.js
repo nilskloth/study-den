@@ -17,6 +17,7 @@
 
 import { getProfile, currentYear, getStore, saveStore } from "./store.js";
 import { applyResult } from "./adaptive.js";
+import { correctOverrule } from "./learning/rebuild.js";
 import { boardToken } from "./kids.js";
 import { esc } from "./utils.js";
 
@@ -152,7 +153,13 @@ export function applyCredits() {
   const mine = read(MINE_KEY, []);
   let n = 0;
   mine.forEach(t => {
-    if (t.kind !== "overrule" || !t.credit || t.credited || t.credit.child !== p.id) return;
+    if (t.kind !== "overrule" || !t.credit || t.credit.child !== p.id) return;
+    /* the learning model: the decision becomes a correction event (once) */
+    if (!t.learned && (APPROVED.includes(t.status) || t.status === "declined")) {
+      t.learned = true;
+      correctOverrule(p.id, t.credit.key, t.status !== "declined", t.id).catch(() => { t.learned = false; });
+    }
+    if (t.credited) return;
     if (t.status === "declined") { t.credited = "no"; return; }
     if (!APPROVED.includes(t.status)) return;
     const s = getStore().vocab?.[t.credit.store]?.stats?.[t.credit.key];
