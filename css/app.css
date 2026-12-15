@@ -71,7 +71,7 @@ body {
   text-decoration: none;
   color: var(--ink);
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -80,7 +80,7 @@ body {
 .subject-card:hover { border-color: var(--subject, var(--accent)); }
 
 .subject-card-band {
-  height: 10px;
+  height: 4px;
   background: var(--subject, var(--accent));
 }
 
@@ -97,7 +97,8 @@ body {
 /* Buttons */
 button, .btn {
   font: inherit;
-  font-weight: 550;
+  font-weight: 600;
+  min-height: 42px;
   padding: var(--sp-2) var(--sp-5);
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
@@ -131,7 +132,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   margin-bottom: var(--sp-4);
 }
 
-.run-bar h2 { margin: 0; font-size: var(--fs-3); }
+.run-bar h2 { margin: 0; font-size: var(--fs-4); font-family: var(--font-head); font-weight: 600; }
 
 /* Results summary */
 .result-score {
@@ -171,7 +172,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
    Level choice (start screen) and level switch
    ========================================================= */
 .start { max-width: 720px; margin: var(--sp-6) auto; text-align: center; }
-.start h2 { font-size: var(--fs-4); margin-bottom: var(--sp-2); }
+.start h2 { font-size: var(--fs-5); margin-bottom: var(--sp-2); font-family: var(--font-head); font-weight: 600; }
 
 .level-grid {
   display: grid;
@@ -855,3 +856,11 @@ a.sd-row:hover { background: #f7f8fa; }
 [data-theme="geography"] { --subj: var(--c-geography); } [data-theme="rs"] { --subj: var(--c-rs); }
 [data-theme="history"] { --subj: var(--c-history); } [data-theme="reading"] { --subj: var(--c-reading); }
 [data-theme="phonics"] { --subj: var(--c-phonics); }
+
+/* Editorial headings everywhere (Phase 5 restyle) */
+.card h2, .card h3, .setup-card h2, .sci-learn h2, .sci-learn h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.005em; }
+.card h2 { font-size: var(--fs-4); }
+.app-title { font-family: var(--font-head); font-weight: 600; }
+.btn.primary, button.primary { box-shadow: 0 1px 0 rgba(16, 24, 40, 0.06); }
+.btn.primary:hover, button.primary:hover { filter: brightness(1.06); }
+input[type="text"], input[type="password"], input:not([type]), textarea, select { border-radius: var(--radius-sm); }

@@ -1,18 +1,19 @@
 /* =========================================================
    Study Den — design tokens
-   Direction: the material world of real STA test booklets.
-   White-ish paper, black ink, flat subject-colour bands
-   (like the real booklet covers), dotted answer rules.
-   Chrome around the paper stays quiet, like a tidy desk.
+   Direction (Dec 2026, parent's choice): "Editorial", bright and
+   airy — white surfaces on a very light ground, hairlines, serif
+   headings (Literata), one blue for actions, subject colours as
+   thin bars and dots. The SATs papers keep their booklet look
+   (paper.css: dotted answer rules, Andika).
    ========================================================= */
 
 :root {
   /* Desk & paper */
-  --desk: #e8eaed;            /* cool, calm ground */
-  --paper: #fffefa;           /* booklet page */
-  --surface: #f7f7f5;         /* chrome cards */
-  --line: #c9c9c4;
-  --line-soft: #e2e2dd;
+  --desk: #f5f6f8;            /* very light, cool ground */
+  --paper: #ffffff;           /* question cards, booklet page */
+  --surface: #ffffff;         /* chrome cards */
+  --line: #d3d7de;
+  --line-soft: #e6e8ec;
   --rule-dotted: 2px dotted #9a9a94;   /* SATs answer lines are dotted */
 
   /* Ink */
@@ -35,9 +36,9 @@
   --c-tricky: #8e3b8a;        /* plum */
 
   /* Action accent (chrome only, never on the paper) */
-  --accent: #33518e;
+  --accent: #2f62d0;
   --accent-ink: #ffffff;
-  --accent-soft: #e4e9f4;
+  --accent-soft: #e8effc;
 
   /* Marking */
   --correct: #1b7f3a;
@@ -64,9 +65,10 @@
   /* Space & shape */
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;
   --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(23, 24, 26, 0.06), 0 4px 14px rgba(23, 24, 26, 0.05);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --font-head: "Literata", Georgia, serif;   /* page and card headings */
 }
 
 @media (prefers-reduced-motion: reduce) {
