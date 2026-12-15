@@ -13,7 +13,8 @@
  *   {op:"kid-join", name, year, pin, wantId?}   a new child's account (kids.php)
  *   {op:"kid-login", name|id, pin}      the same child on another device
  *   {op:"board", child, token}          the leaderboard of that child's year
- *   {op:"kid-list"|"kid-reset"|"kid-remove"|"kid-rename", password, id?, pin?, name?}   Grown-ups → Kids' accounts
+ *   {op:"kid-list"|"kid-reset"|"kid-remove"|"kid-rename", password, id?, pin?, name?}
+ *   {op:"kid-remove-all", password, confirm:"remove all"}   every kids' account (backup in state/backups/ first)   Grown-ups → Kids' accounts
  *   {op:"family-signout", password, id}  Finn/Oskar: old tokens stop working (PIN again on every device)
  * Guards for the open "log": same-site Origin only, small bodies, a
  * per-address hourly limit, strict record checks (activity.php) and a
@@ -179,18 +180,24 @@ try {
     $op = $req['op'];
     $data = $op === 'kid-join' ? kids_join($req) : ($op === 'kid-login' ? kids_login($req) : board_for($req));
     if (isset($data['error'])) track_error(...$data['error']);
-  } elseif (in_array($req['op'] ?? '', ['kid-list', 'kid-reset', 'kid-remove', 'kid-rename', 'family-signout'], true)) {
+  } elseif (in_array($req['op'] ?? '', ['kid-list', 'kid-reset', 'kid-remove', 'kid-remove-all', 'kid-rename', 'family-signout'], true)) {
     /* Grown-ups → Kids' accounts (upload password) */
     $configPath = __DIR__ . '/config.php';
     if (!is_file($configPath)) track_error(500, 'server', 'Not configured');
     $denied = sec_check_password($req['password'] ?? null, require $configPath);
     if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
     $op = $req['op'];
-    $data = $op === 'kid-list' ? kids_list() : ($op === 'kid-reset' ? kids_reset($req) : ($op === 'family-signout' ? kids_family_signout($req) : ($op === 'kid-rename' ? kids_rename($req) : kids_remove($req))));
+    $data = $op === 'kid-list' ? kids_list() : ($op === 'kid-reset' ? kids_reset($req) : ($op === 'family-signout' ? kids_family_signout($req) : ($op === 'kid-rename' ? kids_rename($req) : ($op === 'kid-remove-all' ? kids_remove_all($req) : kids_remove($req)))));
     /* a removed account takes its learning history with it */
     if ($op === 'kid-remove' && !isset($data['error']) && is_file(__DIR__ . '/learningdb.php')) {
       require_once __DIR__ . '/learningdb.php';
       try { $data['learning'] = learn_delete((string) $data['id'])['deleted']; } catch (Throwable $e) { error_log('learning delete: ' . $e->getMessage()); }
+    }
+    if ($op === 'kid-remove-all' && !isset($data['error']) && is_file(__DIR__ . '/learningdb.php')) {
+      require_once __DIR__ . '/learningdb.php';
+      $n = 0;
+      foreach ($data['ids'] as $kid) { try { $n += learn_delete((string) $kid)['deleted']; } catch (Throwable $e) { error_log('learning delete: ' . $e->getMessage()); } }
+      $data['learning'] = $n;
     }
     if (isset($data['error'])) track_error(...$data['error']);
   } else {

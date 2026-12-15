@@ -265,6 +265,23 @@ function kids_remove(array $req): array {
   });
 }
 
+/* Grown-ups: remove every kids' account at once (Finn and Oskar aren't accounts). Needs confirm "remove all";
+   the file is copied to state/backups/ first, so it can be put back by hand. Returns the removed ids. */
+function kids_remove_all(array $req): array {
+  if (($req['confirm'] ?? '') !== 'remove all') return kids_fail(400, 'bad_request', 'Type "remove all" to confirm');
+  return kids_update(function (array &$d) {
+    $dir = STATE_DIR . '/backups';
+    if (!is_dir($dir)) @mkdir($dir, 0755, true);
+    if (@file_put_contents("$dir/kids-" . gmdate('Ymd-His') . '.json', json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)) === false) {
+      return kids_fail(500, 'server', 'Could not save a backup first — nothing removed');
+    }
+    $ids = array_keys($d['kids']);
+    $d['kids'] = [];
+    @unlink(BOARD_CACHE_FILE);
+    return ['ids' => $ids, 'removed' => count($ids)];
+  });
+}
+
 /* ---------- leaderboard ---------- */
 
 /* Everyone on a board: id => [name, year]. Records from before profiles (child '') are Finn's. */

@@ -61,8 +61,28 @@ export async function renderKidsAdmin(el) {
                 </form>
               </td></tr>`).join("")}
           </tbody>
-        </table>` : `<p class="muted">Nobody has joined yet.</p>`}
+        </table>
+        <p style="margin-top:var(--sp-4);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn quiet" data-remove-all style="color:var(--wrong);">Remove all ${kids.length} accounts…</button>
+          <span class="muted" data-all-msg role="status"></span>
+        </p>` : `<p class="muted">Nobody has joined yet.</p>`}
     </div>`;
+
+  el.querySelector("[data-remove-all]")?.addEventListener("click", async e => {
+    const b = e.currentTarget, m = el.querySelector("[data-all-msg]");
+    if (b.dataset.sure !== "1") {
+      b.dataset.sure = "1";
+      b.textContent = `Yes — remove all ${kids.length} (Finn and Oskar stay)`;
+      m.textContent = "Their names leave the leaderboard and their learning history is deleted from the server; anyone coming back joins again. A copy of the list is kept on the server.";
+      return;
+    }
+    b.disabled = true;
+    try {
+      const r = await track("kid-remove-all", { password, confirm: "remove all" });
+      m.textContent = `Removed ${r.removed}.`;
+      setTimeout(() => renderKidsAdmin(el), 1200);
+    } catch (err) { b.disabled = false; m.textContent = err.message; }
+  });
 
   el.querySelectorAll("tr[data-id]").forEach(row => {
     const id = row.dataset.id;
