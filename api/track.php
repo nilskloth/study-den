@@ -78,14 +78,16 @@ function track_allow(): bool {
   }
 }
 
-/* The schools (server-side only: a school next to a child's id would say where they go). A school with a class
-   list only takes those names; one with null takes any class name. */
+/* The schools (server-side only: a school next to a child's id would say where they go). A plain list = the only
+   class names allowed; ['years', 'names'] = "Year N <name>" with any name (the known ones are offered). */
 const SCHOOLS = [
   /* forms: year + letter (A C E M N P S T; A C E M = X side, N P S T = Y side), sixth form L6 / U6 */
   'Anglo European School' => ['7A', '7C', '7E', '7M', '7N', '7P', '7S', '7T', '8A', '8C', '8E', '8M', '8N', '8P', '8S', '8T',
     '9A', '9C', '9E', '9M', '9N', '9P', '9S', '9T', '10A', '10C', '10E', '10M', '10N', '10P', '10S', '10T',
     '11A', '11C', '11E', '11M', '11N', '11P', '11S', '11T', 'L6', 'U6'],
-  'Willow Brook Primary' => null,
+  /* classes named after London landmarks and institutions, "Year N Name" (Years 1–6; Reception isn't on the site).
+     Known so far: Year 1 Globe. Other names are typed in (and offered next time once added here). */
+  'Willow Brook Primary' => ['years' => [1, 2, 3, 4, 5, 6], 'names' => ['Globe']],
 ];
 /* Year 7 language links at Anglo European (for showing a form its own languages later; Spanish and Mandarin
    aren't on the site yet): 7A French/German, 7C Mandarin Excellence Programme, 7E French/Spanish, 7M German/Spanish. */
@@ -106,7 +108,13 @@ function classes_save($list): array {
     }
     $school = trim(preg_replace('/\s+/', ' ', (string) ($c['school'] ?? '')));
     if ($school !== '' && !array_key_exists($school, SCHOOLS)) track_error(400, 'bad_request', 'Choose the school from the list');
-    if ($school !== '' && SCHOOLS[$school] !== null && !in_array($name, SCHOOLS[$school], true)) track_error(400, 'bad_request', "$school classes are " . implode(', ', SCHOOLS[$school]));
+    $rule = $school !== '' ? SCHOOLS[$school] : null;
+    if (is_array($rule) && array_is_list($rule) && !in_array($name, $rule, true)) track_error(400, 'bad_request', "$school classes are " . implode(', ', $rule));
+    if (is_array($rule) && isset($rule['years'])) {
+      if (!preg_match('/^Year (\d) (\p{Lu}[\p{L}\' -]{1,30})$/u', $name, $m) || !in_array((int) $m[1], $rule['years'], true)) {
+        track_error(400, 'bad_request', "$school classes are \"Year 1\" to \"Year 6\" and the class name, e.g. Year 1 Globe");
+      }
+    }
     $clean[$id] = ['id' => $id, 'school' => $school, 'name' => $name, 'members' => array_slice($members, 0, 60)];
   }
   $out = ['updated' => gmdate('c'), 'classes' => array_values($clean)];

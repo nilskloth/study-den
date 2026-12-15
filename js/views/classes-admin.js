@@ -12,6 +12,28 @@ import { FAMILY, deviceProfiles } from "../core/profiles.js";
 import { loadClasses, schoolOf } from "../core/classes.js";
 import { esc } from "../core/utils.js";
 
+/* A school's class names: a fixed list (select), years + names ("Year 1 Globe": a year select + a name with
+   the known ones offered), or anything. The combined name is read back by readClassName(). */
+function classField(rule, name, ci) {
+  const box = "display:block;width:100%;margin-top:4px;";
+  if (Array.isArray(rule)) return `<select class="start-input" data-name style="${box}"><option value="">Choose…</option>
+    ${rule.map(n => `<option${n === name ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
+  if (rule && rule.years) {
+    const m = /^Year (\d) (.+)$/.exec(name || "");
+    return `<span style="display:flex;gap:6px;margin-top:4px;" data-name-parts>
+      <select class="start-input" data-year style="flex:none;">${rule.years.map(y => `<option value="${y}"${m && Number(m[1]) === y ? " selected" : ""}>Year ${y}</option>`).join("")}</select>
+      <input class="start-input" data-cname list="names-${ci}" value="${esc(m ? m[2] : "")}" maxlength="30" placeholder="e.g. Globe" style="flex:1;min-width:0;">
+      <datalist id="names-${ci}">${(rule.names || []).map(n => `<option value="${esc(n)}">`).join("")}</datalist></span>`;
+  }
+  return `<input class="start-input" data-name value="${esc(name)}" maxlength="60" style="${box}">`;
+}
+const readClassName = box => {
+  const parts = box.querySelector("[data-name-parts]");
+  if (!parts) return box.querySelector("[data-name]").value.trim();
+  const n = parts.querySelector("[data-cname]").value.trim().replace(/\s+/g, " ");
+  return n ? `Year ${parts.querySelector("[data-year]").value} ${n.charAt(0).toUpperCase()}${n.slice(1)}` : "";
+};
+
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "class";
 
 export async function renderClassesAdmin(el) {
@@ -44,10 +66,7 @@ export async function renderClassesAdmin(el) {
                 ${Object.keys(schools).map(n => `<option${n === c.school ? " selected" : ""}>${esc(n)}</option>`).join("")}
               </select></label>
             <label class="muted">Class
-              ${Array.isArray(schools[c.school]) ? `<select class="start-input" data-name style="display:block;width:100%;margin-top:4px;">
-                  <option value="">Choose…</option>
-                  ${schools[c.school].map(n => `<option${n === c.name ? " selected" : ""}>${esc(n)}</option>`).join("")}
-                </select>` : `<input class="start-input" data-name value="${esc(c.name)}" maxlength="60" style="display:block;width:100%;margin-top:4px;">`}</label>
+              ${classField(schools[c.school], c.name, ci)}</label>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-1);margin-top:var(--sp-2);">
             ${[...people].map(([id, label]) => `<label><input type="checkbox" data-member="${esc(id)}"${c.members.includes(id) ? " checked" : ""}> ${esc(label)}</label>`).join("")}
@@ -63,7 +82,7 @@ export async function renderClassesAdmin(el) {
       </div>`;
     const read = () => el.querySelectorAll("[data-class]").forEach(box => {
       const c = list[Number(box.dataset.class)];
-      c.name = box.querySelector("[data-name]").value.trim();
+      c.name = readClassName(box);
       c.school = box.querySelector("[data-school]").value.trim();
       c.members = [...box.querySelectorAll("[data-member]")].filter(x => x.checked).map(x => x.dataset.member);
     });

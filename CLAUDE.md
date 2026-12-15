@@ -183,7 +183,7 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   accounts only: old passcode first, same lockout as signing in, `track.php` op `kid-passcode` bumps `gen` so other devices sign in
   again), League, switch child, Grown-ups. Names are changed by a grown-up only.
 - **Schools** are a fixed list in `api/track.php` `SCHOOLS` (server-only): Anglo European School (forms year 7–11 + A C E M N P S T — A C E M the X side, N P S T the Y side — and L6 / U6; `SCHOOL_LANGUAGES` keeps the Year 7 language links, unused so far)
-  and Willow Brook Primary (any class name). Grown-ups → Classes picks from it.
+  and Willow Brook Primary ("Year 1"–"Year 6" + a London landmark name, e.g. Year 1 Globe — Oskar's; known names in `names` are offered, new ones typed). Grown-ups → Classes picks from it.
 
 ## Year 1 (`views/year1/`, `#/year1[/sounds|read|alien|listen|tricky[/find|build]]`)
 - **Words are stored as their sounds:** `"g": ["sh","i","p"]`; a split friend is `"a-" … "-e"`
