@@ -13,6 +13,7 @@
  *   {op:"kid-join", name, year, pin, wantId?}   a new child's account (kids.php)
  *   {op:"kid-login", name|id, pin}      the same child on another device
  *   {op:"kid-passcode", id, pin, newPin} a child changes their own passcode (signs out their other devices)
+ *   {op:"my-class", child, token}        that child's own form(s) and school, for their profile
  *   {op:"board", child, token}          the leaderboard of that child's year
  *   {op:"kid-list"|"kid-reset"|"kid-remove"|"kid-rename", password, id?, pin?, name?}
  *   {op:"kid-remove-all", password, confirm:"remove all"}   every kids' account (backup in state/backups/ first)   Grown-ups → Kids' accounts
@@ -198,6 +199,14 @@ try {
     $denied = sec_check_pin($child, $req['pin'] ?? null, require $configPath);
     if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
     $data = ['child' => $child, 'token' => kids_family_token($child)];
+  } elseif (($req['op'] ?? '') === 'my-class') {
+    /* a child's own form and school (their profile only): with their board token, nothing about anyone else */
+    $child = (string) ($req['child'] ?? '');
+    if (!kids_rate_ok('my-class', 240)) track_error(429, 'rate_limited', 'Try again later');
+    if (!kids_check_token($child, $req['token'] ?? null)) track_error(401, 'signed_out', 'Sign in again on this device');
+    $all = classes_get()['classes'] ?? [];
+    $data = ['classes' => array_values(array_map(fn($c) => ['name' => $c['name'], 'school' => $c['school'] ?? ''],
+      array_filter($all ?: [], fn($c) => in_array($child, $c['members'] ?? [], true))))];
   } elseif (($req['op'] ?? '') === 'kid-passcode') {
     /* a child changes their own passcode (old one needed; kids.php) */
     $data = kids_change_pin($req);

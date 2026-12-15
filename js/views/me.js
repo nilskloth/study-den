@@ -10,7 +10,8 @@
 import { getStore, getProfile, saveStore, currentYear } from "../core/store.js";
 import { yearsOf } from "../core/profiles.js";
 import { esc } from "../core/utils.js";
-import { avatarHtml, avatarOf, ANIMALS, COLOURS } from "../core/avatar.js";
+import { avatarHtml, avatarOf, initials, ANIMALS, COLOURS } from "../core/avatar.js";
+import { boardToken, track } from "../core/kids.js";
 import { changePasscode } from "../core/kids.js";
 import { unreadCount } from "../core/tickets.js";
 
@@ -26,7 +27,7 @@ export function renderMe(el, params = []) {
       <header class="sd-me">
         <a href="#/me/avatar" class="sd-me-avatar" title="Change your picture">${avatarHtml(p, 88)}<span>Change</span></a>
         <h1 class="sd-title">${esc(p.name)}</h1>
-        <p class="muted">${esc(currentYear() || p.year)}</p>
+        <p class="muted" data-where>${esc(currentYear() || p.year)}</p>
       </header>
       <ul class="sd-list">
         ${many ? row("#/start/year", "Switch year", esc(yearsOf(p).map(y => y.year).join(" · "))) : ""}
@@ -38,6 +39,13 @@ export function renderMe(el, params = []) {
       </ul>
       ${p.family ? `<p class="muted sd-note">Your PIN is changed by a grown-up.</p>` : ""}
     </section>`;
+  /* your form and school — only you see this (asked with your own sign-in; never on the leaderboard) */
+  const tok = boardToken(p.id);
+  if (tok) track("my-class", { child: p.id, token: tok }).then(d => {
+    const where = (d.classes || []).map(c => [c.name, c.school].filter(Boolean).join(" · ")).join(", ");
+    const line = el.querySelector("[data-where]");
+    if (where && line) line.textContent = where;
+  }).catch(() => {});
 }
 
 function renderAvatar(el, p) {
@@ -50,7 +58,7 @@ function renderAvatar(el, p) {
         <div class="sd-me-preview">${avatarHtml(p, 96, { a, c })}</div>
         <h2 class="sd-h2">Animal</h2>
         <div class="sd-pick" role="radiogroup" aria-label="Animal">
-          <button type="button" class="sd-pick-btn${a ? "" : " on"}" data-a="" aria-label="Just my initial">${esc(p.name.charAt(0).toUpperCase())}</button>
+          <button type="button" class="sd-pick-btn${a ? "" : " on"}" data-a="" aria-label="Just my initials">${esc(initials(p.name))}</button>
           ${ANIMALS.map(x => `<button type="button" class="sd-pick-btn${x === a ? " on" : ""}" data-a="${x}">${x}</button>`).join("")}
         </div>
         <h2 class="sd-h2">Colour</h2>

@@ -178,8 +178,8 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   **Progress** (`#/progress`, `views/my-progress.js`: days/answers/minutes this week, topics per subject — learning-model states
   later), **League** (`#/board`). Year 1 keeps its own home and no League tab (decision Dec 2026). `HOME` = `#/today`.
 - **Subject list** `core/subjects.js` (`subjectList`, `recentWork`, `carryOnHref`, `comingUp`, `lastPractised`): add a new subject there.
-- **The avatar → `#/me`** (`views/me.js`): picture (`#/me/avatar`, an animal + colour from `core/avatar.js`, saved in
-  `settings.avatar` on the device — never photos), switch year, My messages / Tell us, **Change my passcode** (`#/me/passcode`,
+- **The avatar → `#/me`** (`views/me.js`): picture (`#/me/avatar`, initials (two letters) or an animal + colour from `core/avatar.js` — never class or school on the badge — saved in
+  `settings.avatar` on the device — never photos); under the name the child's own form and school (`track.php` op `my-class`, their board token; only they see it), switch year, My messages / Tell us, **Change my passcode** (`#/me/passcode`,
   accounts only: old passcode first, same lockout as signing in, `track.php` op `kid-passcode` bumps `gen` so other devices sign in
   again), League, switch child, Grown-ups. Names are changed by a grown-up only.
 - **Schools** are a fixed list in `api/track.php` `SCHOOLS` (server-only): Anglo European School (forms year 7–11 + A C E M N P S T — A C E M the X side, N P S T the Y side — and L6 / U6; `SCHOOL_LANGUAGES` keeps the Year 7 language links, unused so far)
