@@ -14,6 +14,7 @@ import { renderWordLists } from "./wordlists.js";
 import { renderActivity } from "./activity.js";
 import { renderKidsAdmin } from "./kids-admin.js";
 import { renderLearningAdmin } from "./learning-admin.js";
+import { renderClassesAdmin } from "./classes-admin.js";
 import { renderTicketsAdmin, newMessageCount } from "./tickets-admin.js";
 import { grownUpsPassword, unlockGrownUps } from "../core/grownups-lock.js";
 import { loadScience, loadIdeaOrder } from "./secondary/revision.js";
@@ -89,6 +90,7 @@ export function renderProgress(el, params = []) {
   if (params[0] === "activity") return renderActivity(el);
   if (params[0] === "kids") return renderKidsAdmin(el);
   if (params[0] === "learning") return renderLearningAdmin(el, params.slice(1));
+  if (params[0] === "classes") return renderClassesAdmin(el);
   if (params[0] === "messages") return renderTicketsAdmin(el, params.slice(1));
   /* #/grown-ups/<child>: whose progress to show (this device's copy) */
   const here = deviceProfiles();
@@ -147,6 +149,10 @@ export function renderProgress(el, params = []) {
     <a class="card verb-link" href="#/grown-ups/learning">
       <strong>Learning model (being checked) →</strong>
       <span class="muted">The new model of what each child knows and remembers, per topic — for you to check before the children see it.</span>
+    </a>
+    <a class="card verb-link" href="#/grown-ups/classes">
+      <strong>Classes →</strong>
+      <span class="muted">Who is in which class: class sheets, homework and tests show to the children in that class.</span>
     </a>
     <a class="card verb-link" href="#/grown-ups/kids">
       <strong>Kids' accounts →</strong>

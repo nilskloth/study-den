@@ -7,6 +7,8 @@
  *   {op:"grown-ups", password}          the Grown-ups area (upload password)
  *   {op:"science-order", password, order:[{idea, status}]}
  *                                       Grown-ups → Science order → data/uploads/science-order.json
+ *   {op:"classes", password, classes:[{id, name, members}]}
+ *                                       Grown-ups → Classes → data/uploads/classes.json
  *   {op:"family", child, pin}           start screen: Finn/Oskar on a new device (→ board token)
  *   {op:"kid-join", name, year, pin, wantId?}   a new child's account (kids.php)
  *   {op:"kid-login", name|id, pin}      the same child on another device
@@ -74,6 +76,30 @@ function track_allow(): bool {
   }
 }
 
+/* Classes (Grown-ups → Classes): id, name, member child ids. data/uploads/classes.json, read by every device. */
+function classes_save($list): array {
+  if (!is_array($list) || !$list || count($list) > 20) track_error(400, 'bad_request', 'Between 1 and 20 classes');
+  $clean = [];
+  foreach ($list as $c) {
+    $id = (string) ($c['id'] ?? '');
+    $name = trim(preg_replace('/\s+/', ' ', (string) ($c['name'] ?? '')));
+    if (!preg_match('/^[a-z0-9-]{2,32}$/', $id) || isset($clean[$id])) track_error(400, 'bad_request', 'A class id is missing or used twice');
+    if ($name === '' || mb_strlen($name) > 60 || preg_match('/[<>]/', $name)) track_error(400, 'bad_request', 'Give each class a name (up to 60 letters)');
+    $members = [];
+    foreach ((array) ($c['members'] ?? []) as $m) {
+      if (is_string($m) && preg_match('/^[a-z][a-z0-9_-]{1,30}$/', $m) && !in_array($m, $members, true)) $members[] = $m;
+    }
+    $clean[$id] = ['id' => $id, 'name' => $name, 'members' => array_slice($members, 0, 60)];
+  }
+  $out = ['updated' => gmdate('c'), 'classes' => array_values($clean)];
+  $dir = __DIR__ . '/../data/uploads';
+  if (!is_dir($dir) && !@mkdir($dir, 0755, true)) track_error(500, 'server', 'The server could not create data/uploads');
+  if (@file_put_contents("$dir/classes.json", json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) === false) {
+    track_error(500, 'server', 'The server could not save the classes');
+  }
+  return $out;
+}
+
 /* The science big ideas in teaching order, each now / next / done; every device reads the file. */
 function science_order_save($order): array {
   $bank = json_decode((string) @file_get_contents(__DIR__ . '/../data/content/secondary/science.json'), true);
@@ -122,6 +148,12 @@ try {
     $denied = sec_check_password($req['password'] ?? null, require $configPath);
     if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
     $data = science_order_save($req['order'] ?? null);
+  } elseif (($req['op'] ?? '') === 'classes') {
+    $configPath = __DIR__ . '/config.php';
+    if (!is_file($configPath)) track_error(500, 'server', 'Not configured');
+    $denied = sec_check_password($req['password'] ?? null, require $configPath);
+    if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
+    $data = classes_save($req['classes'] ?? null);
   } elseif (($req['op'] ?? '') === 'family') {
     /* start screen: let Finn or Oskar in on a new device */
     $configPath = __DIR__ . '/config.php';

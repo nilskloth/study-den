@@ -1,0 +1,82 @@
+/* =========================================================
+   Grown-ups → Classes (#/grown-ups/classes): who is in which
+   class. A class's own material (class sheets, homework, Fix my
+   test, checkpoints) shows to its members; a child may be in
+   several classes. Saved to data/uploads/classes.json (track.php
+   op "classes", upload password). Only child ids are saved.
+   ========================================================= */
+
+import { grownUpsPassword } from "../core/grownups-lock.js";
+import { track } from "../core/kids.js";
+import { FAMILY, deviceProfiles } from "../core/profiles.js";
+import { loadClasses } from "../core/classes.js";
+import { esc } from "../core/utils.js";
+
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "class";
+
+export async function renderClassesAdmin(el) {
+  el.innerHTML = `<div class="card"><p class="muted">Loading the classes…</p></div>`;
+  const list = JSON.parse(JSON.stringify(await loadClasses({ fresh: true })));
+  let kids = [];
+  try { ({ kids } = await track("kid-list", { password: grownUpsPassword() })); } catch { /* offline: family + this device */ }
+  const people = new Map();
+  FAMILY.forEach(p => people.set(p.id, `${p.name} · ${p.year}`));
+  kids.forEach(k => people.set(k.id, `${k.name} · ${k.year}`));
+  deviceProfiles().forEach(p => { if (!people.has(p.id)) people.set(p.id, `${p.name} · ${p.year} (this device only)`); });
+  list.forEach(c => c.members.forEach(m => { if (!people.has(m)) people.set(m, `${m} (account removed)`); }));
+
+  const draw = msg => {
+    el.innerHTML = `
+      <div class="run-bar"><h2>Classes</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
+      <div class="card">
+        <p class="muted" style="margin-top:0;">A class's own material — class sheets, homework, Fix my test and checkpoints — shows to the
+          children in that class. Everyone sees the syllabus topics. A child can be in more than one class. The first class is
+          the one today's class material belongs to.</p>
+      </div>
+      ${list.map((c, ci) => `
+        <div class="card" data-class="${ci}">
+          <label class="muted" style="display:block;">Class name
+            <input class="start-input" data-name value="${esc(c.name)}" maxlength="60" style="display:block;width:100%;margin-top:4px;"></label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-1);margin-top:var(--sp-2);">
+            ${[...people].map(([id, label]) => `<label><input type="checkbox" data-member="${esc(id)}"${c.members.includes(id) ? " checked" : ""}> ${esc(label)}</label>`).join("")}
+          </div>
+          ${ci ? `<p><button type="button" class="btn quiet" data-drop style="color:var(--wrong);">Remove this class</button></p>` : ""}
+        </div>`).join("")}
+      <div class="card">
+        <p style="display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin:0;">
+          <button type="button" class="btn" data-add>Add a class</button>
+          <button type="button" class="primary" data-save>Save</button>
+          <span class="muted" data-msg role="status">${esc(msg || "")}</span>
+        </p>
+      </div>`;
+    const read = () => el.querySelectorAll("[data-class]").forEach(box => {
+      const c = list[Number(box.dataset.class)];
+      c.name = box.querySelector("[data-name]").value.trim();
+      c.members = [...box.querySelectorAll("[data-member]")].filter(x => x.checked).map(x => x.dataset.member);
+    });
+    el.querySelector("[data-add]").addEventListener("click", () => {
+      read();
+      let id = "class", n = 2;
+      while (list.some(c => c.id === id)) id = `class-${n++}`;
+      list.push({ id, name: "", members: [] });
+      draw();
+    });
+    el.querySelectorAll("[data-drop]").forEach(b => b.addEventListener("click", () => {
+      read();
+      list.splice(Number(b.closest("[data-class]").dataset.class), 1);
+      draw();
+    }));
+    el.querySelector("[data-save]").addEventListener("click", async e => {
+      read();
+      if (list.some(c => !c.name)) { el.querySelector("[data-msg]").textContent = "Give every class a name."; return; }
+      list.forEach(c => { if (/^class(-\d+)?$/.test(c.id)) { let id = slug(c.name), n = 2; const base = id; while (list.some(o => o !== c && o.id === id)) id = `${base}-${n++}`; c.id = id; } });
+      e.target.disabled = true;
+      try {
+        await track("classes", { password: grownUpsPassword(), classes: list });
+        await loadClasses({ fresh: true });
+        draw("Saved — every device uses it from the next page it opens.");
+      } catch (err) { e.target.disabled = false; el.querySelector("[data-msg]").textContent = err.message; }
+    });
+  };
+  draw();
+}

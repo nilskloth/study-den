@@ -38,6 +38,7 @@
    = topic) so Grown-ups shows them.
    ========================================================= */
 
+import { loadClasses, classOf, inClass } from "../../core/classes.js";
 import { saveStore, recordAttempt, getStore, getProfile, currentYear, setYear } from "../../core/store.js";
 import { markAI } from "../../core/ai.js";
 import { renderSelfMark } from "../../render/selfmark.js";
@@ -207,15 +208,16 @@ export const renderGeography = (el, params) => renderRevision(el, params, GEOGRA
 export const renderRS = (el, params) => renderRevision(el, params, RS);
 export const renderHistory = (el, params) => renderRevision(el, params, HISTORY);
 
-/* Class material (sheet/test/checkpoint topics: `sheet: true`) comes from one class —
-   Finn's. Other children only see it if they say they're in that class (settings.classSheets,
-   asked at the bottom of each subject page); everyone else gets the syllabus topics. */
-export const CLASS_NAME = "Finn's class";
-export const seesClassSheets = () => {
+/* Class material (sheet/test/checkpoint topics: `sheet: true`) belongs to a class (`topic.class`,
+   default the first one — Finn's). Its members (Grown-ups → Classes, core/classes.js) see it;
+   a child can also tick "I'm in that class" at the bottom of each subject page (settings.classSheets,
+   which wins either way). Everyone else gets the syllabus topics. */
+export const seesClassSheets = (t = null) => {
   const own = getStore().settings.classSheets;
-  return typeof own === "boolean" ? own : getProfile()?.id === "finn";
+  if (typeof own === "boolean") return own;
+  return inClass(getProfile()?.id, classOf(t));
 };
-const classOK = t => !t.sheet || seesClassSheets();
+const classOK = t => !t.sheet || seesClassSheets(t);
 
 /* A checkpoint is past the day after its date; a "Fix my test" card six weeks after the test.
    Past ones fold into "Past tests" (still there to look back at). date: "YYYY-MM-DD" or "YYYY-MM". */
@@ -232,7 +234,7 @@ async function renderRevision(el, params = [], S) {
   el.innerHTML = `<div class="card"><p class="muted">Loading the ${S.noun} notes…</p></div>`;
   let bank;
   try {
-    bank = await loadRevision(S);
+    [bank] = await Promise.all([loadRevision(S), loadClasses()]);
   } catch (err) {
     el.innerHTML = `<div class="card"><p>The ${S.noun} questions couldn't load. Check your connection and refresh.</p>
       <p class="muted">${esc(err.message)}</p></div>`;
@@ -1347,8 +1349,8 @@ function aboutHtml(bank) {
     <details class="card setup-card setup-about">
       <summary>Where these notes come from${hasClass ? " · class sheets and tests" : ""}</summary>
       ${bank.source ? `<p class="sci-source">${esc(bank.source)}</p>` : ""}
-      ${hasClass && p?.id !== "finn" ? `<label class="setup-class"><input type="checkbox" data-class-sheets${seesClassSheets() ? " checked" : ""}>
-        Show the class sheets, homework and tests from ${CLASS_NAME} — tick this if you're in that class</label>` : ""}
+      ${hasClass && !inClass(p?.id, classOf(bank.topics.find(t => t.sheet))) ? `<label class="setup-class"><input type="checkbox" data-class-sheets${seesClassSheets(bank.topics.find(t => t.sheet)) ? " checked" : ""}>
+        Show the class sheets, homework and tests from ${esc(classOf(bank.topics.find(t => t.sheet)).name)} — tick this if you're in that class</label>` : ""}
     </details>`;
 }
 function wireAbout(el, redraw) {
