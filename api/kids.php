@@ -24,6 +24,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/names.php';
+
 const KIDS_FILE = STATE_DIR . '/kids.json';
 const KIDS_SECRET_FILE = STATE_DIR . '/kids-secret.txt';
 const KIDS_RATE_FILE = STATE_DIR . '/kids-rate.json';
@@ -114,10 +116,11 @@ function kids_rate_ok(string $op, int $limit): bool {
 }
 
 /* First name as on the start screen: letters, spaces, - and ', up to 20. */
+/* Loose (signing in with a name made before the rules, names on messages); new names use kids_check_name (names.php). */
 function kids_name($v): string {
   $n = is_string($v) ? trim((string) preg_replace('/\s+/u', ' ', $v)) : '';
   if (class_exists('Normalizer')) $n = (string) Normalizer::normalize($n, Normalizer::FORM_C);
-  return (mb_strlen($n) <= 20 && preg_match("/^\\p{L}[\\p{L} '’-]*$/u", $n)) ? $n : '';
+  return (mb_strlen($n) <= 24 && preg_match("/^\\p{L}[\\p{L} '’-]*$/u", $n)) ? $n : '';
 }
 
 function kids_key(string $name): string {
@@ -135,10 +138,11 @@ function kids_public(array $k): array {
 /* New child (or an old device-only guest claiming their name: wantId keeps their progress id). */
 function kids_join(array $req): array {
   if (!kids_rate_ok('join', 20)) return kids_fail(429, 'rate_limited', 'Too many new names from here — try again later');
-  $name = kids_name($req['name'] ?? null);
+  $checked = kids_check_name($req['name'] ?? null);
+  $name = $checked['name'] ?? '';
   $year = (string) ($req['year'] ?? '');
   $pin = $req['pin'] ?? null;
-  if ($name === '') return kids_fail(400, 'bad_name', 'Just letters, please — your first name');
+  if ($name === '') return kids_fail(400, 'bad_name', $checked['error'] ?? 'Just letters, please');
   if (!in_array($year, KIDS_YEARS, true)) return kids_fail(400, 'bad_year', 'Which year are you in?');
   if (!kids_pin_ok($pin)) return kids_fail(400, 'bad_pin', 'The passcode is 4 to 8 numbers');
   foreach (KIDS_FAMILY as [$fam]) {
@@ -192,8 +196,9 @@ function kids_login(array $req): array {
 function kids_list(): array {
   $out = [];
   foreach (kids_all() as $k) {
+    $chk = kids_check_name($k['name']);
     $out[] = ['id' => $k['id'], 'name' => $k['name'], 'year' => $k['year'], 'created' => $k['created'] ?? '',
-      'locked' => ($k['lockUntil'] ?? 0) > time()];
+      'locked' => ($k['lockUntil'] ?? 0) > time(), 'nameProblem' => isset($chk['error']) || $chk['name'] !== $k['name'] ? ($chk['error'] ?? 'capitals') : ''];
   }
   usort($out, fn($a, $b) => strcmp(mb_strtolower($a['name']), mb_strtolower($b['name'])));
   return ['kids' => $out];
@@ -231,6 +236,22 @@ function kids_reset(array $req): array {
     $k['fails'] = [];
     $k['lockUntil'] = 0;
     return ['id' => $id];
+  });
+}
+
+/* Grown-ups: a better name (the rules apply; must stay unique). The id, progress and points stay. */
+function kids_rename(array $req): array {
+  $id = (string) ($req['id'] ?? '');
+  $checked = kids_check_name($req['name'] ?? null);
+  $name = $checked['name'] ?? '';
+  if ($name === '') return kids_fail(400, 'bad_name', $checked['error'] ?? 'Not a name');
+  foreach (KIDS_FAMILY as [$fam]) if (kids_key($fam) === kids_key($name)) return kids_fail(409, 'name_taken', "$name is taken");
+  return kids_update(function (array &$d) use ($id, $name) {
+    if (!isset($d['kids'][$id])) return kids_fail(404, 'no_name', 'No such account');
+    foreach ($d['kids'] as $k) if ($k['id'] !== $id && kids_key($k['name']) === kids_key($name)) return kids_fail(409, 'name_taken', "$name is taken");
+    $d['kids'][$id]['name'] = $name;
+    @unlink(BOARD_CACHE_FILE);
+    return ['id' => $id, 'name' => $name];
   });
 }
 

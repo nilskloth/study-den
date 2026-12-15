@@ -12,6 +12,7 @@
 
 import { setProfile, getProfile, currentYear, setYear } from "../core/store.js";
 import { FAMILY, GUEST_YEARS, familyOnDevice, addFamilyToDevice, guests, cleanName, yearsOf } from "../core/profiles.js";
+import { checkName } from "../core/names.js";
 import { track, saveBoardToken, join, login } from "../core/kids.js";
 import { esc } from "../core/utils.js";
 
@@ -158,8 +159,9 @@ function renderNewGuest(el) {
     <div class="start start-narrow">
       <h2>Welcome!</h2>
       <form class="start-form start-form-stack" data-new-form>
-        <label class="start-label" for="guest-name">What's your first name?</label>
-        <input class="start-input" id="guest-name" data-name type="text" maxlength="20" autocomplete="given-name" autocapitalize="words" spellcheck="false">
+        <label class="start-label" for="guest-name">What's your name?</label>
+        <input class="start-input" id="guest-name" data-name type="text" maxlength="24" autocomplete="name" autocapitalize="words" spellcheck="false">
+        <span class="muted start-hint">Your first name, and your surname or its first letter if you like (Sam or Sam B). Two words at most.</span>
         <span class="start-label">Which year are you in?</span>
         <div class="start-years" role="radiogroup" aria-label="Year">
           ${GUEST_YEARS.map(y => `
@@ -183,9 +185,11 @@ function renderNewGuest(el) {
   name.focus();
   el.querySelector("[data-new-form]").addEventListener("submit", async e => {
     e.preventDefault();
-    const clean = cleanName(name.value);
+    const checked = checkName(name.value);
+    const clean = checked.name;
     const year = el.querySelector('input[name="guest-year"]:checked')?.value;
-    if (!clean) { msg.textContent = name.value.trim() ? "Just letters, please — your first name." : "Type your first name first."; name.focus(); return; }
+    if (!clean) { msg.textContent = checked.error; name.focus(); return; }
+    name.value = clean;
     if (FAMILY.some(p => p.name.toLowerCase() === clean.toLowerCase())) { msg.textContent = takenMsg(clean); return; }
     if (!year) { msg.textContent = "Which year are you in?"; return; }
     const pin = passcodeFrom(el, msg);
@@ -206,7 +210,7 @@ function renderLogin(el) {
       <h2>Welcome back!</h2>
       <form class="start-form start-form-stack" data-login-form>
         <label class="start-label" for="login-name">Your name on Study Den</label>
-        <input class="start-input" id="login-name" data-name type="text" maxlength="20" autocomplete="username" autocapitalize="words" spellcheck="false">
+        <input class="start-input" id="login-name" data-name type="text" maxlength="24" autocomplete="username" autocapitalize="words" spellcheck="false">
         <span class="start-label">Your passcode</span>
         ${PASSCODE("data-pin", "Passcode")}
         <button class="primary" type="submit">Go</button>
@@ -246,7 +250,8 @@ function renderClaim(el, g) {
         any device, and everything you've practised here stays.</p>
       <form class="start-form start-form-stack" data-claim-form>
         <label class="start-label" for="claim-name">Your name</label>
-        <input class="start-input" id="claim-name" data-name type="text" maxlength="20" value="${esc(g.name)}" autocapitalize="words" spellcheck="false">
+        <input class="start-input" id="claim-name" data-name type="text" maxlength="24" value="${esc(g.name)}" autocapitalize="words" spellcheck="false">
+        <span class="muted start-hint">Your first name, and your surname or its first letter if you like. Two words at most.</span>
         <span class="start-label">Make up a passcode (4 to 8 numbers) and remember it</span>
         ${PASSCODE("data-pin", "Passcode")}
         ${PASSCODE("data-pin2", "Passcode again", "Again")}
@@ -261,8 +266,10 @@ function renderClaim(el, g) {
   el.querySelector("[data-pin]").focus();
   el.querySelector("[data-claim-form]").addEventListener("submit", async e => {
     e.preventDefault();
-    const clean = cleanName(name.value);
-    if (!clean) { msg.textContent = "Just letters, please — your first name."; name.focus(); return; }
+    const checked = checkName(name.value);
+    const clean = checked.name;
+    if (!clean) { msg.textContent = checked.error; name.focus(); return; }
+    name.value = clean;
     if (FAMILY.some(p => p.name.toLowerCase() === clean.toLowerCase())) { msg.textContent = takenMsg(clean); name.focus(); return; }
     const pin = passcodeFrom(el, msg);
     if (!pin) return;

@@ -71,9 +71,10 @@ export function addFamilyToDevice(id) {
 
 export const guests = () => read(GUESTS_KEY, []).filter(g => g && /^g[a-z]{8}$/.test(g.id));
 
-/* Letters, spaces, hyphens and apostrophes; up to 20 characters. */
+/* Loose: letters, spaces, hyphens and apostrophes; up to 24 characters. For signing in with a name made
+   before the name rules (core/names.js checkName is the rule for new names). */
 export function cleanName(text) {
-  const name = String(text || "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 20);
+  const name = String(text || "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 24);
   return /^\p{L}[\p{L} '’-]*$/u.test(name) ? name : "";
 }
 

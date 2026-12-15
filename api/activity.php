@@ -50,7 +50,7 @@ function act_child($v): string {
 
 /* A guest's first name as typed on their device: letters, spaces, - and '. */
 function act_name($v): string {
-  $n = act_str($v, 20);
+  $n = act_str($v, 24);
   return preg_match("/^\\p{L}[\\p{L} '’-]*$/u", $n) ? $n : '';
 }
 

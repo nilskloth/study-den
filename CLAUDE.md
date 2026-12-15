@@ -121,8 +121,13 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   so a child guessing never locks the upload password. **Every** device asks once — also ones that already hold
   their progress (parent's choice, 18 Nov 2026; key `studyden_family2`). `initStore()` doesn't write Finn's key when
   nobody is chosen.
-- **Guests = kids' accounts** (`#/start/guest`, `/guest/new`, `/guest/login`, `/guest/claim/<id>`; Dec 2026): first name
-  (letters, ≤ 20, `cleanName`) + Year 6 (`primary`) or Year 7 (`secondary` + `primary`), no Year 1, + a **passcode** (4–8 digits)
+- **Names (Dec 2026, `core/names.js` = `api/names.php`, `node tools/test-names.mjs`):** a first name plus surname/initial, or an
+  alias — at most two words, letters only (hyphen/apostrophe inside a word), first word ≥ 2 letters, words ≤ 14, ≤ 24 in all, no
+  letter three times in a row, a rude-word list (stems; short ones whole-word only so Shital, Draper, Nazir, Dickens pass),
+  capitalised ("sam brown" → "Sam Brown"). Used for joining, claiming and Grown-ups → Kids' accounts → **Rename** (`kid-rename`; id,
+  progress and points stay); the list marks older names that break the rules. Signing in still accepts older names (loose `cleanName`).
+- **Guests = kids' accounts** (`#/start/guest`, `/guest/new`, `/guest/login`, `/guest/claim/<id>`; Dec 2026): a name
+  (the rules above) + Year 6 (`primary`) or Year 7 (`secondary` + `primary`), no Year 1, + a **passcode** (4–8 digits)
   → an account on the server (`api/kids.php`, `state/kids.json`, password_hash only; `core/kids.js` client). Names are unique
   (any case; Finn/Oskar reserved) — "Sam is taken, add your surname's first letter". Sign-up is open to anyone for now (parent's
   choice; proper sign-up/maintenance to be looked at later). "I've been here before" = name + passcode on another device (same id,

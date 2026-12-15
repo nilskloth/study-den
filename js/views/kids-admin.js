@@ -10,6 +10,7 @@
 import { grownUpsPassword } from "../core/grownups-lock.js";
 import { track } from "../core/kids.js";
 import { esc } from "../core/utils.js";
+import { checkName } from "../core/names.js";
 
 export async function renderKidsAdmin(el) {
   const password = grownUpsPassword();
@@ -24,6 +25,8 @@ export async function renderKidsAdmin(el) {
   el.innerHTML = `
     <div class="run-bar"><h2>Kids' accounts</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
     <div class="card">
+      <p class="muted" style="margin-top:0;">Names are a first name plus a surname or its initial, or an alias — two words at most, letters only,
+        no rude words. Older names that break the rules are marked: Rename keeps the child's progress and points.</p>
       <p class="muted" style="margin-top:0;">Children who joined with a first name and a passcode. Finn and Oskar use their PINs
         (php tools/set-family-pin.php) and aren't listed. A new passcode signs the child out of the leaderboard on their other
         devices until they type it there; their practice on each device stays.</p>
@@ -33,14 +36,22 @@ export async function renderKidsAdmin(el) {
           <tbody>
             ${kids.map(k => `
               <tr data-id="${esc(k.id)}">
-                <td>${esc(k.name)}${k.locked ? ` <span class="muted">· locked (wrong passcodes)</span>` : ""}</td>
+                <td>${esc(k.name)}${k.locked ? ` <span class="muted">· locked (wrong passcodes)</span>` : ""}${k.nameProblem ? ` <span style="color:var(--wrong);">· ${k.nameProblem === "capitals" ? "capitals" : "name breaks the rules"}</span>` : ""}</td>
                 <td>${esc(k.year)}</td>
                 <td>${k.created ? esc(new Date(k.created).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) : ""}</td>
                 <td class="num">
+                  <button type="button" class="btn quiet" data-rename>Rename…</button>
                   <button type="button" class="btn quiet" data-reset>New passcode…</button>
                   <button type="button" class="btn quiet" data-remove style="color:var(--wrong);">Remove…</button>
                 </td>
               </tr>
+              <tr data-rename-for="${esc(k.id)}" hidden><td colspan="4">
+                <form class="start-form" data-rename-form>
+                  <input class="start-input" data-newname type="text" maxlength="24" value="${esc(k.name)}" aria-label="New name for ${esc(k.name)}">
+                  <button class="primary" type="submit">Save</button>
+                  <span class="muted" data-msg role="status">${k.nameProblem && k.nameProblem !== "capitals" ? esc(k.nameProblem) : ""}</span>
+                </form>
+              </td></tr>
               <tr data-form-for="${esc(k.id)}" hidden><td colspan="4">
                 <form class="start-form" data-reset-form>
                   <input class="start-input start-pin" data-pin type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8"
@@ -72,6 +83,20 @@ export async function renderKidsAdmin(el) {
         msg.textContent = `Saved — tell ${name} the new passcode.`;
         formRow.querySelector("[data-pin]").value = "";
       } catch (err) { msg.textContent = err.message; }
+    });
+    const renameRow = el.querySelector(`tr[data-rename-for="${id}"]`);
+    row.querySelector("[data-rename]").addEventListener("click", () => {
+      renameRow.hidden = !renameRow.hidden;
+      if (!renameRow.hidden) renameRow.querySelector("[data-newname]").focus();
+    });
+    renameRow.querySelector("[data-rename-form]").addEventListener("submit", async e => {
+      e.preventDefault();
+      const m = renameRow.querySelector("[data-msg]");
+      const checked = checkName(renameRow.querySelector("[data-newname]").value);
+      if (!checked.name) { m.textContent = checked.error; return; }
+      m.textContent = "Saving…";
+      try { await track("kid-rename", { password, id, name: checked.name }); renderKidsAdmin(el); }
+      catch (err) { m.textContent = err.message; }
     });
     row.querySelector("[data-remove]").addEventListener("click", async e => {
       const b = e.currentTarget;
