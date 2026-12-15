@@ -522,7 +522,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   mt-particles, mt-changes, mt-diffusion, mt-inside (Inside particles, added for it), mt-solutions. Remove `prep` (or the
   topic) once the checkpoint is past, or turn it into a Fix my test when it comes back marked.
 - **Class material is per class (Dec 2026):** `sheet: true` topics (class sheets, homework, Fix my test, checkpoints) belong to
-  a class (`topic.class`, default the first class = Finn's). **Grown-ups → Classes** (`views/classes-admin.js`, track.php op
+  a class (`topic.class`, default the first class = Finn's form, 7P). **Grown-ups → Classes** (`views/classes-admin.js`, track.php op
   `classes`, upload password → `data/uploads/classes.json`: class + member child ids — the school names only in `state/classes.json` (Grown-ups), never public; `core/classes.js`) says who is in which class — a child
   may be in several; no file = Finn alone. Members see the class's material; others don't (cards, topic list, longer answers)
   unless they tick "Show the class sheets … from <class>" under **Where these notes come from** at the bottom of the subject

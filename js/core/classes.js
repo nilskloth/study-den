@@ -10,7 +10,7 @@
    no schools (state/classes.json keeps them, Grown-ups only) and no child names — only ids.
    ========================================================= */
 
-export const DEFAULT_CLASSES = [{ id: "finn-y7", school: "", name: "Finn's class (Year 7)", members: ["finn"] }];
+export const DEFAULT_CLASSES = [{ id: "finn-y7", school: "", name: "7P", members: ["finn"] }];   // Finn's form (the school is set in Grown-ups → Classes, server-side)
 export const schoolOf = c => (c?.school || "").trim() || "Our school";
 
 let loaded = null;
