@@ -183,11 +183,16 @@ export function foldObjective(evsByQ, qids, policy = {}, today = null, R = RULES
   return { ...evalObjective([...folds.values()], n, everSecure, R), everSecure, questions: folds };
 }
 
-/* Everything for one child. objectives: { id: { questions: [qid…], evidence: {…} } } */
-export function foldChild(events, objectives, today, R = RULES) {
+/* Everything for one child. objectives: { id: { questions: [qid…], evidence: {…} } };
+   canon maps an event's question key to the objective's (core/learning/objectives.js canonQ). */
+export function foldChild(events, objectives, today, { rules: R = RULES, canon = q => q } = {}) {
   const evs = effective(events);
   const byQ = new Map();
-  for (const e of evs) { if (!byQ.has(e.q)) byQ.set(e.q, []); byQ.get(e.q).push(e); }
+  for (const e of evs) {
+    const k = canon(e.q);
+    if (!byQ.has(k)) byQ.set(k, []);
+    byQ.get(k).push(k === e.q ? e : { ...e, q: k });
+  }
   const out = {};
   for (const [id, o] of Object.entries(objectives)) out[id] = foldObjective(byQ, o.questions, o.evidence || {}, today, R);
   return out;
