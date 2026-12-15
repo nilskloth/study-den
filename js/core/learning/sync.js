@@ -8,6 +8,7 @@
    ========================================================= */
 
 import { boardToken } from "../kids.js";
+import { profileById } from "../profiles.js";
 import { outbox, clearOutbox, putEvents, getMeta, setMeta, modelMode } from "./store.js";
 
 const URL = "api/learning.php";
@@ -27,7 +28,13 @@ async function call(op, payload) {
 }
 
 /* One round for one child: push everything waiting (theirs only), then pull until up to date. */
+/* Family first: other children's answers stay on their device until the grown-up has approved the
+   privacy note for them (SYNC_GUESTS; decision pending, Phase 2a open point 4). */
+export const SYNC_GUESTS = false;
+export const syncsToServer = child => SYNC_GUESTS || !!profileById(child)?.family;
+
 export async function syncChild(child) {
+  if (!syncsToServer(child)) return { skipped: "guest" };
   const token = boardToken(child);
   if (!token) return { skipped: "no-token" };
   let pushed = 0, pulled = 0;

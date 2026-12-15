@@ -618,7 +618,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   New trainers: call `recordAttempt` with `style` — nothing else to register; new banks → a builder in `objectives.js` and
   `catalog.js`, then `node tools/check-objectives.mjs`.
 - **Server:** `api/learning.php` + `api/learningdb.php` → `state/learning.sqlite` (append-only, `INSERT OR IGNORE` by event id;
-  only ids, marks, evidence and flags — never typed text; daily backup in `state/backups/`, 14 daily + 12 monthly). Ops push/pull
+  only ids, marks, evidence and flags — never typed text; **family only** until config `learning_sync_guests` (and `SYNC_GUESTS` in sync.js) — guests stay on their device; daily backup in `state/backups/`, 14 daily + 12 monthly). Ops push/pull
   (board token, that child only), admin-summary/-export/-delete/-correct/-void (upload password). Removing a kid's account deletes
   their learning history. Finn/Oskar tokens now have a generation (`kids.json` `family`): Grown-ups → Learning model → "Sign out
   everywhere" (track.php op `family-signout`) ends every old token.

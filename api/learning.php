@@ -48,6 +48,8 @@ try {
     $child = (string) ($req['child'] ?? '');
     if (!kids_rate_ok("learn-$op", 900)) learn_error(429, 'rate_limited', 'Try again later');
     if (!kids_check_token($child, $req['token'] ?? null)) learn_error(401, 'signed_out', 'Sign in again on this device');
+    /* family first: other children sync only once the grown-up allows it (config learning_sync_guests) */
+    if (!isset(KIDS_FAMILY[$child]) && empty($config['learning_sync_guests'])) learn_error(403, 'not_yet', 'Kept on this device for now');
     if ($op === 'push') {
       $events = is_array($req['events'] ?? null) ? $req['events'] : [];
       if (count($events) > LEARN_MAX_EVENTS) learn_error(413, 'too_large', 'Too many events');

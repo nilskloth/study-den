@@ -119,6 +119,7 @@ export async function renderLearningAdmin(el, params = []) {
     e.target.disabled = true; msg.textContent = "Syncing…";
     const r = await syncSoon(child.id, { force: true });
     if (!r) msg.textContent = "Nothing to do right now.";
+    else if (r.skipped === "guest") msg.textContent = `${child.name}'s answers stay on this device for now (only Finn and Oskar sync until you approve it for other children).`;
     else if (r.skipped) msg.textContent = `${child.name} isn't signed in on this device (type the PIN on the Leaderboard page), so nothing is sent.`;
     else if (r.error) msg.textContent = `Couldn't sync (${r.error}).`;
     else { msg.textContent = `Sent ${r.pushed}, received ${r.pulled}.`; setTimeout(() => renderLearningAdmin(el, [child.id]), 800); }
