@@ -377,6 +377,7 @@ function startRun(ctx, cfg) {
         <div class="vocab-actions"><button class="primary" data-next>Next</button></div>
         <div class="flag-line">${flagHtml()}</div>`;
       wireFlags($("[data-feedback]"), () => ({
+        right: !!r.ok,
         bank: `${code}-verbs`, qid: `${verb.id}|${i}`, area: lang.subject, prompt: `${verb.inf}: ${data.persons[i]} …`, answer: answer.trim(),
         snapshot: { where: `${lang.label} verb tables`, topic: `${verb.inf} = ${verb.en}`, mode: "one at a time",
           prompt: `${data.persons[i]} … (${verb.inf})`, correct: phrase, given: answer.trim(), explain: verb.note || "" }

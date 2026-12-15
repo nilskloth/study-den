@@ -399,6 +399,7 @@ function startRun(ctx, cfg) {
     const q = item._q || {};
     const prompt = `${q.promptOpener ? `${q.promptOpener} ` : ""}${q.promptText || ""}`;
     return {
+      right: !!r.ok,
       bank: code, qid: item.id, area: lang.subject, prompt: prompt.slice(0, 100), answer: r.answer || "",
       snapshot: {
         where: `${lang.label} vocabulary`, topic: `${lang.chapterWord} ${item.section?.chapter?.number ?? ""} · ${item.section?.title ?? ""}`,

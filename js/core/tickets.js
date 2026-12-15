@@ -182,14 +182,15 @@ export const flagHtml = (i = "", label = "⚑ Something wrong?") =>
   `<button type="button" class="quiet flag-btn" data-flag="${i}">${label}</button><div class="flag-box" data-flag-box hidden></div>`;
 
 /* Every [data-flag] in root opens a small form; infoFor(dataset value) →
-   {bank, qid, area, prompt, answer?, snapshot, reasons?} */
+   {bank, qid, area, prompt, answer?, snapshot, reasons?, right?} — after a right answer, "My answer should
+   have counted" isn't offered (children picked it on right answers). */
 export function wireFlags(root, infoFor) {
   root.querySelectorAll("[data-flag]").forEach(btn => btn.addEventListener("click", () => {
     const box = btn.nextElementSibling;
     if (!box?.matches("[data-flag-box]")) return;
     if (!box.hidden) { box.hidden = true; return; }
     const info = infoFor(btn.dataset.flag);
-    const reasons = REASONS.filter(([r]) => (info.reasons ? info.reasons.includes(r) : r !== "fact"));
+    const reasons = REASONS.filter(([r]) => (info.reasons ? info.reasons.includes(r) : r !== "fact") && !(r === "marking" && info.right));
     box.hidden = false;
     box.innerHTML = `
       <form class="flag-form" data-flag-form>

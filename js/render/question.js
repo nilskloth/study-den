@@ -305,6 +305,7 @@ export function showResult(q, el, result, opts = {}) {
   const plain = html => { const d = document.createElement("div"); d.innerHTML = String(html ?? ""); return d.textContent.replace(/\s+/g, " ").trim(); };
   const expected = model || [q.answer, q.answers, q.accept].find(x => x !== undefined && x !== null && x !== "");
   wireFlags(box, () => ({
+    right: earned >= possible,
     bank: q.subject || "sats", qid: q.id, area: q.subject || "", prompt: plain(q.stem).slice(0, 100),
     snapshot: {
       where: "SATs (Year 6)", topic: q.domain ? `domain ${q.domain}` : "", mode: opts.marking ? `${opts.marking}-marked` : "auto-marked",

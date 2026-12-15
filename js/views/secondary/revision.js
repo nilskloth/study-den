@@ -910,6 +910,7 @@ function startRun(ctx, cfg) {
     const given = r.answer === "" || r.answer == null ? "" : String(r.answer);
     const prompt = q.stem.replace("{L}", r.letter || "?");
     return {
+      right: !!r.ok,
       bank: S.code, qid: q.id, area: S.theme, prompt: prompt.slice(0, 100), answer: given,
       snapshot: {
         where: S.title, topic: q.topic.title, mode: `${cfg.test ? "test" : "practise"}, ${q.type === "short" && cfg.style === "type" ? "typed" : "picked"}`,
