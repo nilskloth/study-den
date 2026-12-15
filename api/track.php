@@ -7,7 +7,7 @@
  *   {op:"grown-ups", password}          the Grown-ups area (upload password)
  *   {op:"science-order", password, order:[{idea, status}]}
  *                                       Grown-ups → Science order → data/uploads/science-order.json
- *   {op:"classes", password, classes:[{id, name, members}]}
+ *   {op:"classes", password, classes?:[{id, school, name, members}]}   save, or (no classes) read with schools
  *                                       Grown-ups → Classes → data/uploads/classes.json
  *   {op:"family", child, pin}           start screen: Finn/Oskar on a new device (→ board token)
  *   {op:"kid-join", name, year, pin, wantId?}   a new child's account (kids.php)
@@ -89,15 +89,26 @@ function classes_save($list): array {
     foreach ((array) ($c['members'] ?? []) as $m) {
       if (is_string($m) && preg_match('/^[a-z][a-z0-9_-]{1,30}$/', $m) && !in_array($m, $members, true)) $members[] = $m;
     }
-    $clean[$id] = ['id' => $id, 'name' => $name, 'members' => array_slice($members, 0, 60)];
+    $school = trim(preg_replace('/\s+/', ' ', (string) ($c['school'] ?? '')));
+    if (mb_strlen($school) > 60 || preg_match('/[<>]/', $school)) track_error(400, 'bad_request', 'A school name is up to 60 letters');
+    $clean[$id] = ['id' => $id, 'school' => $school, 'name' => $name, 'members' => array_slice($members, 0, 60)];
   }
   $out = ['updated' => gmdate('c'), 'classes' => array_values($clean)];
+  /* every device reads the public file — without school names (a school next to a child's id would say where they go) */
+  $public = ['updated' => $out['updated'], 'classes' => array_map(fn($c) => ['id' => $c['id'], 'name' => $c['name'], 'members' => $c['members']], $out['classes'])];
   $dir = __DIR__ . '/../data/uploads';
   if (!is_dir($dir) && !@mkdir($dir, 0755, true)) track_error(500, 'server', 'The server could not create data/uploads');
-  if (@file_put_contents("$dir/classes.json", json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) === false) {
+  if (@file_put_contents("$dir/classes.json", json_encode($public, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) === false
+    || @file_put_contents(STATE_DIR . '/classes.json', json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) === false) {
     track_error(500, 'server', 'The server could not save the classes');
   }
   return $out;
+}
+
+/* Grown-ups: the full list, schools included (state/, never public). */
+function classes_get(): array {
+  $d = json_decode((string) @file_get_contents(STATE_DIR . '/classes.json'), true);
+  return ['classes' => is_array($d['classes'] ?? null) ? $d['classes'] : null];
 }
 
 /* The science big ideas in teaching order, each now / next / done; every device reads the file. */
@@ -153,7 +164,7 @@ try {
     if (!is_file($configPath)) track_error(500, 'server', 'Not configured');
     $denied = sec_check_password($req['password'] ?? null, require $configPath);
     if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
-    $data = classes_save($req['classes'] ?? null);
+    $data = isset($req['classes']) ? classes_save($req['classes']) : classes_get();
   } elseif (($req['op'] ?? '') === 'family') {
     /* start screen: let Finn or Oskar in on a new device */
     $configPath = __DIR__ . '/config.php';

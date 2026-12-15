@@ -509,7 +509,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   topic) once the checkpoint is past, or turn it into a Fix my test when it comes back marked.
 - **Class material is per class (Dec 2026):** `sheet: true` topics (class sheets, homework, Fix my test, checkpoints) belong to
   a class (`topic.class`, default the first class = Finn's). **Grown-ups → Classes** (`views/classes-admin.js`, track.php op
-  `classes`, upload password → `data/uploads/classes.json`, only child ids; `core/classes.js`) says who is in which class — a child
+  `classes`, upload password → `data/uploads/classes.json`: class + member child ids — the school names only in `state/classes.json` (Grown-ups), never public; `core/classes.js`) says who is in which class — a child
   may be in several; no file = Finn alone. Members see the class's material; others don't (cards, topic list, longer answers)
   unless they tick "Show the class sheets … from <class>" under **Where these notes come from** at the bottom of the subject
   page (`settings.classSheets`, wins either way) — `seesClassSheets(topic)` / `classOK()` in revision.js. The bank's `source`

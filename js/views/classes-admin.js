@@ -9,14 +9,16 @@
 import { grownUpsPassword } from "../core/grownups-lock.js";
 import { track } from "../core/kids.js";
 import { FAMILY, deviceProfiles } from "../core/profiles.js";
-import { loadClasses } from "../core/classes.js";
+import { loadClasses, schoolOf } from "../core/classes.js";
 import { esc } from "../core/utils.js";
 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "class";
 
 export async function renderClassesAdmin(el) {
   el.innerHTML = `<div class="card"><p class="muted">Loading the classes…</p></div>`;
-  const list = JSON.parse(JSON.stringify(await loadClasses({ fresh: true })));
+  let list;
+  try { list = (await track("classes", { password: grownUpsPassword() })).classes; } catch { list = null; }
+  if (!list) list = JSON.parse(JSON.stringify(await loadClasses({ fresh: true })));
   let kids = [];
   try { ({ kids } = await track("kid-list", { password: grownUpsPassword() })); } catch { /* offline: family + this device */ }
   const people = new Map();
@@ -29,19 +31,23 @@ export async function renderClassesAdmin(el) {
     el.innerHTML = `
       <div class="run-bar"><h2>Classes</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
       <div class="card">
-        <p class="muted" style="margin-top:0;">A class's own material — class sheets, homework, Fix my test and checkpoints — shows to the
+        <p class="muted" style="margin-top:0;">Classes are grouped by school, so children from other schools can have their own later. A class's own material — class sheets, homework, Fix my test and checkpoints — shows to the
           children in that class. Everyone sees the syllabus topics. A child can be in more than one class. The first class is
           the one today's class material belongs to.</p>
       </div>
-      ${list.map((c, ci) => `
+      ${[...new Set(list.map(schoolOf))].map(sch => `<h3 style="margin:var(--sp-4) 0 var(--sp-1);">${esc(sch)}</h3>` + list.map((c, ci) => schoolOf(c) !== sch ? "" : `
         <div class="card" data-class="${ci}">
-          <label class="muted" style="display:block;">Class name
-            <input class="start-input" data-name value="${esc(c.name)}" maxlength="60" style="display:block;width:100%;margin-top:4px;"></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);">
+            <label class="muted">School
+              <input class="start-input" data-school value="${esc(c.school || "")}" maxlength="60" placeholder="Our school" style="display:block;width:100%;margin-top:4px;"></label>
+            <label class="muted">Class
+              <input class="start-input" data-name value="${esc(c.name)}" maxlength="60" style="display:block;width:100%;margin-top:4px;"></label>
+          </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-1);margin-top:var(--sp-2);">
             ${[...people].map(([id, label]) => `<label><input type="checkbox" data-member="${esc(id)}"${c.members.includes(id) ? " checked" : ""}> ${esc(label)}</label>`).join("")}
           </div>
           ${ci ? `<p><button type="button" class="btn quiet" data-drop style="color:var(--wrong);">Remove this class</button></p>` : ""}
-        </div>`).join("")}
+        </div>`).join("")).join("")}
       <div class="card">
         <p style="display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin:0;">
           <button type="button" class="btn" data-add>Add a class</button>
@@ -52,13 +58,14 @@ export async function renderClassesAdmin(el) {
     const read = () => el.querySelectorAll("[data-class]").forEach(box => {
       const c = list[Number(box.dataset.class)];
       c.name = box.querySelector("[data-name]").value.trim();
+      c.school = box.querySelector("[data-school]").value.trim();
       c.members = [...box.querySelectorAll("[data-member]")].filter(x => x.checked).map(x => x.dataset.member);
     });
     el.querySelector("[data-add]").addEventListener("click", () => {
       read();
       let id = "class", n = 2;
       while (list.some(c => c.id === id)) id = `class-${n++}`;
-      list.push({ id, name: "", members: [] });
+      list.push({ id, school: list[list.length - 1]?.school || "", name: "", members: [] });
       draw();
     });
     el.querySelectorAll("[data-drop]").forEach(b => b.addEventListener("click", () => {

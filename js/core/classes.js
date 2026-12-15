@@ -5,11 +5,13 @@
    (track.php op "classes", upload password); every device reads
    it. A child may be in several classes. A sheet topic belongs to
    `topic.class` (default: the first class, Finn's).
-   File: { updated, classes: [{ id, name, members: [childId…] }] }
-   Only child ids are stored — no names.
+   File: { updated, classes: [{ id, school, name, members: [childId…] }] } — a school groups classes
+   (children from other schools join later); a class without one is "Our school". The public file has
+   no schools (state/classes.json keeps them, Grown-ups only) and no child names — only ids.
    ========================================================= */
 
-export const DEFAULT_CLASSES = [{ id: "finn-y7", name: "Finn's class (Year 7)", members: ["finn"] }];
+export const DEFAULT_CLASSES = [{ id: "finn-y7", school: "", name: "Finn's class (Year 7)", members: ["finn"] }];
+export const schoolOf = c => (c?.school || "").trim() || "Our school";
 
 let loaded = null;
 let current = DEFAULT_CLASSES;
