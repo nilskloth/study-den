@@ -60,7 +60,7 @@ try {
     $limit = $kind === 'overrule' ? 200 : ($kind === 'sheet' ? 15 : 60);
     if (!kids_rate_ok("ticket-$kind", $limit)) tickets_error(429, 'rate_limited', 'Lots of messages from here this hour — try again later');
     $data = ticket_submit($req);
-    if (!$data['joined'] && $kind !== 'overrule') ticket_alert($config, $kind, t_text($req['title'] ?? '', 160));
+    if (!$data['joined'] && $kind !== 'overrule') ticket_alert($config, $kind, t_text($req['title'] ?? '', 160), (int) $data['id']);
   } elseif ($op === 'limits') {
     /* how much one upload may be (the browser shrinks photos to fit) */
     $data = ['postMax' => (string) ini_get('post_max_size'), 'maxBody' => TICKETS_MAX_BODY, 'maxFiles' => TICKET_MAX_FILES];

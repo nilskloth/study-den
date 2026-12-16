@@ -397,7 +397,20 @@ function ticket_export(array $req = []): array {
 }
 
 /* At most one email an hour about new messages (config alert_email). */
-function ticket_alert(array $config, string $kind, string $title): void {
+/* The site's address, for links in emails: config site_url, else worked out from this request
+   (https://<host>/<folder>/ — the folder the api/ directory sits in, so the staging copy links to itself). */
+function ticket_site_url(array $config): string {
+  $u = (string) ($config['site_url'] ?? '');
+  if ($u !== '' && preg_match('~^https://[a-z0-9.-]+(/[A-Za-z0-9._/-]*)?$~', $u)) return rtrim($u, '/') . '/';
+  $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+  if (!preg_match('/^[a-z0-9.-]+(:\d+)?$/', $host)) return '';
+  $dir = rtrim(str_replace('\\', '/', dirname(dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/api/x.php')))), '/');
+  if (!preg_match('~^[A-Za-z0-9._/-]*$~', $dir)) $dir = '';
+  $local = preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $host);
+  return ($local ? 'http' : 'https') . "://{$host}{$dir}/";
+}
+
+function ticket_alert(array $config, string $kind, string $title, int $id = 0): void {
   $to = (string) ($config['alert_email'] ?? '');
   if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) return;
   $file = TICKETS_DIR . '/tickets-alert.json';
@@ -409,7 +422,11 @@ function ticket_alert(array $config, string $kind, string $title): void {
   @file_put_contents($file, json_encode(['last' => time(), 'pending' => 0]), LOCK_EX);
   $from = (string) ($config['alert_from'] ?? '');
   $headers = $from !== '' && filter_var($from, FILTER_VALIDATE_EMAIL) ? "From: {$from}\r\n" : '';
+  $site = ticket_site_url($config);
   $body = "Study Den has {$n} new message" . ($n === 1 ? '' : 's') . " since the last email.\n"
-    . "Latest: [{$kind}] {$title}\n\nRead and answer them in Grown-ups → Messages.\n";
+    . "Latest: [{$kind}] {$title}\n"
+    . ($site !== '' && $id > 0 ? "Open it: {$site}#/grown-ups/messages/{$id}\n" : '')
+    . "\nRead and answer them in Grown-ups → Messages" . ($site !== '' ? ": {$site}#/grown-ups/messages" : '') . "\n"
+    . "(The page asks for your Grown-ups password.)\n";
   @mail($to, 'Study Den: new messages from the children', $body, $headers . "Content-Type: text/plain; charset=utf-8\r\n");
 }
