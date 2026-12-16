@@ -39,13 +39,22 @@ export async function syncChild(child) {
   if (!token) return { skipped: "no-token" };
   let pushed = 0, pulled = 0;
   for (let round = 0; round < 20; round++) {
-    const waiting = (await outbox(2000)).filter(e => e.child === child).slice(0, 500);
+    /* this child's waiting events first, then the batch limit (another child's backlog never blocks them) */
+    const waiting = (await outbox(Infinity)).filter(e => e.child === child).slice(0, 500);
     if (!waiting.length) break;
     const r = await call("push", { child, token, events: waiting });
     const done = new Set(r.accepted);
-    /* rejected events stay out of the outbox too (they never will be accepted); they stay on the device */
-    await clearOutbox(waiting.map(e => e.id));
+    /* refused events: "no answer" (its answer not there yet) waits for the next round; anything else is
+       kept on the device, taken out of the outbox and listed (meta "refused:<child>", Grown-ups → Learning model) */
+    const refused = (r.refused || []).filter(x => x.why !== "no answer");
+    const retry = new Set((r.refused || []).filter(x => x.why === "no answer").map(x => x.id));
+    if (refused.length) {
+      const list = (await getMeta(`refused:${child}`)) || [];
+      await setMeta(`refused:${child}`, [...list, ...refused.map(x => ({ ...x, at: Date.now() }))].slice(-200));
+    }
+    await clearOutbox(waiting.map(e => e.id).filter(id => !retry.has(id)));
     pushed += done.size;
+    if (retry.size && retry.size === waiting.length) break;   // only waiting ones left: try again next time
   }
   let since = (await getMeta(`sync:${child}`)) || 0;
   for (let page = 0; page < 50; page++) {

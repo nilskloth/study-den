@@ -53,7 +53,7 @@ try {
     if ($op === 'push') {
       $events = is_array($req['events'] ?? null) ? $req['events'] : [];
       if (count($events) > LEARN_MAX_EVENTS) learn_error(413, 'too_large', 'Too many events');
-      $data = learn_push($child, $events);
+      $data = learn_push($child, $events, fn($c, $batch) => learn_child_guard($child, $c, $batch));
     } else {
       $data = learn_pull($child, max(0, (int) ($req['since'] ?? 0)));
     }

@@ -100,8 +100,8 @@ function learn_clean($e, string $child, int $now): ?array {
       'act' => (string) (learn_str($e['act'] ?? '', 16, '/^[a-z]+$/') ?? ''),
       'run' => (string) (learn_str($e['run'] ?? '', 60, '/^[A-Za-z0-9._-]*$/') ?? ''),
       'ev' => in_array($e['ev'] ?? '', LEARN_EV, true) ? $e['ev'] : 'typed',
-      'earned' => max(0, min(100, (int) ($e['earned'] ?? 0))),
-      'of' => max(1, min(100, (int) ($e['of'] ?? 1))),
+      'of' => $of = max(1, min(100, (int) ($e['of'] ?? 1))),
+      'earned' => max(0, min($of, (int) ($e['earned'] ?? 0))),
       'mark' => in_array($e['mark'] ?? '', ['auto', 'ai', 'self', 'parent'], true) ? $e['mark'] : 'auto',
       'ver' => in_array($e['ver'] ?? '', ['verified', 'unverified', 'pending'], true) ? $e['ver'] : 'verified',
       'help' => array_values(array_intersect(is_array($e['help'] ?? null) ? $e['help'] : [], LEARN_HELP)),
@@ -124,22 +124,37 @@ function learn_clean($e, string $child, int $now): ?array {
 }
 
 /* Store a device's events; returns the ids now on the server and the child's latest seq. */
-function learn_push(string $child, array $events): array {
+/* $guard (optional): fn(array $clean, array $batch): ?string — a reason to refuse one event (child pushes:
+   corrections need an approved ticket, no voids). Refused events come back by id with their reason. */
+function learn_push(string $child, array $events, ?callable $guard = null): array {
   if (count($events) > LEARN_MAX_EVENTS) throw new RuntimeException('too_many');
   $db = learn_db();
   $now = time();
   $ins = $db->prepare('INSERT OR IGNORE INTO events (id, child, ts, day, q, kind, body, rcv) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
   $ok = [];
-  $bad = 0;
+  $refused = [];
+  $batch = [];
+  foreach ($events as $e) { $c = learn_clean($e, $child, $now); if ($c) $batch[$c['id']] = $c; }
   $db->beginTransaction();
   foreach ($events as $e) {
     $c = learn_clean($e, $child, $now);
-    if (!$c) { $bad++; continue; }
+    $id = is_array($e) ? (string) ($e['id'] ?? '') : '';
+    if (!$c) { $refused[] = ['id' => substr($id, 0, 80), 'why' => 'invalid']; continue; }
+    $why = $guard ? $guard($c, $batch) : null;
+    if ($why !== null) { $refused[] = ['id' => $c['id'], 'why' => $why]; continue; }
     $ins->execute([$c['id'], $child, $c['ts'], $c['day'], $c['q'] ?? '', $c['kind'], json_encode($c, JSON_UNESCAPED_UNICODE), $now]);
     $ok[] = $c['id'];
   }
   $db->commit();
-  return ['accepted' => $ok, 'rejected' => $bad, 'seq' => learn_latest($child)];
+  return ['accepted' => $ok, 'rejected' => count($refused), 'refused' => $refused, 'seq' => learn_latest($child)];
+}
+
+/* One stored event of a child (or null). */
+function learn_event(string $child, string $id): ?array {
+  $s = learn_db()->prepare('SELECT body FROM events WHERE child = ? AND id = ?');
+  $s->execute([$child, $id]);
+  $b = $s->fetchColumn();
+  return $b ? json_decode((string) $b, true) : null;
 }
 
 function learn_latest(string $child): int {
@@ -180,3 +195,30 @@ function learn_delete(string $child): array {
   $s->execute([$child]);
   return ['child' => $child, 'deleted' => $s->rowCount()];
 }
+
+/* What a child's own device may send: answers and views. A correction only for an "I was right" of this child that a
+   grown-up decided in Messages (approved/done = the marks, declined = 0), pointing at that child's pending or
+   self-marked answer and never above its marks. Voids only from Grown-ups (admin-void). */
+function learn_child_guard(string $child, array $c, array $batch): ?string {
+  if ($c['kind'] === 'void') return 'grown-ups only';
+  if ($c['kind'] !== 'correction') return null;
+  $ticket = (int) ($c['ticket'] ?? 0);
+  if ($ticket <= 0 || !is_file(__DIR__ . '/ticketdb.php')) return 'no ticket';
+  require_once __DIR__ . '/ticketdb.php';
+  try {
+    $s = tdb()->prepare("SELECT t.status FROM tickets t JOIN reports r ON r.ticket_id = t.id
+      WHERE t.id = ? AND t.kind = 'overrule' AND r.child = ? LIMIT 1");
+    $s->execute([$ticket, $child]);
+    $status = $s->fetchColumn();
+  } catch (Throwable $e) { return 'no ticket'; }
+  if (!$status) return 'no ticket';
+  $earned = (int) ($c['earned'] ?? 0);
+  if ($earned > 0 && !in_array($status, ['approved', 'done'], true)) return 'not approved';
+  if ($earned === 0 && $status !== 'declined') return 'not declined';
+  $ref = $batch[$c['ref']] ?? learn_event($child, (string) $c['ref']);
+  if (!$ref || ($ref['kind'] ?? 'answer') !== 'answer') return 'no answer';
+  if (!in_array($ref['ver'] ?? '', ['pending', 'unverified'], true) && ($ref['mark'] ?? '') !== 'self') return 'not pending';
+  if ($earned > (int) ($ref['of'] ?? 1)) return 'too many marks';
+  return null;
+}
+

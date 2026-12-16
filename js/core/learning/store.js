@@ -42,7 +42,8 @@ export function nextId() {
   const d = deviceId();
   d.seq += 1;
   ls.set(DEV_KEY, d);
-  return `${d.id}.${d.seq.toString(36)}`;
+  /* + a random tail: two tabs reading the same counter still make different ids */
+  return `${d.id}.${d.seq.toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }
 
 function wrongToday(child) {
@@ -117,7 +118,8 @@ export async function eventsOf(child) {
 
 export async function outbox(limit = 500) {
   const db = await open();
-  const rows = db ? await req(db.transaction("outbox").objectStore("outbox").getAll(null, limit)) : [...mem.outbox.values()].slice(0, limit);
+  const n = Number.isFinite(limit) ? limit : undefined;   // getAll takes no Infinity
+  const rows = db ? await req(db.transaction("outbox").objectStore("outbox").getAll(null, n)) : [...mem.outbox.values()].slice(0, limit);
   if (!rows.length) return [];
   if (!db) return rows.map(r => mem.events.get(r.id)).filter(Boolean);
   const st = db.transaction("events").objectStore("events");

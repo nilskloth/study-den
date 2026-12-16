@@ -44,8 +44,8 @@ export async function renderLearningAdmin(el, params = []) {
   if (!child) { el.innerHTML = `<div class="card"><p>No child on this device yet.</p></div>`; return; }
   el.innerHTML = `<div class="card"><p class="muted">Working out ${esc(child.name)}'s learning…</p></div>`;
 
-  const [{ list, missing }, events, waiting, synced, rebuilt] = await Promise.all([
-    loadObjectives(), eventsOf(child.id), outboxCount(), getMeta(`synced:${child.id}`), rebuiltAlready(child.id)
+  const [{ list, missing }, events, waiting, synced, rebuilt, refused] = await Promise.all([
+    loadObjectives(), eventsOf(child.id), outboxCount(), getMeta(`synced:${child.id}`), rebuiltAlready(child.id), getMeta(`refused:${child.id}`)
   ]);
   const today = londonDay(Date.now());
   const objs = asMap(list);
@@ -84,6 +84,10 @@ export async function renderLearningAdmin(el, params = []) {
         <br><span class="muted">${synced ? `Last synced ${esc(new Date(synced).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }))}.` : "Not synced yet (it needs the child's sign-in on this device)."}</span></p>
       ${plan ? `<p>Earlier practice not added yet: <strong>${plan.events}</strong> answers from ${plan.runs} runs${plan.from ? ` (${esc(plan.from)} to ${esc(plan.to)})` : ""}. It happens on its own within a few minutes, or now:
         <button type="button" class="btn" data-rebuild>Add earlier practice now</button></p>` : ""}
+      ${refused?.length ? `<details><summary>${refused.length} answer${refused.length === 1 ? "" : "s"} the server refused (kept on this device)</summary>
+        <ul class="muted">${Object.entries(refused.reduce((m, x) => (m[x.why] = (m[x.why] || 0) + 1, m), {})).map(([why, n]) => `<li>${n} × ${esc(why)}</li>`).join("")}</ul>
+        <p class="muted">“not approved” / “no ticket”: a decision on an “I was right” that the server couldn't match to a message you decided — usually harmless.
+          “invalid”: something odd in the answer itself — tell Claude if this grows.</p></details>` : ""}
       ${unmatched.size ? `<p class="muted">${unmatched.size} answered question${unmatched.size === 1 ? "" : "s"} belong${unmatched.size === 1 ? "s" : ""} to no topic (removed from a bank, or an uploaded word list): they're kept but not counted.</p>` : ""}
       ${missing.length ? `<p class="muted">Couldn't load: ${esc(missing.join(", "))}.</p>` : ""}
       <p style="display:flex;gap:var(--sp-2);flex-wrap:wrap;">
