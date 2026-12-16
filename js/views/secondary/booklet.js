@@ -26,6 +26,7 @@
    ========================================================= */
 
 import { saveStore, recordAttempt, getStore, childLock } from "../../core/store.js";
+import { vocabStateIn } from "./langs.js";
 import { markAI } from "../../core/ai.js";
 import { renderSelfMark } from "../../render/selfmark.js";
 import { esc } from "../../core/utils.js";
@@ -156,7 +157,24 @@ export async function renderBooklet(ctx, which, h) {
     const btn = el.querySelector("[data-mark]");
     const session = ++markSession;
     const lock = childLock();   // results go to the child who wrote them, even if another child takes over meanwhile
-    const keep = () => (lock.ok() ? saveStore() : lock.save());
+    /* this challenge's ids: what marking changes (stats, written marks, marked answers, the challenge score) */
+    const ids = ch.tasks.flatMap(t => (t.kind === "levels" ? [t.id] : (t.items || []).map(it => it.id)));
+    const keep = () => {
+      if (lock.same()) { saveStore(); return; }
+      /* the child's copy was re-read (or another child is on): copy just these entries into their latest copy */
+      lock.apply(st => {
+        const vs = vocabStateIn(st, S.code);
+        const b = vs.booklet || (vs.booklet = { drafts: {}, check: {}, results: {} });
+        const m = b.marked || (b.marked = {});
+        const ex = vs.explain || (vs.explain = {});
+        for (const id of ids) {
+          if (state.stats[id]) vs.stats[id] = state.stats[id];
+          if (state.explain?.[id]) ex[id] = state.explain[id];
+          if (marked[id]) m[id] = marked[id]; else delete m[id];
+        }
+        if (book.results[n]) b.results[n] = book.results[n];
+      });
+    };
     /* still on this page, and no newer marking started? (then the page may be updated) */
     const live = () => session === markSession && btn.isConnected;
     btn.disabled = true;

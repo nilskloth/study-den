@@ -75,8 +75,10 @@ export async function availableLangs() {
 }
 
 /* Per-language progress: { stats: { "<itemId>|<dir>": adaptive stat }, verbs: {…}, prefs: {…} } */
-export function vocabState(code) {
-  const v = getStore().vocab;
+export const vocabState = code => vocabStateIn(getStore(), code);
+/* the same, in a given child's copy (a late AI mark saved through childLock().apply) */
+export function vocabStateIn(st, code) {
+  const v = st.vocab || (st.vocab = {});
   if (!v[code]) v[code] = { stats: {}, prefs: {} };
   if (!v[code].verbs) v[code].verbs = {};          // "<verbId>|<person 0–5>": adaptive stat
   return v[code];

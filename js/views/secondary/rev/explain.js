@@ -7,6 +7,7 @@ import { childLock, getStore, recordAttempt, saveStore } from "../../../core/sto
 import { esc } from "../../../core/utils.js";
 import { renderSelfMark } from "../../../render/selfmark.js";
 import { mountFigure } from "./figures.js";
+import { vocabStateIn } from "../langs.js";
 import { canon } from "./judge.js";
 import { classOK, explainQs, stateOf, topicById, topicLabel } from "../revision.js";
 
@@ -78,12 +79,14 @@ export async function renderExplain(ctx, qid, onlyTopic = null, onlyChallenge = 
 
   const lock = childLock();     // AI marking takes a while: the mark goes to the child who wrote the answer
   const done = (earned, marking, feedback, matched) => {
-    const prev = best[q.id];
-    best[q.id] = { best: Math.max(prev?.best || 0, earned), last: earned, ts: Date.now() };
-    const stats = state.stats;
-    const stat = stats[q.id] || (stats[q.id] = newStat(q.id));
-    applyResult(stat, earned >= Math.ceil(q.marks * 0.75));
-    if (lock.ok()) saveStore(); else lock.save();
+    let prev;
+    lock.apply(st => {                            // the answering child's latest copy
+      const vs = vocabStateIn(st, S.code);
+      const b = vs.explain || (vs.explain = {});
+      prev = b[q.id];
+      b[q.id] = { best: Math.max(prev?.best || 0, earned), last: earned, ts: Date.now() };
+      applyResult(vs.stats[q.id] || (vs.stats[q.id] = newStat(q.id)), earned >= Math.ceil(q.marks * 0.75));
+    });
     recordAttempt({
       mode: `${S.mode}-explain`, paperId: S.paperId, seconds: Math.round((Date.now() - startedAt) / 1000),
       items: [{ qid: q.id, domain: q.topic.title, subject: S.subject, marks: q.marks, earned, marking }]

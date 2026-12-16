@@ -350,9 +350,17 @@ export function renderSetup(ctx) {
   /* a topic added since the child last chose ("added": "YYYY-MM-DD", e.g. new homework) is ticked once, so
      Continue includes it; unticking it afterwards sticks. Science follows the teaching order instead. */
   if (!bank.ideas && selected.size) {
-    const fresh = bank.topics.filter(t => t.added && t.added > (prefs.addedSeen || "") && !t.extra && shown(t));
-    fresh.forEach(t => selected.add(t.id));
-    if (fresh.length) { prefs.addedSeen = fresh.map(t => t.added).sort().pop(); prefs.topics = [...selected]; saveStore(); }
+    /* by topic id, not by date: a topic that only shows later (a class change, a back-dated homework) is ticked too */
+    const seen = new Set(prefs.addedIds || []);
+    const fresh = bank.topics.filter(t => t.added && !seen.has(t.id) && t.added > (prefs.addedIds ? "" : prefs.addedSeen || "") && !t.extra && shown(t));
+    fresh.forEach(t => { selected.add(t.id); seen.add(t.id); });
+    if (fresh.length || !prefs.addedIds) {
+      /* older devices: topics up to addedSeen count as seen once */
+      if (!prefs.addedIds) bank.topics.filter(t => t.added && t.added <= (prefs.addedSeen || "")).forEach(t => seen.add(t.id));
+      prefs.addedIds = [...seen];
+      prefs.topics = [...selected];
+      saveStore();
+    }
   }
   if (!selected.size) {
     /* what's taught now, in the child's own school year (Year 8 = syllabus part 2) */

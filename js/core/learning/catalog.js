@@ -8,7 +8,7 @@ import { fromRevision, fromVocab, fromVerbs, fromSats, fromSpelling, fromYear1 }
 import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../../views/secondary/revision.js";
 import { loadBank, loadVerbs } from "../../views/secondary/langs.js";
 import { loadYear1 } from "../../views/year1/word.js";
-import { getData } from "../loader.js";
+import { ensureContent } from "../loader.js";
 
 let cached = null;
 
@@ -28,7 +28,7 @@ export function loadObjectives() {
       safe("german verbs", async () => fromVerbs(await loadVerbs("de"), "de", "german")),
       safe("french verbs", async () => fromVerbs(await loadVerbs("fr"), "fr", "french")),
       safe("SATs", async () => {
-        const d = getData();
+        const d = await ensureContent();            // the SATs banks load on demand (core/loader.js)
         return [...fromSats(d.reading.questions, "reading"), ...fromSats(d.gps.questions, "gps"), ...fromSats(d.maths.questions, "maths"), ...fromSpelling(d.spelling)];
       }),
       safe("year 1", async () => fromYear1({ phonics: await loadYear1("phonics"), tricky: await loadYear1("tricky"), hfw: await loadYear1("hfw") }))

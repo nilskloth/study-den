@@ -15,17 +15,32 @@ HOST=5186167.ssh.w1.strato.hosting
 USER=stu698771234
 SITE="https://6oclock.net/$DEST"
 
+ATTEMPT=".git/deploy-attempt-$DEST"   # the commit of the last upload that started (a failed one leaves it here)
+
 if [ "$2" = "--rollback" ]; then
-  PREV="$(git tag -l "deploy/$DEST/*" | sort | tail -2 | head -1)"
-  [ -n "$PREV" ] && [ "$(git tag -l "deploy/$DEST/*" | wc -l)" -ge 2 ] || { echo "No earlier deploy of $DEST to go back to."; exit 1; }
-  echo "Rolling $DEST back to $PREV ($(git rev-list -n1 --abbrev-commit "$PREV"))"
+  # Tags are never deleted: the newest deploy/<dest>/* tag is what is live (a rollback adds one too).
+  NEWEST="$(git tag -l "deploy/$DEST/*" | sort | tail -1)"
+  [ -n "$NEWEST" ] || { echo "No deploy of $DEST tagged yet."; exit 1; }
+  LIVE="$(git rev-list -n1 "$NEWEST")"
+  if [ -f "$ATTEMPT" ] && [ "$(cat "$ATTEMPT")" != "$LIVE" ]; then
+    TARGET="$NEWEST"                   # the last upload failed part-way: put the last good one back
+  else
+    TARGET=""
+    for t in $(git tag -l "deploy/$DEST/*" | sort -r); do
+      [ "$(git rev-list -n1 "$t")" != "$LIVE" ] && { TARGET="$t"; break; }
+    done
+    [ -n "$TARGET" ] || { echo "No earlier deploy of $DEST to go back to."; exit 1; }
+  fi
+  echo "Rolling $DEST back to $TARGET ($(git rev-list -n1 --abbrev-commit "$TARGET"))"
   WT="$(mktemp -d -t studyden-rollback)"
-  git worktree add -q --detach "$WT" "$PREV"
+  git worktree add -q --detach "$WT" "$TARGET"
   [ -f api/config.php ] && cp api/config.php "$WT/api/config.php"
   ( cd "$WT" && SKIP_TESTS=1 NO_TAG=1 sh tools/deploy.sh "$DEST" ) || { git worktree remove --force "$WT"; exit 1; }
   git worktree remove --force "$WT"
-  git tag -d "$(git tag -l "deploy/$DEST/*" | sort | tail -1)" >/dev/null   # the bad one is no longer "the last deploy"
-  echo "Rolled back. The newest deploy tag is now $PREV."
+  RB="deploy/$DEST/$(date +%Y%m%d-%H%M%S)-rollback"
+  git tag "$RB" "$TARGET" && git push -q origin "$RB" 2>/dev/null || true
+  git rev-list -n1 "$TARGET" > "$ATTEMPT"
+  echo "Rolled back. Live is now $TARGET (tagged $RB)."
   exit 0
 fi
 
@@ -51,6 +66,7 @@ else
   CONNECT="sftp://$USER@$HOST"   # password looked up in ~/.netrc
 fi
 
+[ "$NO_TAG" != "1" ] && git rev-parse HEAD > "$ATTEMPT"
 lftp $CONNECT <<EOF
 set sftp:auto-confirm yes
 set cmd:fail-exit yes

@@ -46,8 +46,13 @@ export async function syncChild(child) {
     const done = new Set(r.accepted);
     /* refused events: "no answer" (its answer not there yet) waits for the next round; anything else is
        kept on the device, taken out of the outbox and listed (meta "refused:<child>", Grown-ups → Learning model) */
-    const refused = (r.refused || []).filter(x => x.why !== "no answer");
-    const retry = new Set((r.refused || []).filter(x => x.why === "no answer").map(x => x.id));
+    /* "no answer" waits for its answer — but not for ever: after 20 tries (≈ days of syncing) it is listed too */
+    const tries = (await getMeta(`tries:${child}`)) || {};
+    const late = x => x.why === "no answer" && (tries[x.id] = (tries[x.id] || 0) + 1) <= 20;
+    const retry = new Set((r.refused || []).filter(late).map(x => x.id));
+    const refused = (r.refused || []).filter(x => !retry.has(x.id));
+    for (const id of Object.keys(tries)) if (!retry.has(id)) delete tries[id];
+    await setMeta(`tries:${child}`, tries);
     if (refused.length) {
       const list = (await getMeta(`refused:${child}`)) || [];
       await setMeta(`refused:${child}`, [...list, ...refused.map(x => ({ ...x, at: Date.now() }))].slice(-200));

@@ -206,12 +206,13 @@ function learn_child_guard(string $child, array $c, array $batch): ?string {
   if ($ticket <= 0 || !is_file(__DIR__ . '/ticketdb.php')) return 'no ticket';
   require_once __DIR__ . '/ticketdb.php';
   try {
-    $s = tdb()->prepare("SELECT t.status FROM tickets t JOIN reports r ON r.ticket_id = t.id
+    $s = tdb()->prepare("SELECT t.status, t.qid FROM tickets t JOIN reports r ON r.ticket_id = t.id
       WHERE t.id = ? AND t.kind = 'overrule' AND r.child = ? LIMIT 1");
     $s->execute([$ticket, $child]);
-    $status = $s->fetchColumn();
+    $row = $s->fetch();
   } catch (Throwable $e) { return 'no ticket'; }
-  if (!$status) return 'no ticket';
+  if (!$row) return 'no ticket';
+  $status = (string) $row['status'];
   $earned = (int) ($c['earned'] ?? 0);
   if ($earned > 0 && !in_array($status, ['approved', 'done'], true)) return 'not approved';
   if ($earned === 0 && $status !== 'declined') return 'not declined';
@@ -219,6 +220,18 @@ function learn_child_guard(string $child, array $c, array $batch): ?string {
   if (!$ref || ($ref['kind'] ?? 'answer') !== 'answer') return 'no answer';
   if (!in_array($ref['ver'] ?? '', ['pending', 'unverified'], true) && ($ref['mark'] ?? '') !== 'self') return 'not pending';
   if ($earned > (int) ($ref['of'] ?? 1)) return 'too many marks';
+  /* the answer must be the question the message was about (a vocab key "item|direction" = its item) */
+  $base = fn($k) => explode('|', (string) $k)[0];
+  if ($base($ref['q'] ?? '') === '' || $base($ref['q'] ?? '') !== $base($row['qid'] ?? '')) return 'other question';
+  /* one correction per message: never a second one, in this push or stored earlier */
+  static $used = [];
+  if (isset($used["$child#$ticket"])) return 'already used';
+  try {
+    $u = learn_db()->prepare("SELECT 1 FROM events WHERE child = ? AND kind = 'correction' AND json_extract(body, '$.ticket') = ? LIMIT 1");
+    $u->execute([$child, $ticket]);
+    if ($u->fetchColumn()) return 'already used';
+  } catch (Throwable $e) { return 'already used'; }
+  $used["$child#$ticket"] = true;
   return null;
 }
 

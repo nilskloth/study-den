@@ -61,8 +61,8 @@ echo "Child pushes (guard)\n";
 define('TICKETS_DIR', $dir);
 require __DIR__ . '/../api/ticketdb.php';
 $db = tdb();
-$mk = function (string $status, string $child) use ($db) {
-  $db->prepare("INSERT INTO tickets (kind, status, title, created, updated) VALUES ('overrule', ?, 't', '', '')")->execute([$status]);
+$mk = function (string $status, string $child, string $qid = 'sci-q9') use ($db) {
+  $db->prepare("INSERT INTO tickets (kind, status, title, qid, created, updated) VALUES ('overrule', ?, 't', ?, '', '')")->execute([$status, $qid]);
   $id = (int) $db->lastInsertId();
   $db->prepare("INSERT INTO reports (ticket_id, child, created, key_hash) VALUES (?, ?, '', '')")->execute([$id, $child]);
   return $id;
@@ -72,6 +72,7 @@ $pend = ev('p.1', 'finn', ['q' => 'sci-q9', 'earned' => 0, 'ver' => 'pending']);
 learn_push('finn', [$pend]);
 $corr = fn($id, $ticket, $earned, $ref = 'p.1') => ['id' => $id, 'kind' => 'correction', 'child' => 'finn', 'ts' => $now, 'day' => $day, 'ref' => $ref, 'earned' => $earned, 'reason' => 'overrule-approved', 'ticket' => $ticket];
 $tNew = $mk('new', 'finn'); $tOk = $mk('approved', 'finn'); $tNo = $mk('declined', 'finn'); $tOther = $mk('approved', 'oskar');
+$tOk2 = $mk('approved', 'finn', 'sci-q8'); $tOk3 = $mk('approved', 'finn', 'sci-q7');
 $r = learn_push('finn', [$corr('g.1', 0, 1)], $g);
 ok($r['accepted'] === [] && $r['refused'][0]['why'] === 'no ticket', 'a correction without a ticket is refused');
 ok(learn_push('finn', [$corr('g.2', $tNew, 1)], $g)['refused'][0]['why'] === 'not approved', 'a correction for a ticket not yet decided is refused');
@@ -79,14 +80,18 @@ ok(learn_push('finn', [$corr('g.3', $tOther, 1)], $g)['refused'][0]['why'] === '
 ok(learn_push('finn', [$corr('g.4', $tOk, 1, 'dev1.1')], $g)['refused'][0]['why'] === 'not pending', 'a correction of an answer that was not pending is refused');
 ok(learn_push('finn', [$corr('g.5', $tOk, 5)], $g)['refused'][0]['why'] === 'too many marks', 'more marks than the answer had is refused');
 ok(learn_push('finn', [$corr('g.6', $tOk, 1)], $g)['accepted'] === ['g.6'], 'an approved ticket: the correction is stored');
+ok(learn_push('finn', [$corr('g.6b', $tOk, 1)], $g)['refused'][0]['why'] === 'already used', 'a ticket gives one correction only');
 ok(learn_push('finn', [$corr('g.7', $tNo, 1)], $g)['refused'][0]['why'] === 'not approved', 'a declined ticket cannot give marks');
 ok(learn_push('finn', [$corr('g.8', $tNo, 0)], $g)['accepted'] === ['g.8'], 'a declined ticket: the zero correction is stored');
+$pendQ = ev('p.4', 'finn', ['q' => 'sci-q7', 'earned' => 0, 'ver' => 'pending']);
+learn_push('finn', [$pendQ]);
+ok(learn_push('finn', [$corr('g.7b', $tOk2, 1, 'p.4')], $g)['refused'][0]['why'] === 'other question', "a ticket about another question can't correct this answer");
 $void = ['id' => 'g.9', 'kind' => 'void', 'child' => 'finn', 'ts' => $now, 'day' => $day, 'ref' => 'dev1.1'];
 ok(learn_push('finn', [$void], $g)['refused'][0]['why'] === 'grown-ups only', 'a void from a child is refused');
 $pend2 = ev('p.2', 'finn', ['q' => 'sci-q8', 'earned' => 0, 'ver' => 'pending']);
-ok(count(learn_push('finn', [$pend2, $corr('g.10', $tOk, 1, 'p.2')], $g)['accepted']) === 2, 'an answer and its correction in the same push');
+ok(count(learn_push('finn', [$pend2, $corr('g.10', $tOk2, 1, 'p.2')], $g)['accepted']) === 2, 'an answer and its correction in the same push');
 ok(learn_push('finn', [ev('p.3', 'finn')], $g)['accepted'] === ['p.3'], 'answers still go through');
-foreach (['g.6', 'g.8', 'p.1', 'p.2', 'p.3', 'g.10'] as $x) learn_db()->prepare('DELETE FROM events WHERE id = ?')->execute([$x]);
+foreach (['g.6', 'g.8', 'p.1', 'p.2', 'p.3', 'p.4', 'g.10'] as $x) learn_db()->prepare('DELETE FROM events WHERE id = ?')->execute([$x]);
 
 echo "Grown-ups\n";
 $s = learn_summary()['children'];
