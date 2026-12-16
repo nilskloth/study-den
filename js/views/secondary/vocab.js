@@ -19,6 +19,7 @@
    sees it under the language, by chapter.
    ========================================================= */
 
+import { ROUND, runTopHtml, setRunProgress, hideRunTop, showRunTop, roundEndHtml, bestStreak } from "../../render/round.js";
 import { flagHtml, wireFlags, reportOverrule } from "../../core/tickets.js";
 import { saveStore, recordAttempt } from "../../core/store.js";
 import { esc, pickN, shuffle } from "../../core/utils.js";
@@ -379,8 +380,11 @@ function startRun(ctx, cfg) {
     current: null,
     lastId: null,
     committed: false,
-    startedAt: Date.now()
+    startedAt: Date.now(),
+    roundStart: 0, round: 1, knownBefore: null
   };
+  const knownNow = () => new Set(cfg.pool.filter(it => isKnown(code, it.id)).map(it => it.id));
+  run.knownBefore = knownNow();
 
   const dirLabel = {
     "to-en": `${lang.label} → English`, "to-target": `English → ${lang.label}`,
@@ -390,11 +394,7 @@ function startRun(ctx, cfg) {
   const toEn = answersInEnglish(cfg.dir);
 
   el.innerHTML = `
-    <div class="run-bar">
-      <h2>${cfg.test ? "Test" : "Practise"} <span class="muted" style="font-weight:400;">· ${esc(dirLabel)}</span></h2>
-      <span class="timer-pill" data-progress></span>
-      <button type="button" class="quiet" data-finish>${cfg.test ? "Stop test" : "Finish"}</button>
-    </div>
+    ${runTopHtml(cfg.test)}
     <div class="paper-sheet vocab-card" data-subject="${lang.subject}">
       <p class="vocab-instruction muted" data-instruction></p>
       <div class="vocab-prompt" data-prompt></div>
@@ -430,10 +430,38 @@ function startRun(ctx, cfg) {
   window.addEventListener("pagehide", onLeave, { once: true });
 
   function progress() {
-    const right = run.results.filter(r => r.ok).length;
-    $("[data-progress]").textContent = cfg.test
-      ? `${Math.min(run.results.length + 1, cfg.test)} / ${cfg.test}`
-      : `${right} right of ${run.results.length}`;
+    setRunProgress(el, { test: cfg.test, results: run.results, roundStart: run.roundStart });
+  }
+
+  /* practise comes in rounds of ROUND: after the last one, the round-end screen instead of the next word */
+  function nextOrRoundEnd() {
+    if (!cfg.test && run.results.length - run.roundStart >= ROUND) return showRoundEnd();
+    ask();
+  }
+
+  function showRoundEnd() {
+    run.current = null;
+    const mine = run.results.slice(run.roundStart);
+    const now = knownNow();
+    const gained = [...now].filter(id => !run.knownBefore.has(id)).length;
+    const missed = [...new Map(mine.filter(r => !r.ok).map(r => [r.item.id, r.item])).values()];
+    $(".vocab-card").classList.add("hidden");
+    hideRunTop(el);
+    $("[data-summary]").innerHTML = roundEndHtml({
+      round: run.round, right: mine.filter(r => r.ok).length, total: mine.length, gained, best: bestStreak(mine), noun: "words",
+      rows: missed.map(it => ({ prompt: it[code], answer: it.en, lang: code }))
+    });
+    $("[data-round-more]").focus();
+    $("[data-round-more]").addEventListener("click", () => {
+      run.round++;
+      run.roundStart = run.results.length;
+      run.knownBefore = now;
+      $("[data-summary]").innerHTML = "";
+      $(".vocab-card").classList.remove("hidden");
+      showRunTop(el);
+      ask();
+    });
+    $("[data-round-done]").addEventListener("click", goHome);
   }
 
   function nextItem() {
@@ -646,13 +674,13 @@ function startRun(ctx, cfg) {
 
     const next = $("[data-next]");
     next.focus();
-    next.addEventListener("click", ask);
+    next.addEventListener("click", nextOrRoundEnd);
     $("[data-overrule]")?.addEventListener("click", () => {
       overrule(result);
       showFeedback(result);
     });
     wireFlags($("[data-feedback]"), () => report(result));
-    if (result.ok && !result.tip) setTimeout(() => { if (run.current === item && document.activeElement === next) ask(); }, 1100);
+    if (result.ok && !result.tip) setTimeout(() => { if (run.current === item && document.activeElement === next) nextOrRoundEnd(); }, 1100);
   }
 
   /* "I was right": goes to a grown-up (Grown-ups → Messages). The answer stays wrong —
@@ -669,8 +697,7 @@ function startRun(ctx, cfg) {
   function showTestReview() {
     run.current = null;
     $(".vocab-card").classList.add("hidden");
-    $("[data-finish]").classList.add("hidden");
-    $("[data-progress]").classList.add("hidden");
+    hideRunTop(el);
 
     const draw = () => {
       const right = run.results.filter(r => r.ok).length;
@@ -771,8 +798,7 @@ function startRun(ctx, cfg) {
   function showPractiseSummary() {
     run.current = null;
     $(".vocab-card").classList.add("hidden");
-    $("[data-finish]").classList.add("hidden");
-    $("[data-progress]").classList.add("hidden");
+    hideRunTop(el);
     const right = run.results.filter(r => r.ok).length;
     const missed = [...new Map(run.results.filter(r => !r.ok).map(r => [r.item.id, r.item])).values()];
     $("[data-summary]").innerHTML = `

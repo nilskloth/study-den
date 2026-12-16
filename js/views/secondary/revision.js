@@ -38,6 +38,7 @@
    = topic) so Grown-ups shows them.
    ========================================================= */
 
+import { ROUND, runTopHtml, setRunProgress, hideRunTop, showRunTop, roundEndHtml, bestStreak } from "../../render/round.js";
 import { loadClasses, classOf, inClass } from "../../core/classes.js";
 import { saveStore, recordAttempt, getStore, getProfile, currentYear, setYear } from "../../core/store.js";
 import { markAI } from "../../core/ai.js";
@@ -939,17 +940,14 @@ function startRun(ctx, cfg) {
   const run = {
     results: [],            // { q, answer, ok, near, tip, letter, marking }
     queue: cfg.test ? (cfg.ordered ? cfg.pool.slice(0, cfg.test) : pickN(cfg.pool, cfg.test)) : null,
-    current: null, lastId: null, committed: false, startedAt: Date.now()
+    current: null, lastId: null, committed: false, startedAt: Date.now(),
+    roundStart: 0, round: 1, knownBefore: null
   };
-  const topics = [...new Set(cfg.pool.map(q => q.topic.title))];
-  const subtitle = topics.length === 1 ? topics[0] : `${topics.length} topics`;
+  const knownNow = () => new Set(cfg.pool.filter(q => mastered(stats[q.id])).map(q => q.id));
+  run.knownBefore = knownNow();
 
   el.innerHTML = `
-    <div class="run-bar">
-      <h2>${cfg.test ? "Test" : "Practise"} <span class="muted" style="font-weight:400;">· ${esc(subtitle)}</span></h2>
-      <span class="timer-pill" data-progress></span>
-      <button type="button" class="quiet" data-finish>${cfg.test ? "Stop test" : "Finish"}</button>
-    </div>
+    ${runTopHtml(cfg.test)}
     <div class="paper-sheet vocab-card sci-card" data-subject="${S.theme}">
       <p class="vocab-context muted" data-context></p>
       <div class="sci-figure-host sci-quiz-figure hidden" data-figure></div>
@@ -965,10 +963,38 @@ function startRun(ctx, cfg) {
   window.addEventListener("pagehide", onLeave, { once: true });
 
   function progress() {
-    const right = run.results.filter(r => r.ok).length;
-    $("[data-progress]").textContent = cfg.test
-      ? `${Math.min(run.results.length + 1, cfg.test)} / ${cfg.test}`
-      : `${right} right of ${run.results.length}`;
+    setRunProgress(el, { test: cfg.test, results: run.results, roundStart: run.roundStart });
+  }
+
+  /* practise comes in rounds of ROUND: after the last one, the round-end screen instead of the next question */
+  function nextOrRoundEnd() {
+    if (!cfg.test && run.results.length - run.roundStart >= ROUND) return showRoundEnd();
+    ask();
+  }
+
+  function showRoundEnd() {
+    run.current = null;
+    const mine = run.results.slice(run.roundStart);
+    const now = knownNow();
+    const gained = [...now].filter(id => !run.knownBefore.has(id)).length;
+    const missed = [...new Map(mine.filter(r => !r.ok).map(r => [r.q.id, r])).values()];
+    $(".sci-card").classList.add("hidden");
+    hideRunTop(el);
+    $("[data-summary]").innerHTML = roundEndHtml({
+      round: run.round, right: mine.filter(r => r.ok).length, total: mine.length, gained, best: bestStreak(mine),
+      rows: missed.map(r => ({ prompt: r.q.stem.replace("{L}", r.letter || "?"), answer: answerText(r.q) }))
+    });
+    $("[data-round-more]").focus();
+    $("[data-round-more]").addEventListener("click", () => {
+      run.round++;
+      run.roundStart = run.results.length;
+      run.knownBefore = now;
+      $("[data-summary]").innerHTML = "";
+      $(".sci-card").classList.remove("hidden");
+      showRunTop(el);
+      ask();
+    });
+    $("[data-round-done]").addEventListener("click", goHome);
   }
 
   function nextQuestion() {
@@ -1118,7 +1144,7 @@ function startRun(ctx, cfg) {
       <div class="flag-line">${flagHtml()}</div>`;
     const next = $("[data-next]");
     next.focus();
-    next.addEventListener("click", ask);
+    next.addEventListener("click", nextOrRoundEnd);
     $("[data-overrule]")?.addEventListener("click", () => { overrule(result); showFeedback(result); });
     wireFlags($("[data-feedback]"), () => report(result));
   }
@@ -1135,8 +1161,7 @@ function startRun(ctx, cfg) {
   function showTestReview() {
     run.current = null;
     $(".sci-card").classList.add("hidden");
-    $("[data-finish]").classList.add("hidden");
-    $("[data-progress]").classList.add("hidden");
+    hideRunTop(el);
     const draw = () => {
       const right = run.results.filter(r => r.ok).length;
       $("[data-summary]").innerHTML = `
@@ -1228,8 +1253,7 @@ function startRun(ctx, cfg) {
   function showPractiseSummary() {
     run.current = null;
     $(".sci-card").classList.add("hidden");
-    $("[data-finish]").classList.add("hidden");
-    $("[data-progress]").classList.add("hidden");
+    hideRunTop(el);
     const right = run.results.filter(r => r.ok).length;
     const missed = [...new Map(run.results.filter(r => !r.ok).map(r => [r.q.id, r])).values()];
     $("[data-summary]").innerHTML = `
