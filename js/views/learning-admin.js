@@ -10,6 +10,7 @@
    ========================================================= */
 
 import { grownUpsPassword } from "../core/grownups-lock.js";
+import { guHead, guPage } from "./gu-head.js";
 import { deviceProfiles, profileById } from "../core/profiles.js";
 import { getProfile, peekStore } from "../core/store.js";
 import { track } from "../core/kids.js";
@@ -39,6 +40,7 @@ async function admin(op, payload = {}) {
 }
 
 export async function renderLearningAdmin(el, params = []) {
+  guPage(el, { wide: true });
   const here = deviceProfiles();
   const child = profileById(params[0]) || getProfile() || here[0];
   if (!child) { el.innerHTML = `<div class="card"><p>No child on this device yet.</p></div>`; return; }
@@ -69,7 +71,7 @@ export async function renderLearningAdmin(el, params = []) {
   const tab = p => `<a class="btn ${p.id === child.id ? "primary" : "quiet"}" href="#/grown-ups/learning/${esc(p.id)}">${esc(p.name)}</a>`;
 
   el.innerHTML = `
-    <div class="run-bar"><h2>Learning model</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
+    ${guHead("Learning model")}
     <div class="card">
       <p class="muted" style="margin-top:0;">The new learning model, for you to check before any child sees it: does each topic's state match what
         you know of ${esc(child.name)}? Not started → Learning → Understood (most questions right without help) → Secure (remembered on two

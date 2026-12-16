@@ -7,6 +7,7 @@
    ========================================================= */
 
 import { grownUpsPassword } from "../core/grownups-lock.js";
+import { guHead, guPage } from "./gu-head.js";
 import { getStore, saveStore } from "../core/store.js";
 import { esc } from "../core/utils.js";
 import { AREAS, pendingCount } from "../core/activity.js";
@@ -66,14 +67,12 @@ const dateLabel = (ts, opts) => new Date(ts).toLocaleDateString("en-GB", opts);
 const timeLabel = ts => new Date(ts).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 export function renderActivity(el) {
+  guPage(el, { wide: true });
   if (!password) password = grownUpsPassword();      // typed once at the Grown-ups lock
   const store = getStore();
   const pending = pendingCount();
   el.innerHTML = `
-    <div class="run-bar">
-      <h2>Activity</h2>
-      <a class="btn quiet" href="#/grown-ups">Back</a>
-    </div>
+    ${guHead("Activity")}
     <div class="card" data-locked>
       <p style="margin-top:0;">How long and how often the trainer is used, on what, and how well — from every device that opens the site.</p>
       <p class="wl-row">

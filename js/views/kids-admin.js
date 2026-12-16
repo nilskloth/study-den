@@ -8,6 +8,7 @@
    ========================================================= */
 
 import { grownUpsPassword } from "../core/grownups-lock.js";
+import { guHead, guPage } from "./gu-head.js";
 import { track } from "../core/kids.js";
 import { esc } from "../core/utils.js";
 import { checkName } from "../core/names.js";
@@ -24,6 +25,7 @@ function when(iso) {
 }
 
 export async function renderKidsAdmin(el) {
+  guPage(el);
   const password = grownUpsPassword();
   el.innerHTML = `<div class="card"><p class="muted">Loading the accounts…</p></div>`;
   let kids, joinCode;
@@ -34,7 +36,7 @@ export async function renderKidsAdmin(el) {
     return;
   }
   el.innerHTML = `
-    <div class="run-bar"><h2>Kids' accounts</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
+    ${guHead("Kids' accounts")}
     <div class="card" style="margin-bottom:var(--sp-4);">
       <h3 style="margin-top:0;">School code</h3>
       <p class="muted" style="margin-top:0;">New children need this code to make an account — give it out to the real class (e.g. the class

@@ -14,6 +14,7 @@
    ========================================================= */
 
 import { grownUpsPassword } from "../core/grownups-lock.js";
+import { guHead, guPage } from "./gu-head.js";
 import { proxyCall, ping } from "../core/ai.js";
 import { getStore } from "../core/store.js";
 import { esc } from "../core/utils.js";
@@ -53,13 +54,11 @@ const ERRORS = {
 const errText = err => ERRORS[err.code] || err.message || "Something went wrong.";
 
 export function renderWordLists(el) {
+  guPage(el);
   if (!password) password = grownUpsPassword();      // typed once at the Grown-ups lock
   const hasToken = !!getStore().settings.proxyToken;
   el.innerHTML = `
-    <div class="run-bar">
-      <h2>Word lists</h2>
-      <a class="btn quiet" href="#/grown-ups">Back</a>
-    </div>
+    ${guHead("Word lists")}
     <div class="card wl-card">
       <p style="margin-top:0;">Add a chapter to the language trainer from the school's vocabulary sheet. Claude reads the pages and
         sets out the topics, words and strategy box; you check everything before it goes live.</p>

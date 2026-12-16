@@ -741,17 +741,21 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 .mine-reply { margin-top: var(--sp-1); padding: var(--sp-2); background: var(--accent-soft); border-radius: 6px; }
 
 .status-pill { display: inline-block; padding: 0 var(--sp-2); border-radius: 999px; font-size: var(--fs-0); background: var(--line-soft); white-space: nowrap; }
-.status-new { background: var(--accent-soft); color: var(--accent-ink, var(--ink)); font-weight: 600; }
+.status-new { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
 .status-planned, .status-approved { background: var(--partial-soft); }
 .status-done { background: var(--correct-soft); }
 .status-declined { background: var(--line-soft); color: var(--ink-muted); }
 .count { display: inline-block; min-width: 1.4em; padding: 0 0.4em; border-radius: 999px; background: var(--accent); color: var(--paper); font-size: 0.8em; text-align: center; font-weight: 600; }
-.ticket-filters { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-3); }
-.ticket-filters .seg button { border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--paper); }
-.ticket-filters .seg button:last-child { border-right: 0; }
-.ticket-filters .seg button.active { background: var(--ink); color: var(--paper); }
-.ticket-table tr[data-open] { cursor: pointer; }
-.ticket-table tr.is-new td { font-weight: 600; }
+.ticket-filters { margin-bottom: var(--sp-3); }
+button.sd-chip { font: inherit; font-weight: 600; cursor: pointer; min-height: 40px; }
+button.sd-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+button.sd-chip.active .count { background: #fff; color: var(--ink); }
+.ticket-list .sd-row { align-items: flex-start; }
+.ticket-list .sd-row-main strong { font-weight: 550; overflow-wrap: anywhere; }
+.ticket-list .is-new .sd-row-main strong { font-weight: 700; }
+.ticket-list small { overflow-wrap: anywhere; }
+.ticket-icon { width: 1.4em; text-align: center; flex: none; padding-top: 1px; }
+.ticket-list .status-pill { flex: none; margin-top: 2px; }
 .ticket-sub { font-size: var(--fs-0); font-weight: 400; }
 .ticket-snap th { text-align: left; white-space: nowrap; vertical-align: top; color: var(--ink-muted); font-weight: 400; padding-right: var(--sp-3); }
 .ticket-pics { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-3); }
@@ -976,3 +980,13 @@ input[type="text"], input[type="password"], input:not([type]), textarea, select 
 
 /* link-buttons never underlined */
 a.btn, a.btn:hover { text-decoration: none; }
+/* inner Grown-ups pages (views/gu-head.js) */
+.gu-page.gu-wide { max-width: 980px; }
+.gu-head .sd-title { margin-bottom: var(--sp-1); }
+.gu-intro { color: var(--ink-muted); font-size: var(--fs-1); }
+.gu-page > .card, .gu-page > section > .card { border-radius: 14px; }
+@media (max-width: 640px) {
+  .ticket-filters .sd-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--sp-4)) var(--sp-2); padding: 0 var(--sp-4) 2px; scrollbar-width: none; }
+  .ticket-filters .sd-chip { flex: none; }
+  .gu-page > .card { padding: var(--sp-4); }
+}

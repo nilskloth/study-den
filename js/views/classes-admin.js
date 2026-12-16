@@ -7,6 +7,7 @@
    ========================================================= */
 
 import { grownUpsPassword } from "../core/grownups-lock.js";
+import { guHead, guPage } from "./gu-head.js";
 import { track } from "../core/kids.js";
 import { FAMILY, deviceProfiles } from "../core/profiles.js";
 import { loadClasses, schoolOf } from "../core/classes.js";
@@ -37,6 +38,7 @@ const readClassName = box => {
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "class";
 
 export async function renderClassesAdmin(el) {
+  guPage(el);
   el.innerHTML = `<div class="card"><p class="muted">Loading the classes…</p></div>`;
   let list, schools = {};
   try { const r = await track("classes", { password: grownUpsPassword() }); list = r.classes; schools = r.schools || {}; } catch { list = null; }
@@ -51,7 +53,7 @@ export async function renderClassesAdmin(el) {
 
   const draw = msg => {
     el.innerHTML = `
-      <div class="run-bar"><h2>Classes</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
+      ${guHead("Classes")}
       <div class="card">
         <p class="muted" style="margin-top:0;">Classes are grouped by school, so children from other schools can have their own later. A class's own material — class sheets, homework, Fix my test and checkpoints — shows to the
           children in that class. Everyone sees the syllabus topics. A child can be in more than one class. The first class is

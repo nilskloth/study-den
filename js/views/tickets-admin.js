@@ -13,6 +13,7 @@
    ========================================================= */
 
 import { grownUpsPassword } from "../core/grownups-lock.js";
+import { guHead, guPage } from "./gu-head.js";
 import { reasonLabel } from "../core/tickets.js";
 import { esc } from "../core/utils.js";
 import { setPendingSheet } from "./wordlists.js";
@@ -49,6 +50,7 @@ async function call(op, payload = {}) {
 const when = iso => iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 
 export async function renderTicketsAdmin(el, params = []) {
+  guPage(el, { wide: true });
   if (params[0] && /^\d+$/.test(params[0])) return renderTicket(el, Number(params[0]));
   el.innerHTML = `<div class="card"><p class="muted">Loading the messages…</p></div>`;
   let data;
@@ -62,38 +64,32 @@ export async function renderTicketsAdmin(el, params = []) {
   const newCount = data.counts.filter(c => c.status === "new").reduce((s, c) => s + c.n, 0);
 
   el.innerHTML = `
-    <div class="run-bar"><h2>Messages</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
+    ${guHead("Messages", { intro: `What the children sent. “I was right” answers stay wrong until you approve them, and nothing goes into the
+        questions or onto the site until you add it. ${newCount ? `<strong>${newCount} new.</strong>` : ""}` })}
     <div class="card">
-      <p class="muted" style="margin-top:0;">What the children sent: questions they flagged, answers they think were right (“I was right” — these
-        stay wrong until you approve them), problems, ideas, feedback and school sheets. Nothing from a sheet goes on the
-        site until you approve and add it. ${newCount ? `<strong>${newCount} new.</strong>` : ""}</p>
       <div class="ticket-filters">
-        <span class="seg">
+        <div class="sd-chips" role="group" aria-label="Which messages">
           ${[["open", "To do"], ["new", "New"], ["closed", "Done / declined"], ["", "All"]].map(([v, l]) =>
-            `<button type="button" class="${filter.status === v ? "active" : ""}" data-status="${v}">${l}</button>`).join("")}
-        </span>
-        <span class="seg">
-          <button type="button" class="${!filter.kind ? "active" : ""}" data-kind="">Everything</button>
+            `<button type="button" class="sd-chip${filter.status === v ? " active" : ""}" data-status="${v}" aria-pressed="${filter.status === v}">${l}</button>`).join("")}
+        </div>
+        <div class="sd-chips" role="group" aria-label="What kind">
+          <button type="button" class="sd-chip${!filter.kind ? " active" : ""}" data-kind="" aria-pressed="${!filter.kind}">Everything</button>
           ${Object.entries(KIND).map(([k, [icon, label]]) =>
-            `<button type="button" class="${filter.kind === k ? "active" : ""}" data-kind="${k}">${icon} ${label}${open[k] ? ` <span class="count">${open[k]}</span>` : ""}</button>`).join("")}
-        </span>
+            `<button type="button" class="sd-chip${filter.kind === k ? " active" : ""}" data-kind="${k}" aria-pressed="${filter.kind === k}">${icon} ${label}${open[k] ? ` <span class="count">${open[k]}</span>` : ""}</button>`).join("")}
+        </div>
       </div>
       ${data.tickets.length ? `
-        <table class="board-table ticket-table">
-          <thead><tr><th></th><th>Message</th><th>From</th><th>Updated</th><th>Status</th></tr></thead>
-          <tbody>
-            ${data.tickets.map(t => `
-              <tr class="${t.status === "new" ? "is-new" : ""}" data-open="${t.id}" tabindex="0">
-                <td aria-label="${esc(KIND[t.kind]?.[1] || t.kind)}">${KIND[t.kind]?.[0] || ""}</td>
-                <td><a href="#/grown-ups/messages/${t.id}">${esc(t.title)}</a>
-                  ${t.qid ? `<div class="muted ticket-sub">${esc(t.bank)} · ${esc(t.qid)}${t.reason ? ` · ${esc(reasonLabel(t.reason))}` : ""}</div>` : ""}
-                  ${t.files ? `<div class="muted ticket-sub">${t.files} file${t.files === 1 ? "" : "s"}</div>` : ""}</td>
-                <td>${esc(t.names || "—")}${t.reporters > 1 ? ` <span class="count">×${t.reporters}</span>` : ""}</td>
-                <td class="muted">${esc(when(t.updated))}</td>
-                <td><span class="status-pill status-${esc(t.status)}">${esc(STATUS[t.status] || t.status)}</span></td>
-              </tr>`).join("")}
-          </tbody>
-        </table>` : `<p class="muted">Nothing here.</p>`}
+        <ul class="sd-list ticket-list">
+          ${data.tickets.map(t => `
+            <li><a class="sd-row${t.status === "new" ? " is-new" : ""}" href="#/grown-ups/messages/${t.id}">
+              <span class="ticket-icon" aria-label="${esc(KIND[t.kind]?.[1] || t.kind)}">${KIND[t.kind]?.[0] || ""}</span>
+              <span class="sd-row-main">
+                <strong>${esc(t.title)}</strong>
+                <small>${esc(t.names || "—")}${t.reporters > 1 ? ` <span class="count">×${t.reporters}</span>` : ""} · ${esc(when(t.updated))}${t.qid ? ` · ${esc(t.bank)} · ${esc(t.qid)}${t.reason ? ` · ${esc(reasonLabel(t.reason))}` : ""}` : ""}${t.files ? ` · ${t.files} file${t.files === 1 ? "" : "s"}` : ""}</small>
+              </span>
+              <span class="status-pill status-${esc(t.status)}">${esc(STATUS[t.status] || t.status)}</span>
+            </a></li>`).join("")}
+        </ul>` : `<p class="muted">Nothing here.</p>`}
       <p style="margin-bottom:0;display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;">
         <button type="button" data-copy>Copy open question reports for Claude</button>
         <button type="button" class="quiet" data-export>Download everything (JSON)</button>
@@ -103,11 +99,6 @@ export async function renderTicketsAdmin(el, params = []) {
 
   el.querySelectorAll("[data-status]").forEach(b => b.addEventListener("click", () => { filter.status = b.dataset.status; renderTicketsAdmin(el); }));
   el.querySelectorAll("[data-kind]").forEach(b => b.addEventListener("click", () => { filter.kind = b.dataset.kind; renderTicketsAdmin(el); }));
-  el.querySelectorAll("[data-open]").forEach(r => {
-    const go = () => { location.hash = `#/grown-ups/messages/${r.dataset.open}`; };
-    r.addEventListener("click", e => { if (!e.target.closest("a")) go(); });
-    r.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
-  });
   const msg = el.querySelector("[data-msg]");
   el.querySelector("[data-export]").addEventListener("click", async () => {
     msg.textContent = "Getting everything…";
@@ -203,8 +194,7 @@ async function renderTicket(el, id) {
   const langSheet = t.kind === "sheet" && ["german", "french"].includes(t.area) && t.files.length;
 
   el.innerHTML = `
-    <div class="run-bar"><h2>${icon} ${esc(kindLabel)} <span class="muted" style="font-weight:400;">#${t.id}</span></h2>
-      <a class="btn quiet" href="#/grown-ups/messages">Back</a></div>
+    ${guHead(`${icon} ${esc(kindLabel)} <span class="muted" style="font-weight:400;">#${t.id}</span>`, { back: "#/grown-ups/messages", backText: "Messages" })}
     <div class="card">
       <h3 style="margin-top:0;">${esc(t.title)}</h3>
       ${t.kind === "overrule" ? `<p class="ticket-verdict"><strong>The child's answer counts as wrong until you decide.</strong>
