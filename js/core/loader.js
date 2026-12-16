@@ -53,6 +53,16 @@ export async function loadContent() {
   return DATA;
 }
 
+/* The SATs banks are only needed for Year 6 (primary) pages: loaded the first time one opens,
+   once per visit. Secondary children never download them. */
+let loading = null;
+export const contentReady = () => !!DATA;
+export function ensureContent() {
+  if (DATA) return Promise.resolve(DATA);
+  loading ||= loadContent().catch(err => { loading = null; throw err; });
+  return loading;
+}
+
 export function getData() {
   if (!DATA) throw new Error("Content not loaded yet");
   return DATA;

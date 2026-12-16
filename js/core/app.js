@@ -9,7 +9,7 @@ import { initStore, getStore, setLevel, getProfile, currentYear, setYear } from 
 import { stagesOf, yearsOf, profileById } from "./profiles.js";
 import { renderYear1 } from "../views/year1/home.js";
 import { startActivity } from "./activity.js";
-import { loadContent } from "./loader.js";
+import { ensureContent, contentReady } from "./loader.js";
 import { renderHome } from "../views/home.js";
 import { renderPractice } from "../views/practice.js";
 import { renderPapers } from "../views/paper.js";
@@ -137,6 +137,15 @@ function route() {
   const page = document.createElement("div");
   page.className = "page";
   view.replaceChildren(page);
+  if (match.level === "primary" && !contentReady()) {          // Year 6 banks: fetched on first use
+    page.innerHTML = `<div class="card"><p class="muted">Getting your questions ready…</p></div>`;
+    const was = location.hash;
+    ensureContent().then(() => { if (location.hash === was) route(); }).catch(err => {
+      page.innerHTML = `<div class="card"><h2 style="margin-top:0;">Something needs fixing</h2>
+        <p>The question files couldn't load. Check your connection and refresh the page.</p><p class="muted">${esc(String(err.message || err))}</p></div>`;
+    });
+    return;
+  }
   match.render(page, params);
 }
 
@@ -147,8 +156,6 @@ function route() {
     startActivity();
     startTickets();
     startLearning(() => getProfile()?.id);
-    view.innerHTML = `<div class="card"><p class="muted">Getting your questions ready…</p></div>`;
-    await loadContent();
     window.addEventListener("hashchange", route);
     route();
     refreshLanguageNav();
