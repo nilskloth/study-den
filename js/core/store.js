@@ -187,18 +187,31 @@ export function resetProfile(id) {
    items: [{ qid, domain, subject, marks, earned, marking }] */
 const EWMA_ALPHA = 0.3;
 
-export function recordAttempt({ mode, paperId, seconds, items, style }) {
+/* Async work (AI marking) that may finish after the child was switched takes a lock first:
+     const lock = childLock();  …await…  lock.save();  recordAttempt({...}, lock)
+   lock.ok() = still the same child; lock.save() writes THAT child's copy (the objects the view
+   changed belong to it), never the child now on the device. */
+export function childLock() {
+  const key = KEY, own = store, child = profile?.id;
+  /* ok = the same child is on the device (even if their copy was re-read meanwhile: then the current copy is
+     saved, never the older one over newer progress) */
+  return { child, store: own, ok: () => KEY === key, save: () => (KEY === key ? saveStore() : localStorage.setItem(key, JSON.stringify(own))) };
+}
+
+export function recordAttempt({ mode, paperId, seconds, items, style }, lock = null) {
+  const away = lock && !lock.ok();
+  const st = away ? lock.store : store;
   const attempt = {
     id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     ts: Date.now(),
     mode, paperId, seconds, items, ...(style ? { style } : {})
   };
-  store.attempts.push(attempt);
+  st.attempts.push(attempt);
 
   items.forEach(it => {
     const key = `${it.subject}.${it.domain}`;
-    const d = store.domainStats[key] ||
-      (store.domainStats[key] = { attempts: 0, marksSeen: 0, marksEarned: 0, ewma: null, lastSeen: 0 });
+    const d = st.domainStats[key] ||
+      (st.domainStats[key] = { attempts: 0, marksSeen: 0, marksEarned: 0, ewma: null, lastSeen: 0 });
     d.attempts += 1;
     d.marksSeen += it.marks;
     d.marksEarned += it.earned;
@@ -207,6 +220,11 @@ export function recordAttempt({ mode, paperId, seconds, items, style }) {
     d.lastSeen = attempt.ts;
   });
 
+  if (away) {                                       // the child left: their copy, their events, no activity tally
+    lock.save();
+    learnFromAttempt(attempt, lock.child);
+    return attempt;
+  }
   saveStore();
   noteAttempt(attempt);
   learnFromAttempt(attempt, profile?.id);          // the learning model's answer events (core/learning/)

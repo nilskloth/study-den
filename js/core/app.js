@@ -130,10 +130,14 @@ function route() {
 
   buildChrome(level, path, params);
 
+  /* Each page gets its own fresh box inside #view: a page that is still loading or marking when the child
+     moves on writes into its own box, which is no longer on screen — never over the next page.
+     (Saving results for the right child: childLock() in core/store.js.) */
   const view = document.getElementById("view");
-  view.innerHTML = "";
-  delete view.dataset.subject;
-  match.render(view, params);
+  const page = document.createElement("div");
+  page.className = "page";
+  view.replaceChildren(page);
+  match.render(page, params);
 }
 
 (async function boot() {

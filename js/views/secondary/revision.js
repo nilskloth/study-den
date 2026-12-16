@@ -40,7 +40,7 @@
 
 import { ROUND, runTopHtml, setRunProgress, hideRunTop, showRunTop, roundEndHtml, bestStreak } from "../../render/round.js";
 import { loadClasses, classOf, inClass } from "../../core/classes.js";
-import { saveStore, recordAttempt, getStore, getProfile, currentYear, setYear } from "../../core/store.js";
+import { saveStore, recordAttempt, getStore, getProfile, currentYear, setYear, childLock } from "../../core/store.js";
 import { markAI } from "../../core/ai.js";
 import { renderSelfMark } from "../../render/selfmark.js";
 import { esc, pickN, shuffle, normaliseText } from "../../core/utils.js";
@@ -1426,7 +1426,8 @@ async function renderExplain(ctx, qid, onlyTopic = null, onlyChallenge = null) {
     const total = all.reduce((n, x) => n + x.marks, 0);
     const got = all.reduce((n, x) => n + (best[x.id]?.best || 0), 0);
     el.innerHTML = `
-      <div class="run-bar"><h2>${chal ? `Challenge ${chal.n}: ${esc(chal.title)}` : "Longer answers"}${only && !chal ? ` <span class="muted" style="font-weight:400;">· ${esc(only.title)}</span>` : ""}</h2><a class="btn quiet" href="${S.route}">Back</a></div>
+      <header class="notes-head"><a class="notes-back" href="${S.route}">‹ ${esc(S.title.replace(/ revision$/, ""))}</a>
+        <h1 class="sd-title">${chal ? `Challenge ${chal.n}: ${esc(chal.title)}` : "Longer answers"}${only && !chal ? ` <span class="muted" style="font-weight:400;">· ${esc(only.title)}</span>` : ""}</h1></header>
       <div class="card">
         <p style="margin-top:0;">Describe and explain questions, marked like a test: one mark for each point the mark scheme wants.
           <strong>Count the marks</strong> — 2 marks means two points.</p>
@@ -1465,17 +1466,19 @@ async function renderExplain(ctx, qid, onlyTopic = null, onlyChallenge = null) {
   if (q.image) mountFigure(el.querySelector("[data-figure]"), q.image, { base: S.base });
   input.focus();
 
+  const lock = childLock();     // AI marking takes a while: the mark goes to the child who wrote the answer
   const done = (earned, marking, feedback, matched) => {
     const prev = best[q.id];
     best[q.id] = { best: Math.max(prev?.best || 0, earned), last: earned, ts: Date.now() };
     const stats = state.stats;
     const stat = stats[q.id] || (stats[q.id] = newStat(q.id));
     applyResult(stat, earned >= Math.ceil(q.marks * 0.75));
-    saveStore();
+    if (lock.ok()) saveStore(); else lock.save();
     recordAttempt({
       mode: `${S.mode}-explain`, paperId: S.paperId, seconds: Math.round((Date.now() - startedAt) / 1000),
       items: [{ qid: q.id, domain: q.topic.title, subject: S.subject, marks: q.marks, earned, marking }]
-    });
+    }, lock);
+    if (!lock.ok() || !box.isConnected) return;   // left the page (or another child took over): saved, nothing to show
     const points = q.markScheme.acceptablePoints.map(p => p.point);
     const hit = pt => matched && matched.some(m => { const a = canon(m), b = canon(pt); return a && b && (a.includes(b.slice(0, 24)) || b.includes(a.slice(0, 24))); });
     const cls = earned === q.marks ? "correct" : earned ? "partial" : "wrong";

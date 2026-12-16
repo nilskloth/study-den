@@ -5,7 +5,7 @@
    ========================================================= */
 
 import { getData } from "../core/loader.js";
-import { recordAttempt } from "../core/store.js";
+import { recordAttempt, childLock } from "../core/store.js";
 import { mark } from "../core/marking.js";
 import { markAI } from "../core/ai.js";
 import { pickN, esc } from "../core/utils.js";
@@ -230,6 +230,7 @@ function runPaper(root, paper, set) {
 ========================= */
 
 async function checkAnswers(root, paper, set, els, seconds) {
+  const lock = childLock();   // AI marking can outlast the page: the paper is recorded for the child who sat it
   root.querySelector("[data-check]").disabled = true;
   const status = root.querySelector("[data-status]");
   const results = new Map();      // qid -> {earned, possible, marking, feedback?}
@@ -237,7 +238,7 @@ async function checkAnswers(root, paper, set, els, seconds) {
   let pendingSelf = 0;
 
   const maybeFinish = () => {
-    if (pendingSelf === 0) finish(root, paper, set, results, seconds);
+    if (pendingSelf === 0) finish(root, paper, set, results, seconds, lock);
   };
 
   set.questions.forEach(q => {
@@ -288,7 +289,7 @@ async function checkAnswers(root, paper, set, els, seconds) {
   maybeFinish();
 }
 
-function finish(root, paper, set, results, seconds) {
+function finish(root, paper, set, results, seconds, lock = null) {
   root.querySelector("[data-status]").textContent = "";
 
   let earned = 0;
@@ -300,7 +301,7 @@ function finish(root, paper, set, results, seconds) {
     return { qid: q.id, domain: q.domain, subject: q.subject, marks: r.possible, earned: r.earned, marking: r.marking };
   });
 
-  recordAttempt({ mode: "paper", paperId: paper.id, seconds, items });
+  recordAttempt({ mode: "paper", paperId: paper.id, seconds, items }, lock);
   if (paper.subject === "spelling") {
     set.questions.forEach(q => recordSpellingResult(q.word, results.get(q.id).earned > 0));
   }

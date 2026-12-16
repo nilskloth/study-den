@@ -25,7 +25,7 @@
      saved first, the page is only updated while it is still showing
    ========================================================= */
 
-import { saveStore, recordAttempt, getStore } from "../../core/store.js";
+import { saveStore, recordAttempt, getStore, childLock } from "../../core/store.js";
 import { markAI } from "../../core/ai.js";
 import { renderSelfMark } from "../../render/selfmark.js";
 import { esc } from "../../core/utils.js";
@@ -155,6 +155,8 @@ export async function renderBooklet(ctx, which, h) {
   async function markChallenge() {
     const btn = el.querySelector("[data-mark]");
     const session = ++markSession;
+    const lock = childLock();   // results go to the child who wrote them, even if another child takes over meanwhile
+    const keep = () => (lock.ok() ? saveStore() : lock.save());
     /* still on this page, and no newer marking started? (then the page may be updated) */
     const live = () => session === markSession && btn.isConnected;
     btn.disabled = true;
@@ -217,12 +219,12 @@ export async function renderBooklet(ctx, which, h) {
 
     let abandoned = false;     // a self-marked answer couldn't be marked because the page was left
     const finish = () => {
-      saveStore();
-      if (items.length) recordAttempt({ mode: `${S.mode}-booklet`, paperId: S.paperId, seconds: 0, items });
+      keep();
+      if (items.length) recordAttempt({ mode: `${S.mode}-booklet`, paperId: S.paperId, seconds: 0, items }, lock);
       if (abandoned) return;
       const earned = scores.reduce((a, x) => a + x.earned, 0), possible = scores.reduce((a, x) => a + x.possible, 0);
       book.results[n] = { earned, possible, answered, ts: Date.now() };
-      saveStore();
+      keep();
       if (!live()) return;
       const total = el.querySelector("[data-total]");
       total.innerHTML = `<div class="mark-note ${earned === possible ? "correct" : earned ? "partial" : "wrong"}" style="margin-top:var(--sp-3);">
@@ -241,7 +243,7 @@ export async function renderBooklet(ctx, which, h) {
       scores.push({ earned, possible: q.marks });
       items.push({ qid: q.id, domain: topic.title, subject: S.subject, marks: q.marks, earned, marking, ev: "written" });
       marked[q.id] = { a: answer, earned, possible: q.marks, marking, feedback: feedback || "" };
-      saveStore();
+      keep();
       showWritten(p, earned, feedback);
     };
 
