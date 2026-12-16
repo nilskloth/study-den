@@ -139,7 +139,7 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
 - **Safeguards (Dec 2026):** a **school join code** (Grown-ups → Kids' accounts: make / change / turn off; `kids.json` `joinCode`,
   compared without case, spaces or dashes; `track.php` op `join-code`, `join-info` tells the join form whether to ask) is needed
   to make an account. New accounts are **unapproved**: they practise and score, but other children don't see them on the League
-  (`board_for` hides them; the child sees a note) until a grown-up presses Approve (op `kid-approve`, also "Approve all"), which
+  (`board_for` hides them; the child sees a note) until a grown-up presses Approve (op `kid-approve`, also "Approve all"; the list shows last active = end of their newest session in the activity log, and last sign-in), which
   also puts them in the form they picked (`classes_place` in track.php, making the class if new). Accounts from before have no
   `approved` flag = unapproved. **Profile setup** (`#/me/setup`, op `kid-profile`): every account picks school + form once from
   `setup_options(year)` (the server's school list) — the router sends accounts without `setup` there (`markSetup` on the

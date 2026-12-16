@@ -251,16 +251,39 @@ function kids_login(array $req): array {
       return kids_fail(401, 'bad_pin', 'Wrong passcode');
     }
     $k['fails'] = [];
+    $k['lastLogin'] = gmdate('c');
     return kids_public($k);
   });
+}
+
+/* Last time each child used the site: the end of their newest session in the activity log (ms → ISO). */
+function kids_last_active(): array {
+  $last = [];
+  foreach (glob(ACTIVITY_DIR . '/*.jsonl') ?: [] as $file) {
+    $fh = fopen($file, 'r');
+    if ($fh === false) continue;
+    flock($fh, LOCK_SH);
+    while (($line = fgets($fh)) !== false) {
+      if (strpos($line, '"kind":"session"') === false) continue;
+      $r = json_decode($line, true);
+      $child = (string) ($r['child'] ?? '');
+      $end = (int) ($r['end'] ?? 0);
+      if ($child !== '' && $end > ($last[$child] ?? 0)) $last[$child] = $end;
+    }
+    flock($fh, LOCK_UN);
+    fclose($fh);
+  }
+  return array_map(fn($ms) => gmdate('c', intdiv($ms, 1000)), $last);
 }
 
 /* Grown-ups: everyone with an account. */
 function kids_list(): array {
   $out = [];
+  $active = kids_last_active();
   foreach (kids_all() as $k) {
     $chk = kids_check_name($k['name']);
     $out[] = ['id' => $k['id'], 'name' => $k['name'], 'year' => $k['year'], 'created' => $k['created'] ?? '',
+      'lastActive' => $active[$k['id']] ?? '', 'lastLogin' => $k['lastLogin'] ?? '',
       'approved' => !empty($k['approved']), 'setup' => !empty($k['setup']), 'school' => $k['school'] ?? '', 'form' => $k['form'] ?? '',
       'locked' => ($k['lockUntil'] ?? 0) > time(), 'nameProblem' => isset($chk['error']) || $chk['name'] !== $k['name'] ? ($chk['error'] ?? 'capitals') : ''];
   }

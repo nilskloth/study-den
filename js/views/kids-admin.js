@@ -12,6 +12,17 @@ import { track } from "../core/kids.js";
 import { esc } from "../core/utils.js";
 import { checkName } from "../core/names.js";
 
+/* "today 14:05", "yesterday", "3 days ago", "12 Nov" */
+function when(iso) {
+  if (!iso) return "";
+  const d = new Date(iso), now = new Date();
+  const days = Math.floor((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
+  if (days <= 0) return `today ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+  if (days === 1) return "yesterday";
+  if (days < 7) return `${days} days ago`;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
 export async function renderKidsAdmin(el) {
   const password = grownUpsPassword();
   el.innerHTML = `<div class="card"><p class="muted">Loading the accounts…</p></div>`;
@@ -45,7 +56,7 @@ export async function renderKidsAdmin(el) {
         devices until they type it there; their practice on each device stays.</p>
       ${kids.length ? `
         <table class="board-table">
-          <thead><tr><th>Name</th><th>Year</th><th>School · form</th><th>Joined</th><th></th></tr></thead>
+          <thead><tr><th>Name</th><th>Year</th><th>School · form</th><th>Joined</th><th>Last active</th><th></th></tr></thead>
           <tbody>
             ${kids.map(k => `
               <tr data-id="${esc(k.id)}">
@@ -53,6 +64,7 @@ export async function renderKidsAdmin(el) {
                 <td>${esc(k.year)}</td>
                 <td>${k.setup ? esc([k.form || "form not sure", k.school || "another school"].join(" · ")) : `<span class="muted">not set up yet</span>`}</td>
                 <td>${k.created ? esc(new Date(k.created).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) : ""}</td>
+                <td>${when(k.lastActive) || `<span class="muted">never</span>`}${k.lastLogin ? `<br><small class="muted">signed in ${when(k.lastLogin)}</small>` : ""}</td>
                 <td class="num">
                   ${k.approved ? `<span class="muted" title="Shows on the League">✓ approved</span> <button type="button" class="btn quiet" data-unapprove>Hide</button>`
                     : `<button type="button" class="primary" data-approve>Approve</button>`}
@@ -61,14 +73,14 @@ export async function renderKidsAdmin(el) {
                   <button type="button" class="btn quiet" data-remove style="color:var(--wrong);">Remove…</button>
                 </td>
               </tr>
-              <tr data-rename-for="${esc(k.id)}" hidden><td colspan="5">
+              <tr data-rename-for="${esc(k.id)}" hidden><td colspan="6">
                 <form class="start-form" data-rename-form>
                   <input class="start-input" data-newname type="text" maxlength="24" value="${esc(k.name)}" aria-label="New name for ${esc(k.name)}">
                   <button class="primary" type="submit">Save</button>
                   <span class="muted" data-msg role="status">${k.nameProblem && k.nameProblem !== "capitals" ? esc(k.nameProblem) : ""}</span>
                 </form>
               </td></tr>
-              <tr data-form-for="${esc(k.id)}" hidden><td colspan="5">
+              <tr data-form-for="${esc(k.id)}" hidden><td colspan="6">
                 <form class="start-form" data-reset-form>
                   <input class="start-input start-pin" data-pin type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8"
                     autocomplete="off" aria-label="New passcode for ${esc(k.name)}" placeholder="New passcode">
