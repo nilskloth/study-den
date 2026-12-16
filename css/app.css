@@ -868,3 +868,21 @@ input[type="text"], input[type="password"], input:not([type]), textarea, select 
 .sd-check { margin: 0 0 var(--sp-2); }
 .start-field { display: flex; flex-direction: column; gap: var(--sp-2); }
 .start-field[hidden] { display: none; }
+/* Grown-ups → Kids' accounts: one card per child, actions wrap */
+.kid-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.kid-card { border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px 14px; background: #fff; min-width: 0; }
+.kid-card.kid-waiting { border-left: 4px solid #e2b33c; }
+.kid-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.kid-name { font-size: var(--fs-2); overflow-wrap: anywhere; }
+.kid-tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f0f2f5; color: var(--ink-muted); white-space: nowrap; }
+.kid-ok { background: var(--correct-soft); color: var(--correct); }
+.kid-wait { background: #fff4d6; color: #8a6100; }
+.kid-bad { background: var(--wrong-soft); color: var(--wrong); }
+.kid-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 6px 0 8px; font-size: 13.5px; color: var(--ink-muted); }
+.kid-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.kid-actions button { min-height: 36px; padding: 4px 12px; white-space: normal; max-width: 100%; }
+.kid-remove { color: var(--wrong); }
+.kid-actions .kid-sure { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+.kid-form { margin-top: 8px; flex-wrap: wrap; }
+.kid-form .start-input { min-width: 0; flex: 1 1 140px; }
+[data-all-msg] { flex: 1 1 100%; overflow-wrap: anywhere; }

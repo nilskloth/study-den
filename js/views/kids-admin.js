@@ -55,41 +55,45 @@ export async function renderKidsAdmin(el) {
         (php tools/set-family-pin.php) and aren't listed. A new passcode signs the child out of the leaderboard on their other
         devices until they type it there; their practice on each device stays.</p>
       ${kids.length ? `
-        <table class="board-table">
-          <thead><tr><th>Name</th><th>Year</th><th>School · form</th><th>Joined</th><th>Last active</th><th></th></tr></thead>
-          <tbody>
-            ${kids.map(k => `
-              <tr data-id="${esc(k.id)}">
-                <td>${esc(k.name)}${k.locked ? ` <span class="muted">· locked (wrong passcodes)</span>` : ""}${k.nameProblem ? ` <span style="color:var(--wrong);">· ${k.nameProblem === "capitals" ? "capitals" : "name breaks the rules"}</span>` : ""}</td>
-                <td>${esc(k.year)}</td>
-                <td>${k.setup ? esc([k.form || "form not sure", k.school || "another school"].join(" · ")) : `<span class="muted">not set up yet</span>`}</td>
-                <td>${k.created ? esc(new Date(k.created).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) : ""}</td>
-                <td>${when(k.lastActive) || `<span class="muted">never</span>`}${k.lastLogin ? `<br><small class="muted">signed in ${when(k.lastLogin)}</small>` : ""}</td>
-                <td class="num">
-                  ${k.approved ? `<span class="muted" title="Shows on the League">✓ approved</span> <button type="button" class="btn quiet" data-unapprove>Hide</button>`
-                    : `<button type="button" class="primary" data-approve>Approve</button>`}
-                  <button type="button" class="btn quiet" data-rename>Rename…</button>
-                  <button type="button" class="btn quiet" data-reset>New passcode…</button>
-                  <button type="button" class="btn quiet" data-remove style="color:var(--wrong);">Remove…</button>
-                </td>
-              </tr>
-              <tr data-rename-for="${esc(k.id)}" hidden><td colspan="6">
-                <form class="start-form" data-rename-form>
+        <div class="kid-list">
+          ${kids.map(k => `
+            <div class="kid-card${k.approved ? "" : " kid-waiting"}" data-id="${esc(k.id)}">
+              <div class="kid-head">
+                <strong class="kid-name">${esc(k.name)}</strong>
+                ${k.approved ? `<span class="kid-tag kid-ok">✓ approved</span>` : `<span class="kid-tag kid-wait">waiting</span>`}
+                ${k.locked ? `<span class="kid-tag">locked (wrong passcodes)</span>` : ""}
+                ${k.nameProblem ? `<span class="kid-tag kid-bad">${k.nameProblem === "capitals" ? "capitals" : "name breaks the rules"}</span>` : ""}
+              </div>
+              <p class="kid-meta">
+                <span>${esc(k.year)}</span>
+                <span>${k.setup ? esc([k.form || "form not sure", k.school || "another school"].join(" · ")) : "not set up yet"}</span>
+                <span>joined ${k.created ? esc(new Date(k.created).toLocaleDateString("en-GB", { day: "numeric", month: "short" })) : "?"}</span>
+                <span>active ${when(k.lastActive) || "never"}${k.lastLogin ? ` · signed in ${when(k.lastLogin)}` : ""}</span>
+              </p>
+              <div class="kid-actions">
+                ${k.approved ? `<button type="button" class="btn quiet" data-unapprove>Hide from League</button>`
+                  : `<button type="button" class="primary" data-approve>Approve</button>`}
+                <button type="button" class="btn quiet" data-rename>Rename…</button>
+                <button type="button" class="btn quiet" data-reset>New passcode…</button>
+                <button type="button" class="btn quiet kid-remove" data-remove>Remove…</button>
+              </div>
+              <div data-rename-for="${esc(k.id)}" hidden>
+                <form class="start-form kid-form" data-rename-form>
                   <input class="start-input" data-newname type="text" maxlength="24" value="${esc(k.name)}" aria-label="New name for ${esc(k.name)}">
                   <button class="primary" type="submit">Save</button>
                   <span class="muted" data-msg role="status">${k.nameProblem && k.nameProblem !== "capitals" ? esc(k.nameProblem) : ""}</span>
                 </form>
-              </td></tr>
-              <tr data-form-for="${esc(k.id)}" hidden><td colspan="6">
-                <form class="start-form" data-reset-form>
+              </div>
+              <div data-form-for="${esc(k.id)}" hidden>
+                <form class="start-form kid-form" data-reset-form>
                   <input class="start-input start-pin" data-pin type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8"
                     autocomplete="off" aria-label="New passcode for ${esc(k.name)}" placeholder="New passcode">
                   <button class="primary" type="submit">Save</button>
                   <span class="muted" data-msg role="status"></span>
                 </form>
-              </td></tr>`).join("")}
-          </tbody>
-        </table>
+              </div>
+            </div>`).join("")}
+        </div>
         <p style="margin-top:var(--sp-4);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;">
           ${kids.some(k => !k.approved) ? `<button type="button" class="btn" data-approve-all>Approve all ${kids.filter(k => !k.approved).length} waiting</button>` : ""}
           <button type="button" class="btn quiet" data-remove-all style="color:var(--wrong);">Remove all ${kids.length} accounts…</button>
@@ -113,7 +117,7 @@ export async function renderKidsAdmin(el) {
   el.querySelector("[data-approve-all]")?.addEventListener("click", () =>
     approve(kids.filter(k => !k.approved).map(k => k.id), true, el.querySelector("[data-all-msg]")));
   el.querySelectorAll("[data-approve], [data-unapprove]").forEach(b => b.addEventListener("click", () =>
-    approve([b.closest("tr").dataset.id], b.hasAttribute("data-approve"), el.querySelector("[data-all-msg]"))));
+    approve([b.closest("[data-id]").dataset.id], b.hasAttribute("data-approve"), el.querySelector("[data-all-msg]"))));
 
   el.querySelector("[data-remove-all]")?.addEventListener("click", async e => {
     const b = e.currentTarget, m = el.querySelector("[data-all-msg]");
@@ -131,10 +135,10 @@ export async function renderKidsAdmin(el) {
     } catch (err) { b.disabled = false; m.textContent = err.message; }
   });
 
-  el.querySelectorAll("tr[data-id]").forEach(row => {
+  el.querySelectorAll(".kid-card[data-id]").forEach(row => {
     const id = row.dataset.id;
     const name = kids.find(k => k.id === id).name;
-    const formRow = el.querySelector(`tr[data-form-for="${id}"]`);
+    const formRow = el.querySelector(`[data-form-for="${id}"]`);
     row.querySelector("[data-reset]").addEventListener("click", () => {
       formRow.hidden = !formRow.hidden;
       if (!formRow.hidden) formRow.querySelector("[data-pin]").focus();
@@ -151,7 +155,7 @@ export async function renderKidsAdmin(el) {
         formRow.querySelector("[data-pin]").value = "";
       } catch (err) { msg.textContent = err.message; }
     });
-    const renameRow = el.querySelector(`tr[data-rename-for="${id}"]`);
+    const renameRow = el.querySelector(`[data-rename-for="${id}"]`);
     row.querySelector("[data-rename]").addEventListener("click", () => {
       renameRow.hidden = !renameRow.hidden;
       if (!renameRow.hidden) renameRow.querySelector("[data-newname]").focus();
@@ -167,7 +171,7 @@ export async function renderKidsAdmin(el) {
     });
     row.querySelector("[data-remove]").addEventListener("click", async e => {
       const b = e.currentTarget;
-      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = `Really remove ${name}?`; return; }
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.classList.add("kid-sure"); b.textContent = `Yes, remove ${name}`; return; }
       b.disabled = true;
       try {
         await track("kid-remove", { password, id });
