@@ -83,6 +83,7 @@ function draw(el, p, data, period, area) {
         : `<p class="muted">Nobody has points here ${period === "week" ? "this week" : "yet"} — be the first!</p>`}
       ${rows.length && me < 0 ? `<p class="muted">You're not on this board yet — every right answer is a point.</p>` : ""}
     </div>
+    ${data.waiting ? `<p class="sd-wait">Only you can see your name here for now — a grown-up checks new names before they show to everyone. Your points still count.</p>` : ""}
     ${rows.length && rows.length < 3 ? `<p class="muted">Only ${rows.length === 1 ? "you" : "two of you"} in ${esc(data.year)} so far — race your own score from last week.</p>` : ""}
     <p class="muted board-rules">How points work: 1 point for each mark on a question you get right — a question counts once a day,
       so learning new ones scores more than repeating easy ones (up to ${rules.dayCap} a day in each subject), plus ${rules.dayBonus}

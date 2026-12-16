@@ -60,8 +60,13 @@ function keep(k, fromId) {
   return k;
 }
 
-export async function join(name, year, pin, wantId = "") {
-  return keep(await track("kid-join", { name, year, pin, wantId }), wantId);
+export async function join(name, year, pin, wantId = "", code = "") {
+  return keep(await track("kid-join", { name, year, pin, wantId, code }), wantId);
+}
+
+/* Is a school code needed to join? (No answer = show the box anyway.) */
+export async function codeNeeded() {
+  try { return (await track("join-info")).codeNeeded; } catch { return true; }
 }
 
 export async function login(name, pin) {

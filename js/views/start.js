@@ -13,7 +13,7 @@
 import { setProfile, getProfile, currentYear, setYear } from "../core/store.js";
 import { FAMILY, GUEST_YEARS, familyOnDevice, addFamilyToDevice, guests, cleanName, yearsOf } from "../core/profiles.js";
 import { checkName } from "../core/names.js";
-import { track, saveBoardToken, join, login } from "../core/kids.js";
+import { track, saveBoardToken, join, login, codeNeeded } from "../core/kids.js";
 import { esc } from "../core/utils.js";
 
 const HOME = { year1: "#/year1", primary: "#/home", secondary: "#/secondary" };
@@ -173,12 +173,18 @@ function renderNewGuest(el) {
         <span class="start-label">Make up a passcode (4 to 8 numbers) and remember it</span>
         ${PASSCODE("data-pin", "Passcode")}
         ${PASSCODE("data-pin2", "Passcode again", "Again")}
+        <div class="start-field" data-code-box hidden>
+          <label class="start-label" for="join-code">School code</label>
+          <input class="start-input" id="join-code" data-code type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. OWL-123">
+          <span class="muted start-hint">Ask a grown-up or your teacher for it.</span>
+        </div>
         <button class="primary" type="submit">Start</button>
       </form>
       <p class="start-msg" data-msg role="status"></p>
       ${NOTE}
       <p class="muted"><a href="#/start/guest">← Back</a></p>
     </div>`;
+  codeNeeded().then(need => { const b = el.querySelector("[data-code-box]"); if (b) b.hidden = !need; });
 
   const name = el.querySelector("[data-name]");
   const msg = el.querySelector("[data-msg]");
@@ -196,7 +202,7 @@ function renderNewGuest(el) {
     if (!pin) return;
     msg.textContent = "Saving…";
     try {
-      go((await join(clean, year, pin)).id);
+      go((await join(clean, year, pin, "", el.querySelector("[data-code]").value.trim())).id);
     } catch (err) {
       msg.textContent = err.code === "name_taken" ? takenMsg(clean) : err.message;
     }
@@ -255,12 +261,18 @@ function renderClaim(el, g) {
         <span class="start-label">Make up a passcode (4 to 8 numbers) and remember it</span>
         ${PASSCODE("data-pin", "Passcode")}
         ${PASSCODE("data-pin2", "Passcode again", "Again")}
+        <div class="start-field" data-code-box hidden>
+          <label class="start-label" for="join-code">School code</label>
+          <input class="start-input" id="join-code" data-code type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. OWL-123">
+          <span class="muted start-hint">Ask a grown-up or your teacher for it.</span>
+        </div>
         <button class="primary" type="submit">Keep my name</button>
       </form>
       <p class="start-msg" data-msg role="status"></p>
       ${NOTE}
       <p class="muted"><a href="#/start/guest">← Back</a></p>
     </div>`;
+  codeNeeded().then(need => { const b = el.querySelector("[data-code-box]"); if (b) b.hidden = !need; });
   const name = el.querySelector("[data-name]");
   const msg = el.querySelector("[data-msg]");
   el.querySelector("[data-pin]").focus();
@@ -275,7 +287,7 @@ function renderClaim(el, g) {
     if (!pin) return;
     msg.textContent = "Saving…";
     try {
-      go((await join(clean, g.year, pin, g.id)).id);
+      go((await join(clean, g.year, pin, g.id, el.querySelector("[data-code]").value.trim())).id);
     } catch (err) {
       if (err.code === "name_taken") { msg.textContent = takenMsg(clean); name.focus(); name.select(); } else msg.textContent = err.message;
     }

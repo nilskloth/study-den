@@ -132,7 +132,67 @@ function kids_pin_ok($pin): bool {
 }
 
 function kids_public(array $k): array {
-  return ['id' => $k['id'], 'name' => $k['name'], 'year' => $k['year'], 'token' => kids_token($k['id'], (int) ($k['gen'] ?? 0))];
+  return ['id' => $k['id'], 'name' => $k['name'], 'year' => $k['year'], 'token' => kids_token($k['id'], (int) ($k['gen'] ?? 0)),
+    'setup' => !empty($k['setup']), 'approved' => !empty($k['approved'])];
+}
+
+/* The school join code (Grown-ups → Kids' accounts): compared without case, spaces or dashes. None set = open. */
+function kids_code_key(string $c): string {
+  return strtoupper((string) preg_replace('/[^A-Za-z0-9]/', '', $c));
+}
+
+function kids_join_info(): array {
+  $d = json_decode((string) @file_get_contents(KIDS_FILE), true);
+  return ['codeNeeded' => kids_code_key((string) ($d['joinCode'] ?? '')) !== ''];
+}
+
+/* Grown-ups: read, set ('' = no code) or make up a new code. */
+function kids_join_code(array $req): array {
+  return kids_update(function (array &$d) use ($req) {
+    if (($req['action'] ?? '') === 'new') {
+      $words = ['FOX', 'OWL', 'OAK', 'ELM', 'BEE', 'ELK', 'YAK', 'EMU', 'COD', 'JAY', 'RAM', 'ASH'];
+      $d['joinCode'] = $words[random_int(0, count($words) - 1)] . '-' . random_int(100, 999);
+    } elseif (array_key_exists('code', $req)) {
+      $c = strtoupper(trim((string) $req['code']));
+      if ($c !== '' && !preg_match('/^[A-Z0-9][A-Z0-9 -]{3,19}$/', $c)) return kids_fail(400, 'bad_request', 'A code is 4 to 20 letters and numbers');
+      $d['joinCode'] = $c;
+    }
+    return ['code' => (string) ($d['joinCode'] ?? '')];
+  });
+}
+
+/* Grown-ups: approve (or take back) a child — only approved children show on other children's League.
+   Returns the child so the caller can put them in their form's class. */
+function kids_approve(array $req): array {
+  $ids = array_values(array_filter((array) ($req['ids'] ?? [$req['id'] ?? '']), 'is_string'));
+  $on = ($req['approved'] ?? true) !== false;
+  return kids_update(function (array &$d) use ($ids, $on) {
+    $done = [];
+    foreach ($ids as $id) {
+      if (!isset($d['kids'][$id])) continue;
+      $d['kids'][$id]['approved'] = $on;
+      $done[] = ['id' => $id, 'school' => $d['kids'][$id]['school'] ?? '', 'form' => $d['kids'][$id]['form'] ?? ''];
+    }
+    if (!$done) return kids_fail(404, 'no_name', 'No such account');
+    @unlink(BOARD_CACHE_FILE);
+    return ['approved' => $on, 'kids' => $done];
+  });
+}
+
+/* A child's own setup: school + form (checked by the caller against the school list). Once a grown-up
+   has approved them, only a grown-up changes it. */
+function kids_set_profile(string $id, string $school, string $form): array {
+  return kids_update(function (array &$d) use ($id, $school, $form) {
+    if (!isset($d['kids'][$id])) return kids_fail(404, 'no_name', 'No such account');
+    $k = &$d['kids'][$id];
+    if (!empty($k['approved']) && !empty($k['setup']) && (($k['school'] ?? '') !== $school || ($k['form'] ?? '') !== $form)) {
+      return kids_fail(409, 'approved', 'A grown-up has checked your class already — ask them to change it');
+    }
+    $k['school'] = $school;
+    $k['form'] = $form;
+    $k['setup'] = true;
+    return kids_public($k);
+  });
 }
 
 /* New child (or an old device-only guest claiming their name: wantId keeps their progress id). */
@@ -149,7 +209,10 @@ function kids_join(array $req): array {
     if (kids_key($fam) === kids_key($name)) return kids_fail(409, 'name_taken', "$name is taken");
   }
   $want = (string) ($req['wantId'] ?? '');
-  return kids_update(function (array &$d) use ($name, $year, $pin, $want) {
+  $code = kids_code_key((string) ($req['code'] ?? ''));
+  return kids_update(function (array &$d) use ($name, $year, $pin, $want, $code) {
+    $need = kids_code_key((string) ($d['joinCode'] ?? ''));
+    if ($need !== '' && !hash_equals($need, $code)) return kids_fail(403, 'bad_code', 'That school code is wrong — ask a grown-up or your teacher for it');
     foreach ($d['kids'] as $k) {
       if (kids_key($k['name']) === kids_key($name)) return kids_fail(409, 'name_taken', "$name is taken");
     }
@@ -158,7 +221,7 @@ function kids_join(array $req): array {
       $id = 'g' . implode('', array_map(fn() => chr(97 + random_int(0, 25)), range(1, 8)));
     }
     $d['kids'][$id] = ['id' => $id, 'name' => $name, 'year' => $year, 'hash' => password_hash($pin, PASSWORD_DEFAULT),
-      'created' => gmdate('c'), 'gen' => 0, 'fails' => [], 'lockUntil' => 0];
+      'created' => gmdate('c'), 'gen' => 0, 'fails' => [], 'lockUntil' => 0, 'approved' => false, 'setup' => false];
     @unlink(BOARD_CACHE_FILE);
     return kids_public($d['kids'][$id]);
   });
@@ -198,10 +261,12 @@ function kids_list(): array {
   foreach (kids_all() as $k) {
     $chk = kids_check_name($k['name']);
     $out[] = ['id' => $k['id'], 'name' => $k['name'], 'year' => $k['year'], 'created' => $k['created'] ?? '',
+      'approved' => !empty($k['approved']), 'setup' => !empty($k['setup']), 'school' => $k['school'] ?? '', 'form' => $k['form'] ?? '',
       'locked' => ($k['lockUntil'] ?? 0) > time(), 'nameProblem' => isset($chk['error']) || $chk['name'] !== $k['name'] ? ($chk['error'] ?? 'capitals') : ''];
   }
-  usort($out, fn($a, $b) => strcmp(mb_strtolower($a['name']), mb_strtolower($b['name'])));
-  return ['kids' => $out];
+  usort($out, fn($a, $b) => [$a['approved'], mb_strtolower($a['name'])] <=> [$b['approved'], mb_strtolower($b['name'])]);
+  $d = json_decode((string) @file_get_contents(KIDS_FILE), true);
+  return ['kids' => $out, 'joinCode' => (string) ($d['joinCode'] ?? '')];
 }
 
 /* Grown-ups: a new passcode (signs the child out of the board on their other devices). */
@@ -419,14 +484,17 @@ function board_for(array $req): array {
   $year = $members[$id][1];
   $all = board_build();
   $league = $all['boards'][$year] ?? [];
+  /* a kid's account shows to others only once a grown-up approved it (Finn and Oskar always) */
+  $kids = kids_all();
+  $hidden = fn($rid) => isset($kids[$rid]) && empty($kids[$rid]['approved']);
   foreach ($league as &$areas) foreach ($areas as &$rows) {
-    $rows = array_map(function ($r) use ($id) {
+    $rows = array_values(array_map(function ($r) use ($id) {
       $you = $r['id'] === $id;
       unset($r['id']);
       return $r + ['you' => $you];
-    }, $rows);
+    }, array_filter($rows, fn($r) => $r['id'] === $id || !$hidden($r['id']))));
   }
   unset($areas, $rows);
-  return ['year' => $year, 'weekStart' => $all['weekStart'], 'league' => (object) $league,
+  return ['year' => $year, 'waiting' => $hidden($id), 'weekStart' => $all['weekStart'], 'league' => (object) $league,
     'rules' => ['dayCap' => BOARD_DAY_CAP, 'dayBonus' => BOARD_DAY_BONUS, 'dayMin' => BOARD_DAY_MIN]];
 }

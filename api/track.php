@@ -13,7 +13,11 @@
  *   {op:"kid-join", name, year, pin, wantId?}   a new child's account (kids.php)
  *   {op:"kid-login", name|id, pin}      the same child on another device
  *   {op:"kid-passcode", id, pin, newPin} a child changes their own passcode (signs out their other devices)
- *   {op:"my-class", child, token}        that child's own form(s) and school, for their profile
+ *   {op:"my-class", child, token}        that child's own form(s) and school, for their profile (+ setup options)
+ *   {op:"kid-profile", child, token, school, form}   a child's own setup (from the list; locked once approved)
+ *   {op:"join-info"}                     is a school code needed to join?
+ *   {op:"kid-approve", password, ids[], approved}    show on the League (+ into their form's class)
+ *   {op:"join-code", password, code?|action:"new"}   the school join code
  *   {op:"board", child, token}          the leaderboard of that child's year
  *   {op:"kid-list"|"kid-reset"|"kid-remove"|"kid-rename", password, id?, pin?, name?}
  *   {op:"kid-remove-all", password, confirm:"remove all"}   every kids' account (backup in state/backups/ first)   Grown-ups → Kids' accounts
@@ -130,6 +134,45 @@ function classes_save($list): array {
   return $out + ['schools' => SCHOOLS];
 }
 
+/* What a child may pick at setup: school => forms of their year (empty = no form list; "not sure" is always allowed). */
+function setup_options(string $year): array {
+  $n = (int) preg_replace('/\D/', '', $year);
+  $out = [];
+  foreach (SCHOOLS as $school => $rule) {
+    if (is_array($rule) && array_is_list($rule)) {
+      $forms = array_values(array_filter($rule, fn($f) => preg_match('/^' . $n . '[A-Z]$/', $f)));
+      if ($forms) $out[$school] = $forms;
+    } elseif (is_array($rule) && isset($rule['years']) && in_array($n, $rule['years'], true)) {
+      $out[$school] = array_map(fn($x) => "Year $n $x", $rule['names'] ?? []);
+    }
+  }
+  return $out;
+}
+
+/* Approved children go into their form's class (made if it's new); returns where each went. */
+function classes_place(array $kids): array {
+  $list = classes_get()['classes'] ?? [];
+  if (!$list) $list = [['id' => 'finn-y7', 'school' => '', 'name' => '7P', 'members' => ['finn']]];
+  $placed = [];
+  foreach ($kids as $k) {
+    if ($k['form'] === '' || $k['school'] === '') continue;
+    $i = null;
+    foreach ($list as $j => $c) {
+      if ($c['name'] === $k['form'] && (($c['school'] ?? '') === $k['school'] || ($c['school'] ?? '') === '')) { $i = $j; break; }
+    }
+    if ($i === null) {
+      $slug = strtolower(preg_replace('/[^A-Za-z0-9]+/', '-', implode('', array_map(fn($w) => $w[0], explode(' ', $k['school']))) . '-' . $k['form']));
+      $list[] = ['id' => trim($slug, '-'), 'school' => $k['school'], 'name' => $k['form'], 'members' => []];
+      $i = count($list) - 1;
+    }
+    if ($list[$i]['school'] === '') $list[$i]['school'] = $k['school'];
+    if (!in_array($k['id'], $list[$i]['members'], true)) $list[$i]['members'][] = $k['id'];
+    $placed[$k['id']] = $k['form'];
+  }
+  if ($placed) classes_save($list);
+  return $placed;
+}
+
 /* Grown-ups: the full list, schools included (state/, never public). */
 function classes_get(): array {
   $d = json_decode((string) @file_get_contents(STATE_DIR . '/classes.json'), true);
@@ -205,8 +248,27 @@ try {
     if (!kids_rate_ok('my-class', 240)) track_error(429, 'rate_limited', 'Try again later');
     if (!kids_check_token($child, $req['token'] ?? null)) track_error(401, 'signed_out', 'Sign in again on this device');
     $all = classes_get()['classes'] ?? [];
+    $me = kids_all()[$child] ?? null;
     $data = ['classes' => array_values(array_map(fn($c) => ['name' => $c['name'], 'school' => $c['school'] ?? ''],
-      array_filter($all ?: [], fn($c) => in_array($child, $c['members'] ?? [], true))))];
+      array_filter($all ?: [], fn($c) => in_array($child, $c['members'] ?? [], true)))),
+      'account' => $me ? ['school' => $me['school'] ?? '', 'form' => $me['form'] ?? '', 'setup' => !empty($me['setup']),
+        'approved' => !empty($me['approved']), 'options' => setup_options($me['year'])] : null];
+  } elseif (($req['op'] ?? '') === 'kid-profile') {
+    /* a child's own setup: school + form from the list (or none), with their board token */
+    $child = (string) ($req['child'] ?? '');
+    if (!kids_rate_ok('my-class', 240)) track_error(429, 'rate_limited', 'Try again later');
+    if (!kids_check_token($child, $req['token'] ?? null)) track_error(401, 'signed_out', 'Sign in again on this device');
+    $me = kids_all()[$child] ?? null;
+    if (!$me) track_error(400, 'bad_request', 'Only kids\' accounts set this up');
+    $school = (string) ($req['school'] ?? '');
+    $form = (string) ($req['form'] ?? '');
+    $opts = setup_options($me['year']);
+    if ($school !== '' && !isset($opts[$school])) track_error(400, 'bad_request', 'Choose your school from the list');
+    if ($form !== '' && !in_array($form, $opts[$school] ?? [], true)) track_error(400, 'bad_request', 'Choose your form from the list');
+    $data = kids_set_profile($child, $school, $form);
+    if (isset($data['error'])) track_error(...$data['error']);
+  } elseif (($req['op'] ?? '') === 'join-info') {
+    $data = kids_join_info();
   } elseif (($req['op'] ?? '') === 'kid-passcode') {
     /* a child changes their own passcode (old one needed; kids.php) */
     $data = kids_change_pin($req);
@@ -216,6 +278,15 @@ try {
     $op = $req['op'];
     $data = $op === 'kid-join' ? kids_join($req) : ($op === 'kid-login' ? kids_login($req) : board_for($req));
     if (isset($data['error'])) track_error(...$data['error']);
+  } elseif (in_array($req['op'] ?? '', ['kid-approve', 'join-code'], true)) {
+    /* Grown-ups → Kids' accounts: approve children (and put them in their form's class), the school join code */
+    $configPath = __DIR__ . '/config.php';
+    if (!is_file($configPath)) track_error(500, 'server', 'Not configured');
+    $denied = sec_check_password($req['password'] ?? null, require $configPath);
+    if ($denied !== null) track_error($denied[0], $denied[1], $denied[2]);
+    $data = $req['op'] === 'join-code' ? kids_join_code($req) : kids_approve($req);
+    if (isset($data['error'])) track_error(...$data['error']);
+    if ($req['op'] === 'kid-approve' && $data['approved']) $data['classes'] = classes_place($data['kids']);
   } elseif (in_array($req['op'] ?? '', ['kid-list', 'kid-reset', 'kid-remove', 'kid-remove-all', 'kid-rename', 'family-signout'], true)) {
     /* Grown-ups → Kids' accounts (upload password) */
     $configPath = __DIR__ . '/config.php';

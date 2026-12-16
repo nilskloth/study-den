@@ -136,6 +136,14 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   account for an hour; joins 20/h and sign-ins 60/h per address. Only Grown-ups → **Kids' accounts** (`#/grown-ups/kids`,
   `views/kids-admin.js`, upload password) resets a passcode (bumps `gen` → old board tokens stop) or removes an account.
   Grown-ups can still remove a guest from a device (deletes their progress there).
+- **Safeguards (Dec 2026):** a **school join code** (Grown-ups → Kids' accounts: make / change / turn off; `kids.json` `joinCode`,
+  compared without case, spaces or dashes; `track.php` op `join-code`, `join-info` tells the join form whether to ask) is needed
+  to make an account. New accounts are **unapproved**: they practise and score, but other children don't see them on the League
+  (`board_for` hides them; the child sees a note) until a grown-up presses Approve (op `kid-approve`, also "Approve all"), which
+  also puts them in the form they picked (`classes_place` in track.php, making the class if new). Accounts from before have no
+  `approved` flag = unapproved. **Profile setup** (`#/me/setup`, op `kid-profile`): every account picks school + form once from
+  `setup_options(year)` (the server's school list) — the router sends accounts without `setup` there (`markSetup` on the
+  device); locked once approved. School and form show only on the child's own profile (op `my-class`).
 - **Leaderboard** (`#/board[/<week|all>/<area>]`, `views/board.js`, nav "Leaderboard" in every stage; not counted as
   learning time): the child's **year league** (Year 1 / 6 / 7), per subject + All subjects, This week (from Monday,
   Europe/London) or All time. **Only sessions sent with the child's own board token count** (`core/activity.js` adds `tok`

@@ -80,12 +80,17 @@ export function cleanName(text) {
 
 /* A child with an account (api/kids.php), signed in on this device. Claiming an
    old device-only guest (fromId) replaces that entry; their progress stays. */
-export function saveAccount({ id, name, year }, fromId = "") {
+export function saveAccount({ id, name, year, setup }, fromId = "") {
   if (!/^g[a-z]{8}$/.test(id) || !GUEST_YEARS.some(y => y.year === year)) return null;
   const list = guests().filter(g => g.id !== id && g.id !== fromId);
-  const g = { id, name, year, added: Date.now(), account: true };
+  const g = { id, name, year, added: Date.now(), account: true, setup: !!setup };
   write(GUESTS_KEY, [...list, g]);
   return guestProfile(g);
+}
+
+/* The account's one-time setup (school + form) is done: stop sending them to #/me/setup. */
+export function markSetup(id) {
+  write(GUESTS_KEY, guests().map(g => g.id === id ? { ...g, setup: true } : g));
 }
 
 export function removeGuest(id) {
@@ -97,7 +102,7 @@ export function removeGuest(id) {
 function guestProfile(g) {
   const y = GUEST_YEARS.find(x => x.year === g.year) || GUEST_YEARS[1];
   return { id: g.id, name: g.name, year: y.year, stage: y.stage, stages: y.stages, years: y.years, key: `studyden_${g.id}`,
-    sub: y.sub, subject: y.subject, guest: true, account: !!g.account };
+    sub: y.sub, subject: y.subject, guest: true, account: !!g.account, setup: !!g.setup };
 }
 
 /* ---------- everyone on this device ---------- */

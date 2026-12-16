@@ -6,7 +6,7 @@
    ========================================================= */
 
 import { initStore, getStore, setLevel, getProfile, currentYear, setYear } from "./store.js";
-import { stagesOf, yearsOf } from "./profiles.js";
+import { stagesOf, yearsOf, profileById } from "./profiles.js";
 import { renderYear1 } from "../views/year1/home.js";
 import { startActivity } from "./activity.js";
 import { loadContent } from "./loader.js";
@@ -21,6 +21,7 @@ import { renderSubjects } from "../views/subjects.js";
 import { renderMyProgress } from "../views/my-progress.js";
 import { renderMe } from "../views/me.js";
 import { avatarHtml } from "./avatar.js";
+import { boardToken } from "./kids.js";
 import { esc } from "./utils.js";
 import { renderFeedback } from "../views/feedback.js";
 import { startTickets, unreadCount, refreshMine } from "./tickets.js";
@@ -105,7 +106,11 @@ function route() {
   const profile = getProfile();
   let { path, params } = parseHash();
   if (!profile && path !== "start" && path !== "grown-ups") { location.replace("#/start"); return; }
-  if (profile) refreshMine().catch(() => {});   // at most every 5 min; approved "I was right"s count from now
+  if (profile) refreshMine().catch(() => {});
+  /* a kids' account sets up its school and form once (after joining, or the first visit after this came in) */
+  if (profile?.account && !profileById(profile.id)?.setup && boardToken(profile.id) && path !== "start" && path !== "grown-ups" && !(path === "me" && params[0] === "setup")) {
+    location.replace("#/me/setup"); return;
+  }   // at most every 5 min; approved "I was right"s count from now
   const allowed = stagesOf(profile);
   let level = allowed.includes(store.settings.level) ? store.settings.level : profile?.stage;
 

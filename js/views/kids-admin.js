@@ -15,16 +15,29 @@ import { checkName } from "../core/names.js";
 export async function renderKidsAdmin(el) {
   const password = grownUpsPassword();
   el.innerHTML = `<div class="card"><p class="muted">Loading the accounts…</p></div>`;
-  let kids;
+  let kids, joinCode;
   try {
-    ({ kids } = await track("kid-list", { password }));
+    ({ kids, joinCode } = await track("kid-list", { password }));
   } catch (err) {
     el.innerHTML = `<div class="card"><p>The accounts couldn't load.</p><p class="muted">${esc(err.message)}</p></div>`;
     return;
   }
   el.innerHTML = `
     <div class="run-bar"><h2>Kids' accounts</h2><a class="btn quiet" href="#/grown-ups">Back</a></div>
+    <div class="card" style="margin-bottom:var(--sp-4);">
+      <h3 style="margin-top:0;">School code</h3>
+      <p class="muted" style="margin-top:0;">New children need this code to make an account — give it out to the real class (e.g. the class
+        WhatsApp group). Change it if it gets around; accounts already made keep working.</p>
+      <p style="font-size:var(--fs-4);margin:var(--sp-2) 0;" data-code-now>${joinCode ? `<strong>${esc(joinCode)}</strong>` : `<span style="color:var(--wrong);">No code — anyone can join</span>`}</p>
+      <p style="display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin:0;">
+        <button type="button" class="primary" data-code-new>${joinCode ? "Make a new code" : "Make a code"}</button>
+        ${joinCode ? `<button type="button" class="btn quiet" data-code-off>Turn the code off</button>` : ""}
+        <span class="muted" data-code-msg role="status"></span>
+      </p>
+    </div>
     <div class="card">
+      <p style="margin-top:0;"><strong>Check new names:</strong> a child shows on other children's League only after you approve them.
+        Approving also puts them in the form they picked (Grown-ups → Classes), so they get its class sheets.</p>
       <p class="muted" style="margin-top:0;">Names are a first name plus a surname or its initial, or an alias — two words at most, letters only,
         no rude words. Older names that break the rules are marked: Rename keeps the child's progress and points.</p>
       <p class="muted" style="margin-top:0;">Children who joined with a first name and a passcode. Finn and Oskar use their PINs
@@ -32,27 +45,30 @@ export async function renderKidsAdmin(el) {
         devices until they type it there; their practice on each device stays.</p>
       ${kids.length ? `
         <table class="board-table">
-          <thead><tr><th>Name</th><th>Year</th><th>Joined</th><th></th></tr></thead>
+          <thead><tr><th>Name</th><th>Year</th><th>School · form</th><th>Joined</th><th></th></tr></thead>
           <tbody>
             ${kids.map(k => `
               <tr data-id="${esc(k.id)}">
                 <td>${esc(k.name)}${k.locked ? ` <span class="muted">· locked (wrong passcodes)</span>` : ""}${k.nameProblem ? ` <span style="color:var(--wrong);">· ${k.nameProblem === "capitals" ? "capitals" : "name breaks the rules"}</span>` : ""}</td>
                 <td>${esc(k.year)}</td>
+                <td>${k.setup ? esc([k.form || "form not sure", k.school || "another school"].join(" · ")) : `<span class="muted">not set up yet</span>`}</td>
                 <td>${k.created ? esc(new Date(k.created).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) : ""}</td>
                 <td class="num">
+                  ${k.approved ? `<span class="muted" title="Shows on the League">✓ approved</span> <button type="button" class="btn quiet" data-unapprove>Hide</button>`
+                    : `<button type="button" class="primary" data-approve>Approve</button>`}
                   <button type="button" class="btn quiet" data-rename>Rename…</button>
                   <button type="button" class="btn quiet" data-reset>New passcode…</button>
                   <button type="button" class="btn quiet" data-remove style="color:var(--wrong);">Remove…</button>
                 </td>
               </tr>
-              <tr data-rename-for="${esc(k.id)}" hidden><td colspan="4">
+              <tr data-rename-for="${esc(k.id)}" hidden><td colspan="5">
                 <form class="start-form" data-rename-form>
                   <input class="start-input" data-newname type="text" maxlength="24" value="${esc(k.name)}" aria-label="New name for ${esc(k.name)}">
                   <button class="primary" type="submit">Save</button>
                   <span class="muted" data-msg role="status">${k.nameProblem && k.nameProblem !== "capitals" ? esc(k.nameProblem) : ""}</span>
                 </form>
               </td></tr>
-              <tr data-form-for="${esc(k.id)}" hidden><td colspan="4">
+              <tr data-form-for="${esc(k.id)}" hidden><td colspan="5">
                 <form class="start-form" data-reset-form>
                   <input class="start-input start-pin" data-pin type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8"
                     autocomplete="off" aria-label="New passcode for ${esc(k.name)}" placeholder="New passcode">
@@ -63,10 +79,29 @@ export async function renderKidsAdmin(el) {
           </tbody>
         </table>
         <p style="margin-top:var(--sp-4);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;">
+          ${kids.some(k => !k.approved) ? `<button type="button" class="btn" data-approve-all>Approve all ${kids.filter(k => !k.approved).length} waiting</button>` : ""}
           <button type="button" class="btn quiet" data-remove-all style="color:var(--wrong);">Remove all ${kids.length} accounts…</button>
           <span class="muted" data-all-msg role="status"></span>
         </p>` : `<p class="muted">Nobody has joined yet.</p>`}
     </div>`;
+
+  const codeMsg = el.querySelector("[data-code-msg]");
+  const setCode = async payload => {
+    codeMsg.textContent = "Saving…";
+    try { await track("join-code", { password, ...payload }); renderKidsAdmin(el); }
+    catch (err) { codeMsg.textContent = err.message; }
+  };
+  el.querySelector("[data-code-new]").addEventListener("click", () => setCode({ action: "new" }));
+  el.querySelector("[data-code-off]")?.addEventListener("click", () => setCode({ code: "" }));
+  const approve = async (ids, approved, msgEl) => {
+    if (msgEl) msgEl.textContent = "Saving…";
+    try { await track("kid-approve", { password, ids, approved }); renderKidsAdmin(el); }
+    catch (err) { if (msgEl) msgEl.textContent = err.message; }
+  };
+  el.querySelector("[data-approve-all]")?.addEventListener("click", () =>
+    approve(kids.filter(k => !k.approved).map(k => k.id), true, el.querySelector("[data-all-msg]")));
+  el.querySelectorAll("[data-approve], [data-unapprove]").forEach(b => b.addEventListener("click", () =>
+    approve([b.closest("tr").dataset.id], b.hasAttribute("data-approve"), el.querySelector("[data-all-msg]"))));
 
   el.querySelector("[data-remove-all]")?.addEventListener("click", async e => {
     const b = e.currentTarget, m = el.querySelector("[data-all-msg]");
