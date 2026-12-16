@@ -395,6 +395,13 @@ function renderSetup(ctx) {
     const now = new Set((ctx.order || []).filter(o => o.status === "now").map(o => o.idea));
     bank.topics.filter(t => t.idea && now.has(t.idea) && shown(t)).forEach(t => selected.add(t.id));
   }
+  /* a topic added since the child last chose ("added": "YYYY-MM-DD", e.g. new homework) is ticked once, so
+     Continue includes it; unticking it afterwards sticks. Science follows the teaching order instead. */
+  if (!bank.ideas && selected.size) {
+    const fresh = bank.topics.filter(t => t.added && t.added > (prefs.addedSeen || "") && !t.extra && shown(t));
+    fresh.forEach(t => selected.add(t.id));
+    if (fresh.length) { prefs.addedSeen = fresh.map(t => t.added).sort().pop(); prefs.topics = [...selected]; saveStore(); }
+  }
   if (!selected.size) {
     /* what's taught now, in the child's own school year (Year 8 = syllabus part 2) */
     const now = new Set((ctx.order || []).filter(o => o.status === "now").map(o => o.idea));

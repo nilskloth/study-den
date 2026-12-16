@@ -193,6 +193,7 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
 - **Practice runs** (revision + vocab) use `render/round.js`: a slim top bar (✕ = Finish / Stop test, progress track, count), a
   "🔥 N in a row" streak, and **practise in rounds of 10** (`ROUND`) — after ten, a round-end screen (score, how many more became
   known, best streak, the missed ones with answers; Another round / Done). Tests keep their length. One `recordAttempt` per run.
+- **New topics (`added: "YYYY-MM-DD"` on a topic, non-science banks):** ticked once for a child who already chose topics, so Continue includes new homework (`prefs.addedSeen`). Give new homework topics an `added` date.
 - **Subject list** `core/subjects.js` (`subjectList`, `recentWork`, `carryOnHref`, `comingUp`, `lastPractised`): add a new subject there.
 - **The avatar → `#/me`** (`views/me.js`): picture (`#/me/avatar`, initials (two letters) or an animal + colour from `core/avatar.js` — never class or school on the badge — saved in
   `settings.avatar` on the device — never photos); under the name the child's own form and school (`track.php` op `my-class`, their board token; only they see it), switch year, My messages / Tell us, **Change my passcode** (`#/me/passcode`,

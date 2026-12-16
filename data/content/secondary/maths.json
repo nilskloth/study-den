@@ -2263,6 +2263,7 @@
     {
       "id": "brackets",
       "number": 6,
+      "added": "2026-12-16",
       "title": "Expanding brackets and factorising",
       "summary": "Multiply out a bracket (expand), collect like terms, and put an expression back into brackets by taking out the highest common factor (factorise).",
       "source": "For the MathsWatch assignment “Y7 Expanding Brackets and Factorising” (Dec 2026). The assignment itself is on MathsWatch (it needs your login) — these notes and questions are ours, with new numbers every time.",
