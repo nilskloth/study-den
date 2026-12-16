@@ -711,4 +711,13 @@ api/{proxy,prompts,ratelimit,vocab,activity,kids,track,tickets,ticketdb,learning
 — never `tools/`, `docs/`, `_res/`, and never touch the server's `data/uploads/` or `api/state/`
 (activity logs, AI usage, security log, upload backups live there).
 
+**Release gate and rollback:** `tools/deploy.sh` first runs `tools/test-all.sh` (every suite, ~5 s; a failure stops the deploy),
+tags the commit `deploy/<dir>/<time>` after uploading, then checks the live site without a password (page, version, app code,
+`api/state/` and `ticketdb.php` refused, `join-info` answers). `tools/deploy.sh study-den --rollback` redeploys the previous tag.
+**Staging (test copy):** `tools/deploy.sh study-den-staging` → 6oclock.net/study-den-staging/: a red "Test copy" banner, noindex,
+and its own browser storage (`build-index.mjs staging` prefixes every localStorage key and the learning database with
+`staging:`), so trying a release never touches the children's real progress on that device; its server state (`api/state/`:
+accounts, activity, messages, learning) is its own folder's. Same `config.php` (AI key, family PINs). A subdomain
+(staging.6oclock.net) would separate it fully — that needs setting up in Strato.
+
 **Change the SFTP password after each session where it was shared in chat.**

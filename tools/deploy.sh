@@ -2,6 +2,7 @@
 # Deploy the v2 app to Strato over SFTP.
 #   tools/deploy.sh <remote-dir>              e.g. study-den  or  study-den-staging
 #   tools/deploy.sh <remote-dir> --rollback   put the previous deploy back (from its git tag)
+#   tools/deploy.sh study-den-staging         a test copy at 6oclock.net/study-den-staging/ — try a release there first
 # Before uploading it runs tools/test-all.sh (SKIP_TESTS=1 to skip — only for a rollback);
 # afterwards it tags the commit deploy/<remote-dir>/<time> and checks the live site.
 # Credentials: LFTP_PASSWORD env var if set, else ~/.netrc — never stored in this script.
@@ -37,7 +38,9 @@ fi
 # Versioned index.html: every module URL gets ?v=<commit>-<time> (see tools/build-index.mjs)
 VERSION="$(git rev-parse --short HEAD 2>/dev/null || echo dev)-$(date +%s)"
 INDEX_TMP="$(mktemp -t index).html"
-node tools/build-index.mjs "$VERSION" "$INDEX_TMP"
+# a folder with "staging" in its name is a test copy (banner, noindex, its own browser storage)
+case "$DEST" in *staging*) MODE=staging ;; *) MODE= ;; esac
+node tools/build-index.mjs "$VERSION" "$INDEX_TMP" $MODE
 
 CONFIG_PUT=""
 [ -f api/config.php ] && CONFIG_PUT="put api/config.php -o $DEST/api/config.php"
