@@ -11,6 +11,7 @@
 import { randInt, shuffle } from "../core/utils.js";
 import { isPrime } from "../core/maths-match.js";
 import { ANGLE_GENERATORS } from "./angles.js";
+import { ALGEBRA_GENERATORS } from "./algebra.js";
 
 const MINUS = "−";
 const pick = arr => arr[randInt(0, arr.length - 1)];
@@ -640,6 +641,7 @@ const TEST1 = {
     const byAbs = [...nums].sort((x, y) => Math.abs(x) - Math.abs(y) || x - y);
     const cands = [listOf(slip), listOf(byAbs), listOf(up ? sortAsc(nums).reverse() : sortAsc(nums)), listOf(shuffle(nums))]
       .filter((c, i, all) => c !== answer && all.indexOf(c) === i);
+    while (cands.length < 3) { const c = listOf(shuffle(nums)); if (c !== answer && !cands.includes(c)) cands.push(c); }   // rare: two slips matched
     return {
       stem: `Write these numbers in ${up ? "ascending" : "descending"} order: ${listOf(shuffle(nums))}`,
       answer,
@@ -775,4 +777,4 @@ const TEST1 = {
     };
   }
 };
-Object.assign(GENERATORS, TEST1, ANGLE_GENERATORS);
+Object.assign(GENERATORS, TEST1, ANGLE_GENERATORS, ALGEBRA_GENERATORS);

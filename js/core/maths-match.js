@@ -14,8 +14,14 @@
               "2^2 x 3", "2 × 2 × 3" — every factor must be prime
      expr     a calculation with brackets: spaces, x / * for ×
               and the "= 14" part are optional
+     expand   algebra multiplied out and collected (core/algebra.js):
+              "3x + 12" = "12 + 3x"; brackets left or uncollected terms get a tip
+     factor   algebra factorised fully: "6(x + 2)", not "2(3x + 6)"
+     alg      any expression equal to the answer
    q.accept[] always counts too (compared as text).
    ========================================================= */
+
+import { checkAlgebra } from "./algebra.js";
 
 const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 
@@ -87,6 +93,7 @@ const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]
 export function checkMaths(q, typed) {
   const given = base(typed);
   if (!given) return { ok: false };
+  if (q.match === "expand" || q.match === "factor" || q.match === "alg") return checkAlgebra(q, typed);
   if ([q.answer, ...(q.accept || [])].some(a => canonText(a) === canonText(given))) return { ok: true };
 
   if (q.match === "set" || q.match === "list") {

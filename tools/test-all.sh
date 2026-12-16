@@ -18,6 +18,7 @@ run validate2            node tools/validate2.mjs
 run marking              node tools/test-marking.mjs
 run vocab                node tools/test-vocab.mjs
 run maths                node tools/test-maths.mjs
+run algebra              node tools/test-algebra.mjs
 run geography            node tools/test-geog.mjs
 run science              node tools/test-science.mjs
 run rs                   node tools/test-science.mjs --bank rs

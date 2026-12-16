@@ -1050,11 +1050,11 @@ function startRun(ctx, cfg) {
     const submit = answer => {
       if (run.current !== q) return;
       const res = judgeOf(S)(q, answer);
-      if (res.everyday && !asked) {
+      if ((res.everyday || res.again) && !asked) {
         asked = true;
         $("[data-feedback]").innerHTML = `<div class="mark-note partial"><strong>Nearly — “${esc(answer.trim())}”</strong>
-          <p style="margin:var(--sp-1) 0 0;">${EVERYDAY_ASK}</p></div>`;
-        input.value = "";
+          <p style="margin:var(--sp-1) 0 0;">${res.everyday ? EVERYDAY_ASK : `${esc(res.tip)} Have another go.`}</p></div>`;
+        if (res.everyday) input.value = "";       // a form slip (algebra) keeps what they typed to change
         input.focus();
         return;
       }

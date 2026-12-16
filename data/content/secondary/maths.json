@@ -2,7 +2,7 @@
   "subject": "maths7",
   "label": "Maths",
   "unit": "Year 7",
-  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Angles from homework HW 7.1 (December 2026). Notes and questions are ours.",
+  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Angles from homework HW 7.1 (December 2026). Expanding brackets and factorising for the MathsWatch assignment (December 2026). Notes and questions are ours.",
   "topics": [
     {
       "id": "test1",
@@ -2257,6 +2257,324 @@
             "360°"
           ],
           "explain": "4x = 360, so x = 360 ÷ 4 = 90°."
+        }
+      ]
+    },
+    {
+      "id": "brackets",
+      "number": 6,
+      "title": "Expanding brackets and factorising",
+      "summary": "Multiply out a bracket (expand), collect like terms, and put an expression back into brackets by taking out the highest common factor (factorise).",
+      "source": "For the MathsWatch assignment “Y7 Expanding Brackets and Factorising” (Dec 2026). The assignment itself is on MathsWatch (it needs your login) — these notes and questions are ours, with new numbers every time.",
+      "images": [],
+      "table": {
+        "title": "Expanding and factorising",
+        "head": [
+          "What",
+          "Example"
+        ],
+        "rows": [
+          [
+            "expand: multiply every term inside",
+            "3(x + 4) = 3x + 12"
+          ],
+          [
+            "a minus outside changes every sign",
+            "−2(x − 5) = −2x + 10"
+          ],
+          [
+            "a letter outside",
+            "x(x + 3) = x² + 3x"
+          ],
+          [
+            "expand and simplify",
+            "2(x + 1) + 3(x + 4) = 5x + 14"
+          ],
+          [
+            "factorise: take out the HCF",
+            "6x + 9 = 3(2x + 3)"
+          ],
+          [
+            "factorise fully: number and letter",
+            "4x² + 8x = 4x(x + 2)"
+          ]
+        ]
+      },
+      "facts": [
+        "**Expanding** means multiplying out the bracket: the number (or letter) outside multiplies **every** term inside. 5(x + 2) = 5 × x + 5 × 2 = **5x + 10**.",
+        "The most common slip is multiplying only the first term: 5(x + 2) is **not** 5x + 2.",
+        "**Signs:** a minus outside the bracket changes the sign of every term inside. −3(x − 4) = −3x **+** 12, because negative × negative is positive.",
+        "**A letter outside:** x × x = **x²** (not 2x). x(x + 7) = x² + 7x.",
+        "**Expand and simplify:** expand each bracket first, then **collect like terms** — the x terms together and the numbers together. 2(x + 3) + 4(x − 1) = 2x + 6 + 4x − 4 = **6x + 2**.",
+        "**Factorising** is the opposite of expanding: find the **highest common factor (HCF)** of every term and write it outside the bracket. 12x + 18: the HCF of 12 and 18 is 6, so 12x + 18 = **6(2x + 3)**.",
+        "**Factorise fully:** take out the biggest factor you can. 12x + 18 = 2(6x + 9) is right but **not fully** factorised — 3 still divides 6x and 9.",
+        "Letters can be common factors too: x² + 5x = **x(x + 5)**; 3x² + 6x = **3x(x + 2)** — the 3 and the x both come out.",
+        "**Check a factorisation by expanding it again** — you should get back exactly what you started with.",
+        "**Typing your answer:** x² can be typed as **x^2** or **x2**; spaces and the order of the terms don't matter (3x + 12 and 12 + 3x both count)."
+      ],
+      "keywords": [
+        [
+          "expression",
+          "letters and numbers with + − × ÷, but no = sign, e.g. 3x + 12"
+        ],
+        [
+          "term",
+          "one part of an expression, between the + and − signs: 3x and 12 in 3x + 12"
+        ],
+        [
+          "like terms",
+          "terms with exactly the same letters: 3x and 5x are like terms; 3x and 3x² are not"
+        ],
+        [
+          "coefficient",
+          "the number in front of a letter: in 7x the coefficient is 7"
+        ],
+        [
+          "expand",
+          "multiply out the brackets"
+        ],
+        [
+          "simplify",
+          "collect like terms so each kind appears only once"
+        ],
+        [
+          "factorise",
+          "put an expression into brackets by taking out a common factor"
+        ],
+        [
+          "highest common factor (HCF)",
+          "the biggest number (and letters) that divides every term"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "alg-exp1-1",
+          "type": "short",
+          "gen": "alg-exp1"
+        },
+        {
+          "id": "alg-exp1-2",
+          "type": "short",
+          "gen": "alg-exp1"
+        },
+        {
+          "id": "alg-exp1-3",
+          "type": "short",
+          "gen": "alg-exp1"
+        },
+        {
+          "id": "alg-exp1-4",
+          "type": "short",
+          "gen": "alg-exp1"
+        },
+        {
+          "id": "alg-exp2-1",
+          "type": "short",
+          "gen": "alg-exp2"
+        },
+        {
+          "id": "alg-exp2-2",
+          "type": "short",
+          "gen": "alg-exp2"
+        },
+        {
+          "id": "alg-exp2-3",
+          "type": "short",
+          "gen": "alg-exp2"
+        },
+        {
+          "id": "alg-exp-neg-1",
+          "type": "short",
+          "gen": "alg-exp-neg"
+        },
+        {
+          "id": "alg-exp-neg-2",
+          "type": "short",
+          "gen": "alg-exp-neg"
+        },
+        {
+          "id": "alg-exp-neg-3",
+          "type": "short",
+          "gen": "alg-exp-neg"
+        },
+        {
+          "id": "alg-exp-var-1",
+          "type": "short",
+          "gen": "alg-exp-var"
+        },
+        {
+          "id": "alg-exp-var-2",
+          "type": "short",
+          "gen": "alg-exp-var"
+        },
+        {
+          "id": "alg-exp-var-3",
+          "type": "short",
+          "gen": "alg-exp-var"
+        },
+        {
+          "id": "alg-exp-simp-1",
+          "type": "short",
+          "gen": "alg-exp-simp"
+        },
+        {
+          "id": "alg-exp-simp-2",
+          "type": "short",
+          "gen": "alg-exp-simp"
+        },
+        {
+          "id": "alg-exp-simp-3",
+          "type": "short",
+          "gen": "alg-exp-simp"
+        },
+        {
+          "id": "alg-exp-simp-4",
+          "type": "short",
+          "gen": "alg-exp-simp"
+        },
+        {
+          "id": "alg-area-1",
+          "type": "short",
+          "gen": "alg-area"
+        },
+        {
+          "id": "alg-area-2",
+          "type": "short",
+          "gen": "alg-area"
+        },
+        {
+          "id": "alg-hcf-1",
+          "type": "short",
+          "gen": "alg-hcf"
+        },
+        {
+          "id": "alg-hcf-2",
+          "type": "short",
+          "gen": "alg-hcf"
+        },
+        {
+          "id": "alg-fact1-1",
+          "type": "short",
+          "gen": "alg-fact1"
+        },
+        {
+          "id": "alg-fact1-2",
+          "type": "short",
+          "gen": "alg-fact1"
+        },
+        {
+          "id": "alg-fact1-3",
+          "type": "short",
+          "gen": "alg-fact1"
+        },
+        {
+          "id": "alg-fact1-4",
+          "type": "short",
+          "gen": "alg-fact1"
+        },
+        {
+          "id": "alg-fact2-1",
+          "type": "short",
+          "gen": "alg-fact2"
+        },
+        {
+          "id": "alg-fact2-2",
+          "type": "short",
+          "gen": "alg-fact2"
+        },
+        {
+          "id": "alg-fact2-3",
+          "type": "short",
+          "gen": "alg-fact2"
+        },
+        {
+          "id": "alg-fact-var-1",
+          "type": "short",
+          "gen": "alg-fact-var"
+        },
+        {
+          "id": "alg-fact-var-2",
+          "type": "short",
+          "gen": "alg-fact-var"
+        },
+        {
+          "id": "alg-fact-full-1",
+          "type": "short",
+          "gen": "alg-fact-full"
+        },
+        {
+          "id": "alg-fact-full-2",
+          "type": "short",
+          "gen": "alg-fact-full"
+        },
+        {
+          "id": "alg-fact-full-3",
+          "type": "short",
+          "gen": "alg-fact-full"
+        },
+        {
+          "id": "br-tf-1",
+          "type": "tf",
+          "stem": "True or false: 4(x + 3) = 4x + 3",
+          "answer": false,
+          "explain": "The 4 multiplies every term inside: 4(x + 3) = 4x + 12."
+        },
+        {
+          "id": "br-tf-2",
+          "type": "tf",
+          "stem": "True or false: factorising is the opposite of expanding.",
+          "answer": true,
+          "explain": "Expanding takes the brackets away; factorising puts them back. Check a factorisation by expanding it."
+        },
+        {
+          "id": "br-tf-3",
+          "type": "tf",
+          "stem": "True or false: 2(6x + 9) is 12x + 18 factorised fully.",
+          "answer": false,
+          "explain": "6x and 9 still have a common factor, 3. Fully: 12x + 18 = 6(2x + 3)."
+        },
+        {
+          "id": "br-tf-4",
+          "type": "tf",
+          "stem": "True or false: x × x = 2x",
+          "answer": false,
+          "explain": "x × x = x² (x squared). x + x = 2x."
+        },
+        {
+          "id": "br-mcq-1",
+          "type": "mcq",
+          "stem": "Which of these is fully factorised?",
+          "answer": "5(2x + 3)",
+          "choices": [
+            "10(x + 1.5)",
+            "5(2x + 3) + 0",
+            "2(5x + 7.5)"
+          ],
+          "explain": "Inside 5(2x + 3) nothing else divides both 2x and 3, and every number is a whole number."
+        },
+        {
+          "id": "br-mcq-2",
+          "type": "mcq",
+          "stem": "Which are like terms?",
+          "answer": "4y and −y",
+          "choices": [
+            "4y and 4y²",
+            "4y and 4",
+            "4y and 4x"
+          ],
+          "explain": "Like terms have exactly the same letters and powers: 4y and −y. y and y² are different."
+        },
+        {
+          "id": "br-mcq-3",
+          "type": "mcq",
+          "stem": "What is the highest common factor of 8x² and 12x?",
+          "answer": "4x",
+          "choices": [
+            "4",
+            "x",
+            "2x"
+          ],
+          "explain": "4 divides 8 and 12 (the biggest number that does), and both terms have an x: HCF = 4x."
         }
       ]
     }
