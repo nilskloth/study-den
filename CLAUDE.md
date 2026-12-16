@@ -76,7 +76,11 @@ js/views/
   secondary/vocab.js    # vocab trainer: setup, word lists, practise + test runs
   secondary/verbs.js    # verb tables: setup, look at a table, fill-the-table / one-at-a-time runs
   secondary/revision.js # maths, science, geography, RS, history revision (one trainer, SCIENCE / MATHS / GEOGRAPHY / RS / HISTORY configs): topic picker,
-                        # notes pages (inline SVG diagrams), practise/test runs
+                        # notes pages (inline SVG diagrams), practise/test runs — split into rev/:
+  secondary/rev/        # figures.js (diagrams) · judge.js (typed-answer matcher) · run.js (practice/test runs)
+                        # label.js (Name the parts) · explain.js (Longer answers) · cards.js (Fix my test,
+                        # checkpoints, sources fold) · picker.js (topic picker); revision.js keeps the configs,
+                        # loaders, setup page and notes pages
   home.js               # greeting, Today's practice, full-paper cards
   paper.js              # paper runner: cover → timed paper → marking → results (+ domain labels)
   practice.js           # practice hub + generic set runner, topics, domains, prefixes, Today

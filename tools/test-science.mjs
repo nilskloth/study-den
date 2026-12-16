@@ -33,11 +33,9 @@ const NAME = bi >= 0 ? args.splice(bi, 2)[1] : "science";
 const BANK = join(ROOT, `data/content/secondary/${NAME}.json`);
 const ART = join(ROOT, `data/content/secondary/${NAME}`);
 
-/* the trainer's matcher, lifted out of the view (no DOM needed) */
+/* the trainer's matcher (no DOM needed) */
+const { judgeTyped } = await import(join(ROOT, "js/views/secondary/rev/judge.js"));
 const { normaliseText } = await import(join(ROOT, "js/core/utils.js"));
-const view = readFileSync(join(ROOT, "js/views/secondary/revision.js"), "utf8");
-const judgeTyped = new Function("normaliseText",
-  view.slice(view.indexOf("function canon("), view.indexOf("function startRun(")) + "; return judgeTyped;")(normaliseText);
 
 const bank = JSON.parse(readFileSync(BANK, "utf8"));
 const topics = [...bank.topics];
