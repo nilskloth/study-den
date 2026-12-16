@@ -26,6 +26,9 @@
 <Files "learningdb.php">
   Require all denied
 </Files>
+<Files "teachdb.php">
+  Require all denied
+</Files>
 <Files "names.php">
   Require all denied
 </Files>

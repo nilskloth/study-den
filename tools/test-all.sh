@@ -30,6 +30,7 @@ run points               node tools/test-points.mjs
 run overrule             node tools/test-overrule.mjs
 run child-lock           node tools/test-childlock.mjs
 run tickets              php tools/test-tickets.php
+run teachers             php tools/test-teach.php
 echo "Learning model"
 run learning-rules       node tools/test-learning.mjs
 run learning-events      node tools/test-learning-events.mjs

@@ -28,6 +28,7 @@ import { renderFeedback } from "../views/feedback.js";
 import { startTickets, unreadCount, refreshMine } from "./tickets.js";
 import { startLearning } from "./learning/boot.js";
 import { renderSecondary } from "../views/secondary/home.js";
+import { renderTeach } from "../views/teach.js";
 
 const ROUTES = [
   { path: "start", render: renderStart },
@@ -42,7 +43,8 @@ const ROUTES = [
   { path: "me", render: renderMe },
   { path: "board", render: renderBoard },
   { path: "feedback", render: renderFeedback },
-  { path: "grown-ups", render: renderProgress }
+  { path: "grown-ups", render: renderProgress },
+  { path: "teach", render: renderTeach }
 ];
 
 /* Phase 3 structure: four tabs (Today · Subjects · Progress · League) and the child's avatar → #/me.
@@ -83,7 +85,7 @@ function buildChrome(level, path, params) {
   side.innerHTML = "";
   side.setAttribute("aria-label", "Your subjects");
   const profile = getProfile();
-  if (!level || !profile || path === "start") { document.body.classList.remove("has-tabs"); return; }
+  if (!level || !profile || path === "start" || path === "teach") { document.body.classList.remove("has-tabs"); return; }
   /* wide screens: every subject one click away (a sidebar, css/app.css); phones use the Subjects tab */
   if (NAV[level] === TABS) {
     const here = location.hash;
@@ -115,10 +117,12 @@ function route() {
   const store = getStore();
   const profile = getProfile();
   let { path, params } = parseHash();
-  if (!profile && path !== "start" && path !== "grown-ups") { location.replace("#/start"); return; }
-  if (profile) refreshMine().catch(() => {});
+  /* the teacher side (#/teach…) is not a child's: no profile, no tabs, no redirects */
+  const adult = path === "grown-ups" || path === "teach";
+  if (!profile && path !== "start" && !adult) { location.replace("#/start"); return; }
+  if (profile && path !== "teach") refreshMine().catch(() => {});
   /* a kids' account sets up its school and form once (after joining, or the first visit after this came in) */
-  if (profile?.account && !profileById(profile.id)?.setup && boardToken(profile.id) && path !== "start" && path !== "grown-ups" && !(path === "me" && params[0] === "setup")) {
+  if (profile?.account && !profileById(profile.id)?.setup && boardToken(profile.id) && path !== "start" && !adult && !(path === "me" && params[0] === "setup")) {
     location.replace("#/me/setup"); return;
   }   // at most every 5 min; approved "I was right"s count from now
   const allowed = stagesOf(profile);

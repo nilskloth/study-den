@@ -79,7 +79,7 @@ mirror -R --delete --exclude-glob .DS_Store js/render $DEST/js/render
 mirror -R --delete --exclude-glob .DS_Store js/views  $DEST/js/views
 mirror -R --delete --exclude-glob .DS_Store js/gen    $DEST/js/gen
 mirror -R --delete --exclude-glob .DS_Store data/content $DEST/data/content
-mput -O $DEST/api api/proxy.php api/prompts.php api/ratelimit.php api/vocab.php api/activity.php api/kids.php api/names.php api/track.php api/tickets.php api/ticketdb.php api/learning.php api/learningdb.php api/.htaccess
+mput -O $DEST/api api/proxy.php api/prompts.php api/ratelimit.php api/vocab.php api/activity.php api/kids.php api/names.php api/track.php api/tickets.php api/ticketdb.php api/learning.php api/learningdb.php api/teach.php api/teachdb.php api/.htaccess
 put api/state/.htaccess -o $DEST/api/state/.htaccess
 $CONFIG_PUT
 EOF
@@ -101,5 +101,6 @@ chk "it is this version"         "$(curl -s "$SITE/" | grep -c "$VERSION" | tr -
 chk "app code loads"             "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/js/core/app.js")" 200
 chk "server state is private"    "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/state/")" 403
 chk "messages database private"  "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/ticketdb.php")" 403
+chk "teachers database private"  "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/teachdb.php")" 403
 chk "the server answers"         "$(curl -s -X POST -H "Origin: https://6oclock.net" -H 'Content-Type: application/json' -d '{"op":"join-info"}' "$SITE/api/track.php" | grep -c '"ok":true' | tr -d ' ')" 1
 [ $bad -eq 0 ] && echo "Live checks passed." || echo "A LIVE CHECK FAILED — look now, or roll back: tools/deploy.sh $DEST --rollback"

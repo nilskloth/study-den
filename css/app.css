@@ -1012,3 +1012,33 @@ a.btn, a.btn:hover { text-decoration: none; }
 /* Year 6 pages: chips keep their words together and wrap as whole chips */
 .sd-chips-wrap .sd-chip { white-space: nowrap; padding: 7px 14px; font-weight: 550; }
 .sd-chips-wrap .sd-chip .muted { font-weight: 400; font-size: 13px; }
+
+/* ---------- Teachers: #/teach… and Grown-ups → Teachers / Curriculum plans ---------- */
+.teach-page { padding-bottom: var(--sp-6); }
+.teach-welcome p { text-align: left; }
+.teach-small { font-size: var(--fs-0); }
+.teach-form { text-align: left; }
+.teach-go .btn.primary { border-radius: 999px; min-width: 220px; font-size: var(--fs-2); padding: var(--sp-3) var(--sp-6); text-decoration: none; }
+.teach-set { border: 0; padding: 0; margin: 0 0 var(--sp-4); min-width: 0; }
+.teach-set > legend { font-family: var(--font-head); font-size: var(--fs-2); font-weight: 650; padding: 0; margin-bottom: var(--sp-2); }
+.teach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 var(--sp-3); }
+.teach-checks label { display: flex; gap: var(--sp-2); align-items: flex-start; margin-bottom: var(--sp-2); cursor: pointer; }
+.teach-checks input { margin-top: 0.3em; flex: none; }
+.teach-subjects { flex-wrap: wrap; margin-top: var(--sp-1); }
+.teach-subjects .sd-chip { cursor: pointer; }
+.teach-subjects .sd-chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.teach-table td { overflow-wrap: anywhere; padding-bottom: var(--sp-2); }
+.teach-file { padding: var(--sp-1) var(--sp-2); }
+.teach-reply { border-left: 4px solid var(--accent); }
+.teach-how > :not(summary) { margin-left: var(--sp-4); margin-right: var(--sp-4); }
+.teach-how > ol, .teach-how > ul { padding-left: 1.2em; }
+.gu-page .sd-fold > ul { margin: 0 var(--sp-4) var(--sp-3); padding-left: 1.2em; }
+.gu-page .sd-fold > p { margin-left: var(--sp-4); margin-right: var(--sp-4); }
+.teach-foot { margin-top: var(--sp-5); }
+.teach-link { margin-top: var(--sp-3); }
+.teach-link-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.teach-link-row input { flex: 1 1 240px; min-width: 0; font: inherit; padding: var(--sp-2); border: 1px solid var(--line); background: var(--paper); }
+.status-preparing { background: var(--partial-soft); }
+.status-needs-info { background: var(--wrong-soft, var(--partial-soft)); }
+.status-live { background: var(--correct-soft); }
+.teach-how { margin-top: var(--sp-4); }

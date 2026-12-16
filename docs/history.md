@@ -14,6 +14,7 @@ Add a line to the timeline and the decisions list whenever something big ships o
 | 14 Dec 2026 | **Phase 1 — stabilise:** Messages (tickets database; Tell us, ⚑ flags, sheets), "I was right" goes to review and never counts by itself, history readiness fixes, leaderboard counts only signed-in sessions, points once a question per day. |
 | 15 Dec 2026 | **Phase 2b — learning model** built and deployed in shadow (answer events in IndexedDB, rebuild from old attempts, server sync for Finn and Oskar, Grown-ups → Learning model). Names rules, schools and classes. |
 | 16 Dec 2026 | **Phase 3 — structure:** four tabs, profile (avatar, passcode change, own form and school), school join code + approval, one-button subject pages, rounds of 10, notes pages, laptop sidebar. Audit fixes (sync guard, page lifecycle, lazy SATs banks, `revision.js` split), release gate + rollback + staging copy. Expanding brackets and factorising (MathsWatch homework). Inner Grown-ups pages restyled. |
+| 16 Dec 2026 (later) | **Teachers** (branch `claude/teacher-invites`, not deployed yet): personal invite links, the teacher side (`#/teach`) for sending curriculum plans, Grown-ups → Teachers and → Curriculum plans with Copy for Claude. |
 
 ## Decisions (the parent's, unless marked)
 
@@ -31,6 +32,11 @@ Add a line to the timeline and the decisions list whenever something big ships o
   resets is the step if it grows beyond the circle of families. Badges show initials or an animal — never class or school.
 - **Schools:** Anglo European School (forms 7 + A C E M N P S T; L6/U6), Willow Brook Primary (Year N + a London landmark, e.g. Year 1
   Globe = Oskar). Finn is 7P. School names never on public pages.
+- **Teachers (Dec 2026):** to grow, the site follows the school's curriculum from the teachers themselves. Teachers join only
+  with a personal invite link from the parent and send **curriculum plans** (topic, dates, assessment, what pupils should know,
+  key words, mistakes, links, worksheets) so practice is ready before the topic starts. They never see anything about children,
+  and materials come with two confirmations (OK to use for home practice; no pupil details). Pupil progress for teachers is a
+  separate, later step that needs the school (data protection) — not built.
 - **Learning model:** five measures kept apart (activity, completion, independent recall, knowledge, retention); Secure = two
   independent recalls at least 3 days apart, with coverage safeguards; "Needs revisiting", never "slipping"; multiple-choice
   evidence depends on the objective; cross-device sync yes (family first, guests later); parent-only validation before children see it.
@@ -51,6 +57,7 @@ Add a line to the timeline and the decisions list whenever something big ships o
 | 5 Visual identity | 🟡 editorial look on secondary, Year 6 (SATs page, practice hub), start screen and Grown-ups; CSS tidied (no visible change). Still: Year 1, SATs runs (exam look kept on purpose) |
 | 6 Progress | 🟡 days/answers/minutes; topic states after Phase 2 sign-off |
 | 7 Game elements | ⏸ form league, achievements, "you vs last week" — after real use |
+| Teachers | 🟡 built on `claude/teacher-invites`, tested; deploy when the parent says (staging first) |
 
 **Next for the developer:** Year 1 in the lighter look when the parent says; after the parent's check of the learning model: Progress topic states, Today's 5/10/20-minute
 session (mixed or focused), finer objectives where tests need them.

@@ -15,6 +15,7 @@ import { renderActivity } from "./activity.js";
 import { renderKidsAdmin } from "./kids-admin.js";
 import { renderLearningAdmin } from "./learning-admin.js";
 import { renderClassesAdmin } from "./classes-admin.js";
+import { renderTeachersAdmin, renderPlansAdmin } from "./teachers-admin.js";
 import { renderTicketsAdmin, newMessageCount } from "./tickets-admin.js";
 import { grownUpsPassword, unlockGrownUps } from "../core/grownups-lock.js";
 import { loadScience, loadIdeaOrder } from "./secondary/revision.js";
@@ -92,6 +93,8 @@ export function renderProgress(el, params = []) {
   if (params[0] === "learning") return renderLearningAdmin(el, params.slice(1));
   if (params[0] === "classes") return renderClassesAdmin(el);
   if (params[0] === "messages") return renderTicketsAdmin(el, params.slice(1));
+  if (params[0] === "teachers") return renderTeachersAdmin(el);
+  if (params[0] === "plans") return renderPlansAdmin(el, params.slice(1));
   /* #/grown-ups/<child>: whose progress to show (this device's copy) */
   const here = deviceProfiles();
   const shown = profileById(params[0]) || getProfile() || here[here.length - 1] || null;
@@ -145,6 +148,12 @@ export function renderProgress(el, params = []) {
         ${row("#/grown-ups/classes", "Classes", "Who is in which form — class sheets and tests follow it")}
         ${row("#/grown-ups/activity", "Activity", "How long, when and on what the site is used — every device")}
         ${row("#/grown-ups/learning", "Learning model", "Being checked: what each child knows and remembers, per topic")}
+      </ul>
+
+      <h2 class="sd-h2">Teachers</h2>
+      <ul class="sd-list sd-block">
+        ${row("#/grown-ups/plans", "Curriculum plans", "What teachers are teaching next — prepare the practice, reply, set it live")}
+        ${row("#/grown-ups/teachers", "Teachers", "Invite a teacher with a personal link, new links, turn off")}
       </ul>
 
       <h2 class="sd-h2">Content and settings</h2>

@@ -62,7 +62,7 @@ export function renderStart(el, params = []) {
         ${card({ href: "#/start/guest", name: "Someone else", line: current?.guest ? `Now: ${current.name}` : "Your own account — Year 6 or Year 7",
           current: !!current?.guest, badge: current?.guest ? current.name[0] : "+" })}
       </div>
-      <p class="muted start-grownups"><a href="#/grown-ups">Grown-ups</a></p>
+      <p class="muted start-grownups"><a href="#/grown-ups">Grown-ups</a> · <a href="#/teach">Teachers</a></p>
     </div>`;
 
   el.querySelectorAll("[data-profile]").forEach(a => {
