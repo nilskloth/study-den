@@ -2268,7 +2268,7 @@
     {
      "id": "hi-bk-31",
      "type": "mcq",
-     "stem": "Quiz 1. In which year did the Battle of Hastings take place?",
+     "stem": "In which year did the Battle of Hastings take place?",
      "answer": "1066",
      "choices": [
       "1056",
@@ -2282,7 +2282,7 @@
     {
      "id": "hi-bk-32",
      "type": "mcq",
-     "stem": "Quiz 2. Who defeated Harald Hardrada?",
+     "stem": "Who defeated Harald Hardrada?",
      "answer": "Harold Godwinson",
      "choices": [
       "William",
@@ -2296,7 +2296,7 @@
     {
      "id": "hi-bk-33",
      "type": "mcq",
-     "stem": "Quiz 3. What was a feigned retreat?",
+     "stem": "What was a feigned retreat?",
      "answer": "A pretend retreat",
      "choices": [
       "A defensive wall",
@@ -2310,7 +2310,7 @@
     {
      "id": "hi-bk-34",
      "type": "mcq",
-     "stem": "Quiz 4. What was the raised mound of a Norman castle called?",
+     "stem": "What was the raised mound of a Norman castle called?",
      "answer": "Motte",
      "choices": [
       "Bailey",
@@ -2324,7 +2324,7 @@
     {
      "id": "hi-bk-35",
      "type": "mcq",
-     "stem": "Quiz 5. Who was at the top of the feudal system?",
+     "stem": "Who was at the top of the feudal system?",
      "answer": "The King",
      "choices": [
       "Knights",
@@ -2338,7 +2338,7 @@
     {
      "id": "hi-bk-36",
      "type": "mcq",
-     "stem": "Quiz 6. Why did William carry out the Harrying of the North?",
+     "stem": "Why did William carry out the Harrying of the North?",
      "answer": "To crush resistance",
      "choices": [
       "To build monasteries",
@@ -2352,7 +2352,7 @@
     {
      "id": "hi-bk-37",
      "type": "mcq",
-     "stem": "Quiz 7. When was the Domesday Book completed?",
+     "stem": "When was the Domesday Book completed?",
      "answer": "1086",
      "choices": [
       "1066",
@@ -2366,7 +2366,7 @@
     {
      "id": "hi-bk-38",
      "type": "mcq",
-     "stem": "Quiz 8. Who became William's Archbishop of Canterbury in 1070?",
+     "stem": "Who became William's Archbishop of Canterbury in 1070?",
      "answer": "Lanfranc",
      "choices": [
       "Harald",
@@ -2380,7 +2380,7 @@
     {
      "id": "hi-bk-39",
      "type": "mcq",
-     "stem": "Quiz 9. Who was the head of the Catholic Church?",
+     "stem": "Who was the head of the Catholic Church?",
      "answer": "The Pope",
      "choices": [
       "A monk",
@@ -2394,7 +2394,7 @@
     {
      "id": "hi-bk-40",
      "type": "mcq",
-     "stem": "Quiz 10. What was a tithe?",
+     "stem": "What was a tithe?",
      "answer": "A payment to the Church",
      "choices": [
       "A castle",
@@ -2408,7 +2408,7 @@
     {
      "id": "hi-bk-41",
      "type": "mcq",
-     "stem": "Quiz 11. What was Purgatory believed to be?",
+     "stem": "What was Purgatory believed to be?",
      "answer": "A state of purification before Heaven",
      "choices": [
       "A monastery",
@@ -2422,7 +2422,7 @@
     {
      "id": "hi-bk-42",
      "type": "mcq",
-     "stem": "Quiz 12. Where did monks live?",
+     "stem": "Where did monks live?",
      "answer": "Monasteries",
      "choices": [
       "Castles",
@@ -2436,7 +2436,7 @@
     {
      "id": "hi-bk-43",
      "type": "mcq",
-     "stem": "Quiz 13. Which was a role of medieval monasteries?",
+     "stem": "Which was a role of medieval monasteries?",
      "answer": "Caring for the sick",
      "choices": [
       "Organising invasions",
@@ -2450,7 +2450,7 @@
     {
      "id": "hi-bk-44",
      "type": "mcq",
-     "stem": "Quiz 14. Why were Doom paintings displayed in churches?",
+     "stem": "Why were Doom paintings displayed in churches?",
      "answer": "To teach people about judgement and the afterlife",
      "choices": [
       "To advertise markets",
@@ -2464,7 +2464,7 @@
     {
      "id": "hi-bk-45",
      "type": "mcq",
-     "stem": "Quiz 15. Which statement best explains the power of the Medieval Church?",
+     "stem": "Which statement best explains the power of the Medieval Church?",
      "answer": "It influenced beliefs, wealth and everyday life",
      "choices": [
       "It only controlled monks",

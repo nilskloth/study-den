@@ -423,7 +423,7 @@
           "id": "hw71-1a",
           "type": "short",
           "image": "hw71-1a",
-          "stem": "Q1 (a): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "49°",
           "choices": [
             "229°",
@@ -436,7 +436,7 @@
           "id": "hw71-1b",
           "type": "short",
           "image": "hw71-1b",
-          "stem": "Q1 (b): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "98°",
           "choices": [
             "278°",
@@ -449,7 +449,7 @@
           "id": "hw71-1c",
           "type": "short",
           "image": "hw71-1c",
-          "stem": "Q1 (c): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "25°",
           "choices": [
             "205°",
@@ -462,7 +462,7 @@
           "id": "hw71-2a",
           "type": "short",
           "image": "hw71-2a",
-          "stem": "Q2 (a): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "72°",
           "choices": [
             "108°",
@@ -475,7 +475,7 @@
           "id": "hw71-2b",
           "type": "short",
           "image": "hw71-2b",
-          "stem": "Q2 (b): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "195°",
           "choices": [
             "15°",
@@ -488,7 +488,7 @@
           "id": "hw71-2c",
           "type": "short",
           "image": "hw71-2c",
-          "stem": "Q2 (c): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "48°",
           "choices": [
             "132°",
@@ -501,7 +501,7 @@
           "id": "hw71-2d",
           "type": "short",
           "image": "hw71-2d",
-          "stem": "Q2 (d): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "98°",
           "choices": [
             "278°",
@@ -514,7 +514,7 @@
           "id": "hw71-3a",
           "type": "short",
           "image": "hw71-3a",
-          "stem": "Q3 (a): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "17°",
           "choices": [
             "107°",
@@ -527,7 +527,7 @@
           "id": "hw71-3b",
           "type": "short",
           "image": "hw71-3b",
-          "stem": "Q3 (b): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "38°",
           "choices": [
             "128°",
@@ -540,7 +540,7 @@
           "id": "hw71-3c",
           "type": "short",
           "image": "hw71-3c",
-          "stem": "Q3 (c): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "39°",
           "choices": [
             "129°",
@@ -553,7 +553,7 @@
           "id": "hw71-4a",
           "type": "short",
           "image": "hw71-4a",
-          "stem": "Q4 (a): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "48°",
           "choices": [
             "138°",
@@ -566,7 +566,7 @@
           "id": "hw71-4b",
           "type": "short",
           "image": "hw71-4b",
-          "stem": "Q4 (b): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "51°",
           "choices": [
             "141°",
@@ -579,7 +579,7 @@
           "id": "hw71-5a",
           "type": "short",
           "image": "hw71-5a",
-          "stem": "Q5 (a): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "31°",
           "choices": [
             "62°",
@@ -592,7 +592,7 @@
           "id": "hw71-5b",
           "type": "short",
           "image": "hw71-5b",
-          "stem": "Q5 (b): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "45°",
           "choices": [
             "90°",
@@ -605,7 +605,7 @@
           "id": "hw71-5c",
           "type": "short",
           "image": "hw71-5c",
-          "stem": "Q5 (c): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "34°",
           "choices": [
             "102°",
@@ -618,7 +618,7 @@
           "id": "hw71-5d",
           "type": "short",
           "image": "hw71-5d",
-          "stem": "Q5 (d): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "22.5°",
           "choices": [
             "90°",
@@ -631,7 +631,7 @@
           "id": "hw71-6a",
           "type": "short",
           "image": "hw71-6a",
-          "stem": "Q6 (a): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "36°",
           "choices": [
             "144°",
@@ -644,7 +644,7 @@
           "id": "hw71-6a-y",
           "type": "short",
           "image": "hw71-6a",
-          "stem": "Q6 (a): find the missing angle y.",
+          "stem": "Find the missing angle y.",
           "answer": "144°",
           "choices": [
             "36°",
@@ -657,7 +657,7 @@
           "id": "hw71-6b",
           "type": "short",
           "image": "hw71-6b",
-          "stem": "Q6 (b): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "142°",
           "choices": [
             "284°",
@@ -670,7 +670,7 @@
           "id": "hw71-6c",
           "type": "short",
           "image": "hw71-6c",
-          "stem": "Q6 (c): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "54°",
           "choices": [
             "270°",
@@ -683,7 +683,7 @@
           "id": "hw71-6d",
           "type": "short",
           "image": "hw71-6d",
-          "stem": "Q6 (d): find the missing angle x.",
+          "stem": "Find the missing angle x.",
           "answer": "51°",
           "choices": [
             "129°",
@@ -696,7 +696,7 @@
           "id": "hw71-6d-y",
           "type": "short",
           "image": "hw71-6d",
-          "stem": "Q6 (d): find the missing angle y.",
+          "stem": "Find the missing angle y.",
           "answer": "129°",
           "choices": [
             "51°",
@@ -904,7 +904,7 @@
         {
           "id": "pv-08",
           "type": "mcq",
-          "stem": "Which sign goes in the gap?  0.62 ___ 0.618",
+          "stem": "Which sign goes in the gap? 0.62 ___ 0.618",
           "answer": ">",
           "choices": [
             "<",
@@ -1587,7 +1587,7 @@
           "id": "oo-10",
           "type": "short",
           "match": "expr",
-          "stem": "Put brackets in to make this true:  3 + 4 × 2 = 14",
+          "stem": "Put brackets in to make this true: 3 + 4 × 2 = 14",
           "answer": "(3 + 4) × 2 = 14",
           "choices": [
             "3 + (4 × 2) = 14",
@@ -1600,7 +1600,7 @@
           "id": "oo-11",
           "type": "short",
           "match": "expr",
-          "stem": "Put brackets in to make this true:  20 − 8 − 2 = 14",
+          "stem": "Put brackets in to make this true: 20 − 8 − 2 = 14",
           "answer": "20 − (8 − 2) = 14",
           "choices": [
             "(20 − 8) − 2 = 14",
@@ -1613,7 +1613,7 @@
           "id": "oo-12",
           "type": "short",
           "match": "expr",
-          "stem": "Put brackets in to make this true:  6 + 12 ÷ 3 + 3 = 8",
+          "stem": "Put brackets in to make this true: 6 + 12 ÷ 3 + 3 = 8",
           "answer": "6 + 12 ÷ (3 + 3) = 8",
           "choices": [
             "(6 + 12) ÷ 3 + 3 = 8",
@@ -1808,7 +1808,7 @@
           "id": "pn-01",
           "type": "short",
           "match": "list",
-          "stem": "Put these numbers in order, smallest first:  3, −5, 0, −1, 2",
+          "stem": "Put these numbers in order, smallest first: 3, −5, 0, −1, 2",
           "answer": "−5, −1, 0, 2, 3",
           "choices": [
             "−1, −5, 0, 2, 3",
@@ -2007,7 +2007,7 @@
         {
           "id": "pn-18",
           "type": "short",
-          "stem": "Find the missing number:  −3 − ? = 4",
+          "stem": "Find the missing number: −3 − ? = 4",
           "answer": "−7",
           "choices": [
             "7",

@@ -1490,5 +1490,8 @@ const bank = {
   source: "For the assessment on Norman England and the Medieval Church on Friday 11 December 2026 — it covers what is in the teacher's revision booklet. Built from the teacher's revision booklet (the core), the Battle of Hastings homework and Finn's history workbook (Sept–Dec 2026). The notes, questions and pictures are ours; the booklet's questions (Memory master, key words, Correct the mistakes, the source questions and the final quiz) are as printed; the artworks are photos of the originals (public domain, Coventry Doom photo CC BY-SA 2.0). Topics the workbook pages don't show yet (Harrying of the North, Domesday Book, William and the Church, the Medieval Church) are written from the booklet's questions.",
   topics
 };
+/* "Quiz N." only steers the build (sections, worksheet); the questions themselves don't show it —
+   the quiz keeps its order through the worksheet and challenge 6 */
+for (const t of topics) for (const q of t.questions) q.stem = q.stem.replace(/^Quiz \d+\.\s*/, "");
 writeFileSync(OUT, JSON.stringify(bank, null, 1) + "\n");
 console.log(`${topics.length} topics, ${topics.reduce((s, t) => s + t.questions.length, 0)} questions → ${OUT}`);

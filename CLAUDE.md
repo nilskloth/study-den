@@ -420,7 +420,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   **The whole booklet is in the `booklet` topic (9 Dec):** Memory master, key word challenge (12 mcq), knowledge organiser
   (8 explain), Task A hierarchy, Task B (7 explain), Task C as true/false + "Rewrite this correctly" (1-mark explain), Challenge 4
   Source A / Source B questions (explain with `image` — the explain page shows the picture), the planning grid (5 explain) and
-  the 15-question final quiz (stems "Quiz N.", choices as printed). Every booklet question carries `challenge` (1–6) and
+  the 15-question final quiz (written "Quiz N." in the generator to steer the build; the numbers are stripped before writing, choices as printed). Every booklet question carries `challenge` (1–6) and
   `group` (section), set by `SECTIONS` in the generator (an unmatched booklet question stops the build); the topic's
   `challenges: [{ n, title, text, also? }]` drive the card's challenge list; one **Practise | Test** switch on the card (`prefs.prepMode`, also on science
   checkpoints) decides how every set below it runs (practise = green/red + why after each answer; test = review at the end).
@@ -487,7 +487,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   level in our own words — the site is public.
 - **Class sheets** come first, as topics with `sheet: true` (no `number`; shown by title, grouped
   "From your class sheets", button "Just the class sheets") and a `source` line on the notes page:
-  `sheet-rev` = the revision sheet (Q1/Q2, past-paper style; stems as printed, prefixed "Q1 (a)(i)",
+  `sheet-rev` = the revision sheet (Q1/Q2, past-paper style; stems as printed without the sheet's numbering (no "Q1 (a)(i)" — it means nothing on the site),
   diagrams redrawn as `sheet-skeleton` (Q1: six labels + a lone J), `sheet-arm-ab`, `sheet-arm`, `sheet-leg` with the sheet's fixed letters — plain
   text, not `.lbl`, so never shuffled); `sheet-skel` = the blank "Skeletal System" handout (bones,
   functions table Function / Explanation / Benefit to performance as `table`, connective tissue).

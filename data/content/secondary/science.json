@@ -120,7 +120,7 @@
     {
      "id": "rs-01",
      "type": "short",
-     "stem": "Q1 (a)(i) On the sheet you draw a line from the letter J to one joint in the leg. Name one joint in the leg.",
+     "stem": "Name one joint in the leg.",
      "answer": "knee",
      "accept": [
       "the knee",
@@ -143,7 +143,7 @@
     {
      "id": "rs-02",
      "type": "mcq",
-     "stem": "Q1 (a)(ii) Why do we need joints in our skeleton?",
+     "stem": "Why do we need joints in our skeleton?",
      "answer": "so that the skeleton can bend and we can move",
      "choices": [
       "so that the bones can make blood cells",
@@ -155,7 +155,7 @@
     {
      "id": "rs-03",
      "type": "mcq",
-     "stem": "Q1 (b)(i) Which part of our skeleton, labelled in the diagram, moves so that we can breathe?",
+     "stem": "Which part of our skeleton, labelled in the diagram, moves so that we can breathe?",
      "answer": "ribs",
      "choices": [
       "backbone",
@@ -168,7 +168,7 @@
     {
      "id": "rs-04",
      "type": "mcq",
-     "stem": "Q1 (b)(ii) Which part of our skeleton, labelled in the diagram, moves so that we can chew food?",
+     "stem": "Which part of our skeleton, labelled in the diagram, moves so that we can chew food?",
      "answer": "lower jaw",
      "choices": [
       "upper jaw",
@@ -181,7 +181,7 @@
     {
      "id": "rs-05",
      "type": "mcq",
-     "stem": "Q1 (c) Which one of the following is needed in the diet for strong bones and teeth?",
+     "stem": "Which one of the following is needed in the diet for strong bones and teeth?",
      "answer": "calcium",
      "choices": [
       "aluminium",
@@ -194,7 +194,7 @@
      "id": "rs-06",
      "type": "short",
      "image": "sheet-arm-ab",
-     "stem": "Q1 (d)(i) Parts A and B are attached to bones. What name is given to parts of the body like parts A and B?",
+     "stem": "Parts A and B are attached to bones. What name is given to parts of the body like parts A and B?",
      "answer": "muscles",
      "accept": [
       "muscle",
@@ -212,7 +212,7 @@
      "id": "rs-07",
      "type": "short",
      "image": "sheet-arm-ab",
-     "stem": "Q1 (d)(ii) Part A gets shorter. In which direction does the lower arm move?",
+     "stem": "Part A gets shorter. In which direction does the lower arm move?",
      "answer": "up",
      "accept": [
       "upwards",
@@ -237,7 +237,7 @@
      "id": "rs-08",
      "type": "mcq",
      "image": "sheet-arm",
-     "stem": "Q2 (a) Why is it important that the tendons do not stretch?",
+     "stem": "Why is it important that the tendons do not stretch?",
      "answer": "so that when the muscle contracts, its pull moves the bone",
      "choices": [
       "so that the muscle can get longer",
@@ -250,7 +250,7 @@
      "id": "rs-09",
      "type": "mcq",
      "image": "sheet-arm",
-     "stem": "Q2 (b) The biceps and triceps are an antagonistic pair of muscles. What does this mean?",
+     "stem": "The biceps and triceps are an antagonistic pair of muscles. What does this mean?",
      "answer": "they work against each other: when one contracts, the other relaxes",
      "choices": [
       "they both contract at the same time",
@@ -263,7 +263,7 @@
      "id": "rs-10",
      "type": "short",
      "image": "sheet-leg",
-     "stem": "Q2 (c)(i) Which muscle contracts to move the foot in the direction shown by the arrow? Give the letter.",
+     "stem": "Which muscle contracts to move the foot in the direction shown by the arrow? Give the letter.",
      "answer": "C",
      "accept": [
       "muscle c"
@@ -279,7 +279,7 @@
      "id": "rs-11",
      "type": "mcq",
      "image": "sheet-leg",
-     "stem": "Q2 (c)(ii) Which two pairs of muscles are antagonistic pairs? (The sheet asks you to tick two boxes.)",
+     "stem": "Which two pairs of muscles are antagonistic pairs?",
      "answer": "B and C, and D and A",
      "choices": [
       "A and B, and C and D",
@@ -13225,7 +13225,7 @@
      "id": "en-insulation-x1",
      "type": "explain",
      "marks": 6,
-     "stem": "A vacuum flask keeps a hot drink hot for hours. Explain how its features reduce energy transfer by conduction, convection and radiation. (6 marks)",
+     "stem": "A vacuum flask keeps a hot drink hot for hours. Explain how its features reduce energy transfer by conduction, convection and radiation.",
      "markScheme": {
       "acceptablePoints": [
        {
