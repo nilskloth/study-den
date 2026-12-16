@@ -3,21 +3,21 @@
 
 ## What this project is
 A family web app for school practice that grows with whatever school material is fed in.
-The start screen (`#/start`) asks **who is practising** (`core/profiles.js`): Oskar, Finn or
-**Guest** (other children: first name + Year 6 or Year 7, no password). Each child has their own
-saved progress and a stage with its own home and nav:
+The start screen (`#/start`) asks **who is practising** (`core/profiles.js`): Oskar, Finn (PIN once per device) or
+**Guest** = a kid's account (name + Year 6 or 7 + passcode, joined with the school code, approved by a grown-up before
+they show on the League). Each child has their own saved progress and a stage:
 - **Oskar — Year 1** (`year1`): phonics (sounds, read real/alien words, real or alien?, which
   word?) and tricky words, with sound buttons (below)
 - **Finn — Year 7** (`secondary`): German and French vocabulary, verb tables, maths, science, geography, RS and history revision;
   Finn can also open **Primary** (`primary`): Year 6 (KS2) SATs papers and practice
 
-Child-first, calm, paper-like design: the child drives sessions on their own; a parent checks
-progress afterwards in "Grown-ups" (shared by both levels), including Grown-ups → Activity: how long,
-when and on what the site is used, from every device (usage monitor, below).
+Child-first, bright editorial design (see **Design system**): the child drives sessions on their own from four tabs
+(Today · Subjects · Progress · League); a parent checks progress afterwards in "Grown-ups" (behind the upload password):
+messages, kids' accounts, classes, activity from every device, the learning model.
+**Roadmap and where we are:** `docs/history.md` (timeline, decisions, what's next). Read it at the start of a session.
 Live at **https://6oclock.net/study-den/** (`/sats-trainer/` forwards there).
 
-v2 is a full rebuild (plan and SATs standards: `docs/REBUILD_PLAN.md`). v1 is archived as git
-tag `v1-final` / branch `v1-archive`, and on the server at `/sats-trainer-old/` after switchover.
+History (v1 → v2 rebuild, Phases 1–3, audits): `docs/history.md`. SATs standards and the v2 schema: `docs/REBUILD_PLAN.md`.
 
 ---
 
@@ -81,7 +81,9 @@ js/views/
                         # label.js (Name the parts) · explain.js (Longer answers) · cards.js (Fix my test,
                         # checkpoints, sources fold) · picker.js (topic picker); revision.js keeps the configs,
                         # loaders, setup page and notes pages
-  home.js               # greeting, Today's practice, full-paper cards
+  home.js               # Year 6 (SATs) home: today's practice, full-paper cards
+  today.js subjects.js my-progress.js me.js   # the four tabs' pages and the profile (see Structure)
+  gu-head.js            # header + page column of every inner Grown-ups page (guHead, guPage)
   paper.js              # paper runner: cover → timed paper → marking → results (+ domain labels)
   practice.js           # practice hub + generic set runner, topics, domains, prefixes, Today
   spelling.js           # adaptive spelling trainer (v1 engine)
@@ -110,10 +112,11 @@ data/content/secondary/ # de.json (tools/import-vocab.mjs), fr.json (hand-writte
   history/              # *.svg castle, pyramids, 1066 map, timeline, Doom painting, Tapestry photo — tools/build-history-art.mjs
 data/uploads/           # SERVER-ONLY, written by the proxy: <lang>.json uploaded chapters, science-order.json (gitignored, never deployed)
 api/                    # proxy.php prompts.php ratelimit.php vocab.php activity.php kids.php track.php tickets.php ticketdb.php learning.php learningdb.php .htaccess state/ (config.php server-only)
-tools/                  # validate2.mjs, test-marking.mjs, test-vocab.mjs, test-tickets.php, import-vocab.mjs,
+tools/                  # test-all.sh (every check — run before committing), validate2.mjs, test-*.mjs/.php, import-vocab.mjs,
                         # set-upload-password.php, set-family-pin.php (edit local api/config.php),
                         # deploy.sh, lib/schema-v2.mjs (+ legacy v1 tools)
-docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
+docs/history.md         # timeline, decisions, roadmap status — what happened when and why
+docs/REBUILD_PLAN.md    # v2 SATs standards, schema
 ```
 
 ---
@@ -150,7 +153,7 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   `approved` flag = unapproved. **Profile setup** (`#/me/setup`, op `kid-profile`): every account picks school + form once from
   `setup_options(year)` (the server's school list) — the router sends accounts without `setup` there (`markSetup` on the
   device); locked once approved. School and form show only on the child's own profile (op `my-class`).
-- **Leaderboard** (`#/board[/<week|all>/<area>]`, `views/board.js`, nav "Leaderboard" in every stage; not counted as
+- **Leaderboard** (`#/board[/<week|all>/<area>]`, `views/board.js`, the League tab (not for Year 1); not counted as
   learning time): the child's **year league** (Year 1 / 6 / 7), per subject + All subjects, This week (from Monday,
   Europe/London) or All time. **Only sessions sent with the child's own board token count** (`core/activity.js` adds `tok`
   to each session; `api/activity.php` checks it, stores `v` 1/0 + `rcv`, never the token; sessions sent > 7 days after they
@@ -170,7 +173,7 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   **Secondary school**; a school with several years opens `#/start/year/<stage>` (Year 7 / Year 8), one with a single
   year (Year 6) goes straight in.
   The pick is `settings.year` (+ its stage as `settings.level`) via `setYear`; `currentYear()` reads it (falls back to
-  the first year in the stage in use). The nav button shows "Finn · Year 8 ⇄" and opens `#/start/year` (which links "← Not Finn?"); one-year children's button opens `#/start`. Year 8 only changes science for now
+  the first year in the stage in use). The profile (`#/me`) shows the year and a "Switch year" link to `#/start/year` (which links "← Not Finn?"); one-year children's button opens `#/start`. Year 8 only changes science for now
   (Year 8 science topics); a deep link into primary sets Year 6. One-year children (Oskar, Year 6 guests) skip the page.
 - The router sends a child only to their own `stages`; another stage's URL goes to their home.
   Grown-ups works without a child chosen.
@@ -197,7 +200,12 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
 - **Practice runs** (revision + vocab) use `render/round.js`: a slim top bar (✕ = Finish / Stop test, progress track, count), a
   "🔥 N in a row" streak, and **practise in rounds of 10** (`ROUND`) — after ten, a round-end screen (score, how many more became
   known, best streak, the missed ones with answers; Another round / Done). Tests keep their length. One `recordAttempt` per run.
-- **New topics (`added: "YYYY-MM-DD"` on a topic, non-science banks):** ticked once for a child who already chose topics, so Continue includes new homework (`prefs.addedSeen`). Give new homework topics an `added` date.
+- **New topics (`added: "YYYY-MM-DD"` on a topic, non-science banks):** ticked once for a child who already chose topics, so Continue includes new homework (by topic id, `prefs.addedIds`). Give new homework topics an `added` date.
+- **Wide screens (≥ 1100 px):** the header is a left sidebar with the tabs and every subject (`nav.side-subjects`, built in `buildChrome`).
+- **Each page renders into its own `div.page`** inside `#view` (`route()`); async work checks it's still showing. AI marking that may
+  finish after another child is picked uses `childLock()` (`store.js`): `lock.apply(st => …)` changes the answering child's **latest**
+  copy (never one taken before the wait), `recordAttempt(…, lock)`. Tested by `tools/test-childlock.mjs`.
+- **SATs banks load lazily** (`ensureContent()` in `loader.js`): only routes with level `primary` wait for them; `getData()` throws before.
 - **Subject list** `core/subjects.js` (`subjectList`, `recentWork`, `carryOnHref`, `comingUp`, `lastPractised`): add a new subject there.
 - **The avatar → `#/me`** (`views/me.js`): picture (`#/me/avatar`, initials (two letters) or an animal + colour from `core/avatar.js` — never class or school on the badge — saved in
   `settings.avatar` on the device — never photos); under the name the child's own form and school (`track.php` op `my-class`, their board token; only they see it), switch year, My messages / Tell us, **Change my passcode** (`#/me/passcode`,
@@ -205,6 +213,19 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   again), League, switch child, Grown-ups. Names are changed by a grown-up only.
 - **Schools** are a fixed list in `api/track.php` `SCHOOLS` (server-only): Anglo European School (forms year 7–11 + A C E M N P S T — A C E M the X side, N P S T the Y side — and L6 / U6; `SCHOOL_LANGUAGES` keeps the Year 7 language links, unused so far)
   and Willow Brook Primary ("Year 1"–"Year 6" + a London landmark name, e.g. Year 1 Globe — Oskar's; known names in `names` are offered, new ones typed). Grown-ups → Classes picks from it.
+
+## Design system (editorial, Dec 2026)
+- **Look:** bright and airy — `--desk` page background, white cards with hairline borders (`--line-soft`), one blue for actions
+  (`--accent`), serif headings (`--font-passage` / `--font-head`), subject colours (`--c-<subject>`) only as bars, dots and the card's
+  top edge — never big fills. Tokens in `css/theme.css`; everything else in `css/app.css`. No dark themes, no pin-board/post-it look.
+- **Components** (reuse, don't restyle per page): `sd-page` (centred column) · `sd-title` / `sd-h2` / `sd-eyebrow` · `sd-list` + `sd-row`
+  (rows with `sd-row-main` strong/small, `sd-chev`) · `sd-chips` / `sd-chip` (also as filter buttons, `.active`) · `sd-kpis` · `sd-fold` ·
+  `go-card` (the one big Continue) · `notes-head` + `notes-back` (‹ back link, never a "Back" box) · `round.js` run bar and round end ·
+  `status-pill`. Inner Grown-ups pages: `guHead(title, { intro })` + `guPage(el, { wide })`.
+- **Rules:** phones first (check 390 px, then 820 and 1280); no tables that squash on phones (rows or cards instead); one primary
+  button per screen; text links not underlined in lists. **Year 1** keeps its own big friendly buttons; **SATs papers** keep the
+  exam-booklet look (`css/paper.css`) on purpose.
+- **Badges:** initials or an animal; never class or school on anything other children see.
 
 ## Year 1 (`views/year1/`, `#/year1[/sounds|read|alien|listen|tricky[/find|build]]`)
 - **Words are stored as their sounds:** `"g": ["sh","i","p"]`; a split friend is `"a-" … "-e"`
@@ -621,7 +642,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   `events` (history). Kinds `flag` · `overrule` · `bug` · `idea` · `feedback` · `sheet`; statuses new → seen →
   planned/approved → done | declined. An open (new/seen) ticket is **joined** by the same flag (bank+qid+reason) or the same
   overrule (bank+qid+answer, case/spaces ignored) — `reporters` counts them.
-- **Child side:** nav "Tell us" (`#/feedback`, not learning time) — problem, idea, feedback, **school sheet** (subject, name,
+- **Child side:** Tell us (`#/feedback`, from the profile; not learning time) — problem, idea, feedback, **school sheet** (subject, name,
   up to 8 photos/PDF, shrunk by `core/files.js`; nothing is added before the parent approves) — and My messages (status +
   reply; the device keeps `{id, key}` per send in `studyden_tickets`; a red dot on Tell us when a reply arrives).
   **⚑ Something wrong?** after every answer in the revision trainer (+ test review rows + notes pages, qid `notes:<topic>`),
@@ -711,6 +732,8 @@ api/{proxy,prompts,ratelimit,vocab,activity,kids,track,tickets,ticketdb,learning
 — never `tools/`, `docs/`, `_res/`, and never touch the server's `data/uploads/` or `api/state/`
 (activity logs, AI usage, security log, upload backups live there).
 
+**Release workflow:** commit → `tools/test-all.sh` → (bigger changes) `tools/deploy.sh study-den-staging` and try it there →
+`tools/deploy.sh study-den` — only when the parent says "deploy". Then a quick check of the live site without a password.
 **Release gate and rollback:** `tools/deploy.sh` first runs `tools/test-all.sh` (every suite, ~5 s; a failure stops the deploy),
 tags the commit `deploy/<dir>/<time>` after uploading, then checks the live site without a password (page, version, app code,
 `api/state/` and `ticketdb.php` refused, `join-info` answers). `tools/deploy.sh study-den --rollback` redeploys the previous tag.
