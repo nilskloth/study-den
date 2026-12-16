@@ -963,3 +963,5 @@ input[type="text"], input[type="password"], input:not([type]), textarea, select 
 /* lists of written questions: rows, not underlined links */
 .explain-list a, .sci-explain-list a { text-decoration: none; color: var(--ink); font-weight: 600; }
 .explain-list a:hover, .sci-explain-list a:hover { color: var(--accent); }
+.gu-page .sd-h2 { margin-top: var(--sp-5); }
+.gu-page .setup-more > .card { padding: var(--sp-4); }

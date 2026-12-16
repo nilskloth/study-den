@@ -132,57 +132,39 @@ export function renderProgress(el, params = []) {
     return `<span class="muted">${a.paperId}: <strong>${earned}/${marks}</strong></span>`;
   }).join(" · ") || `<span class="muted">No papers completed yet.</span>`;
 
+  const row = (href, title, sub, extra = "") => `<li><a class="sd-row" href="${href}"><span class="sd-row-main"><strong>${title}${extra}</strong><small>${sub}</small></span><span class="sd-chev" aria-hidden="true">›</span></a></li>`;
   el.innerHTML = `
-    <div class="child-tabs" role="tablist" aria-label="Whose progress">
-      ${here.length ? `<span class="muted">Progress on this device for</span>
-      ${here.map(p => `<a href="#/grown-ups/${p.id}" role="tab" class="${p.id === shown?.id ? "active" : ""}" aria-selected="${p.id === shown?.id}">${esc(p.name)} <span class="muted">${esc(p.year)}${p.guest ? " · guest" : ""}</span></a>`).join("")}`
-        : `<span class="muted">Nobody practises on this device yet — progress shows here once someone has picked their name on the start screen.</span>`}
-    </div>
-    <a class="card verb-link" href="#/grown-ups/messages">
-      <strong>Messages → <span class="count" data-new-messages hidden></span></strong>
-      <span class="muted">What the children sent: flagged questions, every “I was right”, problems, ideas, feedback and school sheets waiting for your approval.</span>
-    </a>
-    <a class="card verb-link" href="#/grown-ups/activity">
-      <strong>Activity →</strong>
-      <span class="muted">How long and how often the trainer is used, on what, and how well — from all devices.</span>
-    </a>
-    <a class="card verb-link" href="#/grown-ups/learning">
-      <strong>Learning model (being checked) →</strong>
-      <span class="muted">The new model of what each child knows and remembers, per topic — for you to check before the children see it.</span>
-    </a>
-    <a class="card verb-link" href="#/grown-ups/classes">
-      <strong>Classes →</strong>
-      <span class="muted">Who is in which class: class sheets, homework and tests show to the children in that class.</span>
-    </a>
-    <a class="card verb-link" href="#/grown-ups/kids">
-      <strong>Kids' accounts →</strong>
-      <span class="muted">Everyone who joined with a name and passcode (the leaderboard): reset a forgotten passcode, remove an account.</span>
-    </a>
+    <section class="sd-page gu-page">
+      <a class="notes-back" href="#/start">‹ Back to practising</a>
+      <h1 class="sd-title">Grown-ups</h1>
 
-    ${sats ? `<div class="card" style="margin-bottom:var(--sp-4);">
-      <h2 style="margin-top:0;">Run-up to the SATs</h2>
-      <p><strong>${weeks} weeks</strong> until ${examDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.
-        ${attempts.length} practice ${attempts.length === 1 ? "session" : "sessions"} recorded.</p>
-      <p style="margin-bottom:0;">Recent papers: ${trend}</p>
-    </div>` : ""}
+      <h2 class="sd-h2">The children</h2>
+      <ul class="sd-list sd-block">
+        ${row("#/grown-ups/messages", "Messages", "Flagged questions, every “I was right”, problems, ideas and school sheets", ` <span class="count" data-new-messages hidden></span>`)}
+        ${row("#/grown-ups/kids", "Kids' accounts", "School code, approving new names, passcodes, removing accounts")}
+        ${row("#/grown-ups/classes", "Classes", "Who is in which form — class sheets and tests follow it")}
+        ${row("#/grown-ups/activity", "Activity", "How long, when and on what the site is used — every device")}
+        ${row("#/grown-ups/learning", "Learning model", "Being checked: what each child knows and remembers, per topic")}
+      </ul>
 
-    ${shown ? `<div class="card" style="margin-bottom:var(--sp-4);">
-      <h2 style="margin-top:0;">${esc(shown.name)}: mastery by topic</h2>
-      ${masteryHtml}
-      <p class="muted" style="margin-bottom:0;">Bars show a recency-weighted average of marks earned. Self-marked answers count too.</p>
-    </div>` : ""}
-
-    <div class="card" style="margin-bottom:var(--sp-4);" data-sci-order>
-      <h2 style="margin-top:0;">Science: what's taught when</h2>
+      <h2 class="sd-h2">Content and settings</h2>
+      <ul class="sd-list sd-block">
+        ${row("#/grown-ups/word-lists", "Word lists", "Add a German or French chapter from photos or a PDF of the sheet")}
+      </ul>
+      <details class="setup-more" data-sci-order>
+        <summary><span>Science: what's taught when</span><small class="muted">the order of the big ideas, Now / Coming up / Done</small></summary>
+        <div class="card">
       <p class="muted">Put the big ideas in the order the school teaches them. <strong>Now</strong> shows first and open on the
         Science page, <strong>Coming up</strong> follows in this order, <strong>Done</strong> folds away for revision.
         Saved on the server — every device follows it.</p>
       <div data-order-list><p class="muted">Loading…</p></div>
       <p style="margin-bottom:0;"><button class="primary" data-order-save>Save the order</button> <span class="muted" data-order-status></span></p>
-    </div>
-
-    <div class="card" style="margin-bottom:var(--sp-4);">
-      <h2 style="margin-top:0;">AI marking</h2>
+    
+        </div>
+      </details>
+      <details class="setup-more">
+        <summary><span>AI marking and reading tests</span><small class="muted" data-ai-sum>the shared key on this device</small></summary>
+        <div class="card">
       <p class="muted">Written answers are marked by Claude through your own server. Enter the shared key from <code>api/config.php</code> once; without it (or offline) the app falls back to self-marking checklists.</p>
       <p style="display:flex;gap:var(--sp-2);flex-wrap:wrap;">
         <input data-token type="password" placeholder="Shared key" value="${esc(store.settings.proxyToken || "")}"
@@ -203,16 +185,31 @@ export function renderProgress(el, params = []) {
         <button data-generate>Generate a new reading test</button>
       </p>
       <p data-gen-status class="muted"></p>
+    
+        </div>
+      </details>
+
+      <h2 class="sd-h2" style="margin-top:var(--sp-6);">Progress on this device</h2>
+    <div class="child-tabs" role="tablist" aria-label="Whose progress">
+      ${here.length ? `<span class="muted">Progress on this device for</span>
+      ${here.map(p => `<a href="#/grown-ups/${p.id}" role="tab" class="${p.id === shown?.id ? "active" : ""}" aria-selected="${p.id === shown?.id}">${esc(p.name)} <span class="muted">${esc(p.year)}${p.guest ? " · guest" : ""}</span></a>`).join("")}`
+        : `<span class="muted">Nobody practises on this device yet — progress shows here once someone has picked their name on the start screen.</span>`}
     </div>
 
-    <div class="card" style="margin-bottom:var(--sp-4);">
-      <h2 style="margin-top:0;">Word lists</h2>
-      <p>Add a chapter to the language trainer (German, French) by uploading photos or a PDF of the vocabulary sheet — Claude reads it, you check it, then publish.
-        Needs the shared key above and the upload password.</p>
-      <p style="margin-bottom:0;"><a class="btn" href="#/grown-ups/word-lists">Word lists…</a></p>
-    </div>
+    ${sats ? `<div class="card" style="margin-bottom:var(--sp-4);">
+      <h2 style="margin-top:0;">Run-up to the SATs</h2>
+      <p><strong>${weeks} weeks</strong> until ${examDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.
+        ${attempts.length} practice ${attempts.length === 1 ? "session" : "sessions"} recorded.</p>
+      <p style="margin-bottom:0;">Recent papers: ${trend}</p>
+    </div>` : ""}
 
-    ${shown ? `<div class="card">
+    ${shown ? `<div class="card" style="margin-bottom:var(--sp-4);">
+      <h2 style="margin-top:0;">${esc(shown.name)}: mastery by topic</h2>
+      ${masteryHtml}
+      <p class="muted" style="margin-bottom:0;">Bars show a recency-weighted average of marks earned. Self-marked answers count too.</p>
+    </div>` : ""}
+
+    ${shown ? `<div class="card" style="margin-bottom:var(--sp-4);">
       <h2 style="margin-top:0;">Data</h2>
       <p>
         <button data-export>Export ${esc(shown.name)}'s progress</button>
@@ -222,6 +219,8 @@ export function renderProgress(el, params = []) {
       <p class="muted" style="margin-bottom:0;">Progress lives in this browser only, separately for each child. Export before switching devices.
         ${shown.guest ? "Removing a guest takes their name off the start screen here and deletes their progress on this device (their past activity stays in the Activity report)." : ""}</p>
     </div>` : ""}
+  
+    </section>
   `;
 
   newMessageCount().then(n => {
