@@ -10,6 +10,7 @@ import { stagesOf, yearsOf, profileById } from "./profiles.js";
 import { renderYear1 } from "../views/year1/home.js";
 import { startActivity } from "./activity.js";
 import { ensureContent, contentReady } from "./loader.js";
+import { subjectList } from "./subjects.js";
 import { renderHome } from "../views/home.js";
 import { renderPractice } from "../views/practice.js";
 import { renderPapers } from "../views/paper.js";
@@ -78,8 +79,17 @@ function parseHash() {
 function buildChrome(level, path, params) {
   const nav = document.querySelector(".app-nav");
   nav.innerHTML = "";
+  const side = document.querySelector(".side-subjects") || document.querySelector(".app-header").appendChild(Object.assign(document.createElement("nav"), { className: "side-subjects" }));
+  side.innerHTML = "";
+  side.setAttribute("aria-label", "Your subjects");
   const profile = getProfile();
   if (!level || !profile || path === "start") { document.body.classList.remove("has-tabs"); return; }
+  /* wide screens: every subject one click away (a sidebar, css/app.css); phones use the Subjects tab */
+  if (NAV[level] === TABS) {
+    const here = location.hash;
+    side.innerHTML = `<p class="side-head">Subjects</p>` + subjectList(profile).map(s =>
+      `<a href="${s.href}" class="${here === s.href || here.startsWith(s.href + "/") ? "active" : ""}" style="--subj: var(--c-${s.theme})"><span class="side-dot" aria-hidden="true"></span>${esc(s.label)}</a>`).join("");
+  }
   const items = NAV[level] || TABS;
   const active = items.find(i => i.match.includes(path));
   items.forEach(i => {

@@ -965,3 +965,25 @@ input[type="text"], input[type="password"], input:not([type]), textarea, select 
 .explain-list a:hover, .sci-explain-list a:hover { color: var(--accent); }
 .gu-page .sd-h2 { margin-top: var(--sp-5); }
 .gu-page .setup-more > .card { padding: var(--sp-4); }
+
+/* Wide screens (≥ 1100 px): the header becomes a left sidebar with the tabs and every subject;
+   phones and tablets keep the top tabs / bottom bar and reach subjects through the Subjects tab. */
+.side-subjects { display: none; }
+@media (min-width: 1100px) {
+  body.has-tabs .app { max-width: 1240px; display: grid; grid-template-columns: 236px minmax(0, 1fr); column-gap: var(--sp-6); align-items: start; }
+  body.has-tabs .app-header { position: sticky; top: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--sp-3);
+    max-height: 100vh; overflow-y: auto; padding: var(--sp-4) 0; }
+  body.has-tabs #view { padding-top: var(--sp-4); max-width: 860px; }
+  body.has-tabs .app-nav { flex-direction: column; align-items: stretch; gap: 2px; }
+  body.has-tabs .app-nav a.tab { padding: 9px 12px; border-radius: 10px; }
+  body.has-tabs .app-nav a.me-link { margin: var(--sp-3) 0 0; order: -1; align-self: flex-start; }
+  body.has-tabs .side-subjects { display: flex; flex-direction: column; gap: 1px; border-top: 1px solid var(--line-soft); padding-top: var(--sp-3); }
+  .side-head { margin: 0 0 var(--sp-1); padding: 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+  .side-subjects a { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 15px; }
+  .side-subjects a:hover { background: rgba(0, 0, 0, 0.05); }
+  .side-subjects a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .side-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--subj, var(--line)); flex: none; }
+}
+
+/* link-buttons never underlined */
+a.btn, a.btn:hover { text-decoration: none; }
