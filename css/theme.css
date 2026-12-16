@@ -11,7 +11,9 @@
   /* Desk & paper */
   --desk: #f5f6f8;            /* very light, cool ground */
   --paper: #ffffff;           /* question cards, booklet page */
-  --surface: #ffffff;         /* chrome cards */
+  --surface: #ffffff;         /* chrome cards, rows, chips */
+  --surface-hover: #f7f8fa;   /* a row under the pointer */
+  --chip-bg: #f0f2f5;         /* quiet tags */
   --line: #d3d7de;
   --line-soft: #e6e8ec;
   --rule-dotted: 2px dotted #9a9a94;   /* SATs answer lines are dotted */
@@ -47,6 +49,10 @@
   --partial-soft: #fdf4dd;
   --wrong: #a52734;
   --wrong-soft: #fbebed;
+  /* Waiting / attention (accounts waiting for approval, streak chip) */
+  --warn: #8a6100;
+  --warn-soft: #fff4d6;
+  --warn-line: #e2b33c;
 
   /* Type — Andika: SIL literacy face, the letterforms UK primary
      children are taught with. Literata: reading-booklet serif. */

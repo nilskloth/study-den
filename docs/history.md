@@ -7,7 +7,7 @@ Add a line to the timeline and the decisions list whenever something big ships o
 
 | When | What |
 |---|---|
-| Jul 2026 | v1 "KS2 SATs Trainer" for Finn's Year 6 SATs (archived: tag `v1-final`, branch `v1-archive`, server `/sats-trainer-old/`). v2 rebuild starts (Phase 0: shell, router, store). |
+| Apr–Jul 2026 | v1 "KS2 SATs Trainer" (first commit 25 Apr) for Finn's Year 6 SATs (archived: tag `v1-final`, branch `v1-archive`, server `/sats-trainer-old/`). v2 rebuild starts (Phase 0: shell, router, store). |
 | Oct 2026 | v2 switchover (spelling paper, `docs/REBUILD_PLAN.md`). Secondary begins: German vocabulary from the school's chapter sheets, French half-term worksheet, usage monitor (Grown-ups → Activity). |
 | Nov 2026 | Year 7 revision trainers: science (labelled diagrams, Name the parts, whole AQA KS3 syllabus for Years 7–8), maths, geography, RS. Profiles: Oskar (Year 1 phonics), Finn, guests; family PINs; Grown-ups locked. Renamed **Study Den**, moved to `/study-den/`. |
 | early Dec 2026 | Fix my test (maths, science), German Kapitel 2, history booklet for the 11 Dec assessment; kids' accounts + per-year leaderboard (other families' children join). |
