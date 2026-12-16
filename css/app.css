@@ -942,3 +942,24 @@ input[type="text"], input[type="password"], input:not([type]), textarea, select 
 .vocab-feedback .vocab-answer { font-size: var(--fs-2); line-height: 1.35; }
 .vocab-actions a.btn.quiet { border-color: transparent; background: none; text-decoration: none; color: var(--accent); font-weight: 600; }
 .vocab-actions a.btn.quiet:hover { text-decoration: underline; }
+
+/* Notes pages */
+.notes-head { margin: var(--sp-2) 0 var(--sp-4); }
+.notes-back { display: inline-block; font-weight: 600; text-decoration: none; color: var(--accent); margin-bottom: var(--sp-1); }
+.notes-summary { font-size: var(--fs-2); color: var(--ink); margin: 0 0 var(--sp-1); max-width: 640px; }
+.notes-meta { margin: 0; font-size: 14px; }
+.sci-notes.paper-sheet { border: 1px solid var(--line-soft); border-top: 5px solid var(--subject, var(--accent)); border-radius: 18px; }
+.sci-notes h3 { font-family: var(--font-head); font-weight: 600; }
+.notes-source { margin-top: var(--sp-5); font-size: 13px; color: var(--ink-muted); border-left: 3px solid var(--line-soft) !important; }
+.notes-go { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: center; gap: var(--sp-2); flex-wrap: wrap; pointer-events: none;
+  padding: var(--sp-3) 0; margin-top: var(--sp-3); background: linear-gradient(to top, var(--desk) 70%, rgba(245,246,248,0)); }
+.notes-go .primary { border-radius: 999px; min-width: 220px; font-size: var(--fs-2); box-shadow: 0 4px 14px rgba(47,98,208,.25); }
+@media (max-width: 640px) { body.has-tabs .notes-go { bottom: 70px; } }
+.notes-go > * { pointer-events: auto; }
+.notes-meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
+/* old-style "Back" buttons in page headers read as links */
+.run-bar a.btn.quiet { border-color: transparent; background: none; color: var(--accent); text-decoration: none; padding-left: var(--sp-2); padding-right: var(--sp-2); }
+.run-bar a.btn.quiet:hover { text-decoration: underline; }
+/* lists of written questions: rows, not underlined links */
+.explain-list a, .sci-explain-list a { text-decoration: none; color: var(--ink); font-weight: 600; }
+.explain-list a:hover, .sci-explain-list a:hover { color: var(--accent); }

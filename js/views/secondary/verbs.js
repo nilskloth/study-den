@@ -94,11 +94,19 @@ function renderSetup(ctx) {
   const hasExtra = data.verbs.some(v => v.extra);
 
   el.innerHTML = `<div data-setup>
-    <div class="run-bar">
-      <h2>${esc(lang.label)} verbs <span class="muted" style="font-weight:400;">· ${esc(data.tenseEn)}</span></h2>
-      <a class="btn quiet" href="#/secondary/${code}">Back</a>
+    <header class="notes-head">
+      <a class="notes-back" href="#/secondary/${code}">‹ ${esc(lang.label)}</a>
+      <h1 class="sd-title">${esc(lang.label)} verbs <span class="muted" style="font-weight:400;">· ${esc(data.tenseEn)}</span></h1>
+    </header>
+
+    <div class="card go-card">
+      <button class="primary go-btn" data-start>${Object.keys(stats || {}).length ? "Continue" : "Start"}</button>
+      <p class="go-what" data-count></p>
+      <p class="go-topics muted" data-go-topics></p>
     </div>
 
+    <details class="setup-more" data-more${prefs.moreOpen ? " open" : ""}>
+      <summary><span>Choose verbs and how to practise</span><small class="muted" data-more-sum></small></summary>
     <div class="card setup-card">
       <h3>1. Choose your verbs</h3>
       <div class="section-grid" style="margin-left:0;">
@@ -110,7 +118,7 @@ function renderSetup(ctx) {
               <span><strong lang="${code}">${esc(v.inf)}</strong><span class="muted"> · ${esc(v.en)}</span></span>
             </label>
             <span class="muted section-meta">${knownIn(stats, v)}/6 known</span>
-            <a class="section-look" href="#/secondary/${code}/verbs/${v.id}">Look at the table</a>
+            <a class="section-look" href="#/secondary/${code}/verbs/${v.id}" aria-label="Look at the table: ${esc(v.inf)}">Table ›</a>
           </div>`).join("")}
       </div>
       <p style="margin-bottom:0;">
@@ -131,19 +139,21 @@ function renderSetup(ctx) {
       </div>
       <p class="muted" data-explain style="margin:var(--sp-3) 0 0;"></p>
     </div>
-
-    <div class="start-bar">
-      <button class="primary" data-start>Start</button>
-      <span class="muted" data-count></span>
-    </div>
+    </details>
   </div>`;
+  el.querySelector("[data-more]").addEventListener("toggle", e => { prefs.moreOpen = e.target.open; saveStore(); });
 
   const val = () => el.querySelector('input[name="format"]:checked')?.value || "table";
 
   function refresh() {
     const n = selected.size;
-    el.querySelector("[data-count]").textContent = n ? `${n} verb${n === 1 ? "" : "s"} selected` : "Choose at least one verb";
+    el.querySelector("[data-count]").textContent = n
+      ? `${n} verb${n === 1 ? "" : "s"} · ${val() === "table" ? "fill the whole table" : "one at a time"}` : "Choose at least one verb below to start.";
+    const names = data.verbs.filter(v => selected.has(v.id)).map(v => v.inf);
+    el.querySelector("[data-go-topics]").textContent = names.slice(0, 5).join(" · ") + (names.length > 5 ? ` and ${names.length - 5} more` : "");
+    el.querySelector("[data-more-sum]").textContent = `${n} chosen`;
     el.querySelector("[data-start]").disabled = !n;
+    if (!n) el.querySelector("[data-more]").open = true;
     el.querySelector("[data-explain]").textContent = val() === "table"
       ? `You'll see a verb and write all six forms (${data.persons.join(", ")}), then check them together.`
       : `You'll see one person and a verb — like “${data.persons[1]} · ${data.verbs[0].inf}” — and write that form.`;

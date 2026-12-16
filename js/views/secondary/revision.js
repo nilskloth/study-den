@@ -270,13 +270,13 @@ async function renderLearn({ el, bank, S }, topicId) {
   const known = topic.questions.filter(q => mastered(stats[q.id])).length;
 
   el.innerHTML = `
-    <div class="run-bar">
-      <h2>${esc(topicLabel(topic))}</h2>
-      <a class="btn quiet" href="${S.route}">Back</a>
-    </div>
+    <header class="notes-head">
+      <a class="notes-back" href="${S.route}">‹ ${esc(S.title.replace(/ revision$/, ""))}</a>
+      <h1 class="sd-title">${esc(topicLabel(topic))}</h1>
+      <p class="notes-summary">${esc(topic.summary)}</p>
+      <p class="notes-meta muted">${topic.questions.length} questions · ${known} mastered${topic.questions.some(q => !quick(q)) ? ` · <a href="${S.route}/explain">Longer answers →</a>` : ""}</p>
+    </header>
     <div class="paper-sheet sci-notes" data-subject="${S.theme}">
-      ${topic.source ? `<p class="sci-source">${esc(topic.source)}</p>` : ""}
-      <p class="muted" style="margin-top:0;">${esc(topic.summary)}</p>
       ${linkList(topic)}
       ${topic.images.map((im, i) => `
         <figure class="sci-figure" data-fig="${i}">
@@ -297,11 +297,10 @@ async function renderLearn({ el, bank, S }, topicId) {
       <table class="word-list keyword-list">
         <tbody>${topic.keywords.map(([term, meaning]) => `<tr><td lang="en">${esc(term)}</td><td>${esc(meaning)}</td></tr>`).join("")}</tbody>
       </table>
+      ${topic.source ? `<p class="sci-source notes-source">${esc(topic.source)}</p>` : ""}
     </div>
-    <div class="start-bar" style="margin-top:var(--sp-4);">
+    <div class="notes-go">
       <button class="primary" data-practise>Practise this topic</button>
-      <span class="muted">${topic.questions.length} questions · ${known} mastered</span>
-      ${topic.questions.some(q => !quick(q)) ? `<a class="btn" href="${S.route}/explain">Longer answers →</a>` : ""}
     </div>
     <div class="flag-line">${flagHtml("", "⚑ Something wrong on this page?")}</div>`;
 
