@@ -61,7 +61,7 @@ export function activityFor(hash) {
     return [area, label];
   }
   if (path === "practice") {
-    if (!p[0]) return ["menus", "Practice menu"];
+    if (!p[0] || p[0] === "at") return ["menus", "Practice menu"];
     if (p[0] === "today") return ["menus", "Today's practice"];
     if (p[0] === "spelling") return ["spelling", "Spelling trainer"];
     if (p[0] === "division") return ["maths", "Short division"];

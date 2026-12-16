@@ -189,32 +189,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 /* =========================================================
    Level choice (start screen) and level switch
    ========================================================= */
-.start { max-width: 720px; margin: var(--sp-6) auto; text-align: center; }
+.start { max-width: 520px; margin: var(--sp-6) auto; text-align: center; }
 .start h2 { font-size: var(--fs-5); margin-bottom: var(--sp-2); font-family: var(--font-head); font-weight: 600; }
+.start-tag { margin: 0 0 var(--sp-1); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); font-weight: 650; }
 
+/* The choices on the start screen: one list of rows (subject-coloured edge, initial, name, line, ›) */
 .level-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--sp-5);
+  display: flex;
+  flex-direction: column;
   margin-top: var(--sp-5);
   text-align: left;
-}
-
-.level-card {
-  display: block;
-  text-decoration: none;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
   overflow: hidden;
 }
-.level-card:hover, .level-card.current { border-color: var(--subject, var(--accent)); }
-.level-card-band { display: block; height: 14px; background: var(--subject, var(--accent)); }
-.level-card-body { display: block; padding: var(--sp-5); }
-.level-card-body strong { display: block; font-size: var(--fs-4); margin-bottom: var(--sp-2); }
-.level-card-body span { color: var(--ink-muted); }
+.level-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 72px;
+  padding: 14px var(--sp-4) 14px 0;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+}
+.level-card + .level-card { border-top: 1px solid var(--line-soft); }
+.level-card:hover { background: var(--surface-hover); }
+.level-card.current { background: color-mix(in srgb, var(--accent-soft) 55%, white); }
+.level-card::after { content: "›"; margin-left: auto; color: var(--ink-faint); font-size: 24px; line-height: 1; }
+.level-card-band { display: block; width: 5px; align-self: stretch; border-radius: 0 3px 3px 0; background: var(--subject, var(--accent)); flex: none; }
+.level-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 17px;
+  color: var(--subject, var(--accent)); background: color-mix(in srgb, var(--subject, var(--accent)) 12%, white); }
+.level-card-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.level-card-body strong { font-size: var(--fs-2); font-weight: 650; }
+.level-card-body span { color: var(--ink-muted); font-size: 14px; }
 
 .subject-card.disabled { opacity: 0.55; box-shadow: none; }
 
@@ -546,10 +555,12 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 .child-tabs a.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .child-tabs a.active .muted { color: #d8d8d4; }
 .start-grownups { text-align: center; margin-top: var(--sp-5); }
+.start-grownups a, .start-back a { color: var(--accent); font-weight: 600; text-decoration: none; }
 
 /* Start: PIN and new guest (views/start.js) */
 .start-narrow { max-width: 440px; }
-.level-card-new { border-style: dashed; box-shadow: none; display: flex; align-items: center; }
+.level-card-new .level-card-band { background: var(--line); }
+.level-card-new .level-av { color: var(--ink-muted); background: var(--chip-bg); }
 .start-form { display: flex; gap: var(--sp-2); justify-content: center; margin-top: var(--sp-5); }
 .start-form-stack { flex-direction: column; align-items: stretch; text-align: left; gap: var(--sp-2); }
 .start-form-stack .primary { margin-top: var(--sp-4); align-self: center; padding: var(--sp-3) var(--sp-6); font-size: var(--fs-2); }
@@ -998,3 +1009,6 @@ a.btn, a.btn:hover { text-decoration: none; }
   .ticket-filters .sd-chip { flex: none; }
   .gu-page > .card { padding: var(--sp-4); }
 }
+/* Year 6 pages: chips keep their words together and wrap as whole chips */
+.sd-chips-wrap .sd-chip { white-space: nowrap; padding: 7px 14px; font-weight: 550; }
+.sd-chips-wrap .sd-chip .muted { font-weight: 400; font-size: 13px; }

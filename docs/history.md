@@ -48,12 +48,11 @@ Add a line to the timeline and the decisions list whenever something big ships o
 | 2 Learning model | 🟡 live in shadow — **waiting for the parent's check** (Grown-ups → Learning model, a week or two) |
 | 3 Structure | ✅ secondary live; ⏸ Year 1 / Year 6 |
 | 4 Today | 🟡 carry-on screen; the recommended session needs Phase 2 signed off |
-| 5 Visual identity | 🟡 editorial look on all secondary and Grown-ups pages; CSS consolidation, Year 1 and primary pages to do |
+| 5 Visual identity | 🟡 editorial look on secondary, Year 6 (SATs page, practice hub), start screen and Grown-ups; CSS tidied (no visible change). Still: Year 1, SATs runs (exam look kept on purpose) |
 | 6 Progress | 🟡 days/answers/minutes; topic states after Phase 2 sign-off |
 | 7 Game elements | ⏸ form league, achievements, "you vs last week" — after real use |
 
-**Next for the developer:** CSS consolidation (tokens + components, remove overrides, no visible change); primary (Year 6)
-pages and the start screen in the editorial look; after the parent's check: Progress topic states, Today's 5/10/20-minute
+**Next for the developer:** Year 1 in the lighter look when the parent says; after the parent's check of the learning model: Progress topic states, Today's 5/10/20-minute
 session (mixed or focused), finer objectives where tests need them.
 
 ## Audits and reviews

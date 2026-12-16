@@ -35,7 +35,7 @@ export function renderPractice(el, params = []) {
   }
   if (params[0] === "gps" && params[1] && params[1] !== "d") return runTopic(el, params[1]);
   if (params.length >= 3 && params[1] === "d") return runDomain(el, params[0], params[2]);
-  renderHub(el);
+  renderHub(el, params[0] === "at" ? params[1] : "");
 }
 
 /* =========================
@@ -50,53 +50,70 @@ function domainsOf(questions) {
   return Object.entries(map).sort();
 }
 
-function renderHub(el) {
+function renderHub(el, area = "") {
   const data = getData();
+  const chip = (href, label, n) => `<a class="sd-chip" href="${href}">${esc(label)}${n != null ? ` <span class="muted">${n}</span>` : ""}</a>`;
 
-  const gpsTopics = (data.gps.topics || []).map(t =>
-    `<a class="btn" href="#/practice/gps/${t.id}">${esc(t.label)}</a>`).join(" ");
-
-  const gpsDomains = domainsOf(data.gps.questions).map(([d, n]) =>
-    `<a class="btn" href="#/practice/gps/d/${d}">${esc(domainLabel(d))} <span class="muted">(${n})</span></a>`).join(" ");
+  const gpsTopics = (data.gps.topics || []).map(t => chip(`#/practice/gps/${t.id}`, t.label)).join("");
+  const gpsDomains = domainsOf(data.gps.questions).map(([d, n]) => chip(`#/practice/gps/d/${d}`, domainLabel(d), n)).join("");
 
   const strands = {};
   data.maths.questions.forEach(q => {
     strands[q.strand || "number"] = (strands[q.strand || "number"] || 0) + 1;
   });
-  const mathsLinks = Object.entries(strands).sort().map(([s, n]) =>
-    `<a class="btn" href="#/practice/maths/d/${s}">${esc(s[0].toUpperCase() + s.slice(1))} <span class="muted">(${n})</span></a>`).join(" ");
+  const mathsLinks = Object.entries(strands).sort().map(([s, n]) => chip(`#/practice/maths/d/${s}`, s[0].toUpperCase() + s.slice(1), n)).join("");
 
   const readingPool = data.reading.questions.filter(q => !q.passageId);
-  const readingLinks = domainsOf(readingPool).map(([d, n]) =>
-    `<a class="btn" href="#/practice/reading/d/${d}">${esc(domainLabel(d))} <span class="muted">(${n})</span></a>`).join(" ");
+  const readingLinks = domainsOf(readingPool).map(([d, n]) => chip(`#/practice/reading/d/${d}`, domainLabel(d), n)).join("");
 
+  const row = (href, label, sub, subj) => `
+    <li><a class="sd-row" href="${href}" style="--subj: var(--c-${subj});">
+      <span class="sd-bar"></span>
+      <span class="sd-row-main"><strong>${esc(label)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+      <span class="sd-chev" aria-hidden="true">›</span></a></li>`;
+
+  el.classList.add("sd-page");
   el.innerHTML = `
-    <div class="card" data-subject="spelling" style="margin-bottom:var(--sp-4);">
-      <h2 style="margin-top:0;">Spelling</h2>
-      <p><a class="btn primary" href="#/practice/spelling">Practise spellings</a>
-         <a class="btn" href="#/practice/prefixes">Prefixes</a></p>
-    </div>
-    <div class="card" data-subject="gps" style="margin-bottom:var(--sp-4);">
-      <h2 style="margin-top:0;">Grammar &amp; punctuation</h2>
-      <p class="muted">By topic:</p>
-      <p style="line-height:2.4;">${gpsTopics}</p>
-      <p class="muted">Mixed practice by area:</p>
-      <p style="line-height:2.4;">${gpsDomains}</p>
-    </div>
-    <div class="card" data-subject="maths" style="margin-bottom:var(--sp-4);">
-      <h2 style="margin-top:0;">Maths</h2>
-      <p style="line-height:2.4;">
-        <a class="btn primary" href="#/practice/maths/arithmetic">Arithmetic drill</a>
-        <a class="btn" href="#/practice/division">Short division walkthrough</a>
-        ${mathsLinks}
-      </p>
-    </div>
+    <header class="notes-head">
+      <a class="notes-back" href="#/home">‹ Year 6 SATs</a>
+      <h1 class="sd-title">Practise one area</h1>
+    </header>
+
+    <section class="sd-block" id="p-spelling">
+      <h2 class="sd-h2">Spelling</h2>
+      <ul class="sd-list">
+        ${row("#/practice/spelling", "Practise spellings", "The words you find hardest come back more often", "spelling")}
+        ${row("#/practice/prefixes", "Prefixes", "un-, dis-, mis-, re-…", "spelling")}
+      </ul>
+    </section>
+
+    <section class="sd-block" id="p-gps">
+      <h2 class="sd-h2">Grammar &amp; punctuation</h2>
+      <p class="muted sd-note">By topic</p>
+      <div class="sd-chips sd-chips-wrap" style="--subj: var(--c-gps);">${gpsTopics}</div>
+      <p class="muted sd-note">A mix by area (number of questions)</p>
+      <div class="sd-chips sd-chips-wrap" style="--subj: var(--c-gps);">${gpsDomains}</div>
+    </section>
+
+    <section class="sd-block" id="p-maths">
+      <h2 class="sd-h2">Maths</h2>
+      <ul class="sd-list" style="margin-bottom: var(--sp-3);">
+        ${row("#/practice/maths/arithmetic", "Arithmetic drill", "Like Paper 1, with fresh numbers", "maths")}
+        ${row("#/practice/division", "Short division walkthrough", "Step by step, the bus-stop way", "maths")}
+      </ul>
+      <p class="muted sd-note">By strand (number of questions)</p>
+      <div class="sd-chips sd-chips-wrap" style="--subj: var(--c-maths);">${mathsLinks}</div>
+    </section>
+
     ${readingLinks ? `
-    <div class="card" data-subject="reading">
-      <h2 style="margin-top:0;">Reading warm-ups</h2>
-      <p style="line-height:2.4;">${readingLinks}</p>
-    </div>` : ""}
+    <section class="sd-block" id="p-reading">
+      <h2 class="sd-h2">Reading warm-ups</h2>
+      <p class="muted sd-note">By question type (number of questions)</p>
+      <div class="sd-chips sd-chips-wrap" style="--subj: var(--c-reading);">${readingLinks}</div>
+    </section>` : ""}
   `;
+  /* "#/practice/at/maths" from the Year 6 page: scroll to that area */
+  if (area) requestAnimationFrame(() => el.querySelector(`#p-${CSS.escape(area)}`)?.scrollIntoView({ block: "start" }));
 }
 
 /* =========================

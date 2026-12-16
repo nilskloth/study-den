@@ -81,7 +81,7 @@ js/views/
                         # label.js (Name the parts) · explain.js (Longer answers) · cards.js (Fix my test,
                         # checkpoints, sources fold) · picker.js (topic picker); revision.js keeps the configs,
                         # loaders, setup page and notes pages
-  home.js               # Year 6 (SATs) home: today's practice, full-paper cards
+  home.js               # Year 6 SATs page (#/home): Start today's practice, "Practise one area" rows (→ #/practice/at/<area>), full papers
   today.js subjects.js my-progress.js me.js   # the four tabs' pages and the profile (see Structure)
   gu-head.js            # header + page column of every inner Grown-ups page (guHead, guPage)
   paper.js              # paper runner: cover → timed paper → marking → results (+ domain labels)

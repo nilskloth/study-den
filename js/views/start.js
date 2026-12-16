@@ -18,9 +18,10 @@ import { esc } from "../core/utils.js";
 
 const HOME = { year1: "#/year1", primary: "#/home", secondary: "#/secondary" };
 
-const card = ({ href, name, line, subject, current, attrs = "" }) => `
+const card = ({ href, name, line, subject, current, attrs = "", badge = "" }) => `
   <a class="level-card${current ? " current" : ""}" href="${href}"${subject ? ` data-subject="${subject}"` : ""} ${attrs}>
     <span class="level-card-band"></span>
+    ${badge ? `<span class="level-av" aria-hidden="true">${esc(badge)}</span>` : ""}
     <span class="level-card-body">
       <strong>${esc(name)}</strong>
       <span>${esc(line)}</span>
@@ -50,15 +51,16 @@ export function renderStart(el, params = []) {
   const current = getProfile();
   el.innerHTML = `
     <div class="start">
+      <p class="start-tag">Practice for school, a little every day</p>
       <h2>Who's practising?</h2>
-      <p class="muted">Tap your name. You can switch at any time from the top of the page.</p>
+      <p class="muted">Tap your name. To switch later, tap your picture at the top.</p>
       <div class="level-grid">
         ${FAMILY.map(p => card({
           href: familyOnDevice(p.id) ? next(p) : `#/start/${p.id}`, name: p.name, line: `${p.year} — ${p.sub}`,
-          subject: p.subject, current: current?.id === p.id, attrs: familyOnDevice(p.id) ? `data-profile="${p.id}"` : ""
+          subject: p.subject, current: current?.id === p.id, attrs: familyOnDevice(p.id) ? `data-profile="${p.id}"` : "", badge: p.name[0]
         })).join("")}
-        ${card({ href: "#/start/guest", name: "Guest", line: current?.guest ? `Now: ${current.name}` : "Everyone else — Year 6 or Year 7",
-          current: !!current?.guest })}
+        ${card({ href: "#/start/guest", name: "Someone else", line: current?.guest ? `Now: ${current.name}` : "Your own account — Year 6 or Year 7",
+          current: !!current?.guest, badge: current?.guest ? current.name[0] : "+" })}
       </div>
       <p class="muted start-grownups"><a href="#/grown-ups">Grown-ups</a></p>
     </div>`;
@@ -80,7 +82,7 @@ function renderPin(el, p) {
         <button class="primary" type="submit">Go</button>
       </form>
       <p class="start-msg" data-msg role="status"></p>
-      <p class="muted"><a href="#/start">← Not ${esc(p.name)}?</a></p>
+      <p class="muted start-back"><a href="#/start">‹ Not ${esc(p.name)}?</a></p>
     </div>`;
 
   const input = el.querySelector("[data-pin]");
@@ -110,26 +112,28 @@ function renderGuests(el) {
   const years = Object.fromEntries(GUEST_YEARS.map(y => [y.year, y]));
   el.innerHTML = `
     <div class="start">
-      <h2>Who's practising?</h2>
-      <p class="muted">Tap your name. New here? Make your name with a passcode — then it works on any device.</p>
+      <h2>Your account</h2>
+      <p class="muted">Tap your name. New here? Make one with a passcode — then it works on any device.</p>
       <div class="level-grid">
         ${guests().map(g => g.account
           ? card({
             href: next(years[g.year] || GUEST_YEARS[1]), name: g.name, line: `${g.year} — ${years[g.year]?.sub || ""}`,
-            subject: years[g.year]?.subject, current: current?.id === g.id, attrs: `data-guest="${g.id}"`
+            subject: years[g.year]?.subject, current: current?.id === g.id, attrs: `data-guest="${g.id}"`, badge: g.name[0]
           })
           : card({
             href: `#/start/guest/claim/${g.id}`, name: g.name, line: `${g.year} — tap to set your passcode and keep your name`,
-            subject: years[g.year]?.subject, current: current?.id === g.id
+            subject: years[g.year]?.subject, current: current?.id === g.id, badge: g.name[0]
           })).join("")}
         <a class="level-card level-card-new" href="#/start/guest/new">
-          <span class="level-card-body"><strong>+ New</strong><span>First time on Study Den</span></span>
+          <span class="level-card-band"></span><span class="level-av" aria-hidden="true">+</span>
+          <span class="level-card-body"><strong>I'm new</strong><span>First time on Study Den</span></span>
         </a>
         <a class="level-card level-card-new" href="#/start/guest/login">
+          <span class="level-card-band"></span><span class="level-av" aria-hidden="true">↩</span>
           <span class="level-card-body"><strong>I've been here before</strong><span>On another device? Type your name and passcode</span></span>
         </a>
       </div>
-      <p class="muted start-grownups"><a href="#/start">← Back</a></p>
+      <p class="muted start-grownups"><a href="#/start">‹ Back</a></p>
     </div>`;
   el.querySelectorAll("[data-guest]").forEach(a => a.addEventListener("click", () => setProfile(a.dataset.guest)));
 }
@@ -182,7 +186,7 @@ function renderNewGuest(el) {
       </form>
       <p class="start-msg" data-msg role="status"></p>
       ${NOTE}
-      <p class="muted"><a href="#/start/guest">← Back</a></p>
+      <p class="muted start-back"><a href="#/start/guest">‹ Back</a></p>
     </div>`;
   codeNeeded().then(need => { const b = el.querySelector("[data-code-box]"); if (b) b.hidden = !need; });
 
@@ -224,7 +228,7 @@ function renderLogin(el) {
       <p class="start-msg" data-msg role="status"></p>
       <p class="muted start-note">Your points follow you to this device. What you've practised (which words you know)
         stays on the device you used before.</p>
-      <p class="muted"><a href="#/start/guest">← Back</a></p>
+      <p class="muted start-back"><a href="#/start/guest">‹ Back</a></p>
     </div>`;
   const name = el.querySelector("[data-name]");
   const pinEl = el.querySelector("[data-pin]");
@@ -270,7 +274,7 @@ function renderClaim(el, g) {
       </form>
       <p class="start-msg" data-msg role="status"></p>
       ${NOTE}
-      <p class="muted"><a href="#/start/guest">← Back</a></p>
+      <p class="muted start-back"><a href="#/start/guest">‹ Back</a></p>
     </div>`;
   codeNeeded().then(need => { const b = el.querySelector("[data-code-box]"); if (b) b.hidden = !need; });
   const name = el.querySelector("[data-name]");
@@ -314,7 +318,7 @@ function renderYear(el, stage) {
   });
   const stages = [...new Set(ys.map(y => y.stage))];
   const inStage = st => ys.filter(y => y.stage === st);
-  const back = `<p class="muted start-grownups"><a href="#/start">← Not ${esc(p.name)}?</a></p>`;
+  const back = `<p class="muted start-grownups"><a href="#/start">‹ Not ${esc(p.name)}?</a></p>`;
 
   if (stage && stages.includes(stage)) {
     /* step 2: the years in one school, the last used marked */
@@ -323,7 +327,7 @@ function renderYear(el, stage) {
         <h2>${esc(SCHOOL[stage])}</h2>
         <p class="muted">Which year?</p>
         <div class="level-grid">${inStage(stage).map(y => yearCard(y, false).replace('class="level-card"', `class="level-card${y === last ? " current" : ""}"`)).join("")}</div>
-        <p class="muted start-grownups"><a href="#/start/year">← Back</a></p>
+        <p class="muted start-grownups"><a href="#/start/year">‹ Back</a></p>
       </div>`;
   } else {
     el.innerHTML = `
