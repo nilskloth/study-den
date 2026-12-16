@@ -142,13 +142,18 @@ function renderSetup(ctx) {
 
   const knownIn = sec => sec.items.filter(i => isKnown(code, i.id)).length;
 
+  const started = Object.keys(state.stats || {}).length > 0;
   el.innerHTML = `<div data-setup>
     <div class="run-bar"><h2>${esc(lang.label)} vocabulary</h2></div>
-    ${verbs ? `
-    <a class="card verb-link" href="#/secondary/${code}/verbs">
-      <strong>Verb tables →</strong>
-      <span class="muted">${verbs.verbs.length} verbs in the ${esc(verbs.tenseEn)} — <span lang="${code}">${esc(verbPhrase(verbs.persons, verbs.verbs[0], 0))}, ${esc(verbPhrase(verbs.persons, verbs.verbs[0], 1))} …</span></span>
-    </a>` : ""}
+
+    <div class="card go-card">
+      <button class="primary go-btn" data-start>${started ? "Continue" : "Start"}</button>
+      <p class="go-what" data-count></p>
+      <p class="go-topics muted" data-go-topics></p>
+    </div>
+
+    <details class="setup-more" data-more${prefs.moreOpen ? " open" : ""}>
+      <summary><span>Choose words and how to practise</span><small class="muted" data-more-sum></small></summary>
 
     <div class="card setup-card">
       <h3>1. Choose your words</h3>
@@ -174,7 +179,7 @@ function renderSetup(ctx) {
                     </span>
                   </label>
                   <span class="muted section-meta">${knownIn(s)}/${s.items.length} known</span>
-                  <a class="section-look" href="#/secondary/${code}/list/${s.id}">Look at the words</a>
+                  <a class="section-look" href="#/secondary/${code}/list/${s.id}" aria-label="Look at the words: ${esc(s.en)}">Words ›</a>
                 </div>`).join("")}
               </div>
             </details>
@@ -222,12 +227,14 @@ function renderSetup(ctx) {
       </div>
       <p class="muted" data-explain style="margin:var(--sp-3) 0 0;"></p>
     </div>
-
-    <div class="start-bar">
-      <button class="primary" data-start>Start</button>
-      <span class="muted" data-count></span>
-    </div>
+    </details>
+    ${verbs ? `
+    <a class="card verb-link" href="#/secondary/${code}/verbs">
+      <strong>Verb tables →</strong>
+      <span class="muted">${verbs.verbs.length} verbs in the ${esc(verbs.tenseEn)} — <span lang="${code}">${esc(verbPhrase(verbs.persons, verbs.verbs[0], 0))}, ${esc(verbPhrase(verbs.persons, verbs.verbs[0], 1))} …</span></span>
+    </a>` : ""}
   </div>`;
+  el.querySelector("[data-more]").addEventListener("toggle", e => { prefs.moreOpen = e.target.open; saveStore(); });
 
   /* defaults for first visit */
   ["dir:to-en", "style:type", "mode:practise"].forEach(d => {
@@ -254,10 +261,17 @@ function renderSetup(ctx) {
     const pool = buildPool(bank, selected, val("dir"), code);
     const mode = val("mode");
     const n = mode.startsWith("test") ? Math.min(Number(mode.split("-")[1]), pool.length) : null;
+    const DIRS = { "to-en": `${lang.label} → English`, "to-target": `English → ${lang.label}`, "listen-en": `hear ${lang.label}, write English`,
+      "listen-target": `hear English, write ${lang.label}`, listen: `hear and write ${lang.label}` };
     el.querySelector("[data-count]").textContent = pool.length
-      ? `${pool.length} word${pool.length === 1 ? "" : "s"} selected${n ? ` · test of ${n}` : ""}`
-      : "Choose at least one topic";
+      ? `${n ? `Test of ${n}` : "Practise"} · ${pool.length} word${pool.length === 1 ? "" : "s"} · ${DIRS[val("dir")]}${val("style") === "choose" ? " · pick from 4" : ""}`
+      : "Choose at least one topic below to start.";
+    const chosen = sections.filter(s => selected.has(s.id)).map(s => s.title);
+    el.querySelector("[data-go-topics]").textContent = chosen.length
+      ? chosen.slice(0, 3).join(" · ") + (chosen.length > 3 ? ` and ${chosen.length - 3} more` : "") : "";
+    el.querySelector("[data-more-sum]").textContent = `${chosen.length} topic${chosen.length === 1 ? "" : "s"} · ${pool.length} words`;
     el.querySelector("[data-start]").disabled = !pool.length;
+    if (!pool.length) el.querySelector("[data-more]").open = true;
 
     const dirText = {
       "to-en": `You'll see the ${lang.label} and write the English.`,

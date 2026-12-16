@@ -185,6 +185,9 @@ docs/REBUILD_PLAN.md    # v2 decisions, SATs standards, schema, phases
   Phase 4), **Subjects** (`#/subjects`, `views/subjects.js`: every subject, last practised first; subject pages keep their routes),
   **Progress** (`#/progress`, `views/my-progress.js`: days/answers/minutes this week, topics per subject — learning-model states
   later), **League** (`#/board`). Year 1 keeps its own home and no League tab (decision Dec 2026). `HOME` = `#/today`.
+- **Subject pages open on one big Continue/Start** (`.go-card`: mode · topics · answer style, the first topics) with any test cards
+  below it; the topic picker, Name the parts and the practise settings sit in a fold "Choose topics and how to practise"
+  (`.setup-more`, open state `prefs.moreOpen`; opens by itself when nothing is chosen) — revision.js and vocab.js `renderSetup`.
 - **Subject list** `core/subjects.js` (`subjectList`, `recentWork`, `carryOnHref`, `comingUp`, `lastPractised`): add a new subject there.
 - **The avatar → `#/me`** (`views/me.js`): picture (`#/me/avatar`, initials (two letters) or an animal + colour from `core/avatar.js` — never class or school on the badge — saved in
   `settings.avatar` on the device — never photos); under the name the child's own form and school (`track.php` op `my-class`, their board token; only they see it), switch year, My messages / Tell us, **Change my passcode** (`#/me/passcode`,

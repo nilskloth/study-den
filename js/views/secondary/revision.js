@@ -405,9 +405,20 @@ function renderSetup(ctx) {
 
   const masteredIn = t => t.questions.filter(q => mastered(state.stats[q.id])).length;
 
+  const started = Object.keys(state.stats || {}).length > 0;
   el.innerHTML = `<div data-setup>
     <div class="run-bar"><h2>${esc(S.title)}</h2><span class="muted">${esc(bank.unit)}</span></div>
+
+    <div class="card go-card">
+      <button class="primary go-btn" data-start>${started ? "Continue" : "Start"}</button>
+      <p class="go-what" data-count></p>
+      <p class="go-topics muted" data-go-topics></p>
+    </div>
+
     ${fixCards(bank, S, state, t => (!t.idea || t.prep) && shown(t))}
+
+    <details class="setup-more" data-more${prefs.moreOpen ? " open" : ""}>
+      <summary><span>Choose topics and how to practise</span><small class="muted" data-more-sum></small></summary>
 
     ${!bank.ideas && labelSets(bank).length ? `
     <div class="card setup-card">
@@ -471,14 +482,12 @@ function renderSetup(ctx) {
       <p class="muted" data-explain style="margin:var(--sp-3) 0 0;"></p>
     </div>
 
-    <div class="start-bar">
-      <button class="primary" data-start>Start</button>
-      <span class="muted" data-count></span>
-    </div>
+    </details>
 
     ${aboutHtml(bank)}
   </div>`;
   wireAbout(el, () => renderSetup(ctx));
+  el.querySelector("[data-more]").addEventListener("toggle", e => { prefs.moreOpen = e.target.open; saveStore(); });
 
   ["style:type", "mode:practise"].forEach(d => {
     const [name, value] = d.split(":");
@@ -492,10 +501,16 @@ function renderSetup(ctx) {
     const qs = pool();
     const mode = val("mode");
     const n = mode.startsWith("test") ? Math.min(Number(mode.split("-")[1]), qs.length) : null;
+    const chosen = bank.topics.filter(t => selected.has(t.id) && shown(t));
     el.querySelector("[data-count]").textContent = qs.length
-      ? `${qs.length} question${qs.length === 1 ? "" : "s"} selected${n ? ` · test of ${n}` : ""}`
-      : "Choose at least one topic";
+      ? `${n ? `Test of ${n}` : "Practise"} · ${chosen.length} topic${chosen.length === 1 ? "" : "s"} · ${val("style") === "type" ? "type the answers" : "pick from 4"}`
+      : "Choose at least one topic below to start.";
+    const names = chosen.map(t => t.title);
+    el.querySelector("[data-go-topics]").textContent = names.length
+      ? names.slice(0, 3).join(" · ") + (names.length > 3 ? ` and ${names.length - 3} more` : "") : "";
+    el.querySelector("[data-more-sum]").textContent = `${chosen.length} chosen · ${qs.length} questions`;
     el.querySelector("[data-start]").disabled = !qs.length;
+    if (!qs.length) el.querySelector("[data-more]").open = true;
     const styleText = val("style") === "type" ? S.typeHint : "Pick the right answer from four.";
     const modeText = mode === "practise"
       ? "Practise: you see the answer after each question, and the ones you find hard come back more often."
