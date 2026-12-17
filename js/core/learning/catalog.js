@@ -5,7 +5,7 @@
    ========================================================= */
 
 import { fromRevision, fromVocab, fromVerbs, fromSats, fromSpelling, fromYear1 } from "./objectives.js";
-import { loadScience, loadMaths, loadGeography, loadRS, loadHistory } from "../../views/secondary/revision.js";
+import { loadScience, loadMaths, loadGeography, loadRS, loadHistory, loadEnglish, loadCitizenship, loadComputing } from "../../views/secondary/revision.js";
 import { loadBank, loadVerbs } from "../../views/secondary/langs.js";
 import { loadYear1 } from "../../views/year1/word.js";
 import { ensureContent } from "../loader.js";
@@ -23,6 +23,9 @@ export function loadObjectives() {
       safe("geography", async () => fromRevision(await loadGeography(), "geography", "geography")),
       safe("rs", async () => fromRevision(await loadRS(), "rs", "rs")),
       safe("history", async () => fromRevision(await loadHistory(), "history", "history")),
+      safe("english7", async () => fromRevision(await loadEnglish(), "english7", "english7")),
+      safe("citizenship", async () => fromRevision(await loadCitizenship(), "citizenship", "citizenship")),
+      safe("computing", async () => fromRevision(await loadComputing(), "computing", "computing")),
       safe("german", async () => fromVocab(await loadBank("de"), "de", "german")),
       safe("french", async () => fromVocab(await loadBank("fr"), "fr", "french")),
       safe("german verbs", async () => fromVerbs(await loadVerbs("de"), "de", "german")),

@@ -247,6 +247,122 @@
         "you (all) do",
         "they do"
       ]
+    },
+    {
+      "id": "fr-v-manger",
+      "inf": "manger",
+      "en": "to eat",
+      "extra": true,
+      "note": "A regular -er verb, but nous mangeons keeps the e so the g stays soft (like nous nageons).",
+      "forms": [
+        "mange",
+        "manges",
+        "mange",
+        "mangeons",
+        "mangez",
+        "mangent"
+      ],
+      "formsEn": [
+        "I eat",
+        "you eat",
+        "he/she/it eats",
+        "we eat",
+        "you (all) eat",
+        "they eat"
+      ]
+    },
+    {
+      "id": "fr-v-finir",
+      "inf": "finir",
+      "en": "to finish",
+      "extra": true,
+      "note": "Regular -ir verbs: take off -ir, add -is, -is, -it, -issons, -issez, -issent (choisir works the same).",
+      "forms": [
+        "finis",
+        "finis",
+        "finit",
+        "finissons",
+        "finissez",
+        "finissent"
+      ],
+      "formsEn": [
+        "I finish",
+        "you finish",
+        "he/she/it finishes",
+        "we finish",
+        "you (all) finish",
+        "they finish"
+      ]
+    },
+    {
+      "id": "fr-v-attendre",
+      "inf": "attendre",
+      "en": "to wait (for)",
+      "extra": true,
+      "elide": true,
+      "note": "Regular -re verbs: take off -re, add -s, -s, (nothing), -ons, -ez, -ent: il attend. vendre (to sell) works the same.",
+      "forms": [
+        "attends",
+        "attends",
+        "attend",
+        "attendons",
+        "attendez",
+        "attendent"
+      ],
+      "formsEn": [
+        "I wait",
+        "you wait",
+        "he/she/it waits",
+        "we wait",
+        "you (all) wait",
+        "they wait"
+      ]
+    },
+    {
+      "id": "fr-v-vendre",
+      "inf": "vendre",
+      "en": "to sell",
+      "extra": true,
+      "note": "Same pattern as attendre: je vends, il vend.",
+      "forms": [
+        "vends",
+        "vends",
+        "vend",
+        "vendons",
+        "vendez",
+        "vendent"
+      ],
+      "formsEn": [
+        "I sell",
+        "you sell",
+        "he/she/it sells",
+        "we sell",
+        "you (all) sell",
+        "they sell"
+      ]
+    },
+    {
+      "id": "fr-v-vouloir",
+      "inf": "vouloir",
+      "en": "to want",
+      "extra": true,
+      "note": "Irregular — learn it by heart. Add an infinitive: tu veux aller au cinéma ? Je voudrais = I would like (more polite).",
+      "forms": [
+        "veux",
+        "veux",
+        "veut",
+        "voulons",
+        "voulez",
+        "veulent"
+      ],
+      "formsEn": [
+        "I want",
+        "you want",
+        "he/she/it wants",
+        "we want",
+        "you (all) want",
+        "they want"
+      ]
     }
   ]
 }

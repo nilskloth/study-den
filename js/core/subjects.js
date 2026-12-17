@@ -10,10 +10,10 @@
 import { getStore, getProfile } from "./store.js";
 import { stagesOf } from "./profiles.js";
 import { LANGS, loadBank } from "../views/secondary/langs.js";
-import { SCIENCE, MATHS, GEOGRAPHY, RS, HISTORY, loadRevision, seesClassSheets, pastTest } from "../views/secondary/revision.js";
+import { SCIENCE, MATHS, GEOGRAPHY, RS, HISTORY, ENGLISH, CITIZENSHIP, COMPUTING, loadRevision, seesClassSheets, pastTest } from "../views/secondary/revision.js";
 import { loadClasses } from "./classes.js";
 
-const REVISION = [MATHS, SCIENCE, GEOGRAPHY, RS, HISTORY];
+const REVISION = [ENGLISH, MATHS, SCIENCE, GEOGRAPHY, RS, HISTORY, CITIZENSHIP, COMPUTING];
 
 /* { key, label, href, theme, stage, codes: [attempt item subjects], bank?: () => Promise } */
 export function subjectList(profile = getProfile()) {

@@ -87,9 +87,14 @@ export function startRun(ctx, cfg) {
     hideRunTop(el);
     $("[data-summary]").innerHTML = roundEndHtml({
       round: run.round, right: mine.filter(r => r.ok).length, total: mine.length, gained, best: bestStreak(mine),
-      rows: missed.map(r => ({ prompt: r.q.stem.replace("{L}", r.letter || "?"), answer: answerText(r.q) }))
+      rows: missed.map(r => ({ prompt: r.q.stem.replace("{L}", r.letter || "?"), answer: answerText(r.q) })),
+      harder: {
+        type: cfg.style === "choose",
+        longer: ctx.bank?.topics?.some(t => t.questions.some(q => q.type === "explain")) ? `${S.route}/explain` : null
+      }
     });
     $("[data-round-more]").focus();
+    $("[data-round-type]")?.addEventListener("click", () => { cfg.style = "type"; $("[data-round-more]").click(); });
     $("[data-round-more]").addEventListener("click", () => {
       run.round++;
       run.roundStart = run.results.length;
@@ -280,7 +285,7 @@ export function startRun(ctx, cfg) {
                 <tr class="${r.ok ? "is-correct" : "is-wrong"}">
                   <td class="mark">${r.ok ? "✓" : "✗"}</td>
                   <td>
-                    <div>${esc(r.q.stem.replace("{L}", r.letter || "?"))}${r.q.image ? ` <span class="muted">(diagram)</span>` : r.q.svg ? ` <span class="muted">(map)</span>` : ""}</div>
+                    <div>${esc(r.q.stem.replace("{L}", r.letter || "?"))}${r.q.image ? ` <span class="muted">(diagram)</span>` : r.q.svg ? ` <span class="muted">(picture)</span>` : ""}</div>
                     <div class="sci-review-answers">
                       ${r.ok ? `<span>${r.answer !== "" && r.answer != null ? esc(String(r.answer)) : ""}</span>`
                         : `<span class="muted">You:</span> ${r.answer !== "" && r.answer != null ? `<s>${esc(String(r.answer))}</s>` : `<span class="muted">—</span>`}

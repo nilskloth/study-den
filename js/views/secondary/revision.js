@@ -53,6 +53,8 @@ import { checkMaths } from "../../core/maths-match.js";
 import { GENERATORS } from "../../gen/ks3maths.js";
 import { checkGeog } from "../../core/geog-match.js";
 import { GEO_GENERATORS } from "../../gen/geog.js";
+import { COMPUTING_GENERATORS } from "../../gen/computing.js";
+import { checkComputing } from "../../core/computing-match.js";
 import { aboutHtml, cardPool, challengeQuick, fixCards, linkList, ownQuick, wireAbout } from "./rev/cards.js";
 import { renderExplain } from "./rev/explain.js";
 import { mountFigure } from "./rev/figures.js";
@@ -105,6 +107,29 @@ export const HISTORY = {
   typeHint: "Type your answers — spelling slips are forgiven, but you'll see the proper spelling. Dates like 14 October 1066 or 1066.",
   setupText: "Norman England and the Medieval Church: each topic has key facts, key words and pictures. Longer answers are marked like the test."
 };
+export const ENGLISH = {
+  code: "english7", label: "English", subject: "english7", theme: "english",
+  route: "#/secondary/english", base: "data/content/secondary/english",
+  title: "English revision", noun: "English", mode: "english", paperId: "english7", aiLevel: "ks3-english",
+  typeHint: "Type your answers — spelling slips are forgiven, but you'll see the proper spelling (except where the question is about spelling).",
+  setupText: "Reading, writing, grammar and the texts you study: each topic has key facts and key words. Longer answers are marked like a teacher would."
+};
+export const CITIZENSHIP = {
+  code: "citizenship", label: "Citizenship", subject: "citizenship", theme: "citizenship",
+  route: "#/secondary/citizenship", base: "data/content/secondary/citizenship",
+  title: "Citizenship revision", noun: "citizenship", mode: "citizenship", paperId: "citizenship", aiLevel: "ks3-citizenship",
+  typeHint: "Type your answers — spelling slips are forgiven, but you'll see the proper spelling.",
+  setupText: "Each topic has key facts and key words. Longer answers ask you to explain and give your view, with reasons."
+};
+export const COMPUTING = {
+  code: "computing", label: "Computing", subject: "computing", theme: "computing",
+  route: "#/secondary/computing", base: "data/content/secondary/computing",
+  title: "Computing revision", noun: "computing", mode: "computing", paperId: "computing", aiLevel: "ks3-computing",
+  typeHint: "Type your answers — spelling slips are forgiven. Binary is just the 0s and 1s (e.g. 1010).",
+  judge: (q, typed) => checkComputing(q, typed) || judgeTyped(q, typed),
+  expand: q => (q.gen && COMPUTING_GENERATORS[q.gen] ? { ...q, ...COMPUTING_GENERATORS[q.gen]() } : q),
+  setupText: "Each topic has key facts and key words. Longer answers are marked like a teacher would."
+};
 const TEST_LENGTHS = [10, 20, 30];
 
 const banks = {};
@@ -138,6 +163,9 @@ export const loadMaths = () => loadRevision(MATHS);
 export const loadGeography = () => loadRevision(GEOGRAPHY);
 export const loadRS = () => loadRevision(RS);
 export const loadHistory = () => loadRevision(HISTORY);
+export const loadEnglish = () => loadRevision(ENGLISH);
+export const loadCitizenship = () => loadRevision(CITIZENSHIP);
+export const loadComputing = () => loadRevision(COMPUTING);
 
 export const NARROW = 520;
 
@@ -161,6 +189,9 @@ export const renderMaths = (el, params) => renderRevision(el, params, MATHS);
 export const renderGeography = (el, params) => renderRevision(el, params, GEOGRAPHY);
 export const renderRS = (el, params) => renderRevision(el, params, RS);
 export const renderHistory = (el, params) => renderRevision(el, params, HISTORY);
+export const renderEnglish = (el, params) => renderRevision(el, params, ENGLISH);
+export const renderCitizenship = (el, params) => renderRevision(el, params, CITIZENSHIP);
+export const renderComputing = (el, params) => renderRevision(el, params, COMPUTING);
 
 /* Class material (sheet/test/checkpoint topics: `sheet: true`) belongs to a class (`topic.class`,
    default the first one — Finn's). Its members (Grown-ups → Classes, core/classes.js) see it;

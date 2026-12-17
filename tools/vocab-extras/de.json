@@ -1,6 +1,95 @@
 {
   "note": "Extra practice sections (not on the chapter vocab sheets), appended to their chapter by tools/add-vocab-extras.mjs and by import-vocab.mjs. Words and short phrases from the class workbook (Übungsheft) pages and lesson slides; English and notes are ours.",
   "chapters": {
+    "1": [
+      {
+        "id": "k1-x1",
+        "title": "Das Alphabet",
+        "en": "The alphabet: saying and spelling letters (extra)",
+        "items": [
+          { "de": "das Alphabet", "en": "the alphabet" },
+          { "de": "der Buchstabe", "en": "letter (of the alphabet)" },
+          { "de": "ah", "en": "(the letter) A", "note": "A is said “ah”, as in “car”" },
+          { "de": "eh", "en": "(the letter) E", "note": "E is said “eh” — like the English letter A. Don't mix up E and A!" },
+          { "de": "ih", "en": "(the letter) I", "note": "I is said “ee” — like the English letter E" },
+          { "de": "geh", "en": "(the letter) G", "note": "G is said “gay”, always a hard g" },
+          { "de": "ha", "en": "(the letter) H", "note": "H is said “hah”" },
+          { "de": "jott", "en": "(the letter) J", "note": "J is said “yot”" },
+          { "de": "ka", "en": "(the letter) K", "note": "K is said “kah”" },
+          { "de": "kuh", "en": "(the letter) Q", "note": "Q is said “koo”" },
+          { "de": "fau", "en": "(the letter) V", "note": "V is said “fow” (like “cow”)" },
+          { "de": "weh", "en": "(the letter) W", "note": "W is said “vay”" },
+          { "de": "ix", "en": "(the letter) X", "note": "X is said “icks”" },
+          { "de": "üpsilon", "en": "(the letter) Y", "note": "Y is said “üpsilon” (written Ypsilon)" },
+          { "de": "zett", "en": "(the letter) Z", "note": "Z is said “tset”" },
+          { "de": "a-Umlaut", "en": "(the letter) Ä", "note": "Ä = a with two dots: say “a-Umlaut”" },
+          { "de": "o-Umlaut", "en": "(the letter) Ö", "note": "Ö = o with two dots: say “o-Umlaut”" },
+          { "de": "u-Umlaut", "en": "(the letter) Ü", "note": "Ü = u with two dots: say “u-Umlaut”" },
+          { "de": "Eszett", "en": "(the letter) ß", "note": "ß sounds like ss; say “ess-tset”" },
+          { "de": "großes A", "en": "capital A" },
+          { "de": "kleines a", "en": "small a" },
+          { "de": "Wie schreibt man das?", "en": "How do you spell that?" },
+          { "de": "Kannst du das buchstabieren?", "en": "Can you spell that?" },
+          { "de": "Wie bitte?", "en": "Pardon?/Sorry?" },
+          { "de": "Noch einmal, bitte.", "en": "Again, please." },
+          { "de": "Langsamer, bitte.", "en": "Slower, please." }
+        ]
+      },
+      {
+        "id": "k1-x2",
+        "title": "Laute",
+        "en": "Sounds: hear a word, spell it (extra)",
+        "items": [
+          { "de": "drei", "en": "three", "note": "ei sounds like English “eye”" },
+          { "de": "nein", "en": "no", "note": "ei sounds like English “eye”" },
+          { "de": "klein", "en": "small", "note": "ei sounds like English “eye”" },
+          { "de": "die Zeit", "en": "time", "note": "ei sounds like English “eye” (and z = ts)" },
+          { "de": "vier", "en": "four", "note": "ie sounds like English “ee” — say the second letter: ie = ee, ei = eye" },
+          { "de": "das Tier", "en": "animal", "note": "ie sounds like English “ee”" },
+          { "de": "der Brief", "en": "letter (that you post)", "note": "ie sounds like English “ee”" },
+          { "de": "die Biene", "en": "bee", "note": "ie sounds like English “ee”" },
+          { "de": "lieben", "en": "to love", "note": "ie sounds like English “ee”" },
+          { "de": "das Wasser", "en": "water", "note": "w sounds like English v" },
+          { "de": "wohnen", "en": "to live", "note": "w sounds like English v" },
+          { "de": "die Woche", "en": "week", "note": "w sounds like English v" },
+          { "de": "warm", "en": "warm", "note": "w sounds like English v" },
+          { "de": "der Vater", "en": "father", "note": "v sounds like English f" },
+          { "de": "der Vogel", "en": "bird", "note": "v sounds like English f" },
+          { "de": "voll", "en": "full", "note": "v sounds like English f" },
+          { "de": "der Zug", "en": "train", "note": "z sounds like “ts”" },
+          { "de": "zehn", "en": "ten", "note": "z sounds like “ts”" },
+          { "de": "der Zoo", "en": "zoo", "note": "z sounds like “ts”: “tsoh”" },
+          { "de": "die Katze", "en": "cat", "note": "tz sounds like “ts” too" },
+          { "de": "die Schule", "en": "school", "note": "sch sounds like English “sh”" },
+          { "de": "der Fisch", "en": "fish", "note": "sch sounds like English “sh”" },
+          { "de": "schwimmen", "en": "to swim", "note": "sch sounds like English “sh”" },
+          { "de": "ich", "en": "I", "note": "ch after i, e, ä, ö, ü is soft, like a cat hissing" },
+          { "de": "die Milch", "en": "milk", "note": "ch after l, n, r is soft, as in ich" },
+          { "de": "acht", "en": "eight", "note": "ch after a, o, u, au is in the throat, as in Scottish “loch”" },
+          { "de": "das Buch", "en": "book", "note": "ch after a, o, u, au is in the throat, as in Scottish “loch”" },
+          { "de": "das Mädchen", "en": "girl", "note": "ä sounds like the e in “bed”" },
+          { "de": "der Käse", "en": "cheese", "note": "ä sounds like the e in “bed”, but long" },
+          { "de": "zwölf", "en": "twelve", "note": "ö: say “eh” with rounded lips" },
+          { "de": "schön", "en": "beautiful", "note": "ö: say “eh” with rounded lips" },
+          { "de": "fünf", "en": "five", "note": "ü: say “ee” with rounded lips" },
+          { "de": "grün", "en": "green", "note": "ü: say “ee” with rounded lips" },
+          { "de": "die Sonne", "en": "sun", "note": "s before a vowel sounds like English z" },
+          { "de": "sieben", "en": "seven", "note": "s before a vowel sounds like English z" },
+          { "de": "der Saft", "en": "juice", "note": "s before a vowel sounds like English z" },
+          { "de": "der Sport", "en": "sport", "note": "sp at the start sounds like “shp”" },
+          { "de": "spielen", "en": "to play", "note": "sp at the start sounds like “shp”" },
+          { "de": "die Stadt", "en": "town", "note": "st at the start sounds like “sht”" },
+          { "de": "der Stuhl", "en": "chair", "note": "st at the start sounds like “sht”" },
+          { "de": "die Straße", "en": "street", "note": "st at the start sounds like “sht”; ß = ss" },
+          { "de": "neu", "en": "new", "note": "eu sounds like English “oy”" },
+          { "de": "heute", "en": "today", "note": "eu sounds like English “oy”" },
+          { "de": "das Haus", "en": "house", "note": "au sounds like English “ow”, as in “cow”" },
+          { "de": "blau", "en": "blue", "note": "au sounds like English “ow”, as in “cow”" },
+          { "de": "das Jahr", "en": "year", "note": "j sounds like English y" },
+          { "de": "jung", "en": "young", "note": "j sounds like English y" }
+        ]
+      }
+    ],
     "2": [
       {
         "id": "k2-x1",
@@ -148,6 +237,222 @@
           { "de": "Das finde ich toll!", "en": "I think that's great!" },
           { "de": "Mein Lieblingssport ist …", "en": "My favourite sport is …" },
           { "de": "Das finde ich fantastisch!", "en": "I think that's fantastic!" }
+        ]
+      }
+    ],
+    "4": [
+      {
+        "id": "k4-x1",
+        "title": "Am Montag spiele ich …",
+        "en": "Word order: a time phrase first, then the verb (extra)",
+        "items": [
+          { "de": "Am Montag spiele ich Fußball.", "en": "On Monday I play football.", "note": "Time first, then the verb (2nd idea), then ich" },
+          { "de": "Ich spiele am Montag Fußball.", "en": "I play football on Monday.", "note": "Ich first: the verb is still 2nd" },
+          { "de": "Heute gehe ich ins Kino.", "en": "Today I'm going to the cinema./Today I go to the cinema.", "note": "Heute first, so the verb comes next: gehe ich" },
+          { "de": "Am Wochenende spiele ich Tennis.", "en": "At the weekend I play tennis." },
+          { "de": "Nach der Schule mache ich Hausaufgaben.", "en": "After school I do (my) homework." },
+          { "de": "In der ersten Stunde habe ich Mathe.", "en": "In the first lesson I have maths." },
+          { "de": "Am Freitag haben wir Kunst.", "en": "On Friday we have art." },
+          { "de": "Manchmal spiele ich Gitarre.", "en": "Sometimes I play (the) guitar." },
+          { "de": "Um acht Uhr gehe ich in die Schule.", "en": "At eight o'clock I go to school./At 8 o'clock I go to school." },
+          { "de": "Am Samstag gehe ich schwimmen.", "en": "On Saturday I'm going swimming./On Saturday I go swimming." },
+          { "de": "Morgen fahre ich nach Berlin.", "en": "Tomorrow I'm going to Berlin.", "note": "Present tense + a time word = the future" },
+          { "de": "Nächste Woche fahren wir nach Spanien.", "en": "Next week we're going to Spain.", "note": "Present tense + a time word = the future" },
+          { "de": "Morgen habe ich Deutsch.", "en": "Tomorrow I have German.", "note": "Present tense + a time word = the future" },
+          { "de": "Heute Abend spielen wir Karten.", "en": "This evening we're playing cards./Tonight we're playing cards." }
+        ]
+      },
+      {
+        "id": "k4-x2",
+        "title": "Sein Bruder, ihre Schwester",
+        "en": "His and her: sein and ihr (extra)",
+        "items": [
+          { "de": "sein Bruder", "en": "his brother", "note": "sein = his; sein for der and das words" },
+          { "de": "seine Schwester", "en": "his sister", "note": "seine for die words and plurals" },
+          { "de": "ihr Bruder", "en": "her brother", "note": "ihr = her; ihr for der and das words" },
+          { "de": "ihre Schwester", "en": "her sister", "note": "ihre for die words and plurals" },
+          { "de": "seine Katze", "en": "his cat" },
+          { "de": "ihr Hund", "en": "her dog" },
+          { "de": "sein Lehrer", "en": "his teacher (male)" },
+          { "de": "ihre Lehrerin", "en": "her teacher (female)" },
+          { "de": "sein Haustier", "en": "his pet" },
+          { "de": "ihr Lieblingsfach", "en": "her favourite subject" },
+          { "de": "seine Eltern", "en": "his parents", "note": "plural: seine" },
+          { "de": "Sein Lieblingsfach ist Mathe.", "en": "His favourite subject is maths." },
+          { "de": "Ihre Lieblingsfarbe ist Blau.", "en": "Her favourite colour is blue." },
+          { "de": "Ihr Hund heißt Max.", "en": "Her dog is called Max." },
+          { "de": "Seine Mutter ist streng.", "en": "His mother is strict." }
+        ]
+      },
+      {
+        "id": "k4-x3",
+        "title": "Darf ich …? Man darf, man muss",
+        "en": "Allowed to and have to: dürfen, müssen, man (extra)",
+        "items": [
+          { "de": "Darf ich auf die Toilette gehen?", "en": "May I go to the toilet?/Can I go to the toilet?", "note": "darf + the other verb at the end" },
+          { "de": "Darf ich das Fenster aufmachen?", "en": "May I open the window?/Can I open the window?" },
+          { "de": "Darf man hier essen?", "en": "Are you allowed to eat here?" },
+          { "de": "Man darf nicht essen.", "en": "You're not allowed to eat.", "note": "man = you, people in general; man darf = you're allowed to" },
+          { "de": "Man darf nicht im Klassenzimmer essen.", "en": "You're not allowed to eat in the classroom." },
+          { "de": "Man darf kein Handy benutzen.", "en": "You're not allowed to use a mobile phone." },
+          { "de": "Man darf nicht laufen.", "en": "You're not allowed to run." },
+          { "de": "Ich darf heute nicht spielen.", "en": "I'm not allowed to play today." },
+          { "de": "Er darf Fußball spielen.", "en": "He's allowed to play football." },
+          { "de": "Man muss pünktlich sein.", "en": "You have to be on time./You must be on time.", "note": "man muss = you have to; the other verb goes to the end" },
+          { "de": "Man muss eine Uniform tragen.", "en": "You have to wear a uniform./You must wear a uniform." },
+          { "de": "Man muss leise sein.", "en": "You have to be quiet./You must be quiet." },
+          { "de": "Ich muss Hausaufgaben machen.", "en": "I have to do (my) homework./I must do (my) homework." },
+          { "de": "Das ist verboten.", "en": "That's not allowed./That's forbidden." }
+        ]
+      }
+    ],
+    "5": [
+      {
+        "id": "k5-x1",
+        "title": "Pferde und Reiten",
+        "en": "Horses and riding (extra)",
+        "items": [
+          { "de": "das Pferd", "en": "horse" },
+          { "de": "das Pony", "en": "pony" },
+          { "de": "das Fohlen", "en": "foal" },
+          { "de": "reiten", "en": "to ride (a horse)" },
+          { "de": "das Reiten", "en": "horse riding" },
+          { "de": "der Stall", "en": "stable" },
+          { "de": "der Sattel", "en": "saddle" },
+          { "de": "der Hof", "en": "farm/yard" },
+          { "de": "der Bauernhof", "en": "farm" },
+          { "de": "die Wiese", "en": "meadow" },
+          { "de": "füttern", "en": "to feed" },
+          { "de": "streicheln", "en": "to stroke" },
+          { "de": "galoppieren", "en": "to gallop" },
+          { "de": "springen", "en": "to jump" },
+          { "de": "vom Pferd fallen", "en": "to fall off a horse" },
+          { "de": "Ich reite gern.", "en": "I like riding." },
+          { "de": "Kannst du reiten?", "en": "Can you ride (a horse)?" }
+        ]
+      },
+      {
+        "id": "k5-x2",
+        "title": "Ferien auf dem Land",
+        "en": "Holidays in the country and growing up (extra)",
+        "items": [
+          { "de": "die Ferien", "en": "holidays" },
+          { "de": "auf dem Land", "en": "in the country/in the countryside" },
+          { "de": "die Ferien auf dem Land", "en": "holidays in the country/holidays in the countryside" },
+          { "de": "die Großmutter", "en": "grandmother" },
+          { "de": "Angst haben", "en": "to be scared/to be afraid" },
+          { "de": "Ich habe Angst.", "en": "I'm scared./I'm afraid." },
+          { "de": "mutig", "en": "brave" },
+          { "de": "wild", "en": "wild" },
+          { "de": "stark", "en": "strong" },
+          { "de": "frei", "en": "free" },
+          { "de": "allein", "en": "alone" },
+          { "de": "zusammen", "en": "together" },
+          { "de": "traurig", "en": "sad" },
+          { "de": "glücklich", "en": "happy" },
+          { "de": "die Freundschaft", "en": "friendship" },
+          { "de": "das Vertrauen", "en": "trust" },
+          { "de": "das Abenteuer", "en": "adventure" },
+          { "de": "erwachsen werden", "en": "to grow up" }
+        ]
+      },
+      {
+        "id": "k5-x3",
+        "title": "Rumpelstilzchen",
+        "en": "The fairy tale Rumpelstiltskin (Brothers Grimm) (extra)",
+        "items": [
+          { "de": "das Märchen", "en": "fairy tale" },
+          { "de": "der König", "en": "king" },
+          { "de": "die Königin", "en": "queen" },
+          { "de": "der Müller", "en": "miller" },
+          { "de": "die Tochter", "en": "daughter" },
+          { "de": "das Männchen", "en": "little man" },
+          { "de": "spinnen", "en": "to spin" },
+          { "de": "das Spinnrad", "en": "spinning wheel" },
+          { "de": "das Stroh", "en": "straw" },
+          { "de": "das Gold", "en": "gold" },
+          { "de": "die Kammer", "en": "chamber" },
+          { "de": "die Halskette", "en": "necklace" },
+          { "de": "der Ring", "en": "ring" },
+          { "de": "das Kind", "en": "child" },
+          { "de": "der Name", "en": "name" },
+          { "de": "raten", "en": "to guess" },
+          { "de": "der Wald", "en": "forest" },
+          { "de": "das Feuer", "en": "fire" },
+          { "de": "tanzen", "en": "to dance" },
+          { "de": "weinen", "en": "to cry" },
+          { "de": "Ist dein Name …?", "en": "Is your name …?" },
+          { "de": "Heute back ich, morgen brau ich.", "en": "Today I bake, tomorrow I brew.", "note": "From the little man's song in the Grimm tale" },
+          { "de": "Rumpelstilzchen", "en": "Rumpelstiltskin" }
+        ]
+      },
+      {
+        "id": "k5-x4",
+        "title": "Es gibt keinen Park",
+        "en": "Not a, no: kein, keine, keinen (extra)",
+        "items": [
+          { "de": "Es gibt keinen Park.", "en": "There's no park./There isn't a park.", "note": "keinen for der words after es gibt and haben" },
+          { "de": "Es gibt kein Kino.", "en": "There's no cinema./There isn't a cinema.", "note": "kein for das words" },
+          { "de": "Es gibt keine Kirche.", "en": "There's no church./There isn't a church.", "note": "keine for die words" },
+          { "de": "Es gibt keine Geschäfte.", "en": "There are no shops./There aren't any shops.", "note": "keine for plurals" },
+          { "de": "Es gibt keinen Bahnhof.", "en": "There's no railway station./There isn't a railway station." },
+          { "de": "Ich habe keinen Bruder.", "en": "I haven't got a brother./I don't have a brother." },
+          { "de": "Ich habe keine Schwester.", "en": "I haven't got a sister./I don't have a sister." },
+          { "de": "Ich habe kein Haustier.", "en": "I haven't got a pet./I don't have a pet." },
+          { "de": "Ich habe keine Zeit.", "en": "I haven't got time./I have no time." },
+          { "de": "kein Problem", "en": "no problem" }
+        ]
+      },
+      {
+        "id": "k5-x5",
+        "title": "Wörter aus Wörtern",
+        "en": "Compound nouns: two words make one (extra)",
+        "items": [
+          { "de": "der Bahnhof", "en": "railway station", "note": "die Bahn (railway) + der Hof (yard) — the last word gives der/die/das" },
+          { "de": "die Eisdiele", "en": "ice cream parlour", "note": "das Eis + die Diele → die Eisdiele" },
+          { "de": "das Hallenbad", "en": "indoor swimming pool", "note": "die Halle (hall) + das Bad (pool) → das Hallenbad" },
+          { "de": "das Freibad", "en": "outdoor swimming pool", "note": "frei (free, open) + das Bad" },
+          { "de": "die Bushaltestelle", "en": "bus stop", "note": "der Bus + die Haltestelle (stop) → die Bushaltestelle" },
+          { "de": "das Stadtzentrum", "en": "town centre", "note": "die Stadt + das Zentrum → das Stadtzentrum" },
+          { "de": "das Fahrrad", "en": "bicycle", "note": "fahren (to ride) + das Rad (wheel)" },
+          { "de": "der Handschuh", "en": "glove", "note": "die Hand + der Schuh: a hand shoe!" },
+          { "de": "der Kühlschrank", "en": "fridge", "note": "kühl (cool) + der Schrank (cupboard)" },
+          { "de": "der Geburtstag", "en": "birthday", "note": "die Geburt (birth) + der Tag (day)" },
+          { "de": "die Sommerferien", "en": "summer holidays", "note": "der Sommer + die Ferien" },
+          { "de": "das Erdbeereis", "en": "strawberry ice cream", "note": "die Erdbeere + das Eis → das Erdbeereis" },
+          { "de": "die Jugendherberge", "en": "youth hostel", "note": "die Jugend (youth) + die Herberge (hostel)" },
+          { "de": "das Lieblingsessen", "en": "favourite food", "note": "Lieblings- + das Essen" }
+        ]
+      },
+      {
+        "id": "k5-x6",
+        "title": "Was möchten Sie?",
+        "en": "Being polite to adults: Sie (extra)",
+        "items": [
+          { "de": "Was möchten Sie?", "en": "What would you like? (polite)", "note": "Sie (capital S) = you, to an adult you don't know; the verb ends -en like wir" },
+          { "de": "Möchten Sie eine Tüte?", "en": "Would you like a bag? (polite)" },
+          { "de": "Kann ich Ihnen helfen?", "en": "Can I help you? (polite)", "note": "to a friend: Kann ich dir helfen?" },
+          { "de": "Wie heißen Sie?", "en": "What's your name? (polite)", "note": "to a friend: Wie heißt du?" },
+          { "de": "Woher kommen Sie?", "en": "Where are you from? (polite)" },
+          { "de": "Wie geht es Ihnen?", "en": "How are you? (polite)", "note": "to a friend: Wie geht's?" },
+          { "de": "Sprechen Sie Englisch?", "en": "Do you speak English? (polite)" },
+          { "de": "Entschuldigen Sie, bitte!", "en": "Excuse me, please! (polite)" }
+        ]
+      },
+      {
+        "id": "k5-x7",
+        "title": "Ich werde nach Spanien fahren",
+        "en": "The future with werden (extra)",
+        "items": [
+          { "de": "Ich werde nach Spanien fahren.", "en": "I will go to Spain./I'm going to go to Spain.", "note": "werde + the other verb at the end" },
+          { "de": "Ich werde im Meer schwimmen.", "en": "I will swim in the sea." },
+          { "de": "Wir werden an den Strand gehen.", "en": "We will go to the beach." },
+          { "de": "Er wird Fußball spielen.", "en": "He will play football.", "note": "er/sie wird" },
+          { "de": "Sie wird ein Eis essen.", "en": "She will eat an ice cream." },
+          { "de": "Was wirst du in den Ferien machen?", "en": "What will you do in the holidays?", "note": "du wirst" },
+          { "de": "In den Ferien werde ich viel lesen.", "en": "In the holidays I will read a lot.", "note": "Time first, then werde, then ich" },
+          { "de": "Nächsten Sommer werde ich wandern.", "en": "Next summer I will go hiking./Next summer I will hike." },
+          { "de": "Wirst du reiten gehen?", "en": "Will you go riding?" }
         ]
       }
     ]

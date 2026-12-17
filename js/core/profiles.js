@@ -26,7 +26,7 @@
    subjects are Year 7 material). Never Year 6: the SATs area is for
    Year 6 pupils only (the parent's decision, 17 Dec 2026). */
 const SECONDARY_YEARS = [
-  { year: "Year 7", stage: "secondary", sub: "Languages, maths, science, geography, RS and history" },
+  { year: "Year 7", stage: "secondary", sub: "English, languages, maths, science, humanities, citizenship, computing" },
   { year: "Year 8", stage: "secondary", sub: "Year 8 science (the other subjects stay Year 7 for now)" }
 ];
 
@@ -34,14 +34,14 @@ export const FAMILY = [
   { id: "oskar", name: "Oskar", year: "Year 1", stage: "year1", key: "studyden_oskar",
     sub: "Sounds, reading words and tricky words", subject: "phonics", family: true },
   { id: "finn", name: "Finn", year: "Year 7", stage: "secondary", key: "ks2_sats_v2",
-    sub: "Languages, maths, science, geography, RS and history", subject: "german", family: true,
+    sub: "English, languages, maths, science, humanities, citizenship, computing", subject: "german", family: true,
     years: SECONDARY_YEARS }
 ];
 
 /* What a guest can pick (Year 1 stays for the family). */
 export const GUEST_YEARS = [
   { year: "Year 6", stage: "primary", sub: "SATs papers and practice", subject: "reading" },
-  { year: "Year 7", stage: "secondary", sub: "Languages, maths, science, geography, RS and history", subject: "german",
+  { year: "Year 7", stage: "secondary", sub: "English, languages, maths, science, humanities, citizenship, computing", subject: "german",
     years: SECONDARY_YEARS }
 ];
 

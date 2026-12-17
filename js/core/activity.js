@@ -32,7 +32,8 @@ const TRACK_URL = "api/track.php";
 export const AREAS = {
   reading: "Reading", gps: "Grammar & punctuation", maths: "Maths", spelling: "Spelling",
   german: "German", french: "French", science: "Science",
-  phonics: "Phonics", tricky: "Tricky words", geography: "Geography", rs: "RS", history: "History", menus: "Menus"
+  phonics: "Phonics", tricky: "Tricky words", geography: "Geography", rs: "RS", history: "History",
+  english: "English", citizenship: "Citizenship", computing: "Computing", menus: "Menus"
 };
 
 const PAPERS = {
@@ -77,6 +78,9 @@ export function activityFor(hash) {
     if (p[0] === "geography") return ["geography", p[1] === "learn" ? "Geography notes" : p[1] === "label" ? "Geography: name the places" : "Geography revision"];
     if (p[0] === "history") return ["history", p[1] === "learn" ? "History notes" : p[1] === "label" ? "History: name the parts" : p[1] === "explain" ? "History: longer answers" : p[1] === "booklet" ? "History: revision booklet" : "History revision"];
     if (p[0] === "rs") return ["rs", p[1] === "learn" ? "RS notes" : p[1] === "label" ? "RS: name the symbols" : p[1] === "explain" ? "RS: longer answers" : "RS revision"];
+    for (const [k, l] of [["english", "English"], ["citizenship", "Citizenship"], ["computing", "Computing"]]) {
+      if (p[0] === k) return [k, p[1] === "learn" ? `${l} notes` : p[1] === "explain" ? `${l}: longer answers` : `${l} revision`];
+    }
     const lang = LANG_AREA[p[0]];
     if (!lang) return ["menus", "Languages menu"];
     if (p[1] === "verbs") return [lang[0], `${lang[1]} verbs`];
@@ -87,7 +91,7 @@ export function activityFor(hash) {
 }
 
 /* Area of a recorded run, from its items' subject. */
-const areaOfSubject = s => (AREAS[s] ? s : s === "maths7" ? "maths" : "menus");
+const areaOfSubject = s => (AREAS[s] ? s : s === "maths7" ? "maths" : s === "english7" ? "english" : "menus");
 
 let state = null;          // { dev, session, outbox: { id: record } }
 let lastInput = 0;
@@ -194,7 +198,7 @@ async function send({ leaving = false } = {}) {
 }
 
 /* A finished run (recordAttempt): tally its marks and log it by name. */
-export function noteAttempt({ mode, paperId, items }) {
+export function noteAttempt({ mode, paperId, items, style, seconds }) {
   if (!state || !items?.length) return;
   const now = Date.now();
   const s = currentSession(now);
@@ -218,6 +222,8 @@ export function noteAttempt({ mode, paperId, items }) {
     kind: "result", id: `r-${state.dev}-${now.toString(36)}`, ts: now, area, child: s.child || "",
     ...(s.name ? { name: s.name } : {}),
     mode: String(mode || ""), label: resultLabel(mode, paperId, area, act),
+    ...(style === "type" || style === "choose" ? { style } : {}),     // how they answered: typed or picked from 4
+    ...(seconds > 0 ? { secs: Math.min(Math.round(seconds), 36000) } : {}),
     earned: Object.values(byArea).reduce((x, t) => x + t[1], 0),
     marks: Object.values(byArea).reduce((x, t) => x + t[0], 0)
   });
@@ -247,6 +253,11 @@ function resultLabel(mode, paperId, area, act) {
   if (mode === "history-label") return "History: name the parts";
   if (mode === "history-explain") return "History: longer answer";
   if (mode === "history-booklet") return "History: revision booklet";
+  for (const [k, l] of [["english", "English"], ["citizenship", "Citizenship"], ["computing", "Computing"]]) {
+    if (mode === `${k}-test`) return `${l} test`;
+    if (mode === `${k}-practise`) return `${l} practice`;
+    if (mode === `${k}-explain`) return `${l}: longer answer`;
+  }
   return act && act[0] === area ? act[1] : `${AREAS[area]} practice`;
 }
 

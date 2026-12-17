@@ -37,7 +37,7 @@ const BOARD_DAY_CAP = 100;
 const BOARD_DAY_BONUS = 10;
 const BOARD_DAY_MIN = 10;
 const BOARD_LATE_SECS = 7 * 86400;      // a session sent later than this after it started doesn't count
-const BOARD_AREAS = ['reading', 'gps', 'maths', 'spelling', 'german', 'french', 'science', 'phonics', 'tricky', 'geography', 'rs', 'history'];
+const BOARD_AREAS = ['reading', 'gps', 'maths', 'spelling', 'german', 'french', 'science', 'phonics', 'tricky', 'geography', 'rs', 'history', 'english', 'citizenship', 'computing'];
 
 function kids_fail(int $status, string $code, string $message): array {
   return ['error' => [$status, $code, $message]];

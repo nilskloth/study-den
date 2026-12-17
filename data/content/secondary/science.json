@@ -2816,7 +2816,8 @@
     "A car at a steady speed: **driving force** forwards = **drag** backwards, and **weight** down = **support force** up. A hanging lamp: **tension** up = **weight** down.",
     "**Turning forces (moments):** a force can make something turn about a **pivot**. **Moment = force (N) × distance from the pivot (m)**, measured in **newton metres (N m)**.",
     "A seesaw balances when the **anticlockwise moment = the clockwise moment**: 400 N × 3 m = 600 N × 2 m = 1200 N m.",
-    "**Levers** use a long distance from the pivot so a **small force** gives a **big turning effect**: spanners, crowbars, door handles placed far from the hinge."
+    "**Levers** use a long distance from the pivot so a **small force** gives a **big turning effect**: spanners, crowbars, door handles placed far from the hinge.",
+    "**The principle of moments:** an object is **balanced** when the **total clockwise moment = the total anticlockwise moment** about the pivot."
    ],
    "keywords": [
     [
@@ -2850,6 +2851,14 @@
     [
      "pivot",
      "the point something turns about"
+    ],
+    [
+     "principle of moments",
+     "balanced when total clockwise moment = total anticlockwise moment"
+    ],
+    [
+     "newton metre (N m)",
+     "the unit of a moment"
     ]
    ],
    "questions": [
@@ -3153,6 +3162,109 @@
       "modelAnswer": "Gravity pulls her down with her weight, and the road pushes up with an equal support force. Pedalling gives a forward driving force, and air resistance and friction push backwards with the same size of force. All the forces balance, so the resultant force is zero and she is in equilibrium. That means her motion does not change: she keeps the same speed in the same direction."
      },
      "tip": "Name the forces in pairs and say which ones balance."
+    },
+    {
+     "id": "f-eq-19",
+     "type": "mcq",
+     "stem": "How do you calculate the moment of a force?",
+     "answer": "force × distance from the pivot",
+     "choices": [
+      "force ÷ distance from the pivot",
+      "force + distance from the pivot",
+      "mass × distance from the pivot"
+     ],
+     "explain": "Moment (N m) = force (N) × perpendicular distance from the pivot (m)."
+    },
+    {
+     "id": "f-eq-20",
+     "type": "short",
+     "stem": "What is the unit of a moment?",
+     "answer": "newton metre",
+     "accept": [
+      "newton metres",
+      "N m",
+      "Nm",
+      "newton-metre",
+      "newton-metres"
+     ],
+     "choices": [
+      "newton",
+      "joule",
+      "metre"
+     ],
+     "explain": "Force in newtons × distance in metres gives a moment in newton metres (N m)."
+    },
+    {
+     "id": "f-eq-21",
+     "type": "short",
+     "stem": "A 10 N force pushes on a spanner 0.2 m from the nut. What is the moment, in N m?",
+     "answer": "2",
+     "accept": [
+      "2 N m",
+      "2 Nm",
+      "2Nm",
+      "2 newton metres"
+     ],
+     "choices": [
+      "50",
+      "10.2",
+      "20"
+     ],
+     "explain": "Moment = force × distance = 10 N × 0.2 m = 2 N m."
+    },
+    {
+     "id": "f-eq-22",
+     "type": "short",
+     "stem": "A 5 N weight hangs 4 m from a pivot. What is its moment, in N m?",
+     "answer": "20",
+     "accept": [
+      "20 N m",
+      "20 Nm",
+      "20Nm",
+      "20 newton metres"
+     ],
+     "choices": [
+      "1.25",
+      "9",
+      "0.8"
+     ],
+     "explain": "Moment = force × distance = 5 N × 4 m = 20 N m."
+    },
+    {
+     "id": "f-eq-23",
+     "type": "mcq",
+     "stem": "What is the principle of moments?",
+     "answer": "an object is balanced when the total clockwise moment equals the total anticlockwise moment",
+     "choices": [
+      "an object is balanced when the forces on each side are equal, whatever their distances",
+      "the moment is biggest when the force is at the pivot",
+      "a seesaw always tips towards the heavier person"
+     ],
+     "explain": "Balance depends on moments, not forces alone: a small force far from the pivot can balance a big force close to it."
+    },
+    {
+     "id": "f-eq-24",
+     "type": "short",
+     "stem": "On a seesaw a 200 N child sits 3 m from the pivot. What force, in N, must push down 2 m from the pivot on the other side to balance it?",
+     "answer": "300",
+     "accept": [
+      "300 N",
+      "300N",
+      "300 newtons"
+     ],
+     "choices": [
+      "200",
+      "600",
+      "133"
+     ],
+     "explain": "Anticlockwise moment = 200 × 3 = 600 N m. To balance, the clockwise moment must be 600 N m: 600 ÷ 2 = 300 N."
+    },
+    {
+     "id": "f-eq-25",
+     "type": "tf",
+     "stem": "A force pushing exactly at the pivot has no turning effect.",
+     "answer": true,
+     "explain": "The distance from the pivot is 0, so the moment = force × 0 = 0."
     }
    ]
   },
@@ -23940,7 +24052,9 @@
     "**Non-metal oxides are acidic** — they dissolve in water to make **acidic** solutions. Sulfur dioxide from burning fuels causes **acid rain**.",
     "Oxidation can be **slow**: **rusting** is iron reacting with oxygen and water. A shiny metal that turns **dull** or dark on the surface (tarnishing) has reacted with oxygen — a **chemical change**.",
     "In a **particle diagram** the atoms are **rearranged**: none are made or destroyed. The oxide has **more mass** than the metal because oxygen atoms have joined it.",
-    "To write a **word equation**: reactants on the left, an arrow (→, meaning 'makes'), products on the right."
+    "To write a **word equation**: reactants on the left, an arrow (→, meaning 'makes'), products on the right.",
+    "In a **chemical reaction** a **new substance** is made. Signs that a reaction has happened: **bubbles of gas** (fizzing), a **colour change**, a **temperature change** (getting hot or cold), a **precipitate** (a solid forming in a liquid), or **light and sound** (a flame, a bang). Chemical changes are usually **hard to reverse**.",
+    "In a **physical change** (melting, freezing, boiling, dissolving) **no new substance** is made and the change is **easy to reverse**: ice melts to water, and water freezes back to ice."
    ],
    "keywords": [
     [
@@ -23970,6 +24084,18 @@
     [
      "chemical change",
      "a change that makes a new substance"
+    ],
+    [
+     "chemical reaction",
+     "a change in which atoms are rearranged to make new substances"
+    ],
+    [
+     "physical change",
+     "a change in which no new substance is made, e.g. melting or dissolving; easy to reverse"
+    ],
+    [
+     "precipitate",
+     "a solid that forms when two solutions react"
     ]
    ],
    "questions": [
@@ -24189,6 +24315,88 @@
      "stem": "Oxidation only happens when something is set on fire.",
      "answer": false,
      "explain": "Burning is fast oxidation, but oxidation can also be slow, like iron rusting or metals tarnishing."
+    },
+    {
+     "id": "rx-oxygen-17",
+     "type": "mcq",
+     "stem": "What always happens in a chemical reaction?",
+     "answer": "a new substance is made",
+     "choices": [
+      "the substance changes state",
+      "the mixture gets hotter",
+      "a gas is given off"
+     ],
+     "explain": "A new substance is the one thing every chemical reaction makes. Heat, gas and colour changes are signs that often (not always) show it."
+    },
+    {
+     "id": "rx-oxygen-18",
+     "type": "mcq",
+     "stem": "Which of these is a sign that a chemical reaction has happened?",
+     "answer": "fizzing as bubbles of gas are given off",
+     "choices": [
+      "ice melting into water",
+      "sugar dissolving in tea",
+      "water boiling in a kettle"
+     ],
+     "explain": "Gas being made is a sign of a new substance. Melting, dissolving and boiling are physical changes."
+    },
+    {
+     "id": "rx-oxygen-19",
+     "type": "short",
+     "stem": "Two clear solutions are mixed and a cloudy solid forms in the liquid. What is this solid called?",
+     "answer": "precipitate",
+     "accept": [
+      "a precipitate"
+     ],
+     "choices": [
+      "solution",
+      "solvent",
+      "residue"
+     ],
+     "explain": "A precipitate is a solid made when two solutions react — a sign of a chemical reaction."
+    },
+    {
+     "id": "rx-oxygen-20",
+     "type": "mcq",
+     "stem": "Which of these is a chemical change?",
+     "answer": "baking a cake",
+     "choices": [
+      "melting chocolate",
+      "freezing water",
+      "dissolving salt in water"
+     ],
+     "explain": "Baking makes new substances and cannot be undone. Melting, freezing and dissolving are physical changes — no new substance, easy to reverse."
+    },
+    {
+     "id": "rx-oxygen-21",
+     "type": "mcq",
+     "stem": "Which of these is a physical change?",
+     "answer": "wax melting",
+     "choices": [
+      "wood burning",
+      "an egg frying",
+      "iron rusting"
+     ],
+     "explain": "Melted wax sets again when it cools — no new substance. Burning, cooking and rusting make new substances."
+    },
+    {
+     "id": "rx-oxygen-22",
+     "type": "tf",
+     "stem": "Chemical changes are usually easy to reverse.",
+     "answer": false,
+     "explain": "Chemical changes are usually hard to reverse because new substances have been made. Physical changes are usually easy to reverse."
+    },
+    {
+     "id": "rx-oxygen-23",
+     "type": "mcq",
+     "stem": "A strip of magnesium is put into acid. It fizzes and the test tube gets warm. What do these show?",
+     "answer": "a chemical reaction is happening",
+     "choices": [
+      "the magnesium is melting",
+      "the magnesium is dissolving like sugar",
+      "the acid is boiling"
+     ],
+     "explain": "Gas given off and a temperature change are two signs of a chemical reaction: new substances (hydrogen and a salt) are made."
     }
    ]
   },
@@ -37261,7 +37469,8 @@
     "**Environmental changes** — a cold winter, a drought, a flood, a hedge or wood cut down — change the food, water and shelter available, so populations change.",
     "**Toxic materials** such as pesticides or oil spills can kill organisms directly, or kill their food.",
     "A **new species brought into an area** can upset a food web: it may eat the native species, compete with them, spread disease, and often has no predators of its own. Grey squirrels from North America have pushed out red squirrels across most of England.",
-    "With population **data**, look at what changed just **before** the rise or fall — a new predator, a hard winter, a disease — to work out the most likely cause."
+    "With population **data**, look at what changed just **before** the rise or fall — a new predator, a hard winter, a disease — to work out the most likely cause.",
+    "**Habitat**: the place where an organism lives. **Population**: all the organisms of **one species** living in a habitat. **Community**: **all the populations** of different species living in a habitat. **Ecosystem**: the community **plus** the non-living parts of its environment (soil, water, air, light)."
    ],
    "keywords": [
     [
@@ -37295,6 +37504,22 @@
     [
      "introduced species",
      "a species brought into an area where it did not live before"
+    ],
+    [
+     "habitat",
+     "the place where an organism lives"
+    ],
+    [
+     "population",
+     "all the organisms of one species in a habitat"
+    ],
+    [
+     "community",
+     "all the populations of different species in a habitat"
+    ],
+    [
+     "ecosystem",
+     "a community and the non-living environment it lives in"
     ]
    ],
    "questions": [
@@ -37583,6 +37808,81 @@
      },
      "image": "ec-predprey",
      "tip": "Use the words prey, predator, food — and say which comes first."
+    },
+    {
+     "id": "ec-populations-19",
+     "type": "short",
+     "stem": "What is the word for the place where an organism lives?",
+     "answer": "habitat",
+     "accept": [],
+     "choices": [
+      "population",
+      "community",
+      "ecosystem"
+     ],
+     "explain": "A habitat is the place an organism lives, e.g. a pond, a wood or a rock pool."
+    },
+    {
+     "id": "ec-populations-20",
+     "type": "short",
+     "stem": "What is the word for all the organisms of one species living in a habitat?",
+     "answer": "population",
+     "accept": [],
+     "choices": [
+      "community",
+      "habitat",
+      "ecosystem"
+     ],
+     "explain": "A population is one species — e.g. all the frogs in a pond."
+    },
+    {
+     "id": "ec-populations-21",
+     "type": "short",
+     "stem": "What is the word for all the populations of different species living in a habitat?",
+     "answer": "community",
+     "accept": [],
+     "choices": [
+      "population",
+      "habitat",
+      "species"
+     ],
+     "explain": "A community is every living species in the habitat together — the frogs, fish, insects and plants in a pond."
+    },
+    {
+     "id": "ec-populations-22",
+     "type": "mcq",
+     "stem": "What is an ecosystem?",
+     "answer": "a community of living things together with the non-living parts of their environment",
+     "choices": [
+      "all the organisms of one species in an area",
+      "the place where one animal lives",
+      "a food chain with a predator at the end"
+     ],
+     "explain": "An ecosystem is the living community plus non-living things such as water, soil, air and light."
+    },
+    {
+     "id": "ec-populations-23",
+     "type": "mcq",
+     "stem": "All the frogs in a pond are counted. What is being counted?",
+     "answer": "a population",
+     "choices": [
+      "a community",
+      "an ecosystem",
+      "a habitat"
+     ],
+     "explain": "Frogs are one species, so all the frogs in the pond are a population."
+    },
+    {
+     "id": "ec-populations-24",
+     "type": "mcq",
+     "stem": "Two male deer fight in the autumn. What are they most likely competing for?",
+     "answer": "mates",
+     "choices": [
+      "light",
+      "minerals",
+      "carbon dioxide"
+     ],
+     "explain": "Animals compete for food, water, space (territory) and mates. Light and minerals are what plants compete for."
     }
    ]
   },
@@ -38795,7 +39095,9 @@
     "**Animals**: **juicy, brightly coloured** fruits are eaten; the seeds have tough coats, pass through the gut unharmed and come out in **droppings**, far away. Fruits with **hooks** catch on fur and drop off later.",
     "Some pods dry out and **burst open**, flinging the seeds away (peas, gorse).",
     "To **work out** how a seed is dispersed, look at its features: wings or hairs → wind; floats → water; juicy and colourful → eaten; hooks → stuck on fur.",
-    "Plants make **many** seeds because most land where they cannot grow or are eaten — making lots means some will survive."
+    "Plants make **many** seeds because most land where they cannot grow or are eaten — making lots means some will survive.",
+    "**Germination** is when a seed starts to grow into a new plant. A seed needs **water**, **warmth** and **oxygen** to germinate — not light at first, because the shoot lives on the seed's **food store** until its first leaves can photosynthesise.",
+    "The life cycle of a flowering plant: **pollination → fertilisation → seed (and fruit) → dispersal → germination** → a new plant that grows and flowers."
    ],
    "keywords": [
     [
@@ -38825,6 +39127,10 @@
     [
      "germinate",
      "when a seed starts to grow"
+    ],
+    [
+     "germination",
+     "when a seed starts to grow; it needs water, warmth and oxygen"
     ]
    ],
    "questions": [
@@ -39102,6 +39408,77 @@
       "modelAnswer": "If the seeds fell under the parent plant, the seedlings would compete with the parent and with each other for light, water, space and minerals, and the parent's leaves would shade them. Dispersal spreads the seeds away, so there is less competition: more seedlings survive and the parent is not weakened. It also lets the plant reach new areas, so the species survives even if one place changes."
      },
      "tip": "Name the resources they would compete for."
+    },
+    {
+     "id": "ec-dispersal-18",
+     "type": "short",
+     "stem": "What is it called when a seed starts to grow into a new plant?",
+     "answer": "germination",
+     "accept": [
+      "germinating",
+      "germinate"
+     ],
+     "choices": [
+      "pollination",
+      "fertilisation",
+      "dispersal"
+     ],
+     "explain": "Germination is the first stage of growth: the root comes out first, then the shoot."
+    },
+    {
+     "id": "ec-dispersal-19",
+     "type": "mcq",
+     "stem": "Which three things does a seed need to germinate?",
+     "answer": "water, warmth and oxygen",
+     "choices": [
+      "light, water and soil",
+      "light, warmth and carbon dioxide",
+      "soil, fertiliser and light"
+     ],
+     "explain": "Water, warmth and oxygen. Many seeds germinate in the dark under the soil; they need light only once the leaves appear."
+    },
+    {
+     "id": "ec-dispersal-20",
+     "type": "tf",
+     "stem": "A seed must be in the light to germinate.",
+     "answer": false,
+     "explain": "Seeds usually germinate under the soil in the dark. The young shoot uses the seed's food store until its leaves reach the light."
+    },
+    {
+     "id": "ec-dispersal-21",
+     "type": "mcq",
+     "stem": "Where does a germinating seed get its energy from before its leaves can photosynthesise?",
+     "answer": "the food store inside the seed",
+     "choices": [
+      "the light",
+      "the soil",
+      "the parent plant"
+     ],
+     "explain": "The seed carries a food store (starch). The young plant uses it until its first leaves can make food by photosynthesis."
+    },
+    {
+     "id": "ec-dispersal-22",
+     "type": "mcq",
+     "stem": "Which is the right order in the life of a flowering plant?",
+     "answer": "pollination → fertilisation → seed → dispersal → germination",
+     "choices": [
+      "fertilisation → pollination → seed → germination → dispersal",
+      "pollination → seed → fertilisation → dispersal → germination",
+      "dispersal → pollination → fertilisation → germination → seed"
+     ],
+     "explain": "Pollen reaches the stigma (pollination), the nuclei join (fertilisation), the ovule becomes a seed, the seed is spread (dispersal), then it starts to grow (germination)."
+    },
+    {
+     "id": "ec-dispersal-23",
+     "type": "mcq",
+     "stem": "Seeds are kept in a sealed jar of dry, cold air for years and do not grow. Why?",
+     "answer": "they have no water and are not warm enough to germinate",
+     "choices": [
+      "they have no light",
+      "they have no soil",
+      "they have too much oxygen"
+     ],
+     "explain": "Without water and warmth a seed stays dormant. Seed banks store seeds dry and cold for exactly this reason."
     }
    ]
   },
@@ -42092,7 +42469,11 @@
     "The **cervix** is a ring of muscle at the entrance to the uterus; it holds the baby in during pregnancy. The **vagina** is where sperm are received and the baby leaves the body at birth.",
     "The **testes** (one: testis) make sperm. They hang outside the body in the **scrotum**, where it is a little cooler — best for making sperm.",
     "The **sperm duct** carries sperm from a testis to the urethra. **Glands** add a fluid that gives sperm nutrients; sperm plus fluid is **semen**.",
-    "The **urethra** carries semen (or urine — never both at once) through the **penis**, which carries sperm out of the male's body."
+    "The **urethra** carries semen (or urine — never both at once) through the **penis**, which carries sperm out of the male's body.",
+    "**Adolescence** is the time when a child changes into an adult — in the body and in the emotions. **Puberty** is the part of adolescence when the **body** changes so that it can reproduce.",
+    "Puberty is started by **sex hormones**: **testosterone** (made in the testes) in boys and **oestrogen** (made in the ovaries) in girls. It usually starts at around **10–14 in girls** and around **11–15 in boys** — everyone is different.",
+    "**Both:** hair grows in the **armpits** and **pubic area**, a **growth spurt**, more **sweat** and body odour (so washing matters more), skin may get oily or spotty, and **emotional changes** (mood swings, new feelings).",
+    "**Girls:** **breasts develop**, **hips widen**, the ovaries start **releasing eggs** and **periods start** (the menstrual cycle). **Boys:** the **voice breaks** (gets deeper), **facial and body hair** grows, **shoulders broaden**, the testes and penis get bigger and the **testes start making sperm**."
    ],
    "keywords": [
     [
@@ -42134,6 +42515,26 @@
     [
      "penis",
      "organ that carries sperm out of the male's body"
+    ],
+    [
+     "adolescence",
+     "the time when a child changes into an adult, physically and emotionally"
+    ],
+    [
+     "puberty",
+     "the body changes in adolescence that make reproduction possible"
+    ],
+    [
+     "hormone",
+     "a chemical messenger carried in the blood"
+    ],
+    [
+     "testosterone",
+     "the male sex hormone, made in the testes"
+    ],
+    [
+     "oestrogen",
+     "the female sex hormone, made in the ovaries"
     ]
    ],
    "questions": [
@@ -42456,6 +42857,138 @@
       "the organ that makes sperm"
      ],
      "explain": "The cervix stays closed during pregnancy and widens at birth."
+    },
+    {
+     "id": "gn-repro-systems-21",
+     "type": "short",
+     "stem": "What is the name for the stage when the body changes so that it is able to reproduce?",
+     "answer": "puberty",
+     "accept": [],
+     "choices": [
+      "adolescence",
+      "menstruation",
+      "fertilisation"
+     ],
+     "explain": "Puberty is the physical part of growing up. Adolescence is the whole time of change from child to adult, emotions included."
+    },
+    {
+     "id": "gn-repro-systems-22",
+     "type": "mcq",
+     "stem": "What is the difference between puberty and adolescence?",
+     "answer": "puberty is the body's changes; adolescence also includes emotional changes on the way to adulthood",
+     "choices": [
+      "they mean exactly the same thing",
+      "puberty only happens to girls; adolescence only to boys",
+      "adolescence comes first and puberty starts after it ends"
+     ],
+     "explain": "Adolescence is the whole time between childhood and adulthood. Puberty is the part of it when the body becomes able to reproduce."
+    },
+    {
+     "id": "gn-repro-systems-23",
+     "type": "mcq",
+     "stem": "What starts the changes of puberty?",
+     "answer": "sex hormones released into the blood",
+     "choices": [
+      "eating more food",
+      "the growth of new bones",
+      "a virus caught in childhood"
+     ],
+     "explain": "Sex hormones (testosterone in boys, oestrogen in girls) are chemical messengers that travel in the blood and start the changes."
+    },
+    {
+     "id": "gn-repro-systems-24",
+     "type": "short",
+     "stem": "Which sex hormone, made in the testes, causes the changes of puberty in boys?",
+     "answer": "testosterone",
+     "accept": [],
+     "choices": [
+      "oestrogen",
+      "insulin",
+      "adrenaline"
+     ],
+     "explain": "Testosterone is made in the testes. Oestrogen, made in the ovaries, causes the changes in girls."
+    },
+    {
+     "id": "gn-repro-systems-25",
+     "type": "short",
+     "stem": "Which sex hormone, made in the ovaries, causes the changes of puberty in girls?",
+     "answer": "oestrogen",
+     "accept": [
+      "estrogen"
+     ],
+     "choices": [
+      "testosterone",
+      "insulin",
+      "adrenaline"
+     ],
+     "explain": "Oestrogen is made in the ovaries. It also helps control the menstrual cycle."
+    },
+    {
+     "id": "gn-repro-systems-26",
+     "type": "mcq",
+     "stem": "Which change happens during puberty in both boys and girls?",
+     "answer": "hair grows in the armpits and pubic area",
+     "choices": [
+      "the voice breaks",
+      "periods start",
+      "the shoulders broaden"
+     ],
+     "explain": "Body hair, a growth spurt, more sweat and emotional changes happen to everyone. Voice breaking and broader shoulders are boys' changes; periods are girls'."
+    },
+    {
+     "id": "gn-repro-systems-27",
+     "type": "mcq",
+     "stem": "Which of these is a change that happens only in girls during puberty?",
+     "answer": "breasts develop and hips widen",
+     "choices": [
+      "the voice gets deeper",
+      "facial hair grows",
+      "a growth spurt"
+     ],
+     "explain": "In girls the breasts develop, the hips widen and periods start. A growth spurt happens in both."
+    },
+    {
+     "id": "gn-repro-systems-28",
+     "type": "mcq",
+     "stem": "Which of these is a change that happens only in boys during puberty?",
+     "answer": "the voice breaks and the testes start making sperm",
+     "choices": [
+      "periods start",
+      "hair grows in the armpits",
+      "more sweat is made"
+     ],
+     "explain": "In boys the voice deepens, facial hair grows, shoulders broaden and the testes start making sperm. Armpit hair and sweat happen in both."
+    },
+    {
+     "id": "gn-repro-systems-29",
+     "type": "tf",
+     "stem": "Puberty starts at exactly the same age for everybody.",
+     "answer": false,
+     "explain": "Everyone is different. It usually starts at around 10–14 in girls and around 11–15 in boys."
+    },
+    {
+     "id": "gn-repro-systems-30",
+     "type": "mcq",
+     "stem": "Why is it more important to wash every day once puberty starts?",
+     "answer": "the body makes more sweat, which can lead to body odour",
+     "choices": [
+      "the skin stops making oil",
+      "hair stops growing",
+      "the body makes less sweat"
+     ],
+     "explain": "Sweat glands become more active in puberty. Bacteria feeding on sweat cause body odour, so regular washing helps."
+    },
+    {
+     "id": "gn-repro-systems-31",
+     "type": "mcq",
+     "stem": "Which of these is an emotional change in adolescence?",
+     "answer": "mood swings and new feelings",
+     "choices": [
+      "the voice breaking",
+      "breasts developing",
+      "a growth spurt"
+     ],
+     "explain": "Hormones affect feelings too: mood swings, new feelings and wanting more independence are a normal part of adolescence."
     }
    ]
   },

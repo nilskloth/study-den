@@ -974,7 +974,8 @@
         "text": "I can describe pollination, fertilisation and germination in plants.",
         "topics": [
          "ec-flower",
-         "ec-pollination"
+         "ec-pollination",
+         "ec-dispersal"
         ]
        },
        {
@@ -1084,6 +1085,7 @@
         "id": "sc-b16",
         "text": "I can describe and calculate the turning moment of a force.",
         "topics": [
+         "f-equil",
          "en-machines"
         ]
        }
@@ -1216,7 +1218,8 @@
        },
        {
         "id": "sc-c12",
-        "text": "I can collect data carefully in a team and present my experiment."
+        "text": "I can collect data carefully in a team and present my experiment.",
+        "practical": true
        }
       ]
      }
@@ -1491,11 +1494,17 @@
       "items": [
        {
         "id": "de-a1",
-        "text": "I can say the German alphabet, and spell a word out loud."
+        "text": "I can say the German alphabet, and spell a word out loud.",
+        "sections": [
+         "k1-x1"
+        ]
        },
        {
         "id": "de-a2",
-        "text": "I can pronounce German words and guess how new words sound and are spelt."
+        "text": "I can pronounce German words and guess how new words sound and are spelt.",
+        "sections": [
+         "k1-x2"
+        ]
        }
       ]
      },
@@ -1748,7 +1757,10 @@
        },
        {
         "id": "de-b10",
-        "text": "I can put the verb second after a time phrase, and talk about the future with a time phrase."
+        "text": "I can put the verb second after a time phrase, and talk about the future with a time phrase.",
+        "sections": [
+         "k4-x1"
+        ]
        },
        {
         "id": "de-b11",
@@ -1759,7 +1771,10 @@
        },
        {
         "id": "de-b12",
-        "text": "I can use sein and ihr (his, her)."
+        "text": "I can use sein and ihr (his, her).",
+        "sections": [
+         "k4-x2"
+        ]
        },
        {
         "id": "de-b13",
@@ -1770,7 +1785,13 @@
        },
        {
         "id": "de-b14",
-        "text": "I can use dürfen (singular) and man."
+        "text": "I can use dürfen (singular) and man.",
+        "sections": [
+         "k4-x3"
+        ],
+        "verbs": [
+         "de-v-durfen"
+        ]
        }
       ]
      }
@@ -1816,7 +1837,12 @@
        },
        {
         "id": "de-c4",
-        "text": "I know words from the film Ostwind and the fairy tale Rumpelstilzchen."
+        "text": "I know words from the film Ostwind and the fairy tale Rumpelstilzchen.",
+        "sections": [
+         "k5-x1",
+         "k5-x2",
+         "k5-x3"
+        ]
        }
       ]
      },
@@ -1827,7 +1853,9 @@
         "id": "de-c5",
         "text": "I can use kein to say what there isn't, and build compound nouns.",
         "sections": [
-         "k5-s1"
+         "k5-s1",
+         "k5-x4",
+         "k5-x5"
         ]
        },
        {
@@ -1835,7 +1863,8 @@
         "text": "I can use ich möchte, and Sie to be polite.",
         "sections": [
          "k5-s3",
-         "k5-s4"
+         "k5-s4",
+         "k5-x6"
         ],
         "verbs": [
          "de-v-mochten"
@@ -1855,7 +1884,9 @@
         "verbs": [
          "de-v-werden"
         ],
-        "href": "#/secondary/de/verbs/de-v-werden"
+        "sections": [
+         "k5-x7"
+        ]
        }
       ]
      }
@@ -1880,11 +1911,17 @@
       "items": [
        {
         "id": "fr-a1",
-        "text": "I can say the French alphabet."
+        "text": "I can say the French alphabet.",
+        "sections": [
+         "k1-x10"
+        ]
        },
        {
         "id": "fr-a2",
-        "text": "I can pronounce é, i and u, and remember the silent letters."
+        "text": "I can pronounce é, i and u, and remember the silent letters.",
+        "sections": [
+         "k1-x11"
+        ]
        }
       ]
      },
@@ -1905,7 +1942,8 @@
         "text": "I can use numbers up to 31 and the days of the week.",
         "sections": [
          "k1-x1",
-         "k1-x8"
+         "k1-x8",
+         "k1-x13"
         ]
        },
        {
@@ -1943,11 +1981,18 @@
        },
        {
         "id": "fr-a9",
-        "text": "I can say and recognise colours."
+        "text": "I can say and recognise colours.",
+        "sections": [
+         "k1-x12"
+        ]
        },
        {
         "id": "fr-a10",
-        "text": "I can tell the time, and ask about times and what you do."
+        "text": "I can tell the time, and ask about times and what you do.",
+        "sections": [
+         "k1-x14",
+         "k2-x3"
+        ]
        },
        {
         "id": "fr-a11",
@@ -1958,7 +2003,12 @@
        },
        {
         "id": "fr-a12",
-        "text": "I can describe my school uniform, what's in my school and my school day."
+        "text": "I can describe my school uniform, what's in my school and my school day.",
+        "sections": [
+         "k2-x1",
+         "k2-x2",
+         "k2-x3"
+        ]
        }
       ]
      },
@@ -2005,7 +2055,9 @@
          "fr-v-adorer",
          "fr-v-detester",
          "fr-v-jouer",
-         "fr-v-habiter"
+         "fr-v-habiter",
+         "fr-v-finir",
+         "fr-v-attendre"
         ],
         "href": "#/secondary/fr/verbs/fr-v-aimer"
        },
@@ -2026,7 +2078,11 @@
        },
        {
         "id": "fr-a20",
-        "text": "I can use il y a and il n'y a pas de, and time expressions."
+        "text": "I can use il y a and il n'y a pas de, and time expressions.",
+        "sections": [
+         "k2-x2",
+         "k2-x3"
+        ]
        }
       ]
      }
@@ -2053,7 +2109,10 @@
       "items": [
        {
         "id": "fr-b1",
-        "text": "I can describe the weather and seasons."
+        "text": "I can describe the weather and seasons.",
+        "sections": [
+         "k3-x1"
+        ]
        },
        {
         "id": "fr-b2",
@@ -2064,27 +2123,40 @@
        },
        {
         "id": "fr-b3",
-        "text": "I can ask questions with est-ce que … ? and qu'est-ce que … ?"
+        "text": "I can ask questions with est-ce que … ? and qu'est-ce que … ?",
+        "sections": [
+         "k3-x2"
+        ]
        },
        {
         "id": "fr-b4",
         "text": "I can talk about my pets and family, and describe how people look.",
         "sections": [
          "k1-x6",
-         "k1-x7"
+         "k1-x7",
+         "k3-x4"
         ]
        },
        {
         "id": "fr-b5",
-        "text": "I can count to 100."
+        "text": "I can count to 100.",
+        "sections": [
+         "k3-x3"
+        ]
        },
        {
         "id": "fr-b6",
-        "text": "I can describe where I live and the rooms in my house."
+        "text": "I can describe where I live and the rooms in my house.",
+        "sections": [
+         "k3-x5"
+        ]
        },
        {
         "id": "fr-b7",
-        "text": "I can say what I eat and drink for breakfast."
+        "text": "I can say what I eat and drink for breakfast.",
+        "sections": [
+         "k3-x6"
+        ]
        }
       ]
      },
@@ -2096,8 +2168,10 @@
         "text": "I can use -er, -ir and -re verbs, including -er verbs with nous.",
         "verbs": [
          "fr-v-jouer",
-         "fr-v-habiter",
-         "fr-v-aimer"
+         "fr-v-manger",
+         "fr-v-finir",
+         "fr-v-attendre",
+         "fr-v-vendre"
         ],
         "href": "#/secondary/fr/verbs/fr-v-jouer"
        },
@@ -2108,7 +2182,8 @@
          "fr-v-jouer",
          "fr-v-faire",
          "fr-v-etre",
-         "fr-v-aller"
+         "fr-v-aller",
+         "fr-v-vouloir"
         ],
         "href": "#/secondary/fr/verbs/fr-v-jouer"
        },
@@ -2121,11 +2196,18 @@
        },
        {
         "id": "fr-b11",
-        "text": "I can use du, de la, de l' (some)."
+        "text": "I can use du, de la, de l' (some).",
+        "sections": [
+         "k3-x6"
+        ]
        },
        {
         "id": "fr-b12",
-        "text": "I can use il y a / il n'y a pas de, and time expressions."
+        "text": "I can use il y a / il n'y a pas de, and time expressions.",
+        "sections": [
+         "k2-x3",
+         "k4-x1"
+        ]
        }
       ]
      }
@@ -2148,19 +2230,33 @@
       "items": [
        {
         "id": "fr-c1",
-        "text": "I can say what there is (and isn't) in my town, and what I think of it."
+        "text": "I can say what there is (and isn't) in my town, and what I think of it.",
+        "sections": [
+         "k4-x1",
+         "k4-x2"
+        ]
        },
        {
         "id": "fr-c2",
-        "text": "I can understand prices in euros, and order food and drink."
+        "text": "I can understand prices in euros, and order food and drink.",
+        "sections": [
+         "k4-x5"
+        ]
        },
        {
         "id": "fr-c3",
-        "text": "I can say where I go at the weekend, and invite someone out."
+        "text": "I can say where I go at the weekend, and invite someone out.",
+        "sections": [
+         "k4-x3",
+         "k4-x4"
+        ]
        },
        {
         "id": "fr-c4",
-        "text": "I can understand directions."
+        "text": "I can understand directions.",
+        "sections": [
+         "k4-x6"
+        ]
        }
       ]
      },
@@ -2170,22 +2266,33 @@
        {
         "id": "fr-c5",
         "text": "I can use aller with au / à la / à l' / aux.",
+        "sections": [
+         "k4-x3"
+        ],
         "verbs": [
          "fr-v-aller"
-        ],
-        "href": "#/secondary/fr/verbs/fr-v-aller"
+        ]
        },
        {
         "id": "fr-c6",
-        "text": "I know when to say tu and when vous."
+        "text": "I know when to say tu and when vous.",
+        "sections": [
+         "k4-x7"
+        ]
        },
        {
         "id": "fr-c7",
-        "text": "I can say what I'm going to do (near future), and use two tenses together."
+        "text": "I can say what I'm going to do (near future), and use two tenses together.",
+        "sections": [
+         "k4-x8"
+        ]
        },
        {
         "id": "fr-c8",
-        "text": "I can start to use the passé composé."
+        "text": "I can start to use the passé composé.",
+        "sections": [
+         "k4-x9"
+        ]
        }
       ]
      }
@@ -2198,6 +2305,650 @@
      {
       "title": "BBC Bitesize: French grammar",
       "url": "https://www.bbc.co.uk/bitesize/topics/z7t8kmn"
+     }
+    ]
+   }
+  },
+  "english7": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Culture and identity",
+      "items": [
+       {
+        "id": "en-a1",
+        "text": "I can read and understand poems about culture and identity.",
+        "topics": [
+         "reading-poetry",
+         "poetry-terms",
+         "writers"
+        ]
+       },
+       {
+        "id": "en-a2",
+        "text": "I can discuss the ideas and feelings in a poem, pointing to particular words.",
+        "topics": [
+         "reading-poetry"
+        ]
+       },
+       {
+        "id": "en-a3",
+        "text": "I can choose, rehearse and perform a poem.",
+        "topics": [
+         "speaking"
+        ]
+       },
+       {
+        "id": "en-a4",
+        "text": "I can use my voice and body (tone, volume, eye contact) to hold an audience.",
+        "topics": [
+         "speaking"
+        ]
+       },
+       {
+        "id": "en-a5",
+        "text": "I know the difference between formal and informal language.",
+        "topics": [
+         "register"
+        ]
+       },
+       {
+        "id": "en-a6",
+        "text": "I can read and understand prose about culture and identity.",
+        "topics": [
+         "reading-prose",
+         "writers"
+        ]
+       },
+       {
+        "id": "en-a7",
+        "text": "I can explain how a writer shows ideas and feelings, pointing to particular words.",
+        "topics": [
+         "reading-prose"
+        ]
+       },
+       {
+        "id": "en-a8",
+        "text": "I write with a purpose, choosing my words and techniques.",
+        "topics": [
+         "poetry-terms",
+         "register"
+        ]
+       },
+       {
+        "id": "en-a9",
+        "text": "I use paragraphs, vary my sentences, punctuate carefully and spell familiar words right.",
+        "topics": [
+         "paragraphs",
+         "sentences",
+         "punctuation-spelling"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "Anne Frank House: the diary",
+      "url": "https://www.annefrank.org/en/anne-frank/diary/"
+     },
+     {
+      "title": "Kiddle: Maya Angelou",
+      "url": "https://kids.kiddle.co/Maya_Angelou"
+     },
+     {
+      "title": "Kiddle: Langston Hughes",
+      "url": "https://kids.kiddle.co/Langston_Hughes"
+     },
+     {
+      "title": "BBC Bitesize: presenting well",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z6vq7yc"
+     },
+     {
+      "title": "BBC Bitesize: formal and informal language",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z498dp3"
+     },
+     {
+      "title": "BBC Bitesize: using paragraphs",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z2mj8hv"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "War and displacement",
+      "items": [
+       {
+        "id": "en-b1",
+        "text": "I can understand the main ideas in writing about war and displacement.",
+        "topics": [
+         "war-displacement"
+        ]
+       },
+       {
+        "id": "en-b2",
+        "text": "I can spot a writer's choices of language, grammar or structure and explain their effect.",
+        "topics": [
+         "analysis"
+        ]
+       },
+       {
+        "id": "en-b3",
+        "text": "I can choose quotations and use them as evidence in my writing.",
+        "topics": [
+         "analysis"
+        ]
+       },
+       {
+        "id": "en-b4",
+        "text": "I can link a text to its context — the events of the time or the writer's life.",
+        "topics": [
+         "war-displacement"
+        ]
+       },
+       {
+        "id": "en-b5",
+        "text": "I can write analytical paragraphs in timed conditions.",
+        "topics": [
+         "analysis"
+        ]
+       },
+       {
+        "id": "en-b6",
+        "text": "I can name word classes and punctuate speech.",
+        "topics": [
+         "word-classes",
+         "dialogue"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: how to analyse a text",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z4ck8hv"
+     },
+     {
+      "title": "Oak National Academy: analytical writing",
+      "url": "https://www.thenational.academy/teachers/lessons/analysing-language-analytical-writing-6ctpcc"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Fantasy and imagination: Shakespeare",
+      "items": [
+       {
+        "id": "en-c1",
+        "text": "I know about Shakespeare's life, his theatre and his times.",
+        "topics": [
+         "shakespeare"
+        ]
+       },
+       {
+        "id": "en-c2",
+        "text": "I can understand the language and ideas in extracts from his plays.",
+        "topics": [
+         "shakespeare"
+        ]
+       },
+       {
+        "id": "en-c3",
+        "text": "I can give my view on a character or theme persuasively, in speech and writing.",
+        "topics": [
+         "persuasive"
+        ]
+       },
+       {
+        "id": "en-c4",
+        "text": "I can back up my ideas with evidence from the text.",
+        "topics": [
+         "analysis"
+        ]
+       },
+       {
+        "id": "en-c5",
+        "text": "I can use persuasive techniques and structure a speech or article well.",
+        "topics": [
+         "persuasive"
+        ]
+       },
+       {
+        "id": "en-c6",
+        "text": "I can write creatively from a picture or a prompt, and find facts in a short text.",
+        "topics": [
+         "creative"
+        ]
+       },
+       {
+        "id": "en-c7",
+        "text": "I can explore scenes using drama skills.",
+        "practical": true
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: writing to persuade",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zg3496f"
+     },
+     {
+      "title": "BBC Bitesize: Shakespeare",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zrxwy9q"
+     },
+     {
+      "title": "BBC Bitesize: Shakespeare",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zp2fydm"
+     }
+    ]
+   }
+  },
+  "citizenship": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Citizenship and human rights",
+      "items": [
+       {
+        "id": "ci-a1",
+        "text": "I can explain why we study citizenship.",
+        "topics": [
+         "why"
+        ]
+       },
+       {
+        "id": "ci-a2",
+        "text": "I know what human rights are and why we need them.",
+        "topics": [
+         "rights"
+        ]
+       },
+       {
+        "id": "ci-a3",
+        "text": "I can explain why human rights are universal, interdependent and inalienable.",
+        "topics": [
+         "rights"
+        ]
+       },
+       {
+        "id": "ci-a4",
+        "text": "I can tell human rights and children's rights apart.",
+        "topics": [
+         "children"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Personal citizenship",
+      "items": [
+       {
+        "id": "ci-a5",
+        "text": "I understand different kinds of relationships and how they can change.",
+        "home": true
+       },
+       {
+        "id": "ci-a6",
+        "text": "I'm aware of personal changes like puberty, and of bereavement.",
+        "home": true
+       },
+       {
+        "id": "ci-a7",
+        "text": "I understand peer influence and can make my own decisions.",
+        "topics": [
+         "peers"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "United Nations: human rights",
+      "url": "https://www.un.org/en/global-issues/human-rights"
+     },
+     {
+      "title": "Amnesty International UK",
+      "url": "https://www.amnesty.org.uk/"
+     },
+     {
+      "title": "NSPCC Learning",
+      "url": "https://learning.nspcc.org.uk/"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Personal citizenship and enterprise",
+      "items": [
+       {
+        "id": "ci-b1",
+        "text": "I understand why a positive body image matters.",
+        "home": true
+       },
+       {
+        "id": "ci-b2",
+        "text": "I know what's OK to post, and why my digital footprint matters for my future.",
+        "topics": [
+         "footprint"
+        ]
+       },
+       {
+        "id": "ci-b3",
+        "text": "I keep my privacy online: strong passwords and the right settings.",
+        "topics": [
+         "footprint"
+        ]
+       },
+       {
+        "id": "ci-b4",
+        "text": "I know the risks of contact with strangers online and how to protect myself.",
+        "topics": [
+         "online-safety"
+        ]
+       },
+       {
+        "id": "ci-b5",
+        "text": "I know what makes an entrepreneur and can work through an enterprise project.",
+        "topics": [
+         "enterprise"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "Childline: your digital footprint",
+      "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/"
+     },
+     {
+      "title": "CEOP: report a worry about online contact",
+      "url": "https://www.ceop.police.uk/ceop-reporting/"
+     },
+     {
+      "title": "Young Minds",
+      "url": "https://www.youngminds.org.uk/"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Rights, responsibilities and enterprise",
+      "items": [
+       {
+        "id": "ci-c1",
+        "text": "I understand different relationships and families, and how they change.",
+        "home": true
+       },
+       {
+        "id": "ci-c2",
+        "text": "I can resist negative peer influence.",
+        "topics": [
+         "peers"
+        ]
+       },
+       {
+        "id": "ci-c3",
+        "text": "I understand rights and responsibilities, and how prejudice, discrimination and stereotyping harm others' rights.",
+        "topics": [
+         "rights-resp",
+         "prejudice"
+        ]
+       },
+       {
+        "id": "ci-c4",
+        "text": "I know how my rights change at different ages.",
+        "topics": [
+         "ages"
+        ]
+       },
+       {
+        "id": "ci-c5",
+        "text": "I can describe a real fight for rights.",
+        "topics": [
+         "fight"
+        ]
+       },
+       {
+        "id": "ci-c6",
+        "text": "I know how to keep myself and others safe online.",
+        "topics": [
+         "online-safety",
+         "footprint"
+        ]
+       },
+       {
+        "id": "ci-c7",
+        "text": "I understand needs, wants, financial risk, profit and loss in enterprise.",
+        "topics": [
+         "enterprise",
+         "money"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "The Law Society",
+      "url": "https://www.lawsociety.org.uk/en"
+     },
+     {
+      "title": "Childline: staying safe online",
+      "url": "https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/"
+     }
+    ]
+   }
+  },
+  "computing": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Computer systems",
+      "items": [
+       {
+        "id": "co-a1",
+        "text": "I can recognise input and output devices and how they work.",
+        "topics": [
+         "io"
+        ]
+       },
+       {
+        "id": "co-a2",
+        "text": "I can name kinds of secondary storage and what they're used for.",
+        "topics": [
+         "storage"
+        ]
+       },
+       {
+        "id": "co-a3",
+        "text": "I can name the parts of a computer and what each does.",
+        "topics": [
+         "components"
+        ]
+       },
+       {
+        "id": "co-a4",
+        "text": "I can tell hardware from software and explain how computers 'think'.",
+        "topics": [
+         "hw-sw",
+         "binary"
+        ]
+       },
+       {
+        "id": "co-a5",
+        "text": "I can explain the difference between a web browser and the internet.",
+        "topics": [
+         "web"
+        ]
+       },
+       {
+        "id": "co-a6",
+        "text": "I can search the web well, using AND, OR and NOT.",
+        "topics": [
+         "searching"
+        ]
+       },
+       {
+        "id": "co-a7",
+        "text": "I can solve problems with algorithms.",
+        "topics": [
+         "algorithms"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "The school network and websites",
+      "items": [
+       {
+        "id": "co-a8",
+        "text": "I understand the school network, e-safety and good folder management.",
+        "topics": [
+         "network"
+        ]
+       },
+       {
+        "id": "co-a9",
+        "text": "I can judge how multimedia products appeal to their audience.",
+        "topics": [
+         "websites"
+        ]
+       },
+       {
+        "id": "co-a10",
+        "text": "I can use web design techniques and say how to improve a website.",
+        "topics": [
+         "websites"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: computer systems",
+      "url": "https://www.bbc.co.uk/bitesize/guides/zxb72hv/revision/1"
+     },
+     {
+      "title": "BBC Bitesize: revision guide",
+      "url": "https://www.bbc.co.uk/bitesize/guides/zndp34j/revision/2"
+     },
+     {
+      "title": "BBC Bitesize: revision guide",
+      "url": "https://www.bbc.co.uk/bitesize/guides/z8nk87h/revision/1"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Data and hardware",
+      "items": [
+       {
+        "id": "co-b1",
+        "text": "I can describe and analyse data sets and get useful results.",
+        "topics": [
+         "data"
+        ]
+       },
+       {
+        "id": "co-b2",
+        "text": "I can say whether a device is input, output or storage.",
+        "topics": [
+         "io"
+        ]
+       },
+       {
+        "id": "co-b3",
+        "text": "I can name the parts of a computer and why they matter.",
+        "topics": [
+         "components"
+        ]
+       },
+       {
+        "id": "co-b4",
+        "text": "I understand why we need secondary storage, and its types.",
+        "topics": [
+         "storage"
+        ]
+       },
+       {
+        "id": "co-b5",
+        "text": "I understand why computers use binary and can convert simple numbers.",
+        "topics": [
+         "binary"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z7wckty"
+     },
+     {
+      "title": "GCFGlobal: inside a computer",
+      "url": "https://edu.gcfglobal.org/en/computerbasics/inside-a-computer/1/"
+     },
+     {
+      "title": "CSNewbs: Key Stage 3",
+      "url": "https://www.csnewbs.com/keystage3"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Programming",
+      "items": [
+       {
+        "id": "co-c1",
+        "text": "I can design, create and improve algorithms.",
+        "topics": [
+         "algorithms"
+        ]
+       },
+       {
+        "id": "co-c2",
+        "text": "I can write a program that follows a sequence of steps.",
+        "topics": [
+         "programming"
+        ]
+       },
+       {
+        "id": "co-c3",
+        "text": "I can store data in variables and use them in my programs.",
+        "topics": [
+         "programming"
+        ]
+       },
+       {
+        "id": "co-c4",
+        "text": "I can write programs with selection (if) and iteration (loops).",
+        "topics": [
+         "programming"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "Scratch",
+      "url": "https://scratch.mit.edu/"
+     },
+     {
+      "title": "CSNewbs: Python, the basics",
+      "url": "https://www.csnewbs.com/ks3-python-1-thebasics"
      }
     ]
    }

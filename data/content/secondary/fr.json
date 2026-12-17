@@ -2,7 +2,7 @@
   "language": "fr",
   "label": "French",
   "imported": "2026-10-27",
-  "source": "Y7 French Half-Term 1 Revision Worksheet and the Unité 1 (pages 36–37) list for half-term 2 (sections marked extra are not on the sheets; family, pets, birthdays and hobbies follow the other units of the class course’s first module)",
+  "source": "Y7 French Half-Term 1 Revision Worksheet and the Unité 1 (pages 36–37) list for half-term 2 (sections marked extra are not on the sheets; family, pets, birthdays and hobbies follow the other units of the class course’s first module; chapters 3–4 and the sections marked extra are our own practice for the rest of Year 7, following the school’s report criteria)",
   "chapters": [
     {
       "id": "k1",
@@ -1170,6 +1170,557 @@
               "en": "And you?"
             }
           ]
+        },
+        {
+          "id": "k1-x10",
+          "title": "L’alphabet",
+          "en": "The alphabet and accents",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k1-comment-ca-s-ecrit",
+              "fr": "Comment ça s’écrit ?",
+              "en": "How do you spell that?/How is that spelt?/How is it spelt?"
+            },
+            {
+              "id": "fr-k1-ca-s-ecrit",
+              "fr": "Ça s’écrit …",
+              "en": "It’s spelt …/You spell it …"
+            },
+            {
+              "id": "fr-k1-a",
+              "fr": "a",
+              "en": "(the letter) a",
+              "note": "Said “ah”, as in “cat” said long."
+            },
+            {
+              "id": "fr-k1-e",
+              "fr": "e",
+              "en": "(the letter) e",
+              "note": "Said “euh”, like the sound in “the” — not “ee”! This is the one English speakers mix up most."
+            },
+            {
+              "id": "fr-k1-i",
+              "fr": "i",
+              "en": "(the letter) i",
+              "note": "Said “ee” — the French i sounds like the English letter e."
+            },
+            {
+              "id": "fr-k1-g",
+              "fr": "g",
+              "en": "(the letter) g",
+              "note": "Said “jé” (zhay) — soft, like the s in “measure”."
+            },
+            {
+              "id": "fr-k1-j",
+              "fr": "j",
+              "en": "(the letter) j",
+              "note": "Said “ji” (zhee) — g and j swap sounds with English: g = jé, j = ji."
+            },
+            {
+              "id": "fr-k1-h",
+              "fr": "h",
+              "en": "(the letter) h",
+              "note": "Said “ache” (ash). In words the h is always silent."
+            },
+            {
+              "id": "fr-k1-r",
+              "fr": "r",
+              "en": "(the letter) r",
+              "note": "Said “air”, with the r at the back of the throat."
+            },
+            {
+              "id": "fr-k1-u",
+              "fr": "u",
+              "en": "(the letter) u",
+              "note": "Round your lips as if to say “oo”, then say “ee”."
+            },
+            {
+              "id": "fr-k1-q",
+              "fr": "q",
+              "en": "(the letter) q",
+              "note": "Said “ku” — with the French u sound."
+            },
+            {
+              "id": "fr-k1-w",
+              "fr": "w",
+              "en": "(the letter) w",
+              "note": "Said “double vé” = double v."
+            },
+            {
+              "id": "fr-k1-y",
+              "fr": "y",
+              "en": "(the letter) y",
+              "note": "Said “i grec” = Greek i."
+            },
+            {
+              "id": "fr-k1-z",
+              "fr": "z",
+              "en": "(the letter) z",
+              "note": "Said “zède”, like the English “zed”."
+            },
+            {
+              "id": "fr-k1-accent-aigu",
+              "fr": "accent aigu",
+              "en": "acute accent (é)",
+              "note": "é — only ever on e, as in le café. It goes up to the right."
+            },
+            {
+              "id": "fr-k1-accent-grave",
+              "fr": "accent grave",
+              "en": "grave accent (è)",
+              "note": "è (also à and ù) — as in le frère. It goes down to the right."
+            },
+            {
+              "id": "fr-k1-accent-circonflexe",
+              "fr": "accent circonflexe",
+              "en": "circumflex (ê)",
+              "note": "ê, â, î, ô, û — a little hat, as in la fenêtre."
+            },
+            {
+              "id": "fr-k1-cedille",
+              "fr": "cédille",
+              "en": "cedilla (ç)",
+              "note": "ç sounds like s, as in le garçon and ça."
+            },
+            {
+              "id": "fr-k1-trema",
+              "fr": "tréma",
+              "en": "trema (ë)/diaeresis (ë)",
+              "note": "Two dots: say both vowels separately, as in Noël."
+            },
+            {
+              "id": "fr-k1-double-l",
+              "fr": "double l",
+              "en": "double l"
+            },
+            {
+              "id": "fr-k1-majuscule",
+              "fr": "majuscule",
+              "en": "capital letter"
+            }
+          ]
+        },
+        {
+          "id": "k1-x11",
+          "title": "Les sons : é, i, u et les lettres muettes",
+          "en": "Sounds: é, i, u and silent letters",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k1-le-cafe",
+              "fr": "le café",
+              "en": "coffee",
+              "note": "é sounds like “ay” in “day”, but short and without the y at the end."
+            },
+            {
+              "id": "fr-k1-l-ete",
+              "fr": "l’été",
+              "en": "summer",
+              "note": "Two é sounds: l’é-té."
+            },
+            {
+              "id": "fr-k1-manger",
+              "fr": "manger",
+              "en": "to eat",
+              "note": "-er at the end of a verb sounds like é; the r is silent."
+            },
+            {
+              "id": "fr-k1-le-nez",
+              "fr": "le nez",
+              "en": "nose",
+              "note": "-ez at the end sounds like é; the z is silent."
+            },
+            {
+              "id": "fr-k1-et-2",
+              "fr": "et",
+              "en": "and",
+              "note": "et sounds like é — the t is silent. (est, “is”, sounds like è.)"
+            },
+            {
+              "id": "fr-k1-il",
+              "fr": "il",
+              "en": "he/it",
+              "note": "i sounds like “ee” — never like the i in “sit”."
+            },
+            {
+              "id": "fr-k1-le-lit",
+              "fr": "le lit",
+              "en": "bed",
+              "note": "i = “ee”, and the final t is silent: “lee”."
+            },
+            {
+              "id": "fr-k1-dix-2",
+              "fr": "dix",
+              "en": "10",
+              "note": "i = “ee”; at the end of the number on its own the x sounds like s: “deess”."
+            },
+            {
+              "id": "fr-k1-le-stylo",
+              "fr": "le stylo",
+              "en": "pen",
+              "note": "y in the middle of a word sounds like i (“ee”)."
+            },
+            {
+              "id": "fr-k1-la-vie",
+              "fr": "la vie",
+              "en": "life"
+            },
+            {
+              "id": "fr-k1-tu",
+              "fr": "tu",
+              "en": "you",
+              "note": "u: round your lips for “oo”, then say “ee”. Not the same as ou!"
+            },
+            {
+              "id": "fr-k1-la-rue",
+              "fr": "la rue",
+              "en": "street/road",
+              "note": "u, as in tu. The final e is silent."
+            },
+            {
+              "id": "fr-k1-la-lune",
+              "fr": "la lune",
+              "en": "moon"
+            },
+            {
+              "id": "fr-k1-salut-2",
+              "fr": "salut",
+              "en": "hi",
+              "note": "u as in tu, and the final t is silent."
+            },
+            {
+              "id": "fr-k1-vous",
+              "fr": "vous",
+              "en": "you (polite or more than one)",
+              "note": "ou sounds like “oo” — compare tu (u) and vous (ou)."
+            },
+            {
+              "id": "fr-k1-petit",
+              "fr": "petit",
+              "en": "small/little",
+              "note": "Most consonants at the end of a word are silent: t, d, s, x, z, p."
+            },
+            {
+              "id": "fr-k1-grand-2",
+              "fr": "grand",
+              "en": "big/tall",
+              "note": "The final d is silent: “gron”."
+            },
+            {
+              "id": "fr-k1-trois-2",
+              "fr": "trois",
+              "en": "3",
+              "note": "The final s is silent."
+            },
+            {
+              "id": "fr-k1-deux-2",
+              "fr": "deux",
+              "en": "2",
+              "note": "The final x is silent."
+            },
+            {
+              "id": "fr-k1-les-chats-2",
+              "fr": "les chats",
+              "en": "(the) cats",
+              "note": "The plural s is silent: chat and chats sound the same."
+            },
+            {
+              "id": "fr-k1-ils-parlent",
+              "fr": "ils parlent",
+              "en": "they speak/they talk",
+              "note": "-ent at the end of a verb is silent: il parle and ils parlent sound the same."
+            },
+            {
+              "id": "fr-k1-l-hopital",
+              "fr": "l’hôpital",
+              "en": "hospital",
+              "note": "h is always silent in French."
+            },
+            {
+              "id": "fr-k1-neuf-2",
+              "fr": "neuf",
+              "en": "9",
+              "note": "Careful: c, r, f and l at the end of a word are usually said (think CaReFuL): neuf, le parc, le sport."
+            }
+          ]
+        },
+        {
+          "id": "k1-x12",
+          "title": "Les couleurs",
+          "en": "Colours",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k1-de-quelle-couleur-est",
+              "fr": "De quelle couleur est … ?",
+              "en": "What colour is …?"
+            },
+            {
+              "id": "fr-k1-rouge",
+              "fr": "rouge",
+              "en": "red",
+              "note": "Ends in -e already, so it stays the same for a girl word."
+            },
+            {
+              "id": "fr-k1-bleu-bleue",
+              "fr": "bleu/bleue",
+              "en": "blue",
+              "note": "Add -e for a girl (feminine) word: un sac bleu, une trousse bleue."
+            },
+            {
+              "id": "fr-k1-vert-verte",
+              "fr": "vert/verte",
+              "en": "green",
+              "note": "verte: now you say the t."
+            },
+            {
+              "id": "fr-k1-jaune",
+              "fr": "jaune",
+              "en": "yellow"
+            },
+            {
+              "id": "fr-k1-noir-noire",
+              "fr": "noir/noire",
+              "en": "black",
+              "note": "un chat noir, une veste noire."
+            },
+            {
+              "id": "fr-k1-blanc-blanche",
+              "fr": "blanc/blanche",
+              "en": "white",
+              "note": "Careful: blanc → blanche for a girl word."
+            },
+            {
+              "id": "fr-k1-gris-grise",
+              "fr": "gris/grise",
+              "en": "grey",
+              "note": "grise: now you say the s (like z)."
+            },
+            {
+              "id": "fr-k1-rose",
+              "fr": "rose",
+              "en": "pink"
+            },
+            {
+              "id": "fr-k1-violet-violette",
+              "fr": "violet/violette",
+              "en": "purple",
+              "note": "violet → violette (double t + e)."
+            },
+            {
+              "id": "fr-k1-orange",
+              "fr": "orange",
+              "en": "orange",
+              "note": "Never changes — it’s also a fruit: une veste orange, des sacs orange."
+            },
+            {
+              "id": "fr-k1-marron",
+              "fr": "marron",
+              "en": "brown",
+              "note": "Never changes — it’s also a chestnut: les yeux marron, une veste marron."
+            },
+            {
+              "id": "fr-k1-un-chat-noir",
+              "fr": "un chat noir",
+              "en": "a black cat",
+              "note": "In French, the colour comes after the noun."
+            },
+            {
+              "id": "fr-k1-une-trousse-bleue",
+              "fr": "une trousse bleue",
+              "en": "a blue pencil case",
+              "note": "trousse is a girl word, so bleu + e."
+            },
+            {
+              "id": "fr-k1-des-stylos-verts",
+              "fr": "des stylos verts",
+              "en": "(some) green pens",
+              "note": "Plural: add -s to the colour too (but not to orange or marron)."
+            },
+            {
+              "id": "fr-k1-quelle-est-ta-couleur-preferee",
+              "fr": "Quelle est ta couleur préférée ?",
+              "en": "What is your favourite colour?"
+            },
+            {
+              "id": "fr-k1-ma-couleur-preferee-c-est-le-bleu",
+              "fr": "Ma couleur préférée, c’est le bleu.",
+              "en": "My favourite colour is blue.",
+              "note": "Colours used as a noun take le: le bleu, le rouge."
+            }
+          ]
+        },
+        {
+          "id": "k1-x13",
+          "title": "Les jours de la semaine",
+          "en": "Days of the week",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k1-lundi",
+              "fr": "lundi",
+              "en": "Monday",
+              "note": "Days don’t have a capital letter in French."
+            },
+            {
+              "id": "fr-k1-mardi",
+              "fr": "mardi",
+              "en": "Tuesday"
+            },
+            {
+              "id": "fr-k1-mercredi",
+              "fr": "mercredi",
+              "en": "Wednesday"
+            },
+            {
+              "id": "fr-k1-jeudi",
+              "fr": "jeudi",
+              "en": "Thursday"
+            },
+            {
+              "id": "fr-k1-vendredi",
+              "fr": "vendredi",
+              "en": "Friday"
+            },
+            {
+              "id": "fr-k1-samedi",
+              "fr": "samedi",
+              "en": "Saturday"
+            },
+            {
+              "id": "fr-k1-dimanche",
+              "fr": "dimanche",
+              "en": "Sunday"
+            },
+            {
+              "id": "fr-k1-c-est-quel-jour-aujourd-hui",
+              "fr": "C’est quel jour aujourd’hui ?",
+              "en": "What day is it today?"
+            },
+            {
+              "id": "fr-k1-aujourd-hui-c-est-lundi",
+              "fr": "Aujourd’hui, c’est lundi.",
+              "en": "Today is Monday.",
+              "note": "No word for “on”: lundi = on Monday."
+            },
+            {
+              "id": "fr-k1-le-lundi",
+              "fr": "le lundi",
+              "en": "on Mondays/every Monday",
+              "note": "le + day = every week on that day: le samedi, je joue au foot."
+            },
+            {
+              "id": "fr-k1-le-week-end-2",
+              "fr": "le week-end",
+              "en": "at the weekend/at weekends"
+            }
+          ]
+        },
+        {
+          "id": "k1-x14",
+          "title": "Quelle heure est-il ?",
+          "en": "Telling the time",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k1-quelle-heure-est-il",
+              "fr": "Quelle heure est-il ?",
+              "en": "What time is it?/What is the time?"
+            },
+            {
+              "id": "fr-k1-il-est-une-heure",
+              "fr": "Il est une heure.",
+              "en": "It’s one o’clock./It’s 1 o’clock.",
+              "note": "heure is a girl word: une heure, then deux heures with an s."
+            },
+            {
+              "id": "fr-k1-il-est-deux-heures",
+              "fr": "Il est deux heures.",
+              "en": "It’s two o’clock./It’s 2 o’clock."
+            },
+            {
+              "id": "fr-k1-il-est-huit-heures-et-demie",
+              "fr": "Il est huit heures et demie.",
+              "en": "It’s half past eight./It’s 8.30.",
+              "note": "et demie = half past."
+            },
+            {
+              "id": "fr-k1-il-est-neuf-heures-et-quart",
+              "fr": "Il est neuf heures et quart.",
+              "en": "It’s quarter past nine./It’s 9.15.",
+              "note": "et quart = quarter past."
+            },
+            {
+              "id": "fr-k1-il-est-dix-heures-moins-le-quart",
+              "fr": "Il est dix heures moins le quart.",
+              "en": "It’s quarter to ten./It’s 9.45.",
+              "note": "moins le quart = quarter to (ten minus the quarter)."
+            },
+            {
+              "id": "fr-k1-il-est-trois-heures-dix",
+              "fr": "Il est trois heures dix.",
+              "en": "It’s ten past three./It’s 3.10.",
+              "note": "Minutes past: just add the number after heures."
+            },
+            {
+              "id": "fr-k1-il-est-cinq-heures-moins-dix",
+              "fr": "Il est cinq heures moins dix.",
+              "en": "It’s ten to five./It’s 4.50.",
+              "note": "Minutes to: moins + the number."
+            },
+            {
+              "id": "fr-k1-il-est-midi",
+              "fr": "Il est midi.",
+              "en": "It’s midday./It’s noon./It’s twelve noon."
+            },
+            {
+              "id": "fr-k1-il-est-minuit",
+              "fr": "Il est minuit.",
+              "en": "It’s midnight."
+            },
+            {
+              "id": "fr-k1-il-est-sept-heures-du-matin",
+              "fr": "Il est sept heures du matin.",
+              "en": "It’s seven in the morning./It’s 7 am."
+            },
+            {
+              "id": "fr-k1-le-matin",
+              "fr": "le matin",
+              "en": "in the morning",
+              "note": "No word for “in”: le matin, l’après-midi, le soir."
+            },
+            {
+              "id": "fr-k1-l-apres-midi",
+              "fr": "l’après-midi",
+              "en": "in the afternoon"
+            },
+            {
+              "id": "fr-k1-le-soir",
+              "fr": "le soir",
+              "en": "in the evening"
+            },
+            {
+              "id": "fr-k1-a-quelle-heure",
+              "fr": "À quelle heure … ?",
+              "en": "At what time …?/What time …?"
+            },
+            {
+              "id": "fr-k1-a-huit-heures",
+              "fr": "à huit heures",
+              "en": "at eight o’clock/at 8 o’clock"
+            },
+            {
+              "id": "fr-k1-a-quelle-heure-est-ce-que-tu-manges",
+              "fr": "À quelle heure est-ce que tu manges ?",
+              "en": "What time do you eat?/At what time do you eat?"
+            },
+            {
+              "id": "fr-k1-qu-est-ce-que-tu-fais-le-soir",
+              "fr": "Qu’est-ce que tu fais le soir ?",
+              "en": "What do you do in the evening?"
+            }
+          ]
         }
       ]
     },
@@ -1362,6 +1913,1520 @@
               "id": "fr-k2-jai-trop-de-devoirs",
               "fr": "j’ai trop de devoirs",
               "en": "I have too much homework"
+            }
+          ]
+        },
+        {
+          "id": "k2-x1",
+          "title": "Mon uniforme",
+          "en": "School uniform",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k2-qu-est-ce-que-tu-portes",
+              "fr": "Qu’est-ce que tu portes ?",
+              "en": "What do you wear?/What are you wearing?"
+            },
+            {
+              "id": "fr-k2-je-porte",
+              "fr": "Je porte …",
+              "en": "I wear …/I am wearing …"
+            },
+            {
+              "id": "fr-k2-un-pantalon",
+              "fr": "un pantalon",
+              "en": "trousers",
+              "note": "One pantalon = one pair of trousers (singular in French)."
+            },
+            {
+              "id": "fr-k2-une-chemise",
+              "fr": "une chemise",
+              "en": "a shirt"
+            },
+            {
+              "id": "fr-k2-une-cravate",
+              "fr": "une cravate",
+              "en": "a tie"
+            },
+            {
+              "id": "fr-k2-une-veste",
+              "fr": "une veste",
+              "en": "a blazer/a jacket"
+            },
+            {
+              "id": "fr-k2-un-pull",
+              "fr": "un pull",
+              "en": "a jumper/a sweater"
+            },
+            {
+              "id": "fr-k2-une-jupe",
+              "fr": "une jupe",
+              "en": "a skirt"
+            },
+            {
+              "id": "fr-k2-des-chaussures",
+              "fr": "des chaussures",
+              "en": "(some) shoes"
+            },
+            {
+              "id": "fr-k2-des-chaussettes",
+              "fr": "des chaussettes",
+              "en": "(some) socks"
+            },
+            {
+              "id": "fr-k2-je-porte-un-pantalon-gris",
+              "fr": "Je porte un pantalon gris.",
+              "en": "I wear grey trousers./I am wearing grey trousers.",
+              "note": "The colour goes after the noun."
+            },
+            {
+              "id": "fr-k2-je-porte-une-chemise-blanche",
+              "fr": "Je porte une chemise blanche.",
+              "en": "I wear a white shirt./I am wearing a white shirt.",
+              "note": "chemise is a girl word: blanc → blanche."
+            },
+            {
+              "id": "fr-k2-je-porte-une-veste-noire-et-une-cravate-rouge",
+              "fr": "Je porte une veste noire et une cravate rouge.",
+              "en": "I wear a black blazer and a red tie./I wear a black jacket and a red tie."
+            },
+            {
+              "id": "fr-k2-c-est-confortable",
+              "fr": "C’est confortable.",
+              "en": "It’s comfortable."
+            },
+            {
+              "id": "fr-k2-c-est-pratique",
+              "fr": "C’est pratique.",
+              "en": "It’s practical."
+            },
+            {
+              "id": "fr-k2-c-est-moche",
+              "fr": "C’est moche.",
+              "en": "It’s ugly."
+            }
+          ]
+        },
+        {
+          "id": "k2-x2",
+          "title": "Dans mon collège",
+          "en": "What’s in my school",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k2-il-y-a",
+              "fr": "Il y a …",
+              "en": "There is …/There are …",
+              "note": "il y a = there is and there are."
+            },
+            {
+              "id": "fr-k2-une-cantine",
+              "fr": "une cantine",
+              "en": "a canteen"
+            },
+            {
+              "id": "fr-k2-un-gymnase",
+              "fr": "un gymnase",
+              "en": "a gym/a sports hall"
+            },
+            {
+              "id": "fr-k2-une-bibliotheque",
+              "fr": "une bibliothèque",
+              "en": "a library"
+            },
+            {
+              "id": "fr-k2-une-cour",
+              "fr": "une cour",
+              "en": "a playground/a yard"
+            },
+            {
+              "id": "fr-k2-un-terrain-de-sport",
+              "fr": "un terrain de sport",
+              "en": "a sports field"
+            },
+            {
+              "id": "fr-k2-des-salles-de-classe",
+              "fr": "des salles de classe",
+              "en": "(some) classrooms"
+            },
+            {
+              "id": "fr-k2-une-salle-d-informatique",
+              "fr": "une salle d’informatique",
+              "en": "an IT room/a computer room"
+            },
+            {
+              "id": "fr-k2-des-laboratoires",
+              "fr": "des laboratoires",
+              "en": "(some) labs/(some) laboratories"
+            },
+            {
+              "id": "fr-k2-une-piscine",
+              "fr": "une piscine",
+              "en": "a swimming pool/a pool"
+            },
+            {
+              "id": "fr-k2-il-y-a-une-cantine",
+              "fr": "Il y a une cantine.",
+              "en": "There is a canteen."
+            },
+            {
+              "id": "fr-k2-il-n-y-a-pas-de-piscine",
+              "fr": "Il n’y a pas de piscine.",
+              "en": "There isn’t a swimming pool./There is no swimming pool.",
+              "note": "After il n’y a pas, un/une/des become de (d’ before a vowel): il n’y a pas de piscine."
+            },
+            {
+              "id": "fr-k2-il-n-y-a-pas-d-ordinateurs",
+              "fr": "Il n’y a pas d’ordinateurs.",
+              "en": "There aren’t any computers./There are no computers.",
+              "note": "d’ before a vowel."
+            },
+            {
+              "id": "fr-k2-il-y-a-une-bibliotheque-mais-il-n-y-a-pas-de-gym",
+              "fr": "Il y a une bibliothèque mais il n’y a pas de gymnase.",
+              "en": "There is a library but there isn’t a gym./There is a library but there is no gym."
+            }
+          ]
+        },
+        {
+          "id": "k2-x3",
+          "title": "Ma journée au collège",
+          "en": "My school day and time words",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k2-les-cours-commencent-a-huit-heures-et-demie",
+              "fr": "Les cours commencent à huit heures et demie.",
+              "en": "Lessons start at half past eight./Lessons start at 8.30."
+            },
+            {
+              "id": "fr-k2-les-cours-finissent-a-trois-heures-et-demie",
+              "fr": "Les cours finissent à trois heures et demie.",
+              "en": "Lessons finish at half past three./Lessons finish at 3.30./Lessons end at half past three."
+            },
+            {
+              "id": "fr-k2-la-recre",
+              "fr": "la récré",
+              "en": "break (time)",
+              "note": "Short for la récréation."
+            },
+            {
+              "id": "fr-k2-la-recre-est-a-dix-heures-quarante",
+              "fr": "La récré est à dix heures quarante.",
+              "en": "Break is at 10.40./Break is at twenty to eleven."
+            },
+            {
+              "id": "fr-k2-le-dejeuner",
+              "fr": "le déjeuner",
+              "en": "lunch"
+            },
+            {
+              "id": "fr-k2-on-mange-a-la-cantine",
+              "fr": "On mange à la cantine.",
+              "en": "We eat in the canteen.",
+              "note": "on = we in everyday French; it takes the il/elle form of the verb."
+            },
+            {
+              "id": "fr-k2-on-a-cinq-cours-par-jour",
+              "fr": "On a cinq cours par jour.",
+              "en": "We have five lessons a day./We have 5 lessons a day."
+            },
+            {
+              "id": "fr-k2-d-abord",
+              "fr": "d’abord",
+              "en": "first (of all)",
+              "note": "Time words make your writing flow: d’abord … ensuite … puis … après … finalement."
+            },
+            {
+              "id": "fr-k2-ensuite",
+              "fr": "ensuite",
+              "en": "next/then"
+            },
+            {
+              "id": "fr-k2-puis",
+              "fr": "puis",
+              "en": "then"
+            },
+            {
+              "id": "fr-k2-apres",
+              "fr": "après",
+              "en": "after/afterwards"
+            },
+            {
+              "id": "fr-k2-finalement",
+              "fr": "finalement",
+              "en": "finally"
+            },
+            {
+              "id": "fr-k2-le-mardi",
+              "fr": "le mardi",
+              "en": "on Tuesdays/every Tuesday"
+            },
+            {
+              "id": "fr-k2-d-abord-j-ai-maths-ensuite-j-ai-francais",
+              "fr": "D’abord, j’ai maths, ensuite j’ai français.",
+              "en": "First I have maths, then I have French./First of all I have maths, then I have French."
+            },
+            {
+              "id": "fr-k2-apres-le-dejeuner-j-ai-eps",
+              "fr": "Après le déjeuner, j’ai EPS.",
+              "en": "After lunch, I have PE./After lunch, I have P.E."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k3",
+      "number": 3,
+      "title": "Mon temps libre et ma famille",
+      "sections": [
+        {
+          "id": "k3-x1",
+          "title": "Quel temps fait-il ?",
+          "en": "Weather and seasons",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k3-quel-temps-fait-il",
+              "fr": "Quel temps fait-il ?",
+              "en": "What’s the weather like?/What is the weather like?"
+            },
+            {
+              "id": "fr-k3-il-fait-beau",
+              "fr": "Il fait beau.",
+              "en": "It’s nice weather./The weather is nice./It’s fine.",
+              "note": "Most weather uses il fait …"
+            },
+            {
+              "id": "fr-k3-il-fait-mauvais",
+              "fr": "Il fait mauvais.",
+              "en": "It’s bad weather./The weather is bad."
+            },
+            {
+              "id": "fr-k3-il-fait-chaud",
+              "fr": "Il fait chaud.",
+              "en": "It’s hot."
+            },
+            {
+              "id": "fr-k3-il-fait-froid",
+              "fr": "Il fait froid.",
+              "en": "It’s cold."
+            },
+            {
+              "id": "fr-k3-il-pleut",
+              "fr": "Il pleut.",
+              "en": "It’s raining./It rains."
+            },
+            {
+              "id": "fr-k3-il-neige",
+              "fr": "Il neige.",
+              "en": "It’s snowing./It snows."
+            },
+            {
+              "id": "fr-k3-il-y-a-du-vent",
+              "fr": "Il y a du vent.",
+              "en": "It’s windy.",
+              "note": "Some weather uses il y a + du / de la / des."
+            },
+            {
+              "id": "fr-k3-il-y-a-du-soleil",
+              "fr": "Il y a du soleil.",
+              "en": "It’s sunny."
+            },
+            {
+              "id": "fr-k3-il-y-a-du-brouillard",
+              "fr": "Il y a du brouillard.",
+              "en": "It’s foggy."
+            },
+            {
+              "id": "fr-k3-il-y-a-des-nuages",
+              "fr": "Il y a des nuages.",
+              "en": "It’s cloudy./There are clouds."
+            },
+            {
+              "id": "fr-k3-il-y-a-de-l-orage",
+              "fr": "Il y a de l’orage.",
+              "en": "It’s stormy./There’s a storm."
+            },
+            {
+              "id": "fr-k3-les-saisons",
+              "fr": "les saisons",
+              "en": "the seasons"
+            },
+            {
+              "id": "fr-k3-en-ete",
+              "fr": "en été",
+              "en": "in summer/in the summer",
+              "note": "en été, en automne, en hiver — but au printemps."
+            },
+            {
+              "id": "fr-k3-en-automne",
+              "fr": "en automne",
+              "en": "in autumn/in the autumn"
+            },
+            {
+              "id": "fr-k3-en-hiver",
+              "fr": "en hiver",
+              "en": "in winter/in the winter"
+            },
+            {
+              "id": "fr-k3-au-printemps",
+              "fr": "au printemps",
+              "en": "in spring/in the spring",
+              "note": "au, not en — printemps starts with a consonant."
+            },
+            {
+              "id": "fr-k3-en-hiver-il-fait-froid",
+              "fr": "En hiver, il fait froid.",
+              "en": "In winter, it’s cold./In winter, it is cold."
+            },
+            {
+              "id": "fr-k3-quand-il-fait-beau-je-joue-au-foot",
+              "fr": "Quand il fait beau, je joue au foot.",
+              "en": "When the weather is nice, I play football./When it’s nice weather, I play football."
+            }
+          ]
+        },
+        {
+          "id": "k3-x2",
+          "title": "Est-ce que … ? Qu’est-ce que … ?",
+          "en": "Asking questions",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k3-est-ce-que-tu-aimes-le-sport",
+              "fr": "Est-ce que tu aimes le sport ?",
+              "en": "Do you like sport?",
+              "note": "Put est-ce que in front of a sentence to make a yes/no question."
+            },
+            {
+              "id": "fr-k3-est-ce-que-tu-as-un-animal",
+              "fr": "Est-ce que tu as un animal ?",
+              "en": "Do you have a pet?/Have you got a pet?"
+            },
+            {
+              "id": "fr-k3-est-ce-que-tu-joues-au-tennis",
+              "fr": "Est-ce que tu joues au tennis ?",
+              "en": "Do you play tennis?"
+            },
+            {
+              "id": "fr-k3-est-ce-qu-il-fait-beau",
+              "fr": "Est-ce qu’il fait beau ?",
+              "en": "Is the weather nice?/Is it nice weather?",
+              "note": "est-ce qu’ before a vowel."
+            },
+            {
+              "id": "fr-k3-qu-est-ce-que-tu-fais-le-week-end",
+              "fr": "Qu’est-ce que tu fais le week-end ?",
+              "en": "What do you do at the weekend?",
+              "note": "qu’est-ce que = what … ? (not a yes/no question)."
+            },
+            {
+              "id": "fr-k3-qu-est-ce-que-tu-manges",
+              "fr": "Qu’est-ce que tu manges ?",
+              "en": "What do you eat?/What are you eating?"
+            },
+            {
+              "id": "fr-k3-qu-est-ce-que-tu-aimes-faire",
+              "fr": "Qu’est-ce que tu aimes faire ?",
+              "en": "What do you like doing?/What do you like to do?"
+            },
+            {
+              "id": "fr-k3-qu-est-ce-que-c-est",
+              "fr": "Qu’est-ce que c’est ?",
+              "en": "What is it?/What is that?"
+            },
+            {
+              "id": "fr-k3-ou-est-ce-que-tu-habites",
+              "fr": "Où est-ce que tu habites ?",
+              "en": "Where do you live?",
+              "note": "Question word + est-ce que: où, quand, à quelle heure …"
+            },
+            {
+              "id": "fr-k3-quand-est-ce-que-tu-joues-au-foot",
+              "fr": "Quand est-ce que tu joues au foot ?",
+              "en": "When do you play football?"
+            },
+            {
+              "id": "fr-k3-pourquoi",
+              "fr": "Pourquoi ?",
+              "en": "Why?"
+            },
+            {
+              "id": "fr-k3-parce-que",
+              "fr": "Parce que …",
+              "en": "Because …"
+            }
+          ]
+        },
+        {
+          "id": "k3-x3",
+          "title": "Les nombres 31–100",
+          "en": "Numbers 31–100",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k3-trente-deux",
+              "fr": "trente-deux",
+              "en": "32"
+            },
+            {
+              "id": "fr-k3-quarante",
+              "fr": "quarante",
+              "en": "40"
+            },
+            {
+              "id": "fr-k3-quarante-et-un",
+              "fr": "quarante et un",
+              "en": "41",
+              "note": "21, 31, 41, 51, 61 and 71 use et: quarante et un."
+            },
+            {
+              "id": "fr-k3-quarante-huit",
+              "fr": "quarante-huit",
+              "en": "48"
+            },
+            {
+              "id": "fr-k3-cinquante",
+              "fr": "cinquante",
+              "en": "50"
+            },
+            {
+              "id": "fr-k3-cinquante-trois",
+              "fr": "cinquante-trois",
+              "en": "53"
+            },
+            {
+              "id": "fr-k3-soixante",
+              "fr": "soixante",
+              "en": "60"
+            },
+            {
+              "id": "fr-k3-soixante-et-un",
+              "fr": "soixante et un",
+              "en": "61"
+            },
+            {
+              "id": "fr-k3-soixante-cinq",
+              "fr": "soixante-cinq",
+              "en": "65"
+            },
+            {
+              "id": "fr-k3-soixante-dix",
+              "fr": "soixante-dix",
+              "en": "70",
+              "note": "No word for 70: it’s 60 + 10."
+            },
+            {
+              "id": "fr-k3-soixante-et-onze",
+              "fr": "soixante et onze",
+              "en": "71",
+              "note": "60 + 11."
+            },
+            {
+              "id": "fr-k3-soixante-douze",
+              "fr": "soixante-douze",
+              "en": "72"
+            },
+            {
+              "id": "fr-k3-soixante-dix-neuf",
+              "fr": "soixante-dix-neuf",
+              "en": "79",
+              "note": "60 + 19."
+            },
+            {
+              "id": "fr-k3-quatre-vingts",
+              "fr": "quatre-vingts",
+              "en": "80",
+              "note": "4 × 20. The s goes only when nothing follows: quatre-vingts, but quatre-vingt-un."
+            },
+            {
+              "id": "fr-k3-quatre-vingt-un",
+              "fr": "quatre-vingt-un",
+              "en": "81",
+              "note": "No et in 81 and 91."
+            },
+            {
+              "id": "fr-k3-quatre-vingt-cinq",
+              "fr": "quatre-vingt-cinq",
+              "en": "85"
+            },
+            {
+              "id": "fr-k3-quatre-vingt-dix",
+              "fr": "quatre-vingt-dix",
+              "en": "90",
+              "note": "4 × 20 + 10."
+            },
+            {
+              "id": "fr-k3-quatre-vingt-onze",
+              "fr": "quatre-vingt-onze",
+              "en": "91"
+            },
+            {
+              "id": "fr-k3-quatre-vingt-dix-neuf",
+              "fr": "quatre-vingt-dix-neuf",
+              "en": "99"
+            },
+            {
+              "id": "fr-k3-cent",
+              "fr": "cent",
+              "en": "100"
+            }
+          ]
+        },
+        {
+          "id": "k3-x4",
+          "title": "Il ou elle est comment ?",
+          "en": "Describing how people look",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k3-il-est-comment",
+              "fr": "Il est comment ?",
+              "en": "What is he like?/What does he look like?"
+            },
+            {
+              "id": "fr-k3-j-ai-les-yeux-bleus",
+              "fr": "J’ai les yeux bleus.",
+              "en": "I have blue eyes./I’ve got blue eyes.",
+              "note": "les yeux is plural, so the colour adds -s."
+            },
+            {
+              "id": "fr-k3-j-ai-les-yeux-marron",
+              "fr": "J’ai les yeux marron.",
+              "en": "I have brown eyes./I’ve got brown eyes.",
+              "note": "marron never changes."
+            },
+            {
+              "id": "fr-k3-il-a-les-yeux-verts",
+              "fr": "Il a les yeux verts.",
+              "en": "He has green eyes./He’s got green eyes."
+            },
+            {
+              "id": "fr-k3-j-ai-les-cheveux-courts",
+              "fr": "J’ai les cheveux courts.",
+              "en": "I have short hair./I’ve got short hair.",
+              "note": "Hair is plural in French: les cheveux."
+            },
+            {
+              "id": "fr-k3-elle-a-les-cheveux-longs-et-bruns",
+              "fr": "Elle a les cheveux longs et bruns.",
+              "en": "She has long brown hair./She’s got long brown hair.",
+              "note": "Length first, then colour."
+            },
+            {
+              "id": "fr-k3-il-a-les-cheveux-blonds",
+              "fr": "Il a les cheveux blonds.",
+              "en": "He has blond hair./He’s got blond hair./He has blonde hair."
+            },
+            {
+              "id": "fr-k3-les-cheveux-roux",
+              "fr": "les cheveux roux",
+              "en": "red hair/ginger hair"
+            },
+            {
+              "id": "fr-k3-les-cheveux-frises",
+              "fr": "les cheveux frisés",
+              "en": "curly hair"
+            },
+            {
+              "id": "fr-k3-les-cheveux-raides",
+              "fr": "les cheveux raides",
+              "en": "straight hair"
+            },
+            {
+              "id": "fr-k3-il-porte-des-lunettes",
+              "fr": "Il porte des lunettes.",
+              "en": "He wears glasses."
+            },
+            {
+              "id": "fr-k3-elle-est-petite",
+              "fr": "Elle est petite.",
+              "en": "She is small./She is short."
+            }
+          ]
+        },
+        {
+          "id": "k3-x5",
+          "title": "Où j’habite",
+          "en": "Where I live and the rooms",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k3-ou-habites-tu",
+              "fr": "Où habites-tu ?",
+              "en": "Where do you live?"
+            },
+            {
+              "id": "fr-k3-j-habite-dans-une-maison",
+              "fr": "J’habite dans une maison.",
+              "en": "I live in a house."
+            },
+            {
+              "id": "fr-k3-j-habite-dans-un-appartement",
+              "fr": "J’habite dans un appartement.",
+              "en": "I live in a flat./I live in an apartment."
+            },
+            {
+              "id": "fr-k3-j-habite-en-ville",
+              "fr": "J’habite en ville.",
+              "en": "I live in town./I live in a town."
+            },
+            {
+              "id": "fr-k3-j-habite-a-la-campagne",
+              "fr": "J’habite à la campagne.",
+              "en": "I live in the countryside./I live in the country."
+            },
+            {
+              "id": "fr-k3-j-habite-au-bord-de-la-mer",
+              "fr": "J’habite au bord de la mer.",
+              "en": "I live by the sea./I live at the seaside."
+            },
+            {
+              "id": "fr-k3-chez-moi-il-y-a",
+              "fr": "Chez moi, il y a …",
+              "en": "At my house there is …/At my house there are …/In my home there is …"
+            },
+            {
+              "id": "fr-k3-la-cuisine",
+              "fr": "la cuisine",
+              "en": "the kitchen"
+            },
+            {
+              "id": "fr-k3-le-salon",
+              "fr": "le salon",
+              "en": "the living room/the lounge/the sitting room"
+            },
+            {
+              "id": "fr-k3-la-salle-a-manger",
+              "fr": "la salle à manger",
+              "en": "the dining room"
+            },
+            {
+              "id": "fr-k3-la-salle-de-bains",
+              "fr": "la salle de bains",
+              "en": "the bathroom"
+            },
+            {
+              "id": "fr-k3-ma-chambre",
+              "fr": "ma chambre",
+              "en": "my bedroom/my room"
+            },
+            {
+              "id": "fr-k3-le-jardin",
+              "fr": "le jardin",
+              "en": "the garden"
+            },
+            {
+              "id": "fr-k3-les-toilettes",
+              "fr": "les toilettes",
+              "en": "the toilet/the toilets"
+            },
+            {
+              "id": "fr-k3-en-haut",
+              "fr": "en haut",
+              "en": "upstairs"
+            },
+            {
+              "id": "fr-k3-en-bas",
+              "fr": "en bas",
+              "en": "downstairs"
+            },
+            {
+              "id": "fr-k3-dans-ma-chambre-il-y-a-un-lit",
+              "fr": "Dans ma chambre, il y a un lit.",
+              "en": "In my bedroom, there is a bed./In my room, there is a bed."
+            }
+          ]
+        },
+        {
+          "id": "k3-x6",
+          "title": "Le petit-déjeuner",
+          "en": "Breakfast: du, de la, de l’, des",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k3-le-petit-dejeuner",
+              "fr": "le petit-déjeuner",
+              "en": "breakfast"
+            },
+            {
+              "id": "fr-k3-qu-est-ce-que-tu-manges-au-petit-dejeuner",
+              "fr": "Qu’est-ce que tu manges au petit-déjeuner ?",
+              "en": "What do you eat for breakfast?/What do you have for breakfast?"
+            },
+            {
+              "id": "fr-k3-du-pain",
+              "fr": "du pain",
+              "en": "(some) bread",
+              "note": "du = some, for le words (le pain)."
+            },
+            {
+              "id": "fr-k3-de-la-confiture",
+              "fr": "de la confiture",
+              "en": "(some) jam",
+              "note": "de la = some, for la words (la confiture)."
+            },
+            {
+              "id": "fr-k3-de-l-eau",
+              "fr": "de l’eau",
+              "en": "(some) water",
+              "note": "de l’ = some, before a vowel or h (l’eau)."
+            },
+            {
+              "id": "fr-k3-des-cereales",
+              "fr": "des céréales",
+              "en": "(some) cereal",
+              "note": "des = some, for plural words (les céréales)."
+            },
+            {
+              "id": "fr-k3-je-mange-du-pain",
+              "fr": "Je mange du pain.",
+              "en": "I eat bread./I eat some bread.",
+              "note": "English often leaves out “some”; French never does."
+            },
+            {
+              "id": "fr-k3-je-mange-des-cereales",
+              "fr": "Je mange des céréales.",
+              "en": "I eat cereal./I eat some cereal."
+            },
+            {
+              "id": "fr-k3-je-mange-un-croissant",
+              "fr": "Je mange un croissant.",
+              "en": "I eat a croissant."
+            },
+            {
+              "id": "fr-k3-je-mange-une-tartine",
+              "fr": "Je mange une tartine.",
+              "en": "I eat a slice of bread and butter.",
+              "note": "une tartine = a slice of bread with butter or jam on it."
+            },
+            {
+              "id": "fr-k3-je-bois-du-lait",
+              "fr": "Je bois du lait.",
+              "en": "I drink milk./I drink some milk."
+            },
+            {
+              "id": "fr-k3-je-bois-du-jus-d-orange",
+              "fr": "Je bois du jus d’orange.",
+              "en": "I drink orange juice."
+            },
+            {
+              "id": "fr-k3-je-bois-du-chocolat-chaud",
+              "fr": "Je bois du chocolat chaud.",
+              "en": "I drink hot chocolate."
+            },
+            {
+              "id": "fr-k3-je-bois-du-the",
+              "fr": "Je bois du thé.",
+              "en": "I drink tea."
+            },
+            {
+              "id": "fr-k3-je-bois-de-l-eau",
+              "fr": "Je bois de l’eau.",
+              "en": "I drink water."
+            },
+            {
+              "id": "fr-k3-je-ne-bois-pas-de-cafe",
+              "fr": "Je ne bois pas de café.",
+              "en": "I don’t drink coffee.",
+              "note": "After ne … pas, du / de la / des become de: je ne bois pas de café."
+            },
+            {
+              "id": "fr-k3-je-ne-mange-rien",
+              "fr": "Je ne mange rien.",
+              "en": "I don’t eat anything./I eat nothing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k4",
+      "number": 4,
+      "title": "Dans ma ville",
+      "sections": [
+        {
+          "id": "k4-x1",
+          "title": "Dans ma ville, il y a …",
+          "en": "What there is in my town",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-dans-ma-ville-il-y-a",
+              "fr": "Dans ma ville, il y a …",
+              "en": "In my town there is …/In my town there are …"
+            },
+            {
+              "id": "fr-k4-un-cinema",
+              "fr": "un cinéma",
+              "en": "a cinema"
+            },
+            {
+              "id": "fr-k4-un-centre-commercial",
+              "fr": "un centre commercial",
+              "en": "a shopping centre/a shopping mall"
+            },
+            {
+              "id": "fr-k4-un-chateau",
+              "fr": "un château",
+              "en": "a castle"
+            },
+            {
+              "id": "fr-k4-un-marche",
+              "fr": "un marché",
+              "en": "a market"
+            },
+            {
+              "id": "fr-k4-un-parc",
+              "fr": "un parc",
+              "en": "a park"
+            },
+            {
+              "id": "fr-k4-un-stade",
+              "fr": "un stade",
+              "en": "a stadium"
+            },
+            {
+              "id": "fr-k4-un-musee",
+              "fr": "un musée",
+              "en": "a museum"
+            },
+            {
+              "id": "fr-k4-une-patinoire",
+              "fr": "une patinoire",
+              "en": "an ice rink"
+            },
+            {
+              "id": "fr-k4-une-piscine",
+              "fr": "une piscine",
+              "en": "a swimming pool/a pool"
+            },
+            {
+              "id": "fr-k4-une-eglise",
+              "fr": "une église",
+              "en": "a church"
+            },
+            {
+              "id": "fr-k4-une-gare",
+              "fr": "une gare",
+              "en": "a station/a train station/a railway station"
+            },
+            {
+              "id": "fr-k4-une-plage",
+              "fr": "une plage",
+              "en": "a beach"
+            },
+            {
+              "id": "fr-k4-des-magasins",
+              "fr": "des magasins",
+              "en": "(some) shops"
+            },
+            {
+              "id": "fr-k4-il-y-a-un-cinema-et-des-magasins",
+              "fr": "Il y a un cinéma et des magasins.",
+              "en": "There is a cinema and some shops./There is a cinema and shops."
+            },
+            {
+              "id": "fr-k4-il-n-y-a-pas-de-patinoire",
+              "fr": "Il n’y a pas de patinoire.",
+              "en": "There isn’t an ice rink./There is no ice rink.",
+              "note": "il n’y a pas de … — un/une/des become de."
+            },
+            {
+              "id": "fr-k4-il-n-y-a-pas-de-cinema",
+              "fr": "Il n’y a pas de cinéma.",
+              "en": "There isn’t a cinema./There is no cinema."
+            }
+          ]
+        },
+        {
+          "id": "k4-x2",
+          "title": "Ma ville, c’est comment ?",
+          "en": "What I think of my town",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-j-aime-habiter-ici",
+              "fr": "J’aime habiter ici.",
+              "en": "I like living here."
+            },
+            {
+              "id": "fr-k4-c-est-anime",
+              "fr": "C’est animé.",
+              "en": "It’s lively."
+            },
+            {
+              "id": "fr-k4-c-est-calme",
+              "fr": "C’est calme.",
+              "en": "It’s quiet./It’s calm."
+            },
+            {
+              "id": "fr-k4-c-est-joli",
+              "fr": "C’est joli.",
+              "en": "It’s pretty."
+            },
+            {
+              "id": "fr-k4-c-est-moderne",
+              "fr": "C’est moderne.",
+              "en": "It’s modern."
+            },
+            {
+              "id": "fr-k4-c-est-trop-petit",
+              "fr": "C’est trop petit.",
+              "en": "It’s too small."
+            },
+            {
+              "id": "fr-k4-il-y-a-beaucoup-de-choses-a-faire",
+              "fr": "Il y a beaucoup de choses à faire.",
+              "en": "There are lots of things to do./There is a lot to do."
+            },
+            {
+              "id": "fr-k4-il-n-y-a-rien-pour-les-jeunes",
+              "fr": "Il n’y a rien pour les jeunes.",
+              "en": "There’s nothing for young people./There is nothing for young people."
+            },
+            {
+              "id": "fr-k4-j-aime-ma-ville-parce-que-c-est-anime",
+              "fr": "J’aime ma ville parce que c’est animé.",
+              "en": "I like my town because it’s lively."
+            },
+            {
+              "id": "fr-k4-je-n-aime-pas-ma-ville-parce-qu-il-n-y-a-rien-a",
+              "fr": "Je n’aime pas ma ville parce qu’il n’y a rien à faire.",
+              "en": "I don’t like my town because there’s nothing to do./I don’t like my town because there is nothing to do."
+            }
+          ]
+        },
+        {
+          "id": "k4-x3",
+          "title": "Où vas-tu le week-end ?",
+          "en": "Where I go: au, à la, à l’, aux",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-ou-vas-tu-le-week-end",
+              "fr": "Où vas-tu le week-end ?",
+              "en": "Where do you go at the weekend?"
+            },
+            {
+              "id": "fr-k4-le-week-end-je-vais",
+              "fr": "Le week-end, je vais …",
+              "en": "At the weekend I go …/At the weekend, I go …"
+            },
+            {
+              "id": "fr-k4-je-vais-au-cinema",
+              "fr": "Je vais au cinéma.",
+              "en": "I go to the cinema./I am going to the cinema.",
+              "note": "à + le = au, for le words: au cinéma, au parc."
+            },
+            {
+              "id": "fr-k4-je-vais-au-parc",
+              "fr": "Je vais au parc.",
+              "en": "I go to the park."
+            },
+            {
+              "id": "fr-k4-je-vais-a-la-piscine",
+              "fr": "Je vais à la piscine.",
+              "en": "I go to the swimming pool./I go swimming.",
+              "note": "à la stays the same, for la words: à la piscine, à la plage."
+            },
+            {
+              "id": "fr-k4-je-vais-a-la-plage",
+              "fr": "Je vais à la plage.",
+              "en": "I go to the beach."
+            },
+            {
+              "id": "fr-k4-je-vais-a-l-eglise",
+              "fr": "Je vais à l’église.",
+              "en": "I go to church./I go to the church.",
+              "note": "à l’ before a vowel or h: à l’église, à l’hôpital."
+            },
+            {
+              "id": "fr-k4-je-vais-aux-magasins",
+              "fr": "Je vais aux magasins.",
+              "en": "I go to the shops.",
+              "note": "à + les = aux, for plurals."
+            },
+            {
+              "id": "fr-k4-je-vais-au-centre-commercial",
+              "fr": "Je vais au centre commercial.",
+              "en": "I go to the shopping centre."
+            },
+            {
+              "id": "fr-k4-je-vais-chez-mes-grands-parents",
+              "fr": "Je vais chez mes grands-parents.",
+              "en": "I go to my grandparents’ house./I go to my grandparents."
+            },
+            {
+              "id": "fr-k4-je-reste-a-la-maison",
+              "fr": "Je reste à la maison.",
+              "en": "I stay at home./I stay in."
+            }
+          ]
+        },
+        {
+          "id": "k4-x4",
+          "title": "Tu veux venir ?",
+          "en": "Inviting someone out",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-tu-veux-aller-au-cinema",
+              "fr": "Tu veux aller au cinéma ?",
+              "en": "Do you want to go to the cinema?",
+              "note": "tu veux + infinitive = do you want to …?"
+            },
+            {
+              "id": "fr-k4-tu-veux-venir",
+              "fr": "Tu veux venir ?",
+              "en": "Do you want to come?"
+            },
+            {
+              "id": "fr-k4-oui-je-veux-bien",
+              "fr": "Oui, je veux bien.",
+              "en": "Yes, I’d like to./Yes, I would like to./Yes, please."
+            },
+            {
+              "id": "fr-k4-oui-d-accord",
+              "fr": "Oui, d’accord.",
+              "en": "Yes, OK./Yes, all right."
+            },
+            {
+              "id": "fr-k4-bonne-idee",
+              "fr": "Bonne idée !",
+              "en": "Good idea!"
+            },
+            {
+              "id": "fr-k4-non-desole-e",
+              "fr": "Non, désolé(e).",
+              "en": "No, sorry.",
+              "note": "Add -e if you are a girl: désolée (it sounds the same)."
+            },
+            {
+              "id": "fr-k4-je-ne-peux-pas",
+              "fr": "Je ne peux pas.",
+              "en": "I can’t./I cannot."
+            },
+            {
+              "id": "fr-k4-je-dois-faire-mes-devoirs",
+              "fr": "Je dois faire mes devoirs.",
+              "en": "I have to do my homework./I must do my homework."
+            },
+            {
+              "id": "fr-k4-on-se-retrouve-ou",
+              "fr": "On se retrouve où ?",
+              "en": "Where shall we meet?/Where are we meeting?"
+            },
+            {
+              "id": "fr-k4-on-se-retrouve-a-quelle-heure",
+              "fr": "On se retrouve à quelle heure ?",
+              "en": "What time shall we meet?/What time are we meeting?"
+            },
+            {
+              "id": "fr-k4-devant-le-cinema",
+              "fr": "devant le cinéma",
+              "en": "in front of the cinema/outside the cinema"
+            },
+            {
+              "id": "fr-k4-a-plus-tard",
+              "fr": "À plus tard !",
+              "en": "See you later!"
+            }
+          ]
+        },
+        {
+          "id": "k4-x5",
+          "title": "Au café",
+          "en": "Ordering food and drink, prices in euros",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-vous-desirez",
+              "fr": "Vous désirez ?",
+              "en": "What would you like?/Can I help you?"
+            },
+            {
+              "id": "fr-k4-je-voudrais",
+              "fr": "Je voudrais …",
+              "en": "I would like …/I’d like …",
+              "note": "je voudrais is the polite way to say what you want."
+            },
+            {
+              "id": "fr-k4-un-croque-monsieur",
+              "fr": "un croque-monsieur",
+              "en": "a toasted ham and cheese sandwich/a ham and cheese toastie"
+            },
+            {
+              "id": "fr-k4-une-crepe",
+              "fr": "une crêpe",
+              "en": "a pancake/a crêpe"
+            },
+            {
+              "id": "fr-k4-un-sandwich-au-fromage",
+              "fr": "un sandwich au fromage",
+              "en": "a cheese sandwich"
+            },
+            {
+              "id": "fr-k4-des-frites",
+              "fr": "des frites",
+              "en": "(some) chips"
+            },
+            {
+              "id": "fr-k4-une-glace-a-la-vanille",
+              "fr": "une glace à la vanille",
+              "en": "a vanilla ice cream"
+            },
+            {
+              "id": "fr-k4-un-jus-d-orange",
+              "fr": "un jus d’orange",
+              "en": "an orange juice"
+            },
+            {
+              "id": "fr-k4-un-coca",
+              "fr": "un coca",
+              "en": "a cola/a coke"
+            },
+            {
+              "id": "fr-k4-une-limonade",
+              "fr": "une limonade",
+              "en": "a lemonade"
+            },
+            {
+              "id": "fr-k4-un-chocolat-chaud",
+              "fr": "un chocolat chaud",
+              "en": "a hot chocolate"
+            },
+            {
+              "id": "fr-k4-je-voudrais-une-crepe-s-il-vous-plait",
+              "fr": "Je voudrais une crêpe, s’il vous plaît.",
+              "en": "I would like a pancake, please./I’d like a crêpe, please."
+            },
+            {
+              "id": "fr-k4-et-avec-ca",
+              "fr": "Et avec ça ?",
+              "en": "Anything else?/And with that?"
+            },
+            {
+              "id": "fr-k4-c-est-combien",
+              "fr": "C’est combien ?",
+              "en": "How much is it?"
+            },
+            {
+              "id": "fr-k4-ca-fait-combien",
+              "fr": "Ça fait combien ?",
+              "en": "How much is that?/How much does that come to?"
+            },
+            {
+              "id": "fr-k4-ca-coute-deux-euros-cinquante",
+              "fr": "Ça coûte deux euros cinquante.",
+              "en": "It costs two euros fifty./It costs €2.50.",
+              "note": "Euros, then the cents: deux euros cinquante = €2.50."
+            },
+            {
+              "id": "fr-k4-ca-fait-cinq-euros",
+              "fr": "Ça fait cinq euros.",
+              "en": "That’s five euros./That’s €5."
+            },
+            {
+              "id": "fr-k4-vingt-centimes",
+              "fr": "vingt centimes",
+              "en": "twenty cents/20 cents",
+              "note": "100 centimes = 1 euro."
+            },
+            {
+              "id": "fr-k4-l-addition-s-il-vous-plait",
+              "fr": "L’addition, s’il vous plaît.",
+              "en": "The bill, please."
+            }
+          ]
+        },
+        {
+          "id": "k4-x6",
+          "title": "Pour aller à … ?",
+          "en": "Directions",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-pour-aller-a-la-gare-s-il-vous-plait",
+              "fr": "Pour aller à la gare, s’il vous plaît ?",
+              "en": "How do I get to the station, please?/Which way is the station, please?"
+            },
+            {
+              "id": "fr-k4-ou-est-la-piscine",
+              "fr": "Où est la piscine ?",
+              "en": "Where is the swimming pool?"
+            },
+            {
+              "id": "fr-k4-tournez-a-gauche",
+              "fr": "Tournez à gauche.",
+              "en": "Turn left.",
+              "note": "Directions to a stranger use the vous form: tournez, allez, prenez."
+            },
+            {
+              "id": "fr-k4-tournez-a-droite",
+              "fr": "Tournez à droite.",
+              "en": "Turn right."
+            },
+            {
+              "id": "fr-k4-allez-tout-droit",
+              "fr": "Allez tout droit.",
+              "en": "Go straight on./Go straight ahead."
+            },
+            {
+              "id": "fr-k4-prenez-la-premiere-rue-a-gauche",
+              "fr": "Prenez la première rue à gauche.",
+              "en": "Take the first road on the left./Take the first street on the left./Take the first left."
+            },
+            {
+              "id": "fr-k4-prenez-la-deuxieme-rue-a-droite",
+              "fr": "Prenez la deuxième rue à droite.",
+              "en": "Take the second road on the right./Take the second street on the right./Take the second right."
+            },
+            {
+              "id": "fr-k4-traversez-le-pont",
+              "fr": "Traversez le pont.",
+              "en": "Cross the bridge."
+            },
+            {
+              "id": "fr-k4-aux-feux",
+              "fr": "aux feux",
+              "en": "at the traffic lights"
+            },
+            {
+              "id": "fr-k4-au-carrefour",
+              "fr": "au carrefour",
+              "en": "at the crossroads"
+            },
+            {
+              "id": "fr-k4-c-est-a-cote-de-la-gare",
+              "fr": "C’est à côté de la gare.",
+              "en": "It’s next to the station."
+            },
+            {
+              "id": "fr-k4-c-est-en-face-du-cinema",
+              "fr": "C’est en face du cinéma.",
+              "en": "It’s opposite the cinema."
+            },
+            {
+              "id": "fr-k4-c-est-loin",
+              "fr": "C’est loin ?",
+              "en": "Is it far?"
+            },
+            {
+              "id": "fr-k4-c-est-tout-pres",
+              "fr": "C’est tout près.",
+              "en": "It’s very near./It’s very close."
+            }
+          ]
+        },
+        {
+          "id": "k4-x7",
+          "title": "Tu ou vous ?",
+          "en": "Saying tu or vous",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-tu",
+              "fr": "tu",
+              "en": "you (one friend or family member)",
+              "note": "tu: one person you know well — a friend, family, a child, a pet."
+            },
+            {
+              "id": "fr-k4-vous",
+              "fr": "vous",
+              "en": "you (an adult or more than one person)",
+              "note": "vous: an adult you don’t know well (a teacher, a shopkeeper) or more than one person."
+            },
+            {
+              "id": "fr-k4-salut",
+              "fr": "Salut !",
+              "en": "Hi!"
+            },
+            {
+              "id": "fr-k4-bonjour-madame",
+              "fr": "Bonjour, madame.",
+              "en": "Hello, madam./Good morning, madam."
+            },
+            {
+              "id": "fr-k4-comment-vas-tu",
+              "fr": "Comment vas-tu ?",
+              "en": "How are you? (to a friend)"
+            },
+            {
+              "id": "fr-k4-comment-allez-vous",
+              "fr": "Comment allez-vous ?",
+              "en": "How are you? (to an adult or a group)"
+            },
+            {
+              "id": "fr-k4-s-il-te-plait",
+              "fr": "S’il te plaît.",
+              "en": "Please. (to a friend)"
+            },
+            {
+              "id": "fr-k4-s-il-vous-plait",
+              "fr": "S’il vous plaît.",
+              "en": "Please. (to an adult or a group)"
+            },
+            {
+              "id": "fr-k4-tu-veux",
+              "fr": "Tu veux … ?",
+              "en": "Do you want …? (to a friend)"
+            },
+            {
+              "id": "fr-k4-vous-voulez",
+              "fr": "Vous voulez … ?",
+              "en": "Do you want …? (to an adult or a group)/Would you like …? (to an adult or a group)"
+            },
+            {
+              "id": "fr-k4-merci-monsieur",
+              "fr": "Merci, monsieur.",
+              "en": "Thank you, sir./Thanks, sir."
+            },
+            {
+              "id": "fr-k4-au-revoir-madame",
+              "fr": "Au revoir, madame.",
+              "en": "Goodbye, madam."
+            }
+          ]
+        },
+        {
+          "id": "k4-x8",
+          "title": "Je vais + infinitif",
+          "en": "What I’m going to do (near future)",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-qu-est-ce-que-tu-vas-faire-ce-week-end",
+              "fr": "Qu’est-ce que tu vas faire ce week-end ?",
+              "en": "What are you going to do this weekend?"
+            },
+            {
+              "id": "fr-k4-je-vais-jouer-au-foot",
+              "fr": "Je vais jouer au foot.",
+              "en": "I am going to play football.",
+              "note": "Near future = aller (je vais, tu vas, il va …) + an infinitive."
+            },
+            {
+              "id": "fr-k4-je-vais-regarder-un-film",
+              "fr": "Je vais regarder un film.",
+              "en": "I am going to watch a film./I am going to watch a movie."
+            },
+            {
+              "id": "fr-k4-je-vais-aller-au-cinema",
+              "fr": "Je vais aller au cinéma.",
+              "en": "I am going to go to the cinema."
+            },
+            {
+              "id": "fr-k4-je-vais-faire-mes-devoirs",
+              "fr": "Je vais faire mes devoirs.",
+              "en": "I am going to do my homework."
+            },
+            {
+              "id": "fr-k4-on-va-manger-au-restaurant",
+              "fr": "On va manger au restaurant.",
+              "en": "We are going to eat at a restaurant./We are going to eat in a restaurant."
+            },
+            {
+              "id": "fr-k4-je-ne-vais-pas-travailler",
+              "fr": "Je ne vais pas travailler.",
+              "en": "I am not going to work.",
+              "note": "ne … pas goes round vais: je ne vais pas jouer."
+            },
+            {
+              "id": "fr-k4-demain",
+              "fr": "demain",
+              "en": "tomorrow"
+            },
+            {
+              "id": "fr-k4-ce-week-end",
+              "fr": "ce week-end",
+              "en": "this weekend"
+            },
+            {
+              "id": "fr-k4-samedi-prochain",
+              "fr": "samedi prochain",
+              "en": "next Saturday"
+            },
+            {
+              "id": "fr-k4-d-habitude-je-joue-au-foot-mais-samedi-prochain",
+              "fr": "D’habitude, je joue au foot, mais samedi prochain, je vais aller au cinéma.",
+              "en": "Usually I play football, but next Saturday I am going to go to the cinema.",
+              "note": "Two tenses together: what you usually do (present) + what you are going to do (near future)."
+            },
+            {
+              "id": "fr-k4-normalement-je-reste-a-la-maison-mais-ce-week-en",
+              "fr": "Normalement, je reste à la maison, mais ce week-end, je vais aller à la plage.",
+              "en": "Normally I stay at home, but this weekend I am going to go to the beach."
+            }
+          ]
+        },
+        {
+          "id": "k4-x9",
+          "title": "Le passé composé : premiers pas",
+          "en": "First steps in the past tense (passé composé)",
+          "extra": true,
+          "items": [
+            {
+              "id": "fr-k4-le-week-end-dernier",
+              "fr": "Le week-end dernier, …",
+              "en": "Last weekend …",
+              "note": "The passé composé says what you did: avoir + a past participle (jouer → joué)."
+            },
+            {
+              "id": "fr-k4-hier",
+              "fr": "hier",
+              "en": "yesterday"
+            },
+            {
+              "id": "fr-k4-j-ai-joue-au-foot",
+              "fr": "J’ai joué au foot.",
+              "en": "I played football.",
+              "note": "-er verbs: jouer → j’ai joué."
+            },
+            {
+              "id": "fr-k4-j-ai-mange-une-pizza",
+              "fr": "J’ai mangé une pizza.",
+              "en": "I ate a pizza.",
+              "note": "manger → j’ai mangé."
+            },
+            {
+              "id": "fr-k4-j-ai-regarde-un-film",
+              "fr": "J’ai regardé un film.",
+              "en": "I watched a film./I watched a movie."
+            },
+            {
+              "id": "fr-k4-j-ai-ecoute-de-la-musique",
+              "fr": "J’ai écouté de la musique.",
+              "en": "I listened to music."
+            },
+            {
+              "id": "fr-k4-j-ai-fait-du-velo",
+              "fr": "J’ai fait du vélo.",
+              "en": "I went cycling./I rode my bike.",
+              "note": "faire → j’ai fait (irregular)."
+            },
+            {
+              "id": "fr-k4-je-suis-alle-e-au-cinema",
+              "fr": "Je suis allé(e) au cinéma.",
+              "en": "I went to the cinema.",
+              "note": "aller takes être, not avoir: je suis allé — add -e if you are a girl: je suis allée."
+            },
+            {
+              "id": "fr-k4-je-suis-alle-e-a-la-plage",
+              "fr": "Je suis allé(e) à la plage.",
+              "en": "I went to the beach."
+            },
+            {
+              "id": "fr-k4-c-etait-super",
+              "fr": "C’était super !",
+              "en": "It was great!/It was super!"
+            },
+            {
+              "id": "fr-k4-c-etait-nul",
+              "fr": "C’était nul.",
+              "en": "It was rubbish./It was awful."
             }
           ]
         }

@@ -463,9 +463,11 @@ function startRun(ctx, cfg) {
     hideRunTop(el);
     $("[data-summary]").innerHTML = roundEndHtml({
       round: run.round, right: mine.filter(r => r.ok).length, total: mine.length, gained, best: bestStreak(mine), noun: "words",
-      rows: missed.map(it => ({ prompt: it[code], answer: it.en, lang: code }))
+      rows: missed.map(it => ({ prompt: it[code], answer: it.en, lang: code })),
+      harder: { type: cfg.style === "choose" }
     });
     $("[data-round-more]").focus();
+    $("[data-round-type]")?.addEventListener("click", () => { cfg.style = "type"; $("[data-round-more]").click(); });
     $("[data-round-more]").addEventListener("click", () => {
       run.round++;
       run.roundStart = run.results.length;

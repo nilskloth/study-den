@@ -371,7 +371,7 @@ button.hear { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-3); line-hei
 :root { --viz-1: #2a78d6; --viz-2: #eb6834; --viz-3: #1baf7a; --viz-4: #eda100;
   --viz-5: #e87ba4; --viz-6: #008300; --viz-7: #7a4fb5;
   --viz-8: #0f8b8d; --viz-9: #9c6b30; --viz-10: #c2405a;
-  --viz-11: #4b4fa8; --viz-12: #7d5a3c; --viz-other: #a3a39c; }
+  --viz-11: #4b4fa8; --viz-12: #7d5a3c; --viz-13: #a83f97; --viz-14: #3f7f9f; --viz-15: #8a8a1a; --viz-other: #a3a39c; }
 .act-period { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); flex-wrap: wrap; }
 .act-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-4); }
 .act-tile { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 8px; padding: var(--sp-3); display: flex; flex-direction: column; gap: 2px; }
@@ -812,6 +812,7 @@ button.sd-chip.active .count { background: var(--surface); color: var(--ink); }
 .crit-amber .crit-dot { background: var(--warn-line); border-color: var(--warn-line); }
 .crit-red .crit-dot { background: var(--wrong); border-color: var(--wrong); }
 .crit-gap .crit-dot { border-style: dashed; }
+.crit-home .crit-dot { background: var(--line-soft); }
 .crit-gap .crit-main p { color: var(--ink-muted); }
 .crit-next { margin-top: var(--sp-3); }
 .crit-next > summary { cursor: pointer; font-weight: 600; }
@@ -891,7 +892,8 @@ a.sd-row:hover { background: var(--surface-hover); }
 [data-theme="german"] { --subj: var(--c-german); } [data-theme="french"] { --subj: var(--c-french); }
 [data-theme="science"] { --subj: var(--c-science); } [data-theme="maths"] { --subj: var(--c-maths); }
 [data-theme="geography"] { --subj: var(--c-geography); } [data-theme="rs"] { --subj: var(--c-rs); }
-[data-theme="history"] { --subj: var(--c-history); } [data-theme="reading"] { --subj: var(--c-reading); }
+[data-theme="history"] { --subj: var(--c-history); } [data-theme="english"] { --subj: var(--c-english); }
+[data-theme="citizenship"] { --subj: var(--c-citizenship); } [data-theme="computing"] { --subj: var(--c-computing); } [data-theme="reading"] { --subj: var(--c-reading); }
 [data-theme="phonics"] { --subj: var(--c-phonics); }
 
 /* Editorial headings and form controls everywhere */
@@ -1031,3 +1033,7 @@ a.btn, a.btn:hover { text-decoration: none; }
 /* Year 6 pages: chips keep their words together and wrap as whole chips */
 .sd-chips-wrap .sd-chip { white-space: nowrap; padding: 7px 14px; font-weight: 550; }
 .sd-chips-wrap .sd-chip .muted { font-weight: 400; font-size: 13px; }
+
+.round-harder { margin: var(--sp-3) 0; padding-top: var(--sp-3); border-top: 1px solid var(--line-soft); }
+.round-harder .round-actions { margin-top: var(--sp-1); }
+.act-how { margin: 0 0 var(--sp-2); font-size: .9em; }

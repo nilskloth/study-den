@@ -1,0 +1,5475 @@
+{
+ "subject": "english7",
+ "label": "English",
+ "unit": "Year 7 — reading, writing and the texts you study",
+ "source": "Our notes and questions, built from the learning criteria the school publishes for each Year 7 English report (Culture and identity; War and displacement; Shakespeare and persuasive writing). No class sheets yet. Poems and extracts quoted here are either our own or out of copyright; for the poems studied in class, the notes describe them in our own words.",
+ "topics": [
+  {
+   "id": "poetry-terms",
+   "number": 1,
+   "title": "Poetry: techniques and terms",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words.",
+   "summary": "The words you need to talk about a poem — simile, metaphor, personification, alliteration, onomatopoeia, imagery, repetition, rhyme, rhythm, stanza, enjambment, tone, speaker and theme — each with an example line of our own.",
+   "images": [],
+   "table": {
+    "title": "Techniques with our own examples",
+    "head": [
+     "Technique",
+     "What it is",
+     "Example (ours)"
+    ],
+    "rows": [
+     [
+      "Simile",
+      "Compares one thing to another using “like” or “as”",
+      "Her laugh was like a bell in the snow."
+     ],
+     [
+      "Metaphor",
+      "Says one thing IS another, to compare them",
+      "The classroom was a beehive."
+     ],
+     [
+      "Personification",
+      "Gives a thing human actions or feelings",
+      "The wind whispered at the window."
+     ],
+     [
+      "Alliteration",
+      "Words close together starting with the same sound",
+      "Seven silver swans swam south."
+     ],
+     [
+      "Onomatopoeia",
+      "A word that sounds like the noise it names",
+      "Crash! Sizzle. Buzz."
+     ],
+     [
+      "Imagery",
+      "Language that makes a picture (or smell, sound, taste, feel) in your mind",
+      "Warm bread and cinnamon filled the hall."
+     ],
+     [
+      "Repetition",
+      "Repeating a word or phrase for effect",
+      "Home, home, I want to go home."
+     ],
+     [
+      "Rhyme",
+      "Words that end with the same sound",
+      "night / light / bright"
+     ],
+     [
+      "Rhythm",
+      "The beat of a line: its pattern of strong and weak sounds",
+      "da-DUM da-DUM da-DUM"
+     ],
+     [
+      "Stanza",
+      "A group of lines in a poem (like a paragraph)",
+      "Four lines, then a gap, then four more"
+     ],
+     [
+      "Enjambment",
+      "A sentence runs on from one line into the next with no punctuation at the line end",
+      "I waited by the gate / until the sky went dark"
+     ],
+     [
+      "Tone",
+      "The attitude or mood of the voice: angry, proud, gentle…",
+      "A proud tone: “I stand tall and I am here.”"
+     ],
+     [
+      "Speaker (voice)",
+      "The person whose voice we hear in the poem — not always the poet",
+      "A poet can write as a soldier or a child"
+     ],
+     [
+      "Theme",
+      "The big idea the poem is about",
+      "Belonging, identity, freedom, loss"
+     ]
+    ]
+   },
+   "facts": [
+    "A **simile** compares using **like** or **as**; a **metaphor** says something **is** something else. Both help the reader see or feel an idea.",
+    "**Personification** makes a thing seem alive — “the city slept”. Ask: what feeling does that give the place?",
+    "**Alliteration** (same first sound) and **onomatopoeia** (sound words) are about **sound** — read the line aloud to hear the effect.",
+    "**Imagery** is not only pictures: it can use all five **senses**. Sensory imagery makes a place feel real.",
+    "**Repetition** makes an idea stick and can make a voice sound determined, sad or urgent.",
+    "**Rhyme** and **rhythm** give a poem its music. Many modern poems use **free verse** — no regular rhyme or rhythm.",
+    "A **stanza** is a group of lines. **Enjambment** carries a sentence over a line break, which can make the poem feel like natural speech or push you on quickly.",
+    "The **speaker** is the voice in the poem. It can be the poet, but poets often write as someone else — so say “the speaker”, not “the poet says”, when you aren't sure.",
+    "**Tone** is how the voice sounds (bitter, joyful, defiant); **theme** is what the poem is about (identity, belonging, hope).",
+    "Naming a technique earns little on its own. Always say **what it suggests** and **how it makes the reader feel**."
+   ],
+   "keywords": [
+    [
+     "simile",
+     "a comparison using like or as"
+    ],
+    [
+     "metaphor",
+     "says one thing is another"
+    ],
+    [
+     "personification",
+     "giving a thing human actions or feelings"
+    ],
+    [
+     "alliteration",
+     "words close together starting with the same sound"
+    ],
+    [
+     "onomatopoeia",
+     "a word that sounds like its noise"
+    ],
+    [
+     "imagery",
+     "language that creates pictures or sensations in the mind"
+    ],
+    [
+     "stanza",
+     "a group of lines in a poem"
+    ],
+    [
+     "enjambment",
+     "a sentence running on over a line break"
+    ],
+    [
+     "speaker",
+     "the voice in the poem"
+    ],
+    [
+     "tone",
+     "the attitude or mood of the voice"
+    ],
+    [
+     "theme",
+     "the big idea of a poem"
+    ],
+    [
+     "free verse",
+     "poetry with no regular rhyme or rhythm"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-pt-01",
+     "type": "short",
+     "stem": "Which technique is this? “The moon was like a silver coin.”",
+     "answer": "simile",
+     "accept": [
+      "a simile"
+     ],
+     "choices": [
+      "metaphor",
+      "personification",
+      "alliteration"
+     ],
+     "explain": "It compares the moon to a coin using “like” — that makes it a simile.",
+     "reject": [
+      "simple"
+     ]
+    },
+    {
+     "id": "en-pt-02",
+     "type": "short",
+     "stem": "Which technique is this? “The classroom was a zoo.”",
+     "answer": "metaphor",
+     "accept": [
+      "a metaphor"
+     ],
+     "choices": [
+      "simile",
+      "onomatopoeia",
+      "rhyme"
+     ],
+     "explain": "It says the classroom IS a zoo (no “like” or “as”), so it's a metaphor — the room was wild and noisy."
+    },
+    {
+     "id": "en-pt-03",
+     "type": "short",
+     "stem": "Which technique is this? “The wind whispered secrets to the trees.”",
+     "answer": "personification",
+     "accept": [
+      "personify",
+      "personified"
+     ],
+     "choices": [
+      "simile",
+      "alliteration",
+      "rhyme"
+     ],
+     "explain": "Wind can't really whisper or keep secrets — giving it human actions is personification."
+    },
+    {
+     "id": "en-pt-04",
+     "type": "short",
+     "stem": "Which technique is this? “Seven silver swans swam south.”",
+     "answer": "alliteration",
+     "accept": [
+      "alliterative"
+     ],
+     "choices": [
+      "onomatopoeia",
+      "metaphor",
+      "repetition"
+     ],
+     "explain": "Several words close together start with the same “s” sound: alliteration."
+    },
+    {
+     "id": "en-pt-05",
+     "type": "short",
+     "stem": "Which technique is this? “Buzz! Crash! Sizzle!”",
+     "answer": "onomatopoeia",
+     "accept": [
+      "onomatopoeic",
+      "onomatopeia"
+     ],
+     "choices": [
+      "alliteration",
+      "personification",
+      "imagery"
+     ],
+     "explain": "Each word sounds like the noise it describes — that's onomatopoeia."
+    },
+    {
+     "id": "en-pt-06",
+     "type": "short",
+     "stem": "What is a group of lines in a poem called?",
+     "answer": "stanza",
+     "accept": [
+      "a stanza",
+      "verse",
+      "stanzas"
+     ],
+     "choices": [
+      "paragraph",
+      "chapter",
+      "title"
+     ],
+     "explain": "A stanza is a group of lines, a bit like a paragraph in prose. Some people call it a verse."
+    },
+    {
+     "id": "en-pt-07",
+     "type": "short",
+     "stem": "What is it called when a sentence runs on from one line of a poem into the next, with no punctuation at the line end?",
+     "answer": "enjambment",
+     "accept": [
+      "enjambement",
+      "enjambed"
+     ],
+     "choices": [
+      "caesura",
+      "rhyme",
+      "stanza"
+     ],
+     "explain": "Enjambment carries the sentence over the line break, so you read straight on."
+    },
+    {
+     "id": "en-pt-08",
+     "type": "short",
+     "stem": "What do we call language that creates a picture — or a smell, sound, taste or feeling — in the reader's mind?",
+     "answer": "imagery",
+     "accept": [
+      "image",
+      "images",
+      "sensory imagery",
+      "sensory language"
+     ],
+     "choices": [
+      "rhythm",
+      "rhyme",
+      "tone"
+     ],
+     "explain": "Imagery appeals to the senses so the reader can picture or feel the scene."
+    },
+    {
+     "id": "en-pt-09",
+     "type": "short",
+     "stem": "What is the beat of a line of poetry — its pattern of strong and weak sounds — called?",
+     "answer": "rhythm",
+     "accept": [
+      "metre",
+      "beat"
+     ],
+     "choices": [
+      "rhyme",
+      "tone",
+      "theme"
+     ],
+     "explain": "Rhythm is the beat. Rhyme is about words ending with the same sound — a different thing."
+    },
+    {
+     "id": "en-pt-10",
+     "type": "mcq",
+     "stem": "What is the “speaker” (or voice) of a poem?",
+     "answer": "The person or character whose voice we hear in the poem",
+     "choices": [
+      "Always the poet themselves",
+      "The person reading it aloud in class",
+      "The title of the poem"
+     ],
+     "explain": "The speaker is the voice in the poem. It may be the poet, but poets often write as someone else."
+    },
+    {
+     "id": "en-pt-11",
+     "type": "tf",
+     "stem": "The speaker of a poem is always the poet.",
+     "answer": false,
+     "explain": "Not always — a poet can write as a child, a soldier or even an object. That's why we say “the speaker”."
+    },
+    {
+     "id": "en-pt-12",
+     "type": "mcq",
+     "stem": "What is the theme of a poem?",
+     "answer": "The big idea it keeps coming back to, such as belonging or freedom",
+     "choices": [
+      "The number of stanzas it has",
+      "The rhyme at the end of each line",
+      "The name of the poet"
+     ],
+     "explain": "A theme is the big idea — identity, belonging, hope, loss."
+    },
+    {
+     "id": "en-pt-13",
+     "type": "mcq",
+     "stem": "What does the “tone” of a poem mean?",
+     "answer": "The attitude or mood of the voice — for example angry, proud or gentle",
+     "choices": [
+      "How loud the poem is read",
+      "How many lines rhyme",
+      "Where the poem was written"
+     ],
+     "explain": "Tone is how the voice sounds: proud, bitter, playful, sad…"
+    },
+    {
+     "id": "en-pt-14",
+     "type": "mcq",
+     "stem": "Which line uses repetition?",
+     "answer": "Home, home, I want to go home.",
+     "choices": [
+      "The kettle sang in the kitchen.",
+      "Her eyes were stars.",
+      "The rain fell softly."
+     ],
+     "explain": "“Home” is said three times — repetition makes the longing stronger."
+    },
+    {
+     "id": "en-pt-15",
+     "type": "tf",
+     "stem": "A poem with no regular rhyme or rhythm is called free verse.",
+     "answer": true,
+     "explain": "Free verse keeps the poem's shape loose, more like natural speech."
+    },
+    {
+     "id": "en-pt-16",
+     "type": "explain",
+     "marks": 2,
+     "stem": "Explain the difference between a simile and a metaphor. Give your own example of each.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a simile compares using “like” or “as”"
+       },
+       {
+        "point": "a metaphor says one thing is another (no like/as)"
+       },
+       {
+        "point": "a correct own example of a simile"
+       },
+       {
+        "point": "a correct own example of a metaphor"
+       }
+      ],
+      "award": {
+       "1": "explains the difference OR gives correct examples",
+       "2": "explains the difference and gives a correct example of each"
+      },
+      "modelAnswer": "A simile compares two things using “like” or “as”, for example “the snow was like a blanket”. A metaphor says one thing is the other, for example “the snow was a blanket”."
+     }
+    },
+    {
+     "id": "en-pt-17",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Here is a line: “The city was a hungry beast that swallowed us whole.” Name the technique and explain its effect.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "it is a metaphor (also accept personification: the city is given a hunger)"
+       },
+       {
+        "point": "the city seems dangerous / frightening / alive"
+       },
+       {
+        "point": "“swallowed us whole” suggests the people feel small, lost or powerless"
+       },
+       {
+        "point": "the reader feels the city is overwhelming"
+       }
+      ],
+      "award": {
+       "1": "names the technique",
+       "2": "names it and gives a basic effect",
+       "3": "names it and explains the effect, linked to a specific word such as “hungry” or “swallowed”"
+      },
+      "modelAnswer": "It is a metaphor: the city is described as a hungry beast. The word “swallowed” suggests the people disappear into it and feel small and powerless, so the city seems frightening and overwhelming."
+     },
+     "tip": "Pick one word from the line and say what it suggests."
+    }
+   ]
+  },
+  {
+   "id": "reading-poetry",
+   "number": 2,
+   "title": "Reading a poem: ideas, feelings and evidence",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words. The poem “Two Kitchens” was written for this site.",
+   "summary": "How to read a poem about culture and identity and write about it: what the speaker feels, which words show it, and how to back up a point with a short quotation. Practise on our own poem, “Two Kitchens”.",
+   "images": [],
+   "table": {
+    "title": "“Two Kitchens” (our own poem — 3 stanzas: lines 1–4, 5–8, 9–12)",
+    "head": [
+     "Line",
+     "Text"
+    ],
+    "rows": [
+     [
+      "1",
+      "My nan's kitchen smells of cardamom and rain,"
+     ],
+     [
+      "2",
+      "a kettle singing hymns from a far-off town."
+     ],
+     [
+      "3",
+      "She speaks in a language that falls like warm bread,"
+     ],
+     [
+      "4",
+      "soft words I catch but cannot hold."
+     ],
+     [
+      "5",
+      "At school my name is a stone in their mouths;"
+     ],
+     [
+      "6",
+      "they turn it over, drop it, call me Sam."
+     ],
+     [
+      "7",
+      "I smile, but something folds itself away,"
+     ],
+     [
+      "8",
+      "a letter sent back unopened."
+     ],
+     [
+      "9",
+      "Tonight I stand between two kitchens,"
+     ],
+     [
+      "10",
+      "one foot in each, like a bridge across a river."
+     ],
+     [
+      "11",
+      "I am not half of this and half of that."
+     ],
+     [
+      "12",
+      "I am the whole of both, and the river too."
+     ]
+    ]
+   },
+   "facts": [
+    "Read the poem **twice**: once for the story (who? where? what happens?), once for the **feelings** and the **words** that show them.",
+    "Ask: **Who is the speaker? How do they feel? Does the feeling change?** Many poems have a **turn** — a moment where the mood shifts.",
+    "In “Two Kitchens”, **stanza 1** is home: warm, comforting **sensory imagery** (“cardamom and rain”, “warm bread”). But the speaker “cannot hold” the words — they don't fully speak the language.",
+    "**Stanza 2** is school: the **metaphor** “my name is a stone in their mouths” shows the name being treated as awkward and heavy; being renamed “Sam” makes part of the speaker “fold itself away”.",
+    "**Stanza 3** is the **turn**: the **simile** of “a bridge across a river” and the **repetition** of “I am” make the tone confident — the speaker belongs to both cultures, not half of each.",
+    "Use **PEE**: make a **Point**, give **Evidence** (a short quotation), **Explain** what a key word suggests and how it makes the reader feel.",
+    "Keep quotations **short** — a few words — and **embed** them in your own sentence: The speaker's name is “a stone in their mouths”, which suggests…",
+    "Talk about **specific words**: “The verb ‘folds’ suggests the speaker hides part of themselves quietly, without a fight.”",
+    "Useful phrases: **suggests**, **shows**, **implies**, **makes the reader feel**, **this creates a sense of**."
+   ],
+   "keywords": [
+    [
+     "speaker",
+     "the voice in the poem"
+    ],
+    [
+     "turn",
+     "the point where a poem's mood or idea changes"
+    ],
+    [
+     "quotation",
+     "words copied exactly from the text, in quotation marks"
+    ],
+    [
+     "embed",
+     "fit a short quotation into your own sentence"
+    ],
+    [
+     "PEE",
+     "Point, Evidence, Explain"
+    ],
+    [
+     "inference",
+     "working out what is suggested but not said"
+    ],
+    [
+     "identity",
+     "who you are: the things that make you you"
+    ],
+    [
+     "heritage",
+     "the traditions, language and culture handed down in a family"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-rp-01",
+     "type": "short",
+     "stem": "How many stanzas does “Two Kitchens” have?",
+     "answer": "3",
+     "accept": [
+      "three"
+     ],
+     "choices": [
+      "2",
+      "4",
+      "12"
+     ],
+     "explain": "Three stanzas of four lines: home, school, then the speaker's own view."
+    },
+    {
+     "id": "en-rp-02",
+     "type": "short",
+     "stem": "Line 2: “a kettle singing hymns”. Which technique is this?",
+     "answer": "personification",
+     "accept": [
+      "personify",
+      "personified"
+     ],
+     "choices": [
+      "simile",
+      "alliteration",
+      "onomatopoeia"
+     ],
+     "explain": "A kettle can't sing hymns — giving it a human action makes the kitchen feel lively and loved."
+    },
+    {
+     "id": "en-rp-03",
+     "type": "short",
+     "stem": "Line 3: “a language that falls like warm bread”. Which technique is this?",
+     "answer": "simile",
+     "accept": [
+      "a simile"
+     ],
+     "choices": [
+      "metaphor",
+      "personification",
+      "repetition"
+     ],
+     "explain": "It compares the language to warm bread using “like”.",
+     "reject": [
+      "simple"
+     ]
+    },
+    {
+     "id": "en-rp-04",
+     "type": "mcq",
+     "stem": "What does “a language that falls like warm bread” suggest about the nan's language?",
+     "answer": "It feels comforting and homely to the speaker",
+     "choices": [
+      "It is hard and unpleasant to hear",
+      "It is only spoken at mealtimes",
+      "The speaker is hungry"
+     ],
+     "explain": "Warm bread is comforting and familiar — the language feels like home."
+    },
+    {
+     "id": "en-rp-05",
+     "type": "short",
+     "stem": "Line 5: “my name is a stone in their mouths”. Which technique is this?",
+     "answer": "metaphor",
+     "accept": [
+      "a metaphor"
+     ],
+     "choices": [
+      "simile",
+      "onomatopoeia",
+      "alliteration"
+     ],
+     "explain": "It says the name IS a stone (no like/as), so it's a metaphor."
+    },
+    {
+     "id": "en-rp-06",
+     "type": "mcq",
+     "stem": "What does “my name is a stone in their mouths” suggest?",
+     "answer": "The others find the name awkward to say and treat it as something heavy to get rid of",
+     "choices": [
+      "The others love saying the name",
+      "The speaker has a funny nickname",
+      "The speaker throws stones at school"
+     ],
+     "explain": "A stone is hard and awkward in your mouth — they “drop it” and call the speaker Sam instead."
+    },
+    {
+     "id": "en-rp-07",
+     "type": "mcq",
+     "stem": "What does line 7, “something folds itself away”, suggest about the speaker at school?",
+     "answer": "They hide part of who they are, quietly, while smiling on the outside",
+     "choices": [
+      "They tidy their school bag",
+      "They are angry and shout",
+      "They are happy to change their name"
+     ],
+     "explain": "“Folds” suggests something put away neatly and silently — the smile hides the hurt."
+    },
+    {
+     "id": "en-rp-08",
+     "type": "mcq",
+     "stem": "Line 8: “a letter sent back unopened”. What is this image suggesting?",
+     "answer": "Part of the speaker's identity is rejected without anyone even looking at it",
+     "choices": [
+      "The speaker forgot to post a letter",
+      "The school lost the speaker's homework",
+      "The nan never writes letters"
+     ],
+     "explain": "An unopened letter is refused without being read — like the speaker's real name."
+    },
+    {
+     "id": "en-rp-09",
+     "type": "short",
+     "stem": "Line 1: “smells of cardamom and rain”. Which sense does this imagery appeal to?",
+     "answer": "smell",
+     "accept": [
+      "smelling",
+      "the sense of smell",
+      "nose"
+     ],
+     "choices": [
+      "sight",
+      "sound",
+      "touch"
+     ],
+     "explain": "“Smells” — the imagery uses the sense of smell to make the kitchen feel real."
+    },
+    {
+     "id": "en-rp-10",
+     "type": "short",
+     "stem": "Which two words are repeated at the start of lines 11 and 12?",
+     "answer": "I am",
+     "accept": [
+      "i am",
+      "I'm"
+     ],
+     "choices": [
+      "Tonight",
+      "One",
+      "Like"
+     ],
+     "explain": "“I am … / I am …” — the repetition makes the speaker sound strong and certain."
+    },
+    {
+     "id": "en-rp-11",
+     "type": "mcq",
+     "stem": "How does the tone change in the last stanza?",
+     "answer": "From hurt and hidden to confident and proud",
+     "choices": [
+      "From happy to angry",
+      "From proud to ashamed",
+      "It stays sad all the way through"
+     ],
+     "explain": "Stanza 3 is the turn: the speaker claims both cultures — “the whole of both”."
+    },
+    {
+     "id": "en-rp-12",
+     "type": "tf",
+     "stem": "By the end, the speaker believes they must choose one culture and leave the other behind.",
+     "answer": false,
+     "explain": "They say “I am not half of this and half of that” — they are “the whole of both”."
+    },
+    {
+     "id": "en-rp-13",
+     "type": "mcq",
+     "stem": "What is the main theme of “Two Kitchens”?",
+     "answer": "Identity — belonging to two cultures at once",
+     "choices": [
+      "Cooking and recipes",
+      "Learning to swim",
+      "Winning a competition"
+     ],
+     "explain": "Two kitchens = two cultures; the poem is about who the speaker is."
+    },
+    {
+     "id": "en-rp-14",
+     "type": "mcq",
+     "stem": "Which is the best way to use a quotation in an answer?",
+     "answer": "Pick a short phrase, embed it in your sentence and explain what a key word suggests",
+     "choices": [
+      "Copy out the whole stanza",
+      "Write the line number only",
+      "Retell the poem in your own words without quoting"
+     ],
+     "explain": "Short, embedded quotations with a word explained — that's what earns marks."
+    },
+    {
+     "id": "en-rp-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "How does the poet show the speaker's feelings about their nan's home in stanza 1 (lines 1–4)? Use a quotation.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "the home feels warm, comforting or loved"
+       },
+       {
+        "point": "quotation such as “cardamom and rain”, “singing hymns” or “like warm bread”"
+       },
+       {
+        "point": "explains a technique: sensory imagery / personification of the kettle / simile of warm bread"
+       },
+       {
+        "point": "comments on a key word, e.g. “warm” suggests comfort, “singing” suggests joy"
+       },
+       {
+        "point": "notices a sadness: the speaker “cannot hold” the words — they don't fully share the language"
+       }
+      ],
+      "award": {
+       "1": "a simple point about feelings",
+       "2": "a point with a relevant quotation",
+       "3": "a point, quotation and explanation of its effect",
+       "4": "a clear explanation focused on a specific word, or a second idea such as the sadness of “cannot hold”"
+      },
+      "modelAnswer": "The speaker feels that their nan's home is warm and comforting. The language “falls like warm bread”: the simile suggests something soft and nourishing, like home cooking. The personified kettle “singing hymns” makes the kitchen sound happy and full of life. But the speaker “cannot hold” the words, which suggests a sadness that they don't fully speak the language."
+     },
+     "tip": "The poem is in the notes for this topic. Point – Evidence – Explain."
+    },
+    {
+     "id": "en-rp-16",
+     "type": "explain",
+     "marks": 6,
+     "stem": "How does the poet present the speaker's identity in “Two Kitchens”? Use quotations from across the poem.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "at home the speaker's culture feels warm and comforting (e.g. “warm bread”, “cardamom”)"
+       },
+       {
+        "point": "at school the identity is not accepted: “my name is a stone in their mouths”"
+       },
+       {
+        "point": "the speaker hides part of themselves: “something folds itself away” / “a letter sent back unopened”"
+       },
+       {
+        "point": "the last stanza is a turn: the speaker becomes confident and proud"
+       },
+       {
+        "point": "the simile “like a bridge across a river” shows them connecting two cultures"
+       },
+       {
+        "point": "repetition of “I am” sounds certain / “the whole of both” rejects being half of each"
+       },
+       {
+        "point": "comments on the effect of specific words or techniques on the reader"
+       },
+       {
+        "point": "comments on the structure: home → school → the speaker's own view"
+       }
+      ],
+      "award": {
+       "2": "simple points with some quotations",
+       "4": "clear points across the poem, quotations explained",
+       "6": "a developed answer across all three stanzas, with close comments on specific words and on how the feeling changes"
+      },
+      "modelAnswer": "At the start, the speaker's heritage feels warm and safe: their nan's language “falls like warm bread”, a simile that makes it comforting. At school, though, “my name is a stone in their mouths” — a metaphor showing that the name is treated as heavy and awkward, so they “drop it”. The speaker hides part of themselves: “something folds itself away”. In the last stanza the tone turns confident. The simile “like a bridge across a river” shows the speaker joining two cultures, and the repeated “I am” sounds certain. Saying they are “the whole of both” shows they now see their identity as something complete, not split in half."
+     },
+     "tip": "Cover all three stanzas and say how the feeling changes."
+    }
+   ]
+  },
+  {
+   "id": "reading-prose",
+   "number": 3,
+   "title": "Reading prose: how writers present ideas and feelings",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words. The extract “The Gap on the Bench” was written for this site.",
+   "summary": "How to read a piece of prose closely: who is telling it, what the narrator feels, which words and techniques show it, and how the mood changes. Practise on our own short extract about a first day somewhere new.",
+   "images": [],
+   "table": {
+    "title": "“The Gap on the Bench” (our own extract)",
+    "head": [
+     "Paragraph",
+     "Text"
+    ],
+    "rows": [
+     [
+      "1",
+      "On my first morning, the school seemed to stretch for miles. Every corridor looked the same: grey lockers, squeaking floors, a river of blazers flowing past me without stopping. I gripped the straps of my bag as if it might float away. Somebody laughed behind me, and my cheeks burned, although they were probably laughing at something else entirely."
+     ],
+     [
+      "2",
+      "In the dinner hall, the noise crashed over me like a wave. I hovered by the bins with my tray, pretending to read the menu for the third time. Then a girl with ink on her fingers slid along the bench. “There's room here,” she said, as if it were the simplest thing in the world."
+     ],
+     [
+      "3",
+      "It was only a gap on a bench. But for the first time that day, I let my shoulders drop."
+     ]
+    ]
+   },
+   "facts": [
+    "First find the **narrator**: “I” = **first person** (we see only their thoughts); “he/she/they” = **third person**.",
+    "**Inference** means reading between the lines: the narrator never says “I was nervous”, but “I **gripped** the straps of my bag” shows it.",
+    "Look at **word choice**: verbs like **gripped**, **hovered**, **crashed** carry the feelings. Ask what each word suggests.",
+    "Writers use the same techniques as poets: the **metaphor** “a river of blazers” shows a crowd that sweeps past without noticing the narrator; the **simile** “crashed over me like a wave” shows the noise is overwhelming.",
+    "**Sensory details** (squeaking floors, noise, burning cheeks) put the reader inside the narrator's experience.",
+    "Notice **structure**: how the mood changes from start to end. Here it moves from **anxious and alone** to **relieved and welcomed**.",
+    "A **very short paragraph or sentence** makes a moment stand out — “It was only a gap on a bench.”",
+    "Write about it with **PEE**: Point → short quotation → explain what a key word suggests → effect on the reader."
+   ],
+   "keywords": [
+    [
+     "narrator",
+     "the person telling the story"
+    ],
+    [
+     "first person",
+     "told by “I”"
+    ],
+    [
+     "third person",
+     "told about “he”, “she” or “they”"
+    ],
+    [
+     "inference",
+     "working out what is suggested but not said"
+    ],
+    [
+     "word choice",
+     "the particular words a writer picks for their effect"
+    ],
+    [
+     "mood",
+     "the feeling or atmosphere of a passage"
+    ],
+    [
+     "structure",
+     "how a text is ordered and how it changes from start to end"
+    ],
+    [
+     "sensory detail",
+     "description using sight, sound, smell, taste or touch"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-rr-01",
+     "type": "short",
+     "stem": "The extract is told by “I”. What kind of narrator is this?",
+     "answer": "first person",
+     "accept": [
+      "first-person",
+      "1st person",
+      "first person narrator",
+      "first"
+     ],
+     "choices": [
+      "second person",
+      "third person",
+      "the girl"
+     ],
+     "explain": "“I” means first person: we see the day through the narrator's own eyes and thoughts."
+    },
+    {
+     "id": "en-rr-02",
+     "type": "short",
+     "stem": "Paragraph 1: “a river of blazers”. Which technique is this?",
+     "answer": "metaphor",
+     "accept": [
+      "a metaphor"
+     ],
+     "choices": [
+      "simile",
+      "onomatopoeia",
+      "personification"
+     ],
+     "explain": "The pupils are described AS a river (no like/as) — a metaphor."
+    },
+    {
+     "id": "en-rr-03",
+     "type": "mcq",
+     "stem": "What does “a river of blazers flowing past me without stopping” suggest?",
+     "answer": "The crowd is huge and moves on without noticing the narrator, who feels small and invisible",
+     "choices": [
+      "The school has flooded",
+      "Everyone stops to say hello",
+      "The narrator is late for lessons"
+     ],
+     "explain": "A river is unstoppable and sweeps past — the narrator is left alone in the middle of it."
+    },
+    {
+     "id": "en-rr-04",
+     "type": "short",
+     "stem": "“I gripped the straps of my bag as if it might float away.” Which verb shows how tightly the narrator holds on?",
+     "answer": "gripped",
+     "accept": [
+      "grip",
+      "gripped the straps"
+     ],
+     "choices": [
+      "straps",
+      "float",
+      "might"
+     ],
+     "explain": "“Gripped” means held very tightly — a sign of nerves."
+    },
+    {
+     "id": "en-rr-05",
+     "type": "mcq",
+     "stem": "What does “my cheeks burned” show?",
+     "answer": "The narrator feels embarrassed and self-conscious",
+     "choices": [
+      "The narrator is ill",
+      "The narrator is sunburnt",
+      "The narrator is angry with the person laughing"
+     ],
+     "explain": "Burning cheeks = blushing; the narrator thinks the laugh is about them."
+    },
+    {
+     "id": "en-rr-06",
+     "type": "tf",
+     "stem": "The narrator knows for sure that the people behind them are laughing at them.",
+     "answer": false,
+     "explain": "They admit the others were “probably laughing at something else entirely” — the worry is in the narrator's head."
+    },
+    {
+     "id": "en-rr-07",
+     "type": "short",
+     "stem": "Paragraph 2: “the noise crashed over me like a wave”. Which technique is this?",
+     "answer": "simile",
+     "accept": [
+      "a simile"
+     ],
+     "choices": [
+      "metaphor",
+      "alliteration",
+      "personification"
+     ],
+     "explain": "It compares the noise to a wave using “like” — a simile.",
+     "reject": [
+      "simple"
+     ]
+    },
+    {
+     "id": "en-rr-08",
+     "type": "mcq",
+     "stem": "What is the effect of “the noise crashed over me like a wave”?",
+     "answer": "The noise feels overwhelming, as if the narrator could be knocked over or drowned by it",
+     "choices": [
+      "It shows the dinner hall is next to the sea",
+      "It shows the narrator loves loud places",
+      "It makes the hall sound calm and quiet"
+     ],
+     "explain": "A crashing wave is powerful and knocks you off balance — the narrator feels swamped."
+    },
+    {
+     "id": "en-rr-09",
+     "type": "short",
+     "stem": "In paragraph 2, which verb shows the narrator is unsure where to sit?",
+     "answer": "hovered",
+     "accept": [
+      "hover",
+      "hovered by the bins"
+     ],
+     "choices": [
+      "slid",
+      "gripped",
+      "burned"
+     ],
+     "explain": "To hover is to hang about without settling — they have nowhere to go."
+    },
+    {
+     "id": "en-rr-10",
+     "type": "mcq",
+     "stem": "Why does the narrator pretend to read the menu “for the third time”?",
+     "answer": "To look busy so nobody notices they have no one to sit with",
+     "choices": [
+      "Because the menu is very long",
+      "Because they can't decide what to eat",
+      "Because the teacher told them to"
+     ],
+     "explain": "Reading it a third time shows it's an act — a way of hiding loneliness."
+    },
+    {
+     "id": "en-rr-11",
+     "type": "mcq",
+     "stem": "What does “as if it were the simplest thing in the world” suggest about the girl?",
+     "answer": "She is naturally kind and welcoming — making room is easy for her",
+     "choices": [
+      "She thinks the narrator is silly",
+      "She is bored and wants to leave",
+      "She is the narrator's sister"
+     ],
+     "explain": "What feels huge to the narrator is simple and natural to her."
+    },
+    {
+     "id": "en-rr-12",
+     "type": "mcq",
+     "stem": "What does “I let my shoulders drop” suggest?",
+     "answer": "The narrator finally relaxes and feels relief",
+     "choices": [
+      "The narrator drops their tray",
+      "The narrator is tired of carrying the bag",
+      "The narrator gives up and goes home"
+     ],
+     "explain": "Tense shoulders are raised; letting them drop shows the worry leaving."
+    },
+    {
+     "id": "en-rr-13",
+     "type": "mcq",
+     "stem": "Why is the last paragraph so short?",
+     "answer": "It slows the reader down and makes the small moment of kindness stand out",
+     "choices": [
+      "The writer ran out of ideas",
+      "Short paragraphs are always endings",
+      "To show the narrator is angry"
+     ],
+     "explain": "Two short sentences after longer ones give the moment weight."
+    },
+    {
+     "id": "en-rr-14",
+     "type": "mcq",
+     "stem": "How does the mood change across the extract?",
+     "answer": "From anxious and alone to relieved and welcomed",
+     "choices": [
+      "From happy to sad",
+      "From angry to bored",
+      "It stays nervous all the way through"
+     ],
+     "explain": "The structure moves from crowds and noise to one small gap on a bench."
+    },
+    {
+     "id": "en-rr-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "How does the writer show that the narrator feels nervous and alone in paragraph 1? Use quotations.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "the narrator feels small / lost / invisible in a big place"
+       },
+       {
+        "point": "quotation such as “stretch for miles”, “a river of blazers”, “gripped”, “my cheeks burned”"
+       },
+       {
+        "point": "explains the metaphor of the river: the crowd sweeps past without noticing them"
+       },
+       {
+        "point": "comments on a key word, e.g. “gripped” suggests holding on out of fear"
+       },
+       {
+        "point": "notices the narrator imagines people are laughing at them (“probably laughing at something else”)"
+       }
+      ],
+      "award": {
+       "1": "a simple point",
+       "2": "a point with a relevant quotation",
+       "3": "point, quotation and explanation",
+       "4": "clear explanation of two pieces of evidence, focused on specific words"
+      },
+      "modelAnswer": "The narrator feels lost: the school “seemed to stretch for miles”, which exaggerates how big and confusing it is. The metaphor “a river of blazers flowing past me without stopping” suggests the crowd sweeps by without noticing them, so they feel invisible. The verb “gripped” shows they are holding on tightly out of nerves."
+     },
+     "tip": "The extract is in the notes for this topic."
+    },
+    {
+     "id": "en-rr-16",
+     "type": "explain",
+     "marks": 3,
+     "stem": "How does the writer present the moment of belonging at the end of the extract? Use a quotation.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "the girl's simple kindness: “There's room here”"
+       },
+       {
+        "point": "“as if it were the simplest thing in the world” — the welcome is easy and natural for her"
+       },
+       {
+        "point": "“I let my shoulders drop” shows relief / relaxing"
+       },
+       {
+        "point": "the short final paragraph makes the moment stand out"
+       },
+       {
+        "point": "contrast with the noise and crowds earlier"
+       }
+      ],
+      "award": {
+       "1": "a simple point",
+       "2": "a point with a relevant quotation explained",
+       "3": "a clear explanation with a comment on structure or on a specific word"
+      },
+      "modelAnswer": "The girl says “There's room here” as if it were “the simplest thing in the world”, which shows how small the kindness is for her but how big it is for the narrator. The short last paragraph and the phrase “I let my shoulders drop” show the narrator's relief after the tense, noisy morning."
+     }
+    }
+   ]
+  },
+  {
+   "id": "writers",
+   "number": 4,
+   "title": "The writers we read: Maya Angelou, Langston Hughes and Anne Frank",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words. Facts only: the poems and diary are still in copyright, so nothing of theirs is quoted here — read them in class or in the books.",
+   "summary": "Context for the unit: who Maya Angelou, Langston Hughes and Anne Frank were, when they lived, what they wrote about and why — so you can link their writing to their lives and times.",
+   "images": [],
+   "table": {
+    "title": "The three writers at a glance",
+    "head": [
+     "Writer",
+     "Lived",
+     "Known for",
+     "Context"
+    ],
+    "rows": [
+     [
+      "Langston Hughes",
+      "1901–1967 (USA)",
+      "Poems, stories and plays about Black American life; jazz and blues rhythms in poetry",
+      "A leading voice of the Harlem Renaissance in 1920s New York; wrote about racism, pride and hope"
+     ],
+     [
+      "Maya Angelou",
+      "1928–2014 (USA)",
+      "Poems and the autobiography I Know Why the Caged Bird Sings (1969)",
+      "Grew up under segregation in the American South; worked in the civil rights movement"
+     ],
+     [
+      "Anne Frank",
+      "1929–1945 (Germany, then the Netherlands)",
+      "Her diary, written in hiding in Amsterdam, 1942–1944",
+      "A Jewish girl hiding from the Nazis during the Second World War"
+     ]
+    ]
+   },
+   "facts": [
+    "**Context** = the writer's life and times. Knowing it helps you understand why a text was written and what it means.",
+    "**Langston Hughes** was born in **1901** in Missouri, USA (some records say 1902) and died in **1967**. He became a leading writer of the **Harlem Renaissance**.",
+    "The **Harlem Renaissance** (1920s–1930s) was a flowering of Black American **art, music and writing** centred on **Harlem**, a neighbourhood in **New York**.",
+    "Hughes brought the rhythms of **jazz and blues** into his poems and wrote about the lives, hopes and struggles of ordinary Black Americans — and about **pride** in Black identity.",
+    "**Maya Angelou** was born in **1928** in **St. Louis**, Missouri, and spent much of her childhood with her grandmother in **Stamps, Arkansas**, under **segregation** (laws keeping Black and white people apart). She died in **2014**.",
+    "Angelou was a poet, writer, singer, dancer and actor. She worked in the **civil rights movement** with **Martin Luther King Jr.** and **Malcolm X**. Her autobiography **I Know Why the Caged Bird Sings** (1969) tells of her childhood.",
+    "Her poems often speak of **dignity, strength and rising above prejudice**. In **1993** she read a poem at the inauguration of US President **Bill Clinton**.",
+    "**Anne Frank** was born in **1929** in **Frankfurt, Germany**. Her **Jewish** family moved to **Amsterdam** in 1933–34 to escape the **Nazis**.",
+    "For her **13th birthday** (June **1942**) Anne was given a diary. In **July 1942** the family went into hiding in the **Secret Annex** — rooms behind her father's business. Eight people hid there, helped by office staff such as **Miep Gies**.",
+    "Anne wrote many entries as letters to an imaginary friend, **“Kitty”**. She hoped to become a writer and began rewriting her diary for publication.",
+    "In **August 1944** the hiding place was discovered. Anne died in the **Bergen-Belsen** camp in early **1945**, aged 15. Her father **Otto Frank**, the only one of the eight to survive, published her diary in **1947**.",
+    "All three writers explore **identity**, **prejudice** and **hope** — the heart of the “Culture and identity” unit."
+   ],
+   "keywords": [
+    [
+     "context",
+     "the writer's life and times, which shape the text"
+    ],
+    [
+     "Harlem Renaissance",
+     "1920s–30s flowering of Black American art and writing in New York"
+    ],
+    [
+     "civil rights movement",
+     "the campaign (1950s–60s USA) for equal rights for Black Americans"
+    ],
+    [
+     "segregation",
+     "laws or rules keeping people apart because of race"
+    ],
+    [
+     "prejudice",
+     "judging people unfairly before knowing them"
+    ],
+    [
+     "autobiography",
+     "the story of a person's life, written by that person"
+    ],
+    [
+     "diary",
+     "a private daily record of events and feelings"
+    ],
+    [
+     "Secret Annex",
+     "the hidden rooms in Amsterdam where Anne Frank's family hid"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-wr-01",
+     "type": "short",
+     "stem": "In which city did Anne Frank's family hide during the war?",
+     "answer": "Amsterdam",
+     "accept": [],
+     "choices": [
+      "Berlin",
+      "Paris",
+      "London"
+     ],
+     "explain": "The Franks had moved from Frankfurt to Amsterdam to escape the Nazis, and hid there from 1942."
+    },
+    {
+     "id": "en-wr-02",
+     "type": "short",
+     "stem": "What is the hiding place where Anne Frank wrote her diary usually called in English?",
+     "answer": "Secret Annex",
+     "accept": [
+      "Secret Annexe",
+      "the Secret Annex",
+      "the Annex",
+      "Annex",
+      "Annexe",
+      "Achterhuis",
+      "Het Achterhuis"
+     ],
+     "choices": [
+      "the cellar",
+      "the barn",
+      "Secret Garden"
+     ],
+     "explain": "The Secret Annex: rooms hidden behind her father's business in Amsterdam."
+    },
+    {
+     "id": "en-wr-03",
+     "type": "short",
+     "stem": "In which year did the Frank family go into hiding?",
+     "answer": "1942",
+     "accept": [],
+     "choices": [
+      "1939",
+      "1945",
+      "1933"
+     ],
+     "explain": "July 1942, a few weeks after Anne was given her diary for her 13th birthday."
+    },
+    {
+     "id": "en-wr-04",
+     "type": "mcq",
+     "stem": "Why did the Frank family go into hiding?",
+     "answer": "To escape the Nazis' persecution of Jewish people during the Second World War",
+     "choices": [
+      "Because they owed money",
+      "To avoid going to school",
+      "Because their house had been bombed"
+     ],
+     "explain": "The Nazis were arresting and murdering Jewish people; hiding was a way to survive."
+    },
+    {
+     "id": "en-wr-05",
+     "type": "short",
+     "stem": "Anne wrote many of her diary entries as letters to an imaginary friend. What was the friend's name?",
+     "answer": "Kitty",
+     "accept": [],
+     "choices": [
+      "Margot",
+      "Peter",
+      "Miep"
+     ],
+     "explain": "She addressed many entries “Dear Kitty”."
+    },
+    {
+     "id": "en-wr-06",
+     "type": "short",
+     "stem": "Who published Anne Frank's diary after the war?",
+     "answer": "Otto Frank",
+     "accept": [
+      "Otto",
+      "her father",
+      "Anne's father",
+      "father",
+      "her dad",
+      "Anne Frank's father"
+     ],
+     "choices": [
+      "Miep Gies",
+      "Kitty",
+      "Margot Frank"
+     ],
+     "explain": "Her father Otto, the only one of the eight in hiding to survive, published it in 1947."
+    },
+    {
+     "id": "en-wr-07",
+     "type": "tf",
+     "stem": "Anne Frank survived the war.",
+     "answer": false,
+     "explain": "Anne died in Bergen-Belsen in early 1945, aged 15, a few weeks before the camp was freed."
+    },
+    {
+     "id": "en-wr-08",
+     "type": "short",
+     "stem": "Langston Hughes was a leading writer of which movement in 1920s New York?",
+     "answer": "Harlem Renaissance",
+     "accept": [
+      "the Harlem Renaissance",
+      "Harlem"
+     ],
+     "choices": [
+      "Romanticism",
+      "the Enlightenment",
+      "the Industrial Revolution"
+     ],
+     "explain": "The Harlem Renaissance: Black American art, music and writing centred on Harlem, New York."
+    },
+    {
+     "id": "en-wr-09",
+     "type": "mcq",
+     "stem": "Which kinds of music did Langston Hughes bring into his poetry?",
+     "answer": "Jazz and blues",
+     "choices": [
+      "Opera and ballet",
+      "Pop and rock",
+      "Hymns and carols"
+     ],
+     "explain": "He used the rhythms of jazz and blues, music born in Black American communities."
+    },
+    {
+     "id": "en-wr-10",
+     "type": "tf",
+     "stem": "Langston Hughes wrote about the lives, hopes and struggles of ordinary Black Americans.",
+     "answer": true,
+     "explain": "He wrote about everyday people, about racism, and about pride in Black identity."
+    },
+    {
+     "id": "en-wr-11",
+     "type": "mcq",
+     "stem": "What is the title of Maya Angelou's famous autobiography (1969)?",
+     "answer": "I Know Why the Caged Bird Sings",
+     "choices": [
+      "The Diary of a Young Girl",
+      "The Weary Blues",
+      "Things Fall Apart"
+     ],
+     "explain": "I Know Why the Caged Bird Sings tells the story of her childhood. (The Diary of a Young Girl is Anne Frank's; The Weary Blues is Hughes's first book.)"
+    },
+    {
+     "id": "en-wr-12",
+     "type": "short",
+     "stem": "Maya Angelou worked with Martin Luther King Jr. in which movement?",
+     "answer": "civil rights movement",
+     "accept": [
+      "civil rights",
+      "the civil rights movement",
+      "the civil rights"
+     ],
+     "choices": [
+      "the suffragettes",
+      "the Harlem Renaissance",
+      "the Reformation"
+     ],
+     "explain": "The civil rights movement (1950s–60s) campaigned for equal rights for Black Americans."
+    },
+    {
+     "id": "en-wr-13",
+     "type": "mcq",
+     "stem": "At the inauguration of which US President did Maya Angelou read a poem in 1993?",
+     "answer": "Bill Clinton",
+     "choices": [
+      "Barack Obama",
+      "John F. Kennedy",
+      "Abraham Lincoln"
+     ],
+     "explain": "She read her poem at Bill Clinton's inauguration in January 1993."
+    },
+    {
+     "id": "en-wr-14",
+     "type": "tf",
+     "stem": "As well as a poet, Maya Angelou was a singer, dancer and actor.",
+     "answer": true,
+     "explain": "She had many careers — performer, writer, teacher and activist."
+    },
+    {
+     "id": "en-wr-15",
+     "type": "mcq",
+     "stem": "What links all three writers in this unit?",
+     "answer": "They wrote about identity, prejudice and hope in difficult times",
+     "choices": [
+      "They all lived in the same city",
+      "They all wrote only about nature",
+      "They were all British"
+     ],
+     "explain": "Each wrote from experience of racism or persecution, and each keeps hope alive."
+    },
+    {
+     "id": "en-wr-16",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Why does it help to know about a writer's life and times (context) when you read their work? Use one of the three writers as an example.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "context explains why the writer wrote / what they were responding to"
+       },
+       {
+        "point": "it helps us understand the feelings or themes in the text"
+       },
+       {
+        "point": "a correct fact about one writer (e.g. Anne Frank hiding from the Nazis; Hughes and the Harlem Renaissance; Angelou and segregation / civil rights)"
+       },
+       {
+        "point": "links that fact to a theme in their writing (e.g. fear and hope, pride in identity, rising above prejudice)"
+       }
+      ],
+      "award": {
+       "1": "a general point about context",
+       "2": "a general point with a correct fact about one writer",
+       "3": "the fact is clearly linked to a theme or feeling in the writing"
+      },
+      "modelAnswer": "Context helps us understand why a text was written. For example, Anne Frank wrote her diary while hiding from the Nazis, so knowing this helps us understand her fear, boredom and frustration — and makes her hope for the future even more powerful."
+     }
+    }
+   ]
+  },
+  {
+   "id": "register",
+   "number": 5,
+   "title": "Formal and informal register",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words.",
+   "summary": "Register is how formal or informal your language is. Spot the features of each, know when to use them, use Standard English, and turn a chatty message into a formal one.",
+   "images": [],
+   "table": {
+    "title": "Formal and informal at a glance",
+    "head": [
+     "Feature",
+     "Informal",
+     "Formal"
+    ],
+    "rows": [
+     [
+      "Greeting",
+      "Hey / Hiya",
+      "Dear Mr Khan"
+     ],
+     [
+      "Contractions",
+      "can't, won't, I'm",
+      "cannot, will not, I am"
+     ],
+     [
+      "Vocabulary",
+      "loads of, kids, cool, stuff",
+      "many, children, excellent, items"
+     ],
+     [
+      "Slang",
+      "peak, bare, sus",
+      "— (none)"
+     ],
+     [
+      "Grammar",
+      "we was, I done it",
+      "we were, I did it (Standard English)"
+     ],
+     [
+      "Sign-off",
+      "Cheers / See ya",
+      "Yours sincerely / Kind regards"
+     ]
+    ]
+   },
+   "facts": [
+    "**Register** = how formal or informal your language is. Choose it to suit your **audience** and **purpose**.",
+    "**Formal** register: for people you don't know well or in authority, and for serious writing — letters to a headteacher, speeches, essays, job applications.",
+    "**Informal** register: for friends and family — texts, chats, postcards.",
+    "Formal writing avoids **contractions** (cannot, not can't), **slang**, abbreviations (“soz”, “cos”) and chatty asides. It uses full sentences and precise vocabulary.",
+    "**Standard English** is the form of English used in formal writing and speech, with standard grammar (“we **were**”, “I **did**”, “those books”). It is **not** about accent — you can speak Standard English in any accent.",
+    "**Non-standard** forms like “we was”, “I done it”, “them books”, “me and him went” are fine in casual speech but not in formal writing.",
+    "**Slang** is very informal language used by a group or age group; it changes quickly and can confuse readers.",
+    "To turn informal into formal: change the **greeting and sign-off**, expand **contractions**, swap **slang** for precise words, use **Standard English**, and keep the tone **polite**."
+   ],
+   "keywords": [
+    [
+     "register",
+     "how formal or informal language is"
+    ],
+    [
+     "formal",
+     "serious, polite language for an official audience"
+    ],
+    [
+     "informal",
+     "relaxed, chatty language for friends and family"
+    ],
+    [
+     "Standard English",
+     "the standard grammar and vocabulary of English, used in formal situations"
+    ],
+    [
+     "slang",
+     "very informal words used by a group"
+    ],
+    [
+     "contraction",
+     "two words joined with an apostrophe: can't, I'm"
+    ],
+    [
+     "audience",
+     "who you are writing or speaking for"
+    ],
+    [
+     "purpose",
+     "why you are writing: to inform, persuade, entertain…"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-rg-01",
+     "type": "mcq",
+     "stem": "Which sentence is written in a formal register?",
+     "answer": "I am writing to request a meeting about the school trip.",
+     "choices": [
+      "Hey, can we chat about the trip?",
+      "Trip's gonna be sick, can't wait!",
+      "Soz, I forgot the trip form lol."
+     ],
+     "explain": "Full words, no slang or contractions, polite purpose — formal."
+    },
+    {
+     "id": "en-rg-02",
+     "type": "short",
+     "stem": "Write “can't” in full, as you would in formal writing.",
+     "answer": "cannot",
+     "accept": [
+      "can not"
+     ],
+     "choices": [
+      "could not",
+      "will not",
+      "do not"
+     ],
+     "explain": "“Can't” is short for “cannot”."
+    },
+    {
+     "id": "en-rg-03",
+     "type": "short",
+     "stem": "Write “won't” in full, as you would in formal writing.",
+     "answer": "will not",
+     "accept": [],
+     "choices": [
+      "would not",
+      "cannot",
+      "do not"
+     ],
+     "explain": "“Won't” is the contraction of “will not”."
+    },
+    {
+     "id": "en-rg-04",
+     "type": "short",
+     "stem": "Give a formal word for “kids”.",
+     "answer": "children",
+     "accept": [
+      "young people",
+      "pupils",
+      "students",
+      "young children",
+      "minors"
+     ],
+     "choices": [
+      "mates",
+      "guys",
+      "babies"
+     ],
+     "explain": "“Children” (or “pupils”, “young people”) is the formal choice."
+    },
+    {
+     "id": "en-rg-05",
+     "type": "short",
+     "stem": "Give a formal replacement for “loads of” in “There were loads of people at the meeting.”",
+     "answer": "many",
+     "accept": [
+      "a lot of",
+      "a great many",
+      "numerous",
+      "a large number of",
+      "plenty of",
+      "a great deal of"
+     ],
+     "choices": [
+      "tons of",
+      "heaps of",
+      "masses of"
+     ],
+     "explain": "“Many” or “a large number of” sounds formal; “loads of” is chatty."
+    },
+    {
+     "id": "en-rg-06",
+     "type": "tf",
+     "stem": "Standard English means speaking in a posh accent.",
+     "answer": false,
+     "explain": "Standard English is about grammar and vocabulary, not accent — it can be spoken in any accent."
+    },
+    {
+     "id": "en-rg-07",
+     "type": "mcq",
+     "stem": "Which sentence is in Standard English?",
+     "answer": "We were going to the park.",
+     "choices": [
+      "We was going to the park.",
+      "Me and him was going to the park.",
+      "We done went to the park."
+     ],
+     "explain": "“We were” is the standard form; “we was” is non-standard."
+    },
+    {
+     "id": "en-rg-08",
+     "type": "mcq",
+     "stem": "Which sentence is non-standard?",
+     "answer": "I done my homework last night.",
+     "choices": [
+      "I did my homework last night.",
+      "I have done my homework.",
+      "My homework was done last night."
+     ],
+     "explain": "Standard English says “I did” or “I have done”, not “I done”."
+    },
+    {
+     "id": "en-rg-09",
+     "type": "mcq",
+     "stem": "In which situation is an informal register right?",
+     "answer": "A text to your best friend about the weekend",
+     "choices": [
+      "A letter to your headteacher",
+      "A speech in assembly to parents",
+      "An email applying for a job"
+     ],
+     "explain": "Friends and family → informal is fine."
+    },
+    {
+     "id": "en-rg-10",
+     "type": "mcq",
+     "stem": "In which situation should you use a formal register?",
+     "answer": "A letter to the council asking for a new crossing",
+     "choices": [
+      "A birthday card to your cousin",
+      "A message in the family group chat",
+      "A note to your brother"
+     ],
+     "explain": "An official audience you don't know → formal."
+    },
+    {
+     "id": "en-rg-11",
+     "type": "short",
+     "stem": "What do we call very informal words used by a particular group, such as “peak” or “bare”?",
+     "answer": "slang",
+     "accept": [
+      "slang words"
+     ],
+     "choices": [
+      "dialect",
+      "jargon",
+      "Standard English"
+     ],
+     "explain": "Slang is very informal and changes quickly; dialect is the way a whole region speaks."
+    },
+    {
+     "id": "en-rg-12",
+     "type": "mcq",
+     "stem": "Which feature makes writing more INFORMAL?",
+     "answer": "Contractions and slang, like “gonna” and “can't”",
+     "choices": [
+      "Full sentences",
+      "“Yours sincerely” at the end",
+      "Precise, formal vocabulary"
+     ],
+     "explain": "Contractions, slang and chatty asides make writing informal."
+    },
+    {
+     "id": "en-rg-13",
+     "type": "tf",
+     "stem": "A formal letter can start with “Hiya”.",
+     "answer": false,
+     "explain": "A formal letter starts “Dear Mr/Mrs/Ms …” or “Dear Sir or Madam”."
+    },
+    {
+     "id": "en-rg-14",
+     "type": "mcq",
+     "stem": "Which is the best formal sign-off for a letter that begins “Dear Mrs Okafor”?",
+     "answer": "Yours sincerely",
+     "choices": [
+      "Cheers",
+      "See ya",
+      "Love from"
+     ],
+     "explain": "When you know the name, end with “Yours sincerely” (or “Kind regards”)."
+    },
+    {
+     "id": "en-rg-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Rewrite this message in a formal register: “Hey Mr Patel, soz I can't come to footy tomorrow cos I've got loads of homework. Cheers, Sam”",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a formal greeting, e.g. “Dear Mr Patel”"
+       },
+       {
+        "point": "slang and abbreviations replaced: sorry / football / because"
+       },
+       {
+        "point": "contractions written in full: cannot, I have"
+       },
+       {
+        "point": "“loads of” replaced with a formal phrase (a great deal of / a lot of)"
+       },
+       {
+        "point": "Standard English in full, polite sentences"
+       },
+       {
+        "point": "a formal sign-off, e.g. “Yours sincerely” or “Kind regards” followed by the name"
+       }
+      ],
+      "award": {
+       "1": "one or two formal changes",
+       "2": "several formal changes but some informal features left",
+       "3": "mostly formal with only a slip",
+       "4": "fully formal: greeting, vocabulary, no contractions, polite full sentences and a formal sign-off"
+      },
+      "modelAnswer": "Dear Mr Patel,\nI am sorry, but I cannot attend football practice tomorrow because I have a great deal of homework to complete.\nKind regards,\nSam"
+     },
+     "tip": "Check the greeting, every word, every contraction and the sign-off."
+    },
+    {
+     "id": "en-rg-16",
+     "type": "explain",
+     "marks": 2,
+     "stem": "Explain two differences between formal and informal register, with an example of each.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "formal avoids contractions / informal uses them (cannot vs can't)"
+       },
+       {
+        "point": "formal avoids slang / informal uses slang (excellent vs sick)"
+       },
+       {
+        "point": "formal uses formal greetings and sign-offs (Dear… Yours sincerely vs Hey… Cheers)"
+       },
+       {
+        "point": "formal uses Standard English / informal may use non-standard forms"
+       },
+       {
+        "point": "formal is for official or unfamiliar audiences; informal for friends and family"
+       }
+      ],
+      "award": {
+       "1": "one difference explained with an example",
+       "2": "two differences, each with an example"
+      },
+      "modelAnswer": "Formal writing writes words in full, such as “cannot”, while informal writing uses contractions like “can't”. Formal writing also avoids slang: you would write “excellent” rather than “sick”."
+     }
+    }
+   ]
+  },
+  {
+   "id": "speaking",
+   "number": 6,
+   "title": "Speaking and performing a poem",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words.",
+   "summary": "How to hold an audience when you speak or perform a poem: volume, pace, pauses, intonation, emphasis, eye contact and body language — and how to choose, rehearse and perform a poem.",
+   "images": [],
+   "table": {
+    "title": "The speaking toolkit",
+    "head": [
+     "Feature",
+     "What it means",
+     "Use it to…"
+    ],
+    "rows": [
+     [
+      "Volume",
+      "How loud or quiet your voice is",
+      "be heard at the back; go quieter for a sad or secret moment"
+     ],
+     [
+      "Pace",
+      "How fast or slow you speak",
+      "slow down for serious lines, speed up for excitement"
+     ],
+     [
+      "Pause",
+      "A short silence",
+      "let a line sink in or build suspense"
+     ],
+     [
+      "Intonation",
+      "The rise and fall of your voice",
+      "sound interested and show feeling, not flat"
+     ],
+     [
+      "Emphasis",
+      "Saying a key word more strongly",
+      "make the most important words stand out"
+     ],
+     [
+      "Eye contact",
+      "Looking at your audience",
+      "make them feel you are speaking to them"
+     ],
+     [
+      "Body language",
+      "Posture, facial expression and gestures",
+      "look confident and match the mood"
+     ]
+    ]
+   },
+   "facts": [
+    "A good performance uses your **voice** (volume, pace, pauses, intonation, emphasis) and your **body** (eye contact, posture, facial expression, gesture).",
+    "**Choose** a poem you understand and like — you can only show feelings you have found in it.",
+    "**Annotate** your copy: **/** for a short pause, **//** for a longer one, **underline** words to stress, arrows for rising or falling voice, notes like “softer” or “faster”.",
+    "**Rehearse** out loud, many times: learn it **a stanza at a time**, practise in front of a mirror or your family, **record yourself** and listen back.",
+    "**Match your voice to the mood**: a sad or thoughtful poem is usually slower and softer; an angry or proud one stronger and louder.",
+    "When you perform: **stand still** with feet apart, face the audience, **breathe**, look up and make **eye contact** — don't rush.",
+    "Speaking too fast is the most common mistake. **Pauses** feel long to you but help the audience follow.",
+    "Good **listeners** show it too: look at the speaker, nod, and ask a question or comment that links to what was said."
+   ],
+   "keywords": [
+    [
+     "volume",
+     "how loud or quiet your voice is"
+    ],
+    [
+     "pace",
+     "how fast or slow you speak"
+    ],
+    [
+     "pause",
+     "a short silence for effect"
+    ],
+    [
+     "intonation",
+     "the rise and fall of your voice"
+    ],
+    [
+     "emphasis",
+     "stressing a key word"
+    ],
+    [
+     "eye contact",
+     "looking at your audience"
+    ],
+    [
+     "body language",
+     "posture, facial expression and gestures"
+    ],
+    [
+     "gesture",
+     "a movement of the hands or arms to support your words"
+    ],
+    [
+     "annotate",
+     "add notes and marks to a text"
+    ],
+    [
+     "rehearse",
+     "practise a performance before giving it"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-sp-01",
+     "type": "short",
+     "stem": "What do we call how loud or quiet your voice is?",
+     "answer": "volume",
+     "accept": [],
+     "choices": [
+      "pitch",
+      "gesture",
+      "pause"
+     ],
+     "explain": "Volume: loud enough to be heard, softer for quiet moments."
+    },
+    {
+     "id": "en-sp-02",
+     "type": "short",
+     "stem": "What do we call how fast or slow you speak?",
+     "answer": "pace",
+     "accept": [
+      "speed",
+      "tempo"
+     ],
+     "choices": [
+      "volume",
+      "gesture",
+      "pitch"
+     ],
+     "explain": "Pace: slow down for important lines, speed up for excitement.",
+     "reject": [
+      "pause",
+      "place"
+     ]
+    },
+    {
+     "id": "en-sp-03",
+     "type": "short",
+     "stem": "What do we call the rise and fall of your voice as you speak?",
+     "answer": "intonation",
+     "accept": [
+      "inflection"
+     ],
+     "choices": [
+      "volume",
+      "pace",
+      "gesture"
+     ],
+     "explain": "Intonation stops you sounding flat and shows feeling."
+    },
+    {
+     "id": "en-sp-04",
+     "type": "short",
+     "stem": "What is it called when you look at your audience while you speak?",
+     "answer": "eye contact",
+     "accept": [
+      "making eye contact",
+      "eye-contact"
+     ],
+     "choices": [
+      "body language",
+      "gesture",
+      "pause"
+     ],
+     "explain": "Eye contact makes the audience feel you're talking to them."
+    },
+    {
+     "id": "en-sp-05",
+     "type": "short",
+     "stem": "What do we call a movement of your hands or arms that supports your words?",
+     "answer": "gesture",
+     "accept": [
+      "gestures",
+      "hand gesture",
+      "hand gestures"
+     ],
+     "choices": [
+      "pace",
+      "volume",
+      "intonation"
+     ],
+     "explain": "A gesture — use a few, at the right moments, not all the time."
+    },
+    {
+     "id": "en-sp-06",
+     "type": "mcq",
+     "stem": "Why might a performer pause just before an important line?",
+     "answer": "To build suspense and let the line sink in",
+     "choices": [
+      "Because they have forgotten the words",
+      "To make the poem finish sooner",
+      "To let the audience start clapping"
+     ],
+     "explain": "A pause makes the audience lean in for what comes next."
+    },
+    {
+     "id": "en-sp-07",
+     "type": "tf",
+     "stem": "Speaking as fast as you can shows the audience you are confident.",
+     "answer": false,
+     "explain": "Rushing makes you hard to follow; a steady pace with pauses sounds more confident."
+    },
+    {
+     "id": "en-sp-08",
+     "type": "mcq",
+     "stem": "Which body language is best when you perform a poem?",
+     "answer": "Stand still, face the audience and look up",
+     "choices": [
+      "Sway from side to side and look at the floor",
+      "Hide behind your paper",
+      "Turn your back to read the board"
+     ],
+     "explain": "A steady, open posture and eye contact look confident."
+    },
+    {
+     "id": "en-sp-09",
+     "type": "mcq",
+     "stem": "You are performing a sad, thoughtful poem. How should you use your voice?",
+     "answer": "Slower and softer, with pauses",
+     "choices": [
+      "Fast and loud the whole way through",
+      "In a robot voice with no expression",
+      "As quickly as possible to get it over with"
+     ],
+     "explain": "Match your voice to the mood: sad usually means slower and softer."
+    },
+    {
+     "id": "en-sp-10",
+     "type": "mcq",
+     "stem": "What is the best way to learn a poem by heart?",
+     "answer": "A stanza at a time, saying it aloud and repeating it over several days",
+     "choices": [
+      "Read it silently once the night before",
+      "Copy it out once without reading it",
+      "Only listen to someone else read it"
+     ],
+     "explain": "Small chunks, out loud, spread over days — that's how memory sticks."
+    },
+    {
+     "id": "en-sp-11",
+     "type": "mcq",
+     "stem": "On a performance script, what does a single slash (/) usually mark?",
+     "answer": "A short pause",
+     "choices": [
+      "A word to shout",
+      "The end of the poem",
+      "A line to leave out"
+     ],
+     "explain": "/ = short pause, // = longer pause."
+    },
+    {
+     "id": "en-sp-12",
+     "type": "tf",
+     "stem": "Emphasis means saying a key word more strongly so it stands out.",
+     "answer": true,
+     "explain": "Stressing the right word can change the meaning and draws the audience in."
+    },
+    {
+     "id": "en-sp-13",
+     "type": "mcq",
+     "stem": "Which shows you are a good listener in a class discussion?",
+     "answer": "Looking at the speaker and asking a question about what they said",
+     "choices": [
+      "Waiting for your turn while planning your own point",
+      "Talking to your neighbour",
+      "Looking out of the window"
+     ],
+     "explain": "Active listening: eye contact, nodding, and responding to what was actually said."
+    },
+    {
+     "id": "en-sp-14",
+     "type": "mcq",
+     "stem": "What is the best reason for choosing a poem to perform?",
+     "answer": "You understand it and can feel what it is saying",
+     "choices": [
+      "It is the shortest one",
+      "Nobody else has picked it",
+      "It has the hardest words"
+     ],
+     "explain": "You can only bring out feelings you've found in the poem yourself."
+    },
+    {
+     "id": "en-sp-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "You are going to perform a poem about belonging. Explain how you would use your voice and your body to hold the audience's attention.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "volume: loud enough to be heard, softer for quiet or sad lines"
+       },
+       {
+        "point": "pace: slow and steady, slower for key lines"
+       },
+       {
+        "point": "pauses to let important lines sink in or build suspense"
+       },
+       {
+        "point": "intonation / emphasis on key words to show feeling"
+       },
+       {
+        "point": "eye contact with the audience"
+       },
+       {
+        "point": "body language: stand still, face the audience, facial expression or a gesture that matches the mood"
+       },
+       {
+        "point": "links choices to the mood or meaning of the poem"
+       }
+      ],
+      "award": {
+       "1": "one feature mentioned",
+       "2": "two or three features mentioned",
+       "3": "several voice and body features, some explained",
+       "4": "voice and body features explained and linked to the poem's mood or meaning"
+      },
+      "modelAnswer": "I would speak loudly enough for the back of the room, but go softer for the lonely lines. I would keep a slow pace and pause before the last line so it sinks in, stressing the word “belong”. I would stand still, look up and make eye contact, and let my face show the change from sad to hopeful."
+     }
+    },
+    {
+     "id": "en-sp-16",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Describe three ways to rehearse a poem before you perform it.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "annotate the poem (pauses, words to stress, volume or pace notes)"
+       },
+       {
+        "point": "learn it a stanza at a time / in chunks"
+       },
+       {
+        "point": "practise out loud many times"
+       },
+       {
+        "point": "practise in front of a mirror, family or a friend and get feedback"
+       },
+       {
+        "point": "record yourself and listen back"
+       },
+       {
+        "point": "practise eye contact and body language as well as the words"
+       }
+      ],
+      "award": {
+       "1": "one way",
+       "2": "two ways",
+       "3": "three different ways"
+      },
+      "modelAnswer": "First I would annotate the poem, marking pauses with slashes and underlining words to stress. Then I would learn it a stanza at a time, saying it out loud. Finally I would perform it to my family and record myself so I can hear where to slow down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "paragraphs",
+   "number": 7,
+   "title": "Organising writing: paragraphs, TiPToP and linking",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words.",
+   "summary": "When to start a new paragraph (TiPToP: time, place, topic, person), how to open it with a topic sentence, and how linking words carry the reader from one idea to the next.",
+   "images": [],
+   "table": {
+    "title": "TiPToP: start a new paragraph when you change…",
+    "head": [
+     "Letter",
+     "Change of…",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Ti",
+      "Time",
+      "Later that night… / The next morning…"
+     ],
+     [
+      "P",
+      "Place",
+      "At my grandmother's house… / Back at school…"
+     ],
+     [
+      "To",
+      "Topic",
+      "Another reason uniforms help is… / Music matters to me too…"
+     ],
+     [
+      "P",
+      "Person",
+      "A new character arrives, or a different person speaks"
+     ]
+    ]
+   },
+   "facts": [
+    "A **paragraph** is a group of sentences about **one** main idea. Paragraphs make writing easier to follow.",
+    "**TiPToP** reminds you when to start a new one: a change of **Ti**me, **P**lace, **To**pic or **P**erson.",
+    "In **dialogue**, start a new line (a new paragraph) **each time a different person speaks**.",
+    "Begin with a **topic sentence** that tells the reader what the paragraph is about; the other sentences add detail, examples or explanation.",
+    "**Linking words and phrases** (connectives) guide the reader: **adding** (Furthermore, In addition, Also) · **contrasting** (However, On the other hand) · **cause and effect** (As a result, Therefore) · **time** (Later, Meanwhile, The next day).",
+    "Show a new paragraph by starting a **new line**; in handwriting, **indent** it a little or leave a line.",
+    "Vary paragraph length: a **one-line paragraph** can make a dramatic moment stand out."
+   ],
+   "keywords": [
+    [
+     "paragraph",
+     "a group of sentences about one main idea"
+    ],
+    [
+     "TiPToP",
+     "new paragraph for a change of Time, Place, Topic or Person"
+    ],
+    [
+     "topic sentence",
+     "the opening sentence that says what the paragraph is about"
+    ],
+    [
+     "connective",
+     "a linking word or phrase: however, furthermore, later"
+    ],
+    [
+     "indent",
+     "start a line a little way in from the margin"
+    ],
+    [
+     "dialogue",
+     "the words characters say to each other"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-pg-01",
+     "type": "mcq",
+     "stem": "In TiPToP, what does “Ti” stand for?",
+     "answer": "Time",
+     "choices": [
+      "Title",
+      "Tense",
+      "Text"
+     ],
+     "explain": "Ti = Time: start a new paragraph when time moves on."
+    },
+    {
+     "id": "en-pg-02",
+     "type": "mcq",
+     "stem": "Your story jumps to “The next morning…”. Which TiPToP reason is this?",
+     "answer": "Time",
+     "choices": [
+      "Place",
+      "Topic",
+      "Person"
+     ],
+     "explain": "Moving forward in time → new paragraph."
+    },
+    {
+     "id": "en-pg-03",
+     "type": "mcq",
+     "stem": "Your story moves from the classroom to the beach. Which TiPToP reason is this?",
+     "answer": "Place",
+     "choices": [
+      "Time",
+      "Topic",
+      "Person"
+     ],
+     "explain": "A change of setting → new paragraph."
+    },
+    {
+     "id": "en-pg-04",
+     "type": "mcq",
+     "stem": "In your essay you finish writing about food and start writing about music. Which TiPToP reason is this?",
+     "answer": "Topic",
+     "choices": [
+      "Time",
+      "Place",
+      "Person"
+     ],
+     "explain": "A new subject or idea → new paragraph."
+    },
+    {
+     "id": "en-pg-05",
+     "type": "mcq",
+     "stem": "A new character walks in and starts speaking. Which TiPToP reason is this?",
+     "answer": "Person",
+     "choices": [
+      "Time",
+      "Place",
+      "Topic"
+     ],
+     "explain": "A new person (or a new speaker) → new paragraph."
+    },
+    {
+     "id": "en-pg-06",
+     "type": "tf",
+     "stem": "When writing dialogue, you start a new line each time a different person speaks.",
+     "answer": true,
+     "explain": "That's the “Person” part of TiPToP — it shows the reader who is talking."
+    },
+    {
+     "id": "en-pg-07",
+     "type": "short",
+     "stem": "What do we call the first sentence of a paragraph, which tells the reader what it is about?",
+     "answer": "topic sentence",
+     "accept": [
+      "a topic sentence",
+      "topic sentences"
+     ],
+     "choices": [
+      "conclusion",
+      "subordinate clause",
+      "full stop"
+     ],
+     "explain": "The topic sentence sets up the paragraph's main idea."
+    },
+    {
+     "id": "en-pg-08",
+     "type": "mcq",
+     "stem": "Which is the best topic sentence for a paragraph about why a school uniform helps pupils?",
+     "answer": "One important reason for school uniform is that it makes everyone feel equal.",
+     "choices": [
+      "I had cereal for breakfast.",
+      "Uniforms.",
+      "Also, some people like football."
+     ],
+     "explain": "It clearly says what the paragraph will be about."
+    },
+    {
+     "id": "en-pg-09",
+     "type": "mcq",
+     "stem": "Which linking phrase adds another point to an argument?",
+     "answer": "Furthermore,",
+     "choices": [
+      "However,",
+      "Meanwhile,",
+      "In contrast,"
+     ],
+     "explain": "“Furthermore” adds; “however” and “in contrast” turn the argument the other way."
+    },
+    {
+     "id": "en-pg-10",
+     "type": "mcq",
+     "stem": "Which linking word shows a contrast (the other side)?",
+     "answer": "However,",
+     "choices": [
+      "In addition,",
+      "Also,",
+      "Firstly,"
+     ],
+     "explain": "“However” introduces something different or opposite."
+    },
+    {
+     "id": "en-pg-11",
+     "type": "mcq",
+     "stem": "Which linking phrase shows that time has passed?",
+     "answer": "Later that afternoon,",
+     "choices": [
+      "As a result,",
+      "On the other hand,",
+      "For example,"
+     ],
+     "explain": "Time connectives move the reader on: later, meanwhile, the next day."
+    },
+    {
+     "id": "en-pg-12",
+     "type": "mcq",
+     "stem": "Which linking phrase shows a result (cause and effect)?",
+     "answer": "As a result,",
+     "choices": [
+      "Meanwhile,",
+      "However,",
+      "For instance,"
+     ],
+     "explain": "“As a result” / “therefore” show that one thing caused another."
+    },
+    {
+     "id": "en-pg-13",
+     "type": "short",
+     "stem": "Linking words such as “however”, “therefore” and “meanwhile” are often called what?",
+     "answer": "connectives",
+     "accept": [
+      "connective",
+      "linking words",
+      "linking phrases",
+      "discourse markers",
+      "conjunctions",
+      "adverbials",
+      "conjunctive adverbs",
+      "transition words",
+      "conjunction"
+     ],
+     "choices": [
+      "nouns",
+      "adjectives",
+      "pronouns"
+     ],
+     "explain": "Connectives (or discourse markers) link ideas between sentences and paragraphs."
+    },
+    {
+     "id": "en-pg-14",
+     "type": "mcq",
+     "stem": "Why do writers use paragraphs?",
+     "answer": "To group ideas so the reader can follow them easily",
+     "choices": [
+      "To make the writing look longer",
+      "Because every paragraph must be five lines",
+      "To use up the page"
+     ],
+     "explain": "One idea per paragraph keeps writing organised and clear."
+    },
+    {
+     "id": "en-pg-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain the four TiPToP reasons for starting a new paragraph, giving an example of each.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Time: when time moves on, e.g. “The next morning…”"
+       },
+       {
+        "point": "Place: when the setting changes, e.g. “Back at school…”"
+       },
+       {
+        "point": "Topic: when the subject or idea changes, e.g. “Another reason…”"
+       },
+       {
+        "point": "Person: when a new character appears or a different person speaks"
+       }
+      ],
+      "award": {
+       "1": "one reason with an example",
+       "2": "two reasons with examples",
+       "3": "three reasons with examples",
+       "4": "all four reasons, each with an example"
+      },
+      "modelAnswer": "Start a new paragraph when the time changes (“The next morning…”), when the place changes (“At my aunt's flat…”), when the topic changes (“Music is important to me too…”), and when a new person arrives or a different person speaks in dialogue."
+     }
+    },
+    {
+     "id": "en-pg-16",
+     "type": "explain",
+     "marks": 2,
+     "stem": "Write a topic sentence for a paragraph about what makes you feel at home, then a second sentence that begins with a linking phrase.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a clear topic sentence that says what the paragraph is about (feeling at home)"
+       },
+       {
+        "point": "a second sentence that starts with a suitable linking word or phrase (e.g. Furthermore, For example, In addition, However)"
+       },
+       {
+        "point": "sentences correctly punctuated"
+       }
+      ],
+      "award": {
+       "1": "a clear topic sentence",
+       "2": "a clear topic sentence and a second sentence opening with a suitable linking phrase"
+      },
+      "modelAnswer": "The thing that makes me feel most at home is the smell of my grandad's cooking. For example, whenever he makes jollof rice, the whole flat feels warm and busy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sentences",
+   "number": 8,
+   "title": "Sentence types and structures",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words.",
+   "summary": "Simple, compound and complex sentences; main and subordinate clauses; coordinating (FANBOYS) and subordinating conjunctions; statements, questions, commands and exclamations; and varying sentence openers for effect.",
+   "images": [],
+   "table": {
+    "title": "Three sentence structures",
+    "head": [
+     "Type",
+     "Made of",
+     "Example (ours)"
+    ],
+    "rows": [
+     [
+      "Simple",
+      "One main clause",
+      "The bus was late."
+     ],
+     [
+      "Compound",
+      "Two main clauses joined by a FANBOYS conjunction",
+      "The bus was late, so I walked."
+     ],
+     [
+      "Complex",
+      "A main clause + a subordinate clause",
+      "Because the bus was late, I walked."
+     ]
+    ]
+   },
+   "facts": [
+    "A **clause** is a group of words with a **verb** (and a subject). A **main clause** makes sense on its own; a **subordinate clause** does not.",
+    "**Simple** sentence = one main clause: “I opened the door.”",
+    "**Compound** sentence = two main clauses joined by a **coordinating conjunction** — **FANBOYS**: **f**or, **a**nd, **n**or, **b**ut, **o**r, **y**et, **s**o.",
+    "**Complex** sentence = a main clause + a **subordinate clause**, usually starting with a **subordinating conjunction**: because, although, when, while, if, since, until, after, before, unless.",
+    "If the subordinate clause comes **first**, put a **comma** after it: “When the bell rang, everyone cheered.”",
+    "Sentences also have **functions**: **statement** (.), **question** (?), **command** (Close the door.), **exclamation** (What a day!).",
+    "**Vary your openers**: an adverb (Slowly, …), an -ing word (Trembling, …), a prepositional phrase (Under the bridge, …), a subordinate clause (Although…, …).",
+    "Use a **short simple sentence** after longer ones for **impact** or tension: “Then the lights went out.”",
+    "Don't join two main clauses with **only a comma** (a **comma splice**): “I was tired, I went to bed” ✗ → “I was tired, so I went to bed” ✓ or two sentences."
+   ],
+   "keywords": [
+    [
+     "clause",
+     "a group of words with a verb"
+    ],
+    [
+     "main clause",
+     "a clause that makes sense on its own"
+    ],
+    [
+     "subordinate clause",
+     "a clause that does not make sense on its own"
+    ],
+    [
+     "simple sentence",
+     "one main clause"
+    ],
+    [
+     "compound sentence",
+     "two main clauses joined by a coordinating conjunction"
+    ],
+    [
+     "complex sentence",
+     "a main clause plus a subordinate clause"
+    ],
+    [
+     "FANBOYS",
+     "for, and, nor, but, or, yet, so"
+    ],
+    [
+     "subordinating conjunction",
+     "a joining word that starts a subordinate clause: because, although, when…"
+    ],
+    [
+     "comma splice",
+     "two main clauses wrongly joined by only a comma"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-st-01",
+     "type": "short",
+     "stem": "What do we call a sentence with just one main clause?",
+     "answer": "simple",
+     "accept": [
+      "simple sentence",
+      "a simple sentence"
+     ],
+     "choices": [
+      "compound",
+      "complex",
+      "question"
+     ],
+     "explain": "One main clause = a simple sentence.",
+     "reject": [
+      "simile"
+     ]
+    },
+    {
+     "id": "en-st-02",
+     "type": "short",
+     "stem": "What do we call a sentence made of two main clauses joined by “and”, “but” or “so”?",
+     "answer": "compound",
+     "accept": [
+      "compound sentence",
+      "a compound sentence"
+     ],
+     "choices": [
+      "simple",
+      "complex",
+      "command"
+     ],
+     "explain": "Two main clauses + a FANBOYS conjunction = compound."
+    },
+    {
+     "id": "en-st-03",
+     "type": "short",
+     "stem": "What do we call a sentence with a main clause and a subordinate clause?",
+     "answer": "complex",
+     "accept": [
+      "complex sentence",
+      "a complex sentence"
+     ],
+     "choices": [
+      "simple",
+      "compound",
+      "exclamation"
+     ],
+     "explain": "Main + subordinate = complex."
+    },
+    {
+     "id": "en-st-04",
+     "type": "mcq",
+     "stem": "What type of sentence is this? “I ran to the bus stop.”",
+     "answer": "Simple",
+     "choices": [
+      "Compound",
+      "Complex",
+      "Question"
+     ],
+     "explain": "One verb, one main clause — simple."
+    },
+    {
+     "id": "en-st-05",
+     "type": "mcq",
+     "stem": "What type of sentence is this? “I ran to the bus stop, but the bus had gone.”",
+     "answer": "Compound",
+     "choices": [
+      "Simple",
+      "Complex",
+      "Command"
+     ],
+     "explain": "Two main clauses joined by “but” — compound."
+    },
+    {
+     "id": "en-st-06",
+     "type": "mcq",
+     "stem": "What type of sentence is this? “Although I ran, I missed the bus.”",
+     "answer": "Complex",
+     "choices": [
+      "Simple",
+      "Compound",
+      "Exclamation"
+     ],
+     "explain": "“Although I ran” is a subordinate clause; “I missed the bus” is the main clause."
+    },
+    {
+     "id": "en-st-07",
+     "type": "short",
+     "stem": "FANBOYS helps you remember which kind of joining words?",
+     "answer": "coordinating conjunctions",
+     "accept": [
+      "coordinating conjunction",
+      "co-ordinating conjunctions",
+      "coordinating"
+     ],
+     "choices": [
+      "prepositions",
+      "pronouns",
+      "subordinating conjunctions"
+     ],
+     "explain": "For, and, nor, but, or, yet, so — the coordinating conjunctions."
+    },
+    {
+     "id": "en-st-08",
+     "type": "mcq",
+     "stem": "Which of these is a FANBOYS (coordinating) conjunction?",
+     "answer": "but",
+     "choices": [
+      "because",
+      "although",
+      "when"
+     ],
+     "explain": "“But” is in FANBOYS; the others start subordinate clauses."
+    },
+    {
+     "id": "en-st-09",
+     "type": "mcq",
+     "stem": "Which of these is a subordinating conjunction?",
+     "answer": "although",
+     "choices": [
+      "and",
+      "but",
+      "so"
+     ],
+     "explain": "“Although” starts a subordinate clause; and/but/so are FANBOYS."
+    },
+    {
+     "id": "en-st-10",
+     "type": "tf",
+     "stem": "A subordinate clause makes sense on its own.",
+     "answer": false,
+     "explain": "“When the bell rang” leaves you waiting for more — it needs a main clause."
+    },
+    {
+     "id": "en-st-11",
+     "type": "mcq",
+     "stem": "In “When the bell rang, everyone cheered.”, which part is the subordinate clause?",
+     "answer": "When the bell rang",
+     "choices": [
+      "everyone cheered",
+      "the bell",
+      "rang, everyone"
+     ],
+     "explain": "“When the bell rang” can't stand alone; “everyone cheered” can."
+    },
+    {
+     "id": "en-st-12",
+     "type": "mcq",
+     "stem": "What is the function of the sentence “Close the door quietly.”?",
+     "answer": "A command",
+     "choices": [
+      "A question",
+      "A statement",
+      "An exclamation"
+     ],
+     "explain": "It tells someone to do something — a command."
+    },
+    {
+     "id": "en-st-13",
+     "type": "mcq",
+     "stem": "Which sentence opens with an -ing word to add variety?",
+     "answer": "Trembling, she opened the letter.",
+     "choices": [
+      "She opened the letter.",
+      "The letter was opened.",
+      "She was trembling and she opened the letter."
+     ],
+     "explain": "Starting with “Trembling,” puts the feeling first."
+    },
+    {
+     "id": "en-st-14",
+     "type": "mcq",
+     "stem": "Why might a writer put a very short sentence after several long ones?",
+     "answer": "To create impact or tension",
+     "choices": [
+      "Because they ran out of words",
+      "To make the story sound babyish",
+      "Short sentences are always mistakes"
+     ],
+     "explain": "The sudden change of rhythm makes the moment hit hard."
+    },
+    {
+     "id": "en-st-15",
+     "type": "tf",
+     "stem": "“I was tired, I went to bed.” is correctly punctuated.",
+     "answer": false,
+     "explain": "That's a comma splice. Use “I was tired, so I went to bed.” or two sentences."
+    },
+    {
+     "id": "en-st-16",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Write three sentences about arriving somewhere new: one simple, one compound and one complex. Label each one.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a correct simple sentence (one main clause), labelled"
+       },
+       {
+        "point": "a correct compound sentence (two main clauses joined by a FANBOYS conjunction), labelled"
+       },
+       {
+        "point": "a correct complex sentence (main + subordinate clause with a subordinating conjunction), labelled"
+       },
+       {
+        "point": "sentences are about arriving somewhere new and correctly punctuated"
+       }
+      ],
+      "award": {
+       "1": "one correct, labelled sentence",
+       "2": "two correct, labelled sentences",
+       "3": "all three correct and labelled"
+      },
+      "modelAnswer": "Simple: The station was enormous.\nCompound: I looked for my aunt, but she was not there.\nComplex: Although I was nervous, I asked a guard for help."
+     }
+    },
+    {
+     "id": "en-st-17",
+     "type": "explain",
+     "marks": 2,
+     "stem": "Explain why a writer might use a very short sentence in a tense moment of a story. Give an example.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "it creates impact / makes the moment stand out"
+       },
+       {
+        "point": "it builds tension or shock / speeds up the pace"
+       },
+       {
+        "point": "it contrasts with longer sentences around it"
+       },
+       {
+        "point": "a suitable short example sentence"
+       }
+      ],
+      "award": {
+       "1": "one reason",
+       "2": "a reason explained, with an example"
+      },
+      "modelAnswer": "A short sentence stands out after longer ones, so it creates shock or tension, like a sudden stop. For example: “The handle turned.”"
+     }
+    }
+   ]
+  },
+  {
+   "id": "punctuation-spelling",
+   "number": 9,
+   "title": "Punctuation and spelling",
+   "source": "Our notes — the school's Year 7 English criteria for the autumn unit “Culture and identity” list these skills; no class sheet yet. The notes, example lines and questions are ours, written in our own words.",
+   "summary": "Full stops, capital letters, commas, question marks and apostrophes (for missing letters and for owning), plus the homophones that trip everyone up — their/there/they're, your/you're, to/too/two, its/it's — and “should have”, not “should of”.",
+   "images": [],
+   "table": {
+    "title": "Homophones: sound the same, mean different things",
+    "head": [
+     "Word",
+     "Meaning",
+     "Example (ours)"
+    ],
+    "rows": [
+     [
+      "their",
+      "belonging to them",
+      "They packed their bags."
+     ],
+     [
+      "there",
+      "a place (or “there is/are”)",
+      "Put it over there."
+     ],
+     [
+      "they're",
+      "they are",
+      "They're late again."
+     ],
+     [
+      "your",
+      "belonging to you",
+      "Is this your coat?"
+     ],
+     [
+      "you're",
+      "you are",
+      "You're my best friend."
+     ],
+     [
+      "to",
+      "towards / part of a verb",
+      "I went to town to shop."
+     ],
+     [
+      "too",
+      "also, or more than enough",
+      "It's too hot. Me too!"
+     ],
+     [
+      "two",
+      "the number 2",
+      "I have two sisters."
+     ],
+     [
+      "its",
+      "belonging to it",
+      "The dog wagged its tail."
+     ],
+     [
+      "it's",
+      "it is / it has",
+      "It's raining."
+     ]
+    ]
+   },
+   "facts": [
+    "Every sentence starts with a **capital letter** and ends with a **full stop**, **question mark** or **exclamation mark**. Names, places, days and months need capitals too (Monday, Lagos, Sam), and so does “I”.",
+    "**Commas** separate items in a **list** (eggs, flour and milk), come after a **fronted adverbial or subordinate clause** (After lunch, we…), and mark off extra information.",
+    "**Apostrophes for missing letters (contraction)**: can't = can**no**t, I'm = I **a**m, they're = they **a**re, it's = it **i**s / it **ha**s.",
+    "**Apostrophes for owning (possession)**: one owner → **'s** (the girl's bag); plural ending in s → **s'** (the girls' changing room); plural not ending in s → **'s** (the children's books).",
+    "**its** (owning) has **no** apostrophe; **it's** always means **it is** or **it has**. Test: can you say “it is”? If yes → it's.",
+    "Never use an apostrophe just to make a plural: apple**s**, not apple's.",
+    "“Should **have**”, “could **have**”, “would **have**” — never “should **of**” (it only *sounds* like “of” because we say “should've”).",
+    "Tricky spellings to learn: **definitely**, **necessary** (one collar, two sleeves: 1 c, 2 s), **separate** (there's “a rat” in it), **believe** (i before e), **because**, **beautiful**, **embarrass**.",
+    "Proof-read: read your writing **aloud** — your voice stops where a full stop is missing."
+   ],
+   "keywords": [
+    [
+     "homophones",
+     "words that sound the same but mean different things"
+    ],
+    [
+     "apostrophe of omission",
+     "shows missing letters (contraction): can't"
+    ],
+    [
+     "apostrophe of possession",
+     "shows something belongs: the dog's lead"
+    ],
+    [
+     "contraction",
+     "two words shortened into one with an apostrophe"
+    ],
+    [
+     "comma splice",
+     "two sentences wrongly joined by a comma"
+    ],
+    [
+     "proof-read",
+     "check your writing for mistakes"
+    ]
+   ],
+   "added": "2026-12-17",
+   "questions": [
+    {
+     "id": "en-ps-01",
+     "type": "mcq",
+     "stem": "Which sentence uses the apostrophe correctly to show that something belongs?",
+     "answer": "The dog's bowl was empty.",
+     "choices": [
+      "The dogs bowl' was empty.",
+      "The do'gs bowl was empty.",
+      "The dog's were barking."
+     ],
+     "explain": "One dog owns the bowl → dog's. (“The dog's were barking” wrongly uses an apostrophe for a plural.)"
+    },
+    {
+     "id": "en-ps-02",
+     "type": "mcq",
+     "stem": "What does “it's” mean?",
+     "answer": "it is or it has",
+     "choices": [
+      "belonging to it",
+      "it was",
+      "its own"
+     ],
+     "explain": "It's = it is / it has. “Its” with no apostrophe means belonging to it."
+    },
+    {
+     "id": "en-ps-03",
+     "type": "mcq",
+     "stem": "Choose the right word: “The cat licked ___ paw.”",
+     "answer": "its",
+     "choices": [
+      "it's",
+      "its'",
+      "it is"
+     ],
+     "explain": "Belonging to the cat → its (no apostrophe)."
+    },
+    {
+     "id": "en-ps-04",
+     "type": "mcq",
+     "stem": "Choose the right word: “___ going to the cinema tonight.”",
+     "answer": "They're",
+     "choices": [
+      "Their",
+      "There",
+      "Theyre"
+     ],
+     "explain": "They are going → They're."
+    },
+    {
+     "id": "en-ps-05",
+     "type": "mcq",
+     "stem": "Choose the right word: “Put the bags over ___.”",
+     "answer": "there",
+     "choices": [
+      "their",
+      "they're",
+      "thier"
+     ],
+     "explain": "A place → there (it has “here” inside it)."
+    },
+    {
+     "id": "en-ps-06",
+     "type": "mcq",
+     "stem": "Choose the right word: “The children forgot ___ coats.”",
+     "answer": "their",
+     "choices": [
+      "there",
+      "they're",
+      "thier"
+     ],
+     "explain": "Belonging to them → their."
+    },
+    {
+     "id": "en-ps-07",
+     "type": "mcq",
+     "stem": "Choose the right word: “___ the best friend anyone could have!”",
+     "answer": "You're",
+     "choices": [
+      "Your",
+      "Youre",
+      "Yore"
+     ],
+     "explain": "You are the best → You're."
+    },
+    {
+     "id": "en-ps-08",
+     "type": "mcq",
+     "stem": "Choose the right word: “I ate ___ much cake.”",
+     "answer": "too",
+     "choices": [
+      "to",
+      "two",
+      "tow"
+     ],
+     "explain": "Too = more than enough (or also)."
+    },
+    {
+     "id": "en-ps-09",
+     "type": "mcq",
+     "stem": "Choose the right ending: “I should ___ known.”",
+     "answer": "have",
+     "choices": [
+      "of",
+      "off",
+      "av"
+     ],
+     "explain": "Should have (should've) — never “should of”."
+    },
+    {
+     "id": "en-ps-10",
+     "type": "tf",
+     "stem": "“I could of won” is correct written English.",
+     "answer": false,
+     "explain": "It should be “I could have won” — “could've” only sounds like “could of”."
+    },
+    {
+     "id": "en-ps-11",
+     "type": "mcq",
+     "stem": "Which means a changing room used by many girls?",
+     "answer": "the girls' changing room",
+     "choices": [
+      "the girl's changing room",
+      "the girls changing' room",
+      "the girl,s changing room"
+     ],
+     "explain": "Plural “girls” already ends in s, so the apostrophe goes after it: girls'."
+    },
+    {
+     "id": "en-ps-12",
+     "type": "mcq",
+     "stem": "Which of these needs a question mark?",
+     "answer": "Where did you put my shoes",
+     "choices": [
+      "Put your shoes away",
+      "I wonder where my shoes are",
+      "My shoes are under the bed"
+     ],
+     "explain": "It asks a direct question. (“I wonder where…” is a statement.)"
+    },
+    {
+     "id": "en-ps-13",
+     "type": "mcq",
+     "stem": "Which sentence uses commas correctly in a list?",
+     "answer": "I packed a torch, a map, some water and a coat.",
+     "choices": [
+      "I packed, a torch a map some water, and a coat.",
+      "I packed a torch a map, some, water and a coat.",
+      "I, packed a torch a map some water and a coat."
+     ],
+     "explain": "Commas go between the items of the list."
+    },
+    {
+     "id": "en-ps-14",
+     "type": "mcq",
+     "stem": "Which sentence is punctuated correctly?",
+     "answer": "After lunch, we played football.",
+     "choices": [
+      "After lunch we, played football.",
+      "after lunch, we played football.",
+      "After, lunch we played football."
+     ],
+     "explain": "Capital letter at the start, and a comma after the fronted adverbial “After lunch”."
+    },
+    {
+     "id": "en-ps-15",
+     "type": "mcq",
+     "stem": "Which spelling is correct?",
+     "answer": "definitely",
+     "choices": [
+      "definately",
+      "definatly",
+      "defenitely"
+     ],
+     "explain": "Definitely has “finite” inside it: de-FINITE-ly."
+    },
+    {
+     "id": "en-ps-16",
+     "type": "mcq",
+     "stem": "Which spelling is correct?",
+     "answer": "necessary",
+     "choices": [
+      "neccessary",
+      "necesary",
+      "nessesary"
+     ],
+     "explain": "One collar and two sleeves: one c, two s's."
+    },
+    {
+     "id": "en-ps-17",
+     "type": "mcq",
+     "stem": "Which spelling is correct?",
+     "answer": "separate",
+     "choices": [
+      "seperate",
+      "separete",
+      "seprate"
+     ],
+     "explain": "There's “a rat” in separate: sep-A-RAT-e."
+    },
+    {
+     "id": "en-ps-18",
+     "type": "mcq",
+     "stem": "Which spelling is correct?",
+     "answer": "believe",
+     "choices": [
+      "beleive",
+      "belive",
+      "beleve"
+     ],
+     "explain": "i before e: bel-IE-ve (and there's a “lie” in believe)."
+    },
+    {
+     "id": "en-ps-19",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Rewrite this with correct punctuation and spelling: “their going to the park on saturday its going to be fun i cant wait”",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "“They're” at the start, with a capital letter"
+       },
+       {
+        "point": "“Saturday” with a capital letter"
+       },
+       {
+        "point": "a full stop (or other sentence break) after “Saturday” and after “fun”"
+       },
+       {
+        "point": "“It's” with an apostrophe"
+       },
+       {
+        "point": "“I” as a capital"
+       },
+       {
+        "point": "“can't” with an apostrophe"
+       },
+       {
+        "point": "an exclamation mark or full stop at the end"
+       }
+      ],
+      "award": {
+       "1": "two corrections",
+       "2": "four corrections",
+       "3": "six corrections",
+       "4": "all mistakes corrected: They're, Saturday, sentence breaks, It's, I, can't, end punctuation"
+      },
+      "modelAnswer": "They're going to the park on Saturday. It's going to be fun. I can't wait!"
+     },
+     "tip": "Check every capital, every apostrophe and where each sentence ends."
+    }
+   ]
+  },
+  {
+   "id": "word-classes",
+   "number": 10,
+   "title": "Word classes",
+   "source": "Our notes — the school's Year 7 English criteria list this; no class sheet yet. The notes, example sentences and questions are ours.",
+   "summary": "Every word in a sentence has a job. Nouns, verbs, adjectives, adverbs, pronouns, prepositions, conjunctions and determiners — what each does and how to spot it.",
+   "table": {
+    "title": "The eight word classes",
+    "head": [
+     "Word class",
+     "Its job",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "Noun",
+      "names a person, place, thing or idea",
+      "girl, London, suitcase, courage"
+     ],
+     [
+      "Verb",
+      "an action, a state or a happening",
+      "run, is, seemed, whispered"
+     ],
+     [
+      "Adjective",
+      "describes a noun",
+      "cold, enormous, frightened"
+     ],
+     [
+      "Adverb",
+      "tells how, when, where or how often (often describes a verb)",
+      "quickly, soon, outside, never"
+     ],
+     [
+      "Pronoun",
+      "stands in for a noun",
+      "he, she, they, it, we, mine"
+     ],
+     [
+      "Preposition",
+      "shows where or when one thing is from another",
+      "under, behind, during, after"
+     ],
+     [
+      "Conjunction",
+      "joins words or clauses",
+      "and, but, so, because, although"
+     ],
+     [
+      "Determiner",
+      "comes before a noun to say which one or how many",
+      "the, a, this, some, my, three"
+     ]
+    ]
+   },
+   "facts": [
+    "A **common noun** names an ordinary thing (city, dog). A **proper noun** names one particular person, place or thing and has a **capital letter** (Paris, Monday, Rover).",
+    "An **abstract noun** names something you **can't see or touch**: an idea or feeling — fear, hope, freedom, kindness.",
+    "**Verbs** are not only actions: **is, was, seem, have** are verbs too. Every sentence needs one.",
+    "Many **adverbs** end in **-ly** (slowly, angrily), but not all: soon, often, here, very, never.",
+    "**Pronouns** save repeating a noun: *Maya grabbed her bag because **she** was late.*",
+    "**Prepositions** usually show place or time: in, on, under, behind, across, before, after, during.",
+    "**Coordinating conjunctions** join two equal parts (for, and, nor, but, or, yet, so — **FANBOYS**). **Subordinating conjunctions** start a less important clause: because, although, when, if, while, until.",
+    "**Determiners** come before a noun: articles (**a, an, the**), **this/that/these/those**, **my/your/our**, numbers and words like **some, every, no**.",
+    "The **same word** can be a different class in a different sentence: *I **light** the fire* (verb) — *a **light** bag* (adjective) — *switch on the **light*** (noun). Look at the job it does."
+   ],
+   "keywords": [
+    [
+     "noun",
+     "a naming word"
+    ],
+    [
+     "proper noun",
+     "a name of one particular thing, with a capital letter"
+    ],
+    [
+     "abstract noun",
+     "an idea or feeling you can't touch"
+    ],
+    [
+     "verb",
+     "an action or state"
+    ],
+    [
+     "adjective",
+     "describes a noun"
+    ],
+    [
+     "adverb",
+     "adds to a verb: how, when, where"
+    ],
+    [
+     "pronoun",
+     "replaces a noun"
+    ],
+    [
+     "preposition",
+     "shows place or time"
+    ],
+    [
+     "conjunction",
+     "a joining word"
+    ],
+    [
+     "determiner",
+     "comes before a noun: the, a, this, my"
+    ]
+   ],
+   "added": "2026-12-17",
+   "images": [],
+   "questions": [
+    {
+     "id": "en-wc-01",
+     "type": "short",
+     "stem": "In “The exhausted soldier slept.”, which word class is <b>exhausted</b>?",
+     "answer": "adjective",
+     "accept": [
+      "adjectives",
+      "an adjective"
+     ],
+     "choices": [
+      "adverb",
+      "verb",
+      "noun"
+     ],
+     "explain": "It describes the noun “soldier”, so it is an adjective.",
+     "reject": [
+      "adverb"
+     ]
+    },
+    {
+     "id": "en-wc-02",
+     "type": "short",
+     "stem": "In “She ran quickly to the station.”, which word class is <b>quickly</b>?",
+     "answer": "adverb",
+     "accept": [
+      "an adverb",
+      "adverbs"
+     ],
+     "choices": [
+      "adjective",
+      "verb",
+      "preposition"
+     ],
+     "explain": "It tells us how she ran — it adds to the verb, so it is an adverb.",
+     "reject": [
+      "adjective"
+     ]
+    },
+    {
+     "id": "en-wc-03",
+     "type": "mcq",
+     "stem": "Which of these is an <b>abstract noun</b>?",
+     "answer": "bravery",
+     "choices": [
+      "suitcase",
+      "Manchester",
+      "soldier"
+     ],
+     "explain": "You can't see or touch bravery — it is an idea or quality. Suitcase and soldier are common nouns; Manchester is a proper noun."
+    },
+    {
+     "id": "en-wc-04",
+     "type": "mcq",
+     "stem": "Which of these is a <b>proper noun</b>?",
+     "answer": "Thames",
+     "choices": [
+      "river",
+      "water",
+      "boat"
+     ],
+     "explain": "Thames is the name of one particular river, so it is a proper noun with a capital letter."
+    },
+    {
+     "id": "en-wc-05",
+     "type": "short",
+     "stem": "In “Tom picked up the map and he studied it.”, which word class is <b>he</b>?",
+     "answer": "pronoun",
+     "accept": [
+      "a pronoun",
+      "personal pronoun",
+      "pronouns"
+     ],
+     "choices": [
+      "noun",
+      "determiner",
+      "conjunction"
+     ],
+     "explain": "“He” stands in for Tom, so it is a pronoun."
+    },
+    {
+     "id": "en-wc-06",
+     "type": "short",
+     "stem": "In “The cat hid under the bed.”, which word class is <b>under</b>?",
+     "answer": "preposition",
+     "accept": [
+      "a preposition",
+      "prepositions"
+     ],
+     "choices": [
+      "adverb",
+      "conjunction",
+      "determiner"
+     ],
+     "explain": "“Under” shows where the cat is in relation to the bed — a preposition."
+    },
+    {
+     "id": "en-wc-07",
+     "type": "short",
+     "stem": "In “I stayed inside because it was raining.”, which word class is <b>because</b>?",
+     "answer": "conjunction",
+     "accept": [
+      "a conjunction",
+      "subordinating conjunction",
+      "subordinating conjunctions"
+     ],
+     "choices": [
+      "preposition",
+      "adverb",
+      "pronoun"
+     ],
+     "explain": "“Because” joins two clauses — it is a (subordinating) conjunction."
+    },
+    {
+     "id": "en-wc-08",
+     "type": "short",
+     "stem": "In “This train is late.”, which word class is <b>This</b>?",
+     "answer": "determiner",
+     "accept": [
+      "a determiner"
+     ],
+     "choices": [
+      "pronoun",
+      "adjective",
+      "noun"
+     ],
+     "explain": "“This” comes before the noun “train” and tells us which one, so here it is a determiner."
+    },
+    {
+     "id": "en-wc-09",
+     "type": "short",
+     "stem": "Find the verb: “The old house creaked in the wind.”",
+     "answer": "creaked",
+     "accept": [
+      "creak"
+     ],
+     "choices": [
+      "house",
+      "wind",
+      "old"
+     ],
+     "explain": "“Creaked” is the action — what the house did."
+    },
+    {
+     "id": "en-wc-10",
+     "type": "mcq",
+     "stem": "Which word in “Hope kept them going.” is an abstract noun?",
+     "answer": "Hope",
+     "choices": [
+      "kept",
+      "them",
+      "going"
+     ],
+     "explain": "Hope is a feeling you can't touch — an abstract noun."
+    },
+    {
+     "id": "en-wc-11",
+     "type": "mcq",
+     "stem": "Which list contains only <b>conjunctions</b>?",
+     "answer": "and, but, although",
+     "choices": [
+      "the, a, an",
+      "under, over, through",
+      "he, she, they"
+     ],
+     "explain": "And, but and although all join words or clauses. The others are determiners, prepositions and pronouns."
+    },
+    {
+     "id": "en-wc-12",
+     "type": "tf",
+     "stem": "Every adverb ends in -ly.",
+     "answer": false,
+     "explain": "Many do, but “soon”, “often”, “never”, “here” and “very” are adverbs too."
+    },
+    {
+     "id": "en-wc-13",
+     "type": "tf",
+     "stem": "“Is” is a verb.",
+     "answer": true,
+     "explain": "Verbs can be states as well as actions: is, was, seem, become."
+    },
+    {
+     "id": "en-wc-14",
+     "type": "mcq",
+     "stem": "In “Switch off the light.”, what word class is <b>light</b>?",
+     "answer": "noun",
+     "choices": [
+      "verb",
+      "adjective",
+      "adverb"
+     ],
+     "explain": "Here it is the thing you switch off — a noun. In “light the candle” it would be a verb."
+    },
+    {
+     "id": "en-wc-15",
+     "type": "mcq",
+     "stem": "Which sentence uses a coordinating conjunction?",
+     "answer": "I was tired, but I kept walking.",
+     "choices": [
+      "I kept walking although I was tired.",
+      "Because I was tired, I stopped.",
+      "When I was tired, I rested."
+     ],
+     "explain": "“But” is one of the FANBOYS: for, and, nor, but, or, yet, so. The others use subordinating conjunctions."
+    },
+    {
+     "id": "en-wc-16",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Label the word class of each word in brackets in this sentence: “The [frightened] [girl] waited [nervously] [beside] the [gate].” Explain how you know for any two of them.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "frightened = adjective (describes girl)"
+       },
+       {
+        "point": "girl = noun"
+       },
+       {
+        "point": "nervously = adverb (tells how she waited)"
+       },
+       {
+        "point": "beside = preposition (shows where)"
+       },
+       {
+        "point": "gate = noun"
+       },
+       {
+        "point": "a correct reason for one of them (what job the word does)"
+       }
+      ],
+      "award": {
+       "1": "two or three words labelled correctly",
+       "2": "four or five words labelled correctly",
+       "3": "all five correct with a reason for at least one"
+      },
+      "modelAnswer": "frightened is an adjective because it describes the noun girl; girl is a noun; nervously is an adverb because it tells us how she waited; beside is a preposition because it shows where she was; gate is a noun."
+     }
+    }
+   ]
+  },
+  {
+   "id": "analysis",
+   "number": 11,
+   "title": "Writing about a text",
+   "source": "Our notes — the school's Year 7 English criteria ask for analysis with quotations; no class sheet yet. The short extracts are ours, except the lines from Wilfred Owen's “Dulce et Decorum Est” and “Exposure” (Owen died in 1918, so the poems are out of copyright).",
+   "summary": "How to write about language: pick a short quotation, name the technique, zoom in on one word, and explain the effect on the reader — Point, Evidence, Explain. Plus the difference between language and structure.",
+   "table": {
+    "title": "Point – Evidence – Explain",
+    "head": [
+     "Step",
+     "What you write",
+     "Sentence starters"
+    ],
+    "rows": [
+     [
+      "Point",
+      "Answer the question in one clear sentence",
+      "The writer shows that… / The soldiers are presented as…"
+     ],
+     [
+      "Evidence",
+      "A short quotation (a few words) in quotation marks",
+      "This is shown when… / For example, the poet writes…"
+     ],
+     [
+      "Explain",
+      "Name the technique, zoom in on a word, say the effect on the reader",
+      "This suggests… / The word “…” makes the reader feel… / This implies…"
+     ]
+    ]
+   },
+   "facts": [
+    "**Keep quotations short** — a few words is best. Put them in **quotation marks** and make them fit your sentence.",
+    "**Language** = the writer's choice of words and techniques (simile, metaphor, personification, onomatopoeia, alliteration, emotive words).",
+    "**Structure** = how the text is ordered and shaped: the opening and ending, a change of focus, a short sentence or line, repetition, where the stanza breaks, a shift in mood.",
+    "**Zoom in** on a single word: what does it suggest? What other ideas does it bring to mind (connotations)?",
+    "Use tentative verbs — **suggests, implies, hints, makes us think** — because there can be more than one reading.",
+    "A **simile** compares using *like* or *as*; a **metaphor** says something *is* something else; **personification** gives human actions to something that is not human.",
+    "Wilfred Owen (1893–1918) wrote from his own experience as a soldier in the First World War. In “Dulce et Decorum Est” he describes soldiers as “Bent double, like old beggars under sacks” — a simile that makes young men seem old, poor and broken.",
+    "In “Exposure” Owen gives the wind human cruelty: “the merciless iced east winds that knive us” — personification; the made-up verb “knive” makes the wind feel like a weapon.",
+    "Always link back to the **reader**: how does the choice make us feel or think?"
+   ],
+   "keywords": [
+    [
+     "quotation",
+     "words copied exactly from the text, in quotation marks"
+    ],
+    [
+     "technique",
+     "a method the writer uses, e.g. simile"
+    ],
+    [
+     "effect",
+     "what the choice makes the reader think or feel"
+    ],
+    [
+     "connotation",
+     "the ideas a word brings to mind"
+    ],
+    [
+     "language",
+     "the writer's choice of words"
+    ],
+    [
+     "structure",
+     "the order and shape of the text"
+    ],
+    [
+     "PEE",
+     "Point, Evidence, Explain"
+    ],
+    [
+     "infer",
+     "work out something that is suggested, not said"
+    ]
+   ],
+   "added": "2026-12-17",
+   "images": [],
+   "questions": [
+    {
+     "id": "en-an-01",
+     "type": "mcq",
+     "stem": "What does the E for <b>Evidence</b> in PEE mean?",
+     "answer": "a short quotation from the text",
+     "choices": [
+      "a long summary of the story",
+      "your own opinion of the writer",
+      "a list of techniques"
+     ],
+     "explain": "Evidence is a short quotation that proves your point."
+    },
+    {
+     "id": "en-an-02",
+     "type": "mcq",
+     "stem": "Which is the best quotation to use as evidence?",
+     "answer": "“trembling hands”",
+     "choices": [
+      "the whole first paragraph",
+      "“He was standing in the room near the window and his hands were trembling a lot”",
+      "the title of the book"
+     ],
+     "explain": "Short quotations are best: you can zoom in on them and fit them into your sentence."
+    },
+    {
+     "id": "en-an-03",
+     "type": "short",
+     "stem": "“The wind howled like a hungry wolf.” What technique is this?",
+     "answer": "simile",
+     "accept": [
+      "a simile"
+     ],
+     "choices": [
+      "metaphor",
+      "alliteration",
+      "onomatopoeia"
+     ],
+     "explain": "It compares the wind to a wolf using “like” — a simile.",
+     "reject": [
+      "simple"
+     ]
+    },
+    {
+     "id": "en-an-04",
+     "type": "short",
+     "stem": "“The classroom was a zoo.” What technique is this?",
+     "answer": "metaphor",
+     "accept": [
+      "a metaphor"
+     ],
+     "choices": [
+      "simile",
+      "personification",
+      "rhetorical question"
+     ],
+     "explain": "It says the classroom IS a zoo (no like or as) — a metaphor."
+    },
+    {
+     "id": "en-an-05",
+     "type": "short",
+     "stem": "“The old door groaned as it opened.” What technique is used on the door?",
+     "answer": "personification",
+     "accept": [
+      "personify"
+     ],
+     "choices": [
+      "simile",
+      "alliteration",
+      "metaphor"
+     ],
+     "explain": "Groaning is something people do; giving it to a door is personification."
+    },
+    {
+     "id": "en-an-06",
+     "type": "mcq",
+     "stem": "Owen writes that soldiers were “Bent double, like old beggars under sacks”. What does this simile suggest?",
+     "answer": "the young soldiers are so worn out they look old, poor and broken",
+     "choices": [
+      "the soldiers are carrying shopping",
+      "the soldiers are proud and strong",
+      "the soldiers are going home on leave"
+     ],
+     "explain": "Beggars are poor and weak; “bent double” shows exhaustion. Young men have been made to look old."
+    },
+    {
+     "id": "en-an-07",
+     "type": "mcq",
+     "stem": "In “Exposure” Owen writes of “the merciless iced east winds that knive us”. Which technique is this mainly?",
+     "answer": "personification",
+     "choices": [
+      "simile",
+      "onomatopoeia",
+      "rhetorical question"
+     ],
+     "explain": "The wind is given a human quality — it has no mercy — and acts like an attacker with a knife."
+    },
+    {
+     "id": "en-an-08",
+     "type": "mcq",
+     "stem": "Which of these is a <b>structure</b> choice rather than a language choice?",
+     "answer": "the poem ends with a very short line on its own",
+     "choices": [
+      "the word “merciless”",
+      "a simile about beggars",
+      "alliteration in “silent snow”"
+     ],
+     "explain": "Structure is about order and shape — where lines go, how long they are, how it opens and ends."
+    },
+    {
+     "id": "en-an-09",
+     "type": "mcq",
+     "stem": "Which sentence starter best begins the <b>Explain</b> part?",
+     "answer": "This suggests that…",
+     "choices": [
+      "Once upon a time…",
+      "In conclusion, I liked it…",
+      "The quotation is…"
+     ],
+     "explain": "“This suggests…” moves from the quotation to what it shows."
+    },
+    {
+     "id": "en-an-10",
+     "type": "short",
+     "stem": "What do we call the ideas and feelings a word brings to mind, beyond its dictionary meaning?",
+     "answer": "connotations",
+     "accept": [
+      "connotation",
+      "associations"
+     ],
+     "choices": [
+      "synonyms",
+      "definitions",
+      "quotations"
+     ],
+     "explain": "“Blood-red” has connotations of danger and violence, not just a colour."
+    },
+    {
+     "id": "en-an-11",
+     "type": "tf",
+     "stem": "“Zooming in” means picking one word from your quotation and explaining what it suggests.",
+     "answer": true,
+     "explain": "One powerful word, explained well, shows real analysis."
+    },
+    {
+     "id": "en-an-12",
+     "type": "tf",
+     "stem": "A good analysis just retells what happens in the text.",
+     "answer": false,
+     "explain": "Retelling is not analysis. Explain how and why the writer's choices affect the reader."
+    },
+    {
+     "id": "en-an-13",
+     "type": "mcq",
+     "stem": "“Rain hammered on the roof.” Why might a writer choose “hammered” rather than “fell”?",
+     "answer": "it makes the rain sound loud, heavy and violent",
+     "choices": [
+      "it shows the rain is gentle",
+      "hammer is a noun so it is more correct",
+      "it makes the sentence shorter"
+     ],
+     "explain": "Hammering is loud and forceful, so we imagine a storm, not a light shower."
+    },
+    {
+     "id": "en-an-14",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Read this extract (our own): “The street was silent. Smoke crawled from the broken windows and swallowed the last of the light.” How does the writer create a threatening atmosphere? Use a quotation and explain its effect.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a clear point about a threatening / frightening atmosphere"
+       },
+       {
+        "point": "a short, relevant quotation (e.g. “crawled”, “swallowed”, “silent”, “broken windows”)"
+       },
+       {
+        "point": "names a technique (personification / verb choice / short sentence)"
+       },
+       {
+        "point": "zooms in on a word and says what it suggests (e.g. “swallowed” — smoke is like a monster eating the light)"
+       },
+       {
+        "point": "explains the effect on the reader (uneasy, tense, afraid)"
+       },
+       {
+        "point": "comments on structure (the short first sentence creates stillness / tension)"
+       }
+      ],
+      "award": {
+       "1": "a point with a quotation",
+       "2": "a point, quotation and a simple explanation",
+       "3": "names a technique and explains the effect",
+       "4": "zooms in on a word and explains the effect on the reader clearly (or adds a structure point)"
+      },
+      "modelAnswer": "The writer makes the street feel threatening. The smoke “crawled” and “swallowed the last of the light”, which is personification. “Swallowed” suggests the smoke is like a hungry creature eating up the light, so darkness is taking over, and the reader feels uneasy. The short first sentence, “The street was silent.”, adds tension, as if something is about to happen."
+     }
+    },
+    {
+     "id": "en-an-15",
+     "type": "explain",
+     "marks": 3,
+     "stem": "In “Dulce et Decorum Est” Owen describes the soldiers as “Knock-kneed, coughing like hags”. What does this suggest about the soldiers? Write a PEE paragraph.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "point: the soldiers are exhausted / ill / weak / not heroic"
+       },
+       {
+        "point": "evidence: a short quotation (e.g. “coughing like hags” or “knock-kneed”)"
+       },
+       {
+        "point": "technique named: simile"
+       },
+       {
+        "point": "explains: hags are old, ugly women — young men seem old and sick"
+       },
+       {
+        "point": "effect on reader: shock / pity / war is not glorious"
+       }
+      ],
+      "award": {
+       "1": "a point with a quotation",
+       "2": "plus a technique or a simple explanation",
+       "3": "a clear explanation of what the words suggest and the effect on the reader"
+      },
+      "modelAnswer": "Owen shows the soldiers are exhausted and ill. He writes they are “coughing like hags”, a simile. A hag is an old, ugly woman, which suggests these young men have been aged and broken by the war. This shocks the reader and makes us pity them, because it is the opposite of the heroic image of soldiers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dialogue",
+   "number": 12,
+   "title": "Punctuating dialogue",
+   "source": "Our notes — the school's Year 7 English criteria list this; no class sheet yet. The notes, example sentences and questions are ours.",
+   "summary": "How to set out speech in a story: speech marks round the spoken words, a comma or other punctuation before the closing speech mark, a capital letter to start, and a new line for each new speaker.",
+   "table": {
+    "title": "The rules of speech punctuation",
+    "head": [
+     "Rule",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Speech marks go round the words actually spoken",
+      "“Where are we going?” asked Sam."
+     ],
+     [
+      "Spoken words start with a capital letter",
+      "Mum said, “We leave tonight.”"
+     ],
+     [
+      "Punctuation at the end of speech goes inside the speech marks",
+      "“I'm scared,” she whispered."
+     ],
+     [
+      "Use a comma (not a full stop) if the sentence carries on with a reporting clause",
+      "“It's cold,” he said."
+     ],
+     [
+      "? and ! can end speech before a reporting clause — no capital after them",
+      "“Run!” shouted Dad."
+     ],
+     [
+      "Reporting clause first: comma before the opening speech mark",
+      "Dad shouted, “Run!”"
+     ],
+     [
+      "New speaker, new line",
+      "Each person's speech starts a new paragraph."
+     ]
+    ]
+   },
+   "facts": [
+    "**Speech marks** (inverted commas) go around **only the words someone says**: “Hold my hand,” said Gran.",
+    "The **reporting clause** tells us who spoke and how: *said Gran*, *she whispered*, *he asked*.",
+    "If the speech comes **first**, end it with a **comma, ? or !** inside the speech marks, then the reporting clause with a **small letter**: “Stop,” he said. / “Stop!” he said.",
+    "If the reporting clause comes **first**, put a **comma** after it, then open the speech with a **capital letter**: He said, “Stop.”",
+    "When speech is **split** by a reporting clause in the middle of one sentence, the second part has **no capital**: “If we hurry,” she said, “we'll catch the train.”",
+    "**New speaker, new line** — start a new paragraph each time a different person speaks, so the reader can follow the conversation.",
+    "Use interesting **speech verbs** to show how something is said: whispered, snapped, pleaded, muttered — but “said” is fine most of the time."
+   ],
+   "keywords": [
+    [
+     "speech marks",
+     "inverted commas around spoken words"
+    ],
+    [
+     "dialogue",
+     "a conversation between characters"
+    ],
+    [
+     "reporting clause",
+     "the part that tells who spoke: “she said”"
+    ],
+    [
+     "direct speech",
+     "the exact words spoken, in speech marks"
+    ],
+    [
+     "indirect speech",
+     "reported speech without speech marks: She said that she was cold."
+    ]
+   ],
+   "added": "2026-12-17",
+   "images": [],
+   "questions": [
+    {
+     "id": "en-dl-01",
+     "type": "mcq",
+     "stem": "Which sentence is punctuated correctly?",
+     "answer": "“I'm hungry,” said Leo.",
+     "choices": [
+      "“I'm hungry.” said Leo.",
+      "“I'm hungry” said Leo.",
+      "“I'm hungry,” Said Leo."
+     ],
+     "explain": "Use a comma inside the speech marks, and a small letter for “said”."
+    },
+    {
+     "id": "en-dl-02",
+     "type": "mcq",
+     "stem": "Which sentence is punctuated correctly?",
+     "answer": "Mia asked, “Can I come too?”",
+     "choices": [
+      "Mia asked “can I come too?”",
+      "Mia asked, “can I come too”?",
+      "Mia asked. “Can I come too?”"
+     ],
+     "explain": "Comma after the reporting clause, capital letter to start the speech, question mark inside the speech marks."
+    },
+    {
+     "id": "en-dl-03",
+     "type": "mcq",
+     "stem": "Which is correct?",
+     "answer": "“Look out!” yelled Ben.",
+     "choices": [
+      "“Look out!” Yelled Ben.",
+      "“Look out”! yelled Ben.",
+      "“Look out!,” yelled Ben."
+     ],
+     "explain": "The ! goes inside the speech marks and does the comma's job; “yelled” stays lower case."
+    },
+    {
+     "id": "en-dl-04",
+     "type": "mcq",
+     "stem": "Which is correct for a split sentence?",
+     "answer": "“When the bell rings,” said Miss Khan, “line up quietly.”",
+     "choices": [
+      "“When the bell rings,” said Miss Khan, “Line up quietly.”",
+      "“When the bell rings.” said Miss Khan. “line up quietly.”",
+      "“When the bell rings” said Miss Khan “line up quietly.”"
+     ],
+     "explain": "It is one sentence split in two, so the second part carries on with a small letter after a comma."
+    },
+    {
+     "id": "en-dl-05",
+     "type": "short",
+     "stem": "What do we call the part of a sentence like “she whispered” that tells us who is speaking?",
+     "answer": "reporting clause",
+     "accept": [
+      "reporting clauses",
+      "the reporting clause"
+     ],
+     "choices": [
+      "speech marks",
+      "direct speech",
+      "dialogue"
+     ],
+     "explain": "The reporting clause reports who spoke and how."
+    },
+    {
+     "id": "en-dl-06",
+     "type": "short",
+     "stem": "When a new character starts speaking, what must you start?",
+     "answer": "new line",
+     "accept": [
+      "a new line",
+      "new paragraph",
+      "a new paragraph",
+      "newline"
+     ],
+     "choices": [
+      "new chapter",
+      "full stop",
+      "speech verb"
+     ],
+     "explain": "New speaker, new line — it keeps a conversation easy to follow."
+    },
+    {
+     "id": "en-dl-07",
+     "type": "tf",
+     "stem": "The comma at the end of spoken words goes inside the closing speech marks.",
+     "answer": true,
+     "explain": "“I know,” he said. The comma is part of the speech."
+    },
+    {
+     "id": "en-dl-08",
+     "type": "tf",
+     "stem": "Speech marks go round the whole sentence, including “he said”.",
+     "answer": false,
+     "explain": "Only the words actually spoken go inside speech marks."
+    },
+    {
+     "id": "en-dl-09",
+     "type": "tf",
+     "stem": "“She said that she was cold.” needs speech marks.",
+     "answer": false,
+     "explain": "That is indirect (reported) speech — not her exact words — so no speech marks."
+    },
+    {
+     "id": "en-dl-10",
+     "type": "mcq",
+     "stem": "Which is the best choice to show that a character is angry?",
+     "answer": "snapped",
+     "choices": [
+      "said",
+      "went",
+      "replied"
+     ],
+     "explain": "“Snapped” tells us how the words were said — sharp and angry."
+    },
+    {
+     "id": "en-dl-11",
+     "type": "mcq",
+     "stem": "What is missing? “We're nearly there said Dad.”",
+     "answer": "a comma after “there”, inside the speech marks",
+     "choices": [
+      "a capital S on “said”",
+      "a question mark after Dad",
+      "nothing — it is correct"
+     ],
+     "explain": "“We're nearly there,” said Dad."
+    },
+    {
+     "id": "en-dl-12",
+     "type": "mcq",
+     "stem": "Which is correct?",
+     "answer": "He muttered, “Not again.”",
+     "choices": [
+      "He muttered “not again.”",
+      "He muttered, “not again”.",
+      "He muttered. “Not again.”"
+     ],
+     "explain": "Comma after the reporting clause; capital letter at the start of the speech; full stop inside the speech marks."
+    },
+    {
+     "id": "en-dl-13",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Rewrite this as correctly punctuated dialogue, with a new line for each speaker: where is my bag asked Ruby it is under the table said her brother",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "speech marks round only the spoken words"
+       },
+       {
+        "point": "capital letters at the start of each piece of speech (Where / It)"
+       },
+       {
+        "point": "question mark inside the speech marks after “bag”"
+       },
+       {
+        "point": "comma inside the speech marks after “table”"
+       },
+       {
+        "point": "reporting clauses in lower case (asked / said)"
+       },
+       {
+        "point": "a new line for the brother's speech"
+       },
+       {
+        "point": "full stops at the end of each sentence"
+       }
+      ],
+      "award": {
+       "1": "speech marks used around spoken words",
+       "2": "plus correct capitals or end punctuation in one line",
+       "3": "both lines mostly correct",
+       "4": "everything correct, including a new line for the new speaker"
+      },
+      "modelAnswer": "“Where is my bag?” asked Ruby.\n“It is under the table,” said her brother."
+     }
+    }
+   ]
+  },
+  {
+   "id": "war-displacement",
+   "number": 13,
+   "title": "War and displacement: context",
+   "source": "Our notes — the school's Year 7 English unit on war and displacement; no class sheet yet. The notes give historical background in our own words; the texts studied in class are not quoted here.",
+   "summary": "What displacement, refugee, evacuee and asylum seeker mean, why war forces people from their homes, and how knowing a text's context — the events of its time and the writer's life — helps you understand it.",
+   "table": {
+    "title": "Words about people who have to move",
+    "head": [
+     "Word",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Displacement",
+      "Being forced to leave your home, for example by war, persecution or disaster"
+     ],
+     [
+      "Refugee",
+      "Someone who has fled their own country because they are in danger there (war or persecution) and cannot safely go back"
+     ],
+     [
+      "Asylum seeker",
+      "Someone who has fled their country and asked another country for protection, but whose claim has not been decided yet"
+     ],
+     [
+      "Evacuee",
+      "Someone moved away from danger to a safer place, often within their own country — e.g. British children sent to the countryside in WW2"
+     ],
+     [
+      "Internally displaced person",
+      "Someone forced from home who is still inside their own country"
+     ],
+     [
+      "Migrant",
+      "Someone who moves to live in another place, for any reason — often work or family"
+     ]
+    ]
+   },
+   "facts": [
+    "**Context** is the world around a text: **when** and **where** it was written, **events** of the time, and the **writer's own life**.",
+    "People flee war because of **danger** (bombing, fighting), **persecution** (being targeted for who they are), losing **homes, food or work**, and to keep their **children safe**.",
+    "**First World War (1914–1918):** soldiers fought in trenches. Poets such as **Wilfred Owen** and **Siegfried Sassoon** wrote from their own experience; Owen was killed in November 1918, a week before the war ended. Around a quarter of a million **Belgian refugees** came to Britain in the war.",
+    "**Second World War (1939–1945):** in **September 1939** the government began evacuating children from cities like London to the countryside to escape bombing. Many were sent to strangers' homes, often with a label and a gas mask.",
+    "**Kindertransport (1938–1939):** about **10,000 children**, mostly Jewish, were brought to Britain from Nazi Germany and the countries it took over. Most travelled without their parents, and many never saw them again.",
+    "Writing about displacement often explores **loss** (home, family, language), **fear**, **belonging** and **identity**, **hope**, and how people are **welcomed or rejected**.",
+    "**Linking text and context:** say what the text shows, then *why* — e.g. *Owen describes gas attacks so vividly because he had fought at the front himself.*",
+    "Be careful with words: a **refugee** has fled danger — it is not the same as a migrant who chose to move. Using the right word matters."
+   ],
+   "keywords": [
+    [
+     "context",
+     "the time, place, events and writer's life around a text"
+    ],
+    [
+     "displacement",
+     "being forced from your home"
+    ],
+    [
+     "refugee",
+     "has fled their country because of danger"
+    ],
+    [
+     "asylum",
+     "protection given by another country"
+    ],
+    [
+     "asylum seeker",
+     "has asked for protection, not yet decided"
+    ],
+    [
+     "evacuee",
+     "moved from danger to safety, e.g. WW2 children"
+    ],
+    [
+     "persecution",
+     "cruel treatment because of who you are"
+    ],
+    [
+     "Kindertransport",
+     "about 10,000 mostly Jewish children rescued to Britain, 1938–39"
+    ]
+   ],
+   "added": "2026-12-17",
+   "images": [],
+   "questions": [
+    {
+     "id": "en-wd-01",
+     "type": "short",
+     "stem": "What is the word for someone who has fled their country because of war or persecution and cannot safely go back?",
+     "answer": "refugee",
+     "accept": [
+      "a refugee",
+      "refugees"
+     ],
+     "choices": [
+      "evacuee",
+      "tourist",
+      "migrant"
+     ],
+     "explain": "A refugee has fled danger in their own country."
+    },
+    {
+     "id": "en-wd-02",
+     "type": "short",
+     "stem": "What were children moved from cities to the countryside in the Second World War called?",
+     "answer": "evacuees",
+     "accept": [
+      "evacuee",
+      "evacuated children"
+     ],
+     "choices": [
+      "refugees",
+      "soldiers",
+      "migrants"
+     ],
+     "explain": "They were evacuated — moved away from the danger of bombing — so they were evacuees."
+    },
+    {
+     "id": "en-wd-03",
+     "type": "mcq",
+     "stem": "What is an <b>asylum seeker</b>?",
+     "answer": "someone who has asked another country for protection, and is waiting for a decision",
+     "choices": [
+      "someone on holiday abroad",
+      "someone moved within their own town",
+      "a soldier returning from war"
+     ],
+     "explain": "Asylum = protection. Once the claim is accepted, they are recognised as a refugee."
+    },
+    {
+     "id": "en-wd-04",
+     "type": "mcq",
+     "stem": "What does <b>displacement</b> mean?",
+     "answer": "being forced to leave your home",
+     "choices": [
+      "moving house because you want a bigger garden",
+      "winning a war",
+      "writing a poem"
+     ],
+     "explain": "Displaced people did not choose to go — war, persecution or disaster forced them."
+    },
+    {
+     "id": "en-wd-05",
+     "type": "short",
+     "stem": "What do we call the time, place, events and writer's life around a text?",
+     "answer": "context",
+     "accept": [
+      "the context",
+      "historical context"
+     ],
+     "choices": [
+      "plot",
+      "setting",
+      "theme"
+     ],
+     "explain": "Context helps explain why a text was written the way it was."
+    },
+    {
+     "id": "en-wd-06",
+     "type": "mcq",
+     "stem": "What was the <b>Kindertransport</b>?",
+     "answer": "the rescue of about 10,000 mostly Jewish children to Britain, 1938–1939",
+     "choices": [
+      "a train that took soldiers to the trenches in 1914",
+      "the evacuation of London children in 1939",
+      "a ship of Belgian refugees in 1914"
+     ],
+     "explain": "Kinder is German for children; most travelled without their parents."
+    },
+    {
+     "id": "en-wd-07",
+     "type": "mcq",
+     "stem": "In which years was the First World War fought?",
+     "answer": "1914–1918",
+     "choices": [
+      "1939–1945",
+      "1066–1072",
+      "1904–1908"
+     ],
+     "explain": "The First World War: 1914 to 1918. The Second: 1939 to 1945."
+    },
+    {
+     "id": "en-wd-08",
+     "type": "mcq",
+     "stem": "Why does knowing that Wilfred Owen fought in the trenches help us read his poems?",
+     "answer": "it explains why his descriptions of battle are so detailed and angry",
+     "choices": [
+      "it tells us the poems are made up",
+      "it means the poems are about the Second World War",
+      "it shows he wanted to join the army again"
+     ],
+     "explain": "He wrote from experience — that is context linked to the text."
+    },
+    {
+     "id": "en-wd-09",
+     "type": "mcq",
+     "stem": "Which is <b>not</b> a common reason people flee war?",
+     "answer": "they want a change of weather",
+     "choices": [
+      "their homes are bombed",
+      "they are persecuted for who they are",
+      "they have no food or work"
+     ],
+     "explain": "Displacement is forced by danger, not by choice."
+    },
+    {
+     "id": "en-wd-10",
+     "type": "tf",
+     "stem": "An evacuee usually stays in their own country, while a refugee has fled to another country.",
+     "answer": true,
+     "explain": "British evacuees moved within Britain; refugees cross a border to escape danger."
+    },
+    {
+     "id": "en-wd-11",
+     "type": "tf",
+     "stem": "A refugee and a migrant are exactly the same.",
+     "answer": false,
+     "explain": "A migrant may move for work or family; a refugee has fled danger and can't safely return."
+    },
+    {
+     "id": "en-wd-12",
+     "type": "short",
+     "stem": "Which First World War poet, killed in November 1918, wrote “Dulce et Decorum Est”?",
+     "answer": "Wilfred Owen",
+     "accept": [
+      "Owen",
+      "W Owen",
+      "Wilfred Edward Salter Owen"
+     ],
+     "choices": [
+      "Siegfried Sassoon",
+      "Rupert Brooke",
+      "William Shakespeare"
+     ],
+     "explain": "Owen was killed a week before the war ended; most of his poems were published after his death."
+    },
+    {
+     "id": "en-wd-13",
+     "type": "mcq",
+     "stem": "Which theme is most often explored in texts about displacement?",
+     "answer": "loss of home and belonging",
+     "choices": [
+      "winning a sports match",
+      "a holiday by the sea",
+      "choosing a new phone"
+     ],
+     "explain": "Displacement texts explore losing home, family and identity, and the hope of finding a new place to belong."
+    },
+    {
+     "id": "en-wd-14",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain the difference between a refugee, an asylum seeker and an evacuee. Give an example from history for one of them.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "refugee: has fled their own country because of war or persecution and can't safely return"
+       },
+       {
+        "point": "asylum seeker: has asked another country for protection and is waiting for a decision"
+       },
+       {
+        "point": "evacuee: moved from danger to a safer place, often within their own country"
+       },
+       {
+        "point": "a correct historical example (e.g. WW2 evacuees sent from cities to the countryside; Kindertransport children; Belgian refugees in WW1)"
+       },
+       {
+        "point": "a clear contrast (e.g. refugees cross a border, evacuees often do not)"
+       }
+      ],
+      "award": {
+       "1": "one word explained correctly",
+       "2": "two words explained correctly",
+       "3": "all three explained correctly",
+       "4": "all three plus a correct historical example"
+      },
+      "modelAnswer": "A refugee has fled their country because of war or persecution and cannot safely go back. An asylum seeker has fled and asked another country for protection, but their claim has not been decided yet. An evacuee is moved away from danger to a safer place, usually in their own country — for example, in 1939 British children were evacuated from London to the countryside to escape the bombing."
+     }
+    },
+    {
+     "id": "en-wd-15",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Why is it useful to know the context of a text written during a war? Explain with an example.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "context explains why the writer wrote it / the writer's purpose"
+       },
+       {
+        "point": "it helps us understand events, places or words in the text"
+       },
+       {
+        "point": "it explains the writer's feelings or attitude (e.g. anger, grief)"
+       },
+       {
+        "point": "a relevant example (e.g. Owen fought in WW1, so he shows the horror of gas attacks; evacuee stories reflect children leaving home in WW2)"
+       }
+      ],
+      "award": {
+       "1": "one reason",
+       "2": "two reasons, or one reason with an example",
+       "3": "two reasons and a clear example"
+      },
+      "modelAnswer": "Context helps us understand why a text was written and why it feels the way it does. For example, Wilfred Owen fought in the First World War, so his poems show the real horror of gas attacks and are angry about people who said dying for your country was glorious. Knowing this helps us see that his poem is a protest, not just a description."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shakespeare",
+   "number": 14,
+   "title": "Introduction to Shakespeare",
+   "source": "Our notes — the school's Year 7 English unit on fantasy, imagination and Shakespeare; no class sheet yet. Notes and questions are ours; the short quotations are from Shakespeare's plays (out of copyright).",
+   "summary": "Shakespeare's life, the Globe and theatre in Elizabethan and Jacobean England, the three kinds of play, and the drama words you need: act, scene, soliloquy, aside, iambic pentameter and more.",
+   "table": {
+    "title": "Shakespeare's life in dates",
+    "head": [
+     "When",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "1564",
+      "Born in Stratford-upon-Avon, Warwickshire"
+     ],
+     [
+      "1582",
+      "Marries Anne Hathaway; they have three children"
+     ],
+     [
+      "late 1580s–1590s",
+      "Works in London as an actor and playwright"
+     ],
+     [
+      "1594",
+      "Joins the Lord Chamberlain's Men, an acting company"
+     ],
+     [
+      "1599",
+      "The company opens the Globe theatre on the south bank of the Thames"
+     ],
+     [
+      "1603",
+      "Elizabeth I dies; James I becomes king and the company becomes the King's Men"
+     ],
+     [
+      "1613",
+      "The Globe burns down during a play (rebuilt the next year)"
+     ],
+     [
+      "1616",
+      "Dies in Stratford-upon-Avon"
+     ],
+     [
+      "1623",
+      "Friends publish his plays together in the First Folio"
+     ]
+    ]
+   },
+   "facts": [
+    "**William Shakespeare (1564–1616)** was born and died in **Stratford-upon-Avon**, but worked mainly in **London**. He wrote **about 37 plays** (experts disagree on the exact number, because some were co-written) and **154 sonnets**.",
+    "He was a **playwright** (someone who writes plays), an **actor** and a part-owner of his company, the **Lord Chamberlain's Men** — renamed the **King's Men** when James I became king in 1603.",
+    "**Elizabethan** = during Elizabeth I's reign (1558–1603). **Jacobean** = during James I's reign (1603–1625). Macbeth, with its Scottish king and witches, was written for James's time — James was Scottish and interested in witchcraft.",
+    "**The Globe** was an open-air, round wooden theatre. The poorest audience members, the **groundlings**, paid **a penny** to stand in the yard; richer people paid more to sit in the galleries.",
+    "**No women acted** on the public stage: **boy actors** played the female parts. There was little scenery, so the words had to paint the setting — and plays were performed in daylight.",
+    "Shakespeare's plays are often grouped as **comedies** (confusion and mix-ups, usually ending in marriage — *A Midsummer Night's Dream*), **tragedies** (a hero with a flaw who dies at the end — *Macbeth*, *Romeo and Juliet*) and **histories** (English kings — *Henry V*). *The Tempest* is sometimes called a **romance** or late play.",
+    "**Fantasy and imagination:** fairies and a love potion in *A Midsummer Night's Dream* (“Lord, what fools these mortals be!” — Puck); a magician, a spirit and an enchanted island in *The Tempest* (“We are such stuff / As dreams are made on” — Prospero); witches and prophecies in *Macbeth* (“Fair is foul, and foul is fair”).",
+    "**Iambic pentameter:** a line of **ten syllables** in **five da-DUM beats**: *but SOFT, what LIGHT through YONder WINdow BREAKS* (Romeo and Juliet). Important characters often speak in it; servants and comic characters often speak in prose.",
+    "Many plays end a scene with a **rhyming couplet** — two rhyming lines that round it off."
+   ],
+   "keywords": [
+    [
+     "playwright",
+     "a person who writes plays"
+    ],
+    [
+     "act",
+     "a main section of a play (Shakespeare's have five)"
+    ],
+    [
+     "scene",
+     "a smaller section of an act, one time and place"
+    ],
+    [
+     "soliloquy",
+     "a speech alone on stage, sharing thoughts with the audience"
+    ],
+    [
+     "monologue",
+     "a long speech by one character to others"
+    ],
+    [
+     "aside",
+     "a quick remark to the audience the other characters can't hear"
+    ],
+    [
+     "dialogue",
+     "conversation between characters"
+    ],
+    [
+     "protagonist",
+     "the main character"
+    ],
+    [
+     "antagonist",
+     "the character who opposes the main character"
+    ],
+    [
+     "rhyming couplet",
+     "two lines in a row that rhyme"
+    ],
+    [
+     "iambic pentameter",
+     "ten syllables, five da-DUM beats"
+    ],
+    [
+     "plot",
+     "what happens"
+    ],
+    [
+     "setting",
+     "where and when"
+    ],
+    [
+     "conflict",
+     "a struggle between characters or forces"
+    ],
+    [
+     "atmosphere",
+     "the mood or feeling of a scene"
+    ],
+    [
+     "imagery",
+     "words that make pictures in the mind"
+    ],
+    [
+     "audience",
+     "the people watching"
+    ]
+   ],
+   "added": "2026-12-17",
+   "images": [],
+   "questions": [
+    {
+     "id": "en-sh-01",
+     "type": "short",
+     "stem": "In which town was Shakespeare born?",
+     "answer": "Stratford-upon-Avon",
+     "accept": [
+      "Stratford upon Avon",
+      "Stratford"
+     ],
+     "choices": [
+      "London",
+      "Oxford",
+      "Windsor"
+     ],
+     "explain": "He was born there in 1564 and died there in 1616."
+    },
+    {
+     "id": "en-sh-02",
+     "type": "short",
+     "stem": "In what year was Shakespeare born?",
+     "answer": "1564",
+     "accept": [],
+     "choices": [
+      "1616",
+      "1066",
+      "1599"
+     ],
+     "explain": "1564. He died in 1616."
+    },
+    {
+     "id": "en-sh-03",
+     "type": "short",
+     "stem": "What was the name of the open-air theatre built by Shakespeare's company in 1599?",
+     "answer": "Globe",
+     "accept": [
+      "the Globe",
+      "Globe Theatre",
+      "the Globe Theatre"
+     ],
+     "choices": [
+      "Rose",
+      "Swan",
+      "Curtain"
+     ],
+     "explain": "The Globe stood on the south bank of the Thames. A modern copy opened nearby in 1997."
+    },
+    {
+     "id": "en-sh-04",
+     "type": "short",
+     "stem": "What were the poorest audience members, who paid a penny to stand in the yard, called?",
+     "answer": "groundlings",
+     "accept": [
+      "groundling"
+     ],
+     "choices": [
+      "nobles",
+      "gallants",
+      "peasants"
+     ],
+     "explain": "They stood on the ground in the yard — groundlings."
+    },
+    {
+     "id": "en-sh-05",
+     "type": "mcq",
+     "stem": "Who played the female roles in Shakespeare's theatre?",
+     "answer": "boy actors",
+     "choices": [
+      "women actors",
+      "the playwright himself",
+      "puppets"
+     ],
+     "explain": "Women were not allowed to act on the public stage, so boys played the women."
+    },
+    {
+     "id": "en-sh-06",
+     "type": "short",
+     "stem": "What was Shakespeare's acting company called before James I became king?",
+     "answer": "Lord Chamberlain's Men",
+     "accept": [
+      "the Lord Chamberlain's Men",
+      "Lord Chamberlains Men",
+      "Chamberlain's Men",
+      "Lord Chamberlain's"
+     ],
+     "choices": [
+      "King's Men",
+      "Queen's Men",
+      "Admiral's Men"
+     ],
+     "explain": "In 1603 it became the King's Men."
+    },
+    {
+     "id": "en-sh-07",
+     "type": "mcq",
+     "stem": "What does <b>Jacobean</b> mean?",
+     "answer": "from the time of James I (1603–1625)",
+     "choices": [
+      "from the time of Elizabeth I (1558–1603)",
+      "from Ancient Greece",
+      "from the Victorian age"
+     ],
+     "explain": "Jacobus is Latin for James."
+    },
+    {
+     "id": "en-sh-08",
+     "type": "short",
+     "stem": "What is a speech called when a character is alone on stage and speaks their thoughts aloud?",
+     "answer": "soliloquy",
+     "accept": [
+      "a soliloquy",
+      "soliloquies"
+     ],
+     "choices": [
+      "aside",
+      "monologue",
+      "dialogue"
+     ],
+     "explain": "In a soliloquy the audience hears the character's private thoughts. Macbeth's “Is this a dagger which I see before me” is one."
+    },
+    {
+     "id": "en-sh-09",
+     "type": "short",
+     "stem": "What is a quick comment to the audience that the other characters on stage cannot hear?",
+     "answer": "aside",
+     "accept": [
+      "an aside",
+      "asides"
+     ],
+     "choices": [
+      "soliloquy",
+      "monologue",
+      "chorus"
+     ],
+     "explain": "An aside lets the audience in on a secret."
+    },
+    {
+     "id": "en-sh-10",
+     "type": "mcq",
+     "stem": "What is the difference between a <b>monologue</b> and a <b>soliloquy</b>?",
+     "answer": "a monologue is a long speech to other characters; a soliloquy is spoken alone, to the audience",
+     "choices": [
+      "they are exactly the same",
+      "a soliloquy is always funny",
+      "a monologue is sung"
+     ],
+     "explain": "Both are long speeches by one character; a soliloquy is when they are alone with their thoughts."
+    },
+    {
+     "id": "en-sh-11",
+     "type": "mcq",
+     "stem": "How many syllables are in a line of <b>iambic pentameter</b>?",
+     "answer": "ten",
+     "choices": [
+      "five",
+      "eight",
+      "fourteen"
+     ],
+     "explain": "Pentameter = five beats; each iamb is two syllables (da-DUM), so 5 × 2 = 10."
+    },
+    {
+     "id": "en-sh-12",
+     "type": "mcq",
+     "stem": "Which type of play usually ends in a marriage?",
+     "answer": "comedy",
+     "choices": [
+      "tragedy",
+      "history",
+      "sonnet"
+     ],
+     "explain": "Comedies end happily, often with weddings; tragedies end with the hero's death."
+    },
+    {
+     "id": "en-sh-13",
+     "type": "mcq",
+     "stem": "Which of these plays is a <b>tragedy</b>?",
+     "answer": "Macbeth",
+     "choices": [
+      "A Midsummer Night's Dream",
+      "Twelfth Night",
+      "Much Ado About Nothing"
+     ],
+     "explain": "Macbeth ends with the death of its hero, whose ambition destroys him."
+    },
+    {
+     "id": "en-sh-14",
+     "type": "mcq",
+     "stem": "“Lord, what fools these mortals be!” Which magical character says this?",
+     "answer": "Puck, in A Midsummer Night's Dream",
+     "choices": [
+      "Prospero, in The Tempest",
+      "the witches, in Macbeth",
+      "Juliet, in Romeo and Juliet"
+     ],
+     "explain": "Puck is Oberon's mischievous fairy servant who laughs at the humans in the wood."
+    },
+    {
+     "id": "en-sh-15",
+     "type": "mcq",
+     "stem": "“Double, double toil and trouble; / Fire burn and cauldron bubble.” What is this pair of lines an example of?",
+     "answer": "a rhyming couplet",
+     "choices": [
+      "a soliloquy",
+      "an aside",
+      "iambic pentameter"
+     ],
+     "explain": "Two lines in a row that rhyme (trouble/bubble) — a rhyming couplet, spoken by the witches in Macbeth."
+    },
+    {
+     "id": "en-sh-16",
+     "type": "short",
+     "stem": "What do we call the main character of a play?",
+     "answer": "protagonist",
+     "accept": [
+      "the protagonist",
+      "hero",
+      "main character"
+     ],
+     "choices": [
+      "antagonist",
+      "narrator",
+      "audience"
+     ],
+     "explain": "The protagonist is at the centre of the story; the antagonist opposes them.",
+     "reject": [
+      "antagonist"
+     ]
+    },
+    {
+     "id": "en-sh-17",
+     "type": "tf",
+     "stem": "Shakespeare's plays were usually performed in the afternoon, in daylight, with little scenery.",
+     "answer": true,
+     "explain": "So the words had to tell the audience where and when the scene was set."
+    },
+    {
+     "id": "en-sh-18",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain two ways in which a trip to the Globe in Shakespeare's time was different from going to the theatre today.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "no women actors — boys played female parts"
+       },
+       {
+        "point": "open-air theatre / no roof over the yard, plays in daylight"
+       },
+       {
+        "point": "groundlings stood in the yard for a penny / audience divided by how much they paid"
+       },
+       {
+        "point": "little or no scenery — the words described the setting"
+       },
+       {
+        "point": "audience was noisy, talked, ate, shouted at the actors"
+       },
+       {
+        "point": "no electric lighting or microphones"
+       }
+      ],
+      "award": {
+       "1": "one difference named",
+       "2": "one difference explained (then vs now)",
+       "3": "two differences, one explained",
+       "4": "two differences, both explained"
+      },
+      "modelAnswer": "Firstly, there were no actresses: boy actors played all the female parts, whereas today women act on stage. Secondly, the Globe had no roof over the yard, and the poorest people, the groundlings, paid a penny to stand there in the daylight. Today most theatres have a roof, lighting and seats for everyone."
+     }
+    },
+    {
+     "id": "en-sh-19",
+     "type": "explain",
+     "marks": 3,
+     "stem": "“We are such stuff / As dreams are made on” (Prospero, The Tempest). What do you think Prospero means, and how does this fit the theme of fantasy and imagination?",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "people are like dreams / made of the same stuff as dreams"
+       },
+       {
+        "point": "life is short / not solid / passes like a dream"
+       },
+       {
+        "point": "links to the play's magic, spirits or the enchanted island"
+       },
+       {
+        "point": "links to theatre itself: a play is an imagined world that disappears when it ends"
+       },
+       {
+        "point": "a comment on the language (metaphor, “stuff”)"
+       }
+      ],
+      "award": {
+       "1": "a sensible meaning",
+       "2": "a meaning and a link to fantasy/imagination",
+       "3": "a developed explanation with a link to the play or to theatre"
+      },
+      "modelAnswer": "Prospero is saying that people are made of the same stuff as dreams — our lives are short and not as solid as they seem. This fits the theme of fantasy because The Tempest is full of magic and spirits on an enchanted island, and Prospero has just made a magical show vanish. It also reminds the audience that the play itself is an imagined world that ends like a dream."
+     }
+    }
+   ]
+  },
+  {
+   "id": "persuasive",
+   "number": 15,
+   "title": "Persuasive writing and speeches",
+   "source": "Our notes — the school's Year 7 English criteria list this; no class sheet yet. The notes, example sentences and questions are ours.",
+   "summary": "How to persuade: the DAFOREST techniques, answering the other side (counter-argument), and how to set out a speech or an article from hook to call to action.",
+   "table": {
+    "title": "DAFOREST",
+    "head": [
+     "Letter",
+     "Technique",
+     "Example"
+    ],
+    "rows": [
+     [
+      "D",
+      "Direct address",
+      "You can make a difference today."
+     ],
+     [
+      "A",
+      "Alliteration",
+      "Plastic is polluting our precious planet."
+     ],
+     [
+      "F",
+      "Facts",
+      "Water boils at 100 °C at sea level."
+     ],
+     [
+      "O",
+      "Opinions",
+      "School uniform is the fairest way to dress."
+     ],
+     [
+      "R",
+      "Rhetorical questions",
+      "Would you want to live without a home?"
+     ],
+     [
+      "E",
+      "Emotive language",
+      "Helpless, starving animals are left to suffer."
+     ],
+     [
+      "S",
+      "Statistics",
+      "Eight out of ten pupils want a longer lunch."
+     ],
+     [
+      "T",
+      "Triplets (rule of three)",
+      "It is cheap, quick and fun."
+     ]
+    ]
+   },
+   "facts": [
+    "**Persuasive writing** tries to make the reader **agree** or **act**. Think about **purpose** (to persuade), **audience** (who) and **form** (speech, article, letter, leaflet).",
+    "**DAFOREST** helps you remember the main techniques: Direct address, Alliteration, Facts, Opinions, Rhetorical questions, Emotive language, Statistics, Triplets.",
+    "Other useful techniques: **repetition**, **anecdote** (a short personal story), **imperatives** (commands: *Act now!*), **inclusive pronouns** (**we, us, our**), and **expert opinion**.",
+    "A **counter-argument** mentions what the other side thinks and then knocks it down: *Some people say homework helps us learn. However, …* It makes you look fair and confident.",
+    "**Speech structure:** greet the audience (*Good morning, everyone*) → hook → clear point of view → 2–3 points in paragraphs → counter-argument → strong ending with a **call to action**.",
+    "**Article structure:** a **headline** (often with alliteration or a pun), a **subheading**, an opening that hooks, paragraphs with topic sentences, a counter-argument and a memorable ending.",
+    "A **fact** can be checked and proved; an **opinion** is what someone believes. Good persuasion uses both — and the most powerful opinions sound like facts.",
+    "**Discourse markers** guide the reader: Firstly, Furthermore, However, In addition, Therefore, Finally."
+   ],
+   "keywords": [
+    [
+     "persuade",
+     "make someone agree or act"
+    ],
+    [
+     "rhetorical question",
+     "a question asked for effect, not for an answer"
+    ],
+    [
+     "emotive language",
+     "words chosen to stir feelings"
+    ],
+    [
+     "direct address",
+     "speaking to the reader as “you”"
+    ],
+    [
+     "triplet",
+     "a list of three (rule of three)"
+    ],
+    [
+     "counter-argument",
+     "the other side's view, then why it's wrong"
+    ],
+    [
+     "call to action",
+     "telling the audience what to do now"
+    ],
+    [
+     "anecdote",
+     "a short personal story"
+    ],
+    [
+     "statistic",
+     "a number fact, often a percentage"
+    ],
+    [
+     "imperative",
+     "a command verb: Act, Join, Stop"
+    ]
+   ],
+   "added": "2026-12-17",
+   "images": [],
+   "questions": [
+    {
+     "id": "en-pe-01",
+     "type": "short",
+     "stem": "“Don't you think every child deserves a safe home?” Which technique is this?",
+     "answer": "rhetorical question",
+     "accept": [
+      "rhetorical questions",
+      "a rhetorical question",
+      "rhetorical"
+     ],
+     "choices": [
+      "statistic",
+      "alliteration",
+      "anecdote"
+     ],
+     "explain": "It is asked for effect — the writer expects you to agree, not to answer."
+    },
+    {
+     "id": "en-pe-02",
+     "type": "short",
+     "stem": "“Our parks are full of litter, louder traffic and less wildlife.” — What is a list of three like this called?",
+     "answer": "triplet",
+     "accept": [
+      "rule of three",
+      "triplets",
+      "a triplet",
+      "tricolon",
+      "list of three"
+     ],
+     "choices": [
+      "statistic",
+      "alliteration",
+      "anecdote"
+     ],
+     "explain": "Three items feel complete and memorable — the rule of three."
+    },
+    {
+     "id": "en-pe-03",
+     "type": "mcq",
+     "stem": "Which sentence uses <b>emotive language</b>?",
+     "answer": "Terrified, shivering puppies are abandoned every winter.",
+     "choices": [
+      "Some dogs are left in winter.",
+      "There are 12 months in a year.",
+      "Dogs have four legs."
+     ],
+     "explain": "“Terrified” and “shivering” are chosen to make us feel pity."
+    },
+    {
+     "id": "en-pe-04",
+     "type": "mcq",
+     "stem": "Which is a <b>statistic</b>?",
+     "answer": "73% of pupils say they are too tired in the morning.",
+     "choices": [
+      "Pupils are tired.",
+      "Mornings are horrible.",
+      "Are you tired?"
+     ],
+     "explain": "A statistic is a number fact, often a percentage."
+    },
+    {
+     "id": "en-pe-05",
+     "type": "mcq",
+     "stem": "Which is an <b>opinion</b>, not a fact?",
+     "answer": "Football is the best sport in the world.",
+     "choices": [
+      "The World Cup is held every four years.",
+      "A football team has eleven players on the pitch.",
+      "Football is played with a ball."
+     ],
+     "explain": "“Best” is a judgement — it can't be proved."
+    },
+    {
+     "id": "en-pe-06",
+     "type": "short",
+     "stem": "“Save our seas from sinking in plastic.” Which technique is in “Save our seas from sinking”?",
+     "answer": "alliteration",
+     "accept": [
+      "alliterative"
+     ],
+     "choices": [
+      "statistic",
+      "rhetorical question",
+      "anecdote"
+     ],
+     "explain": "Repeated s sounds at the start of words — alliteration makes it catchy."
+    },
+    {
+     "id": "en-pe-07",
+     "type": "short",
+     "stem": "“You have the power to change this.” Speaking to the reader as “you” is called…",
+     "answer": "direct address",
+     "accept": [
+      "direct addressing",
+      "second person"
+     ],
+     "choices": [
+      "triplet",
+      "alliteration",
+      "statistic"
+     ],
+     "explain": "Direct address makes the reader feel personally involved."
+    },
+    {
+     "id": "en-pe-08",
+     "type": "mcq",
+     "stem": "What is a <b>counter-argument</b>?",
+     "answer": "explaining what the other side thinks, then showing why it is wrong",
+     "choices": [
+      "agreeing with everyone",
+      "a fight between two writers",
+      "a list of facts with no opinions"
+     ],
+     "explain": "“Some people say… However…” — it shows you've thought about both sides."
+    },
+    {
+     "id": "en-pe-09",
+     "type": "mcq",
+     "stem": "What should the ending of a persuasive speech usually include?",
+     "answer": "a call to action telling the audience what to do",
+     "choices": [
+      "a brand-new argument",
+      "a list of your sources",
+      "a joke that changes the subject"
+     ],
+     "explain": "End strongly: tell the audience exactly what you want them to do."
+    },
+    {
+     "id": "en-pe-10",
+     "type": "mcq",
+     "stem": "Which feature belongs to a newspaper or magazine <b>article</b> rather than a speech?",
+     "answer": "a headline and subheading",
+     "choices": [
+      "“Good morning, everyone”",
+      "speaking to a live audience",
+      "pausing for applause"
+     ],
+     "explain": "Articles are read, so they open with a headline and subheading."
+    },
+    {
+     "id": "en-pe-11",
+     "type": "mcq",
+     "stem": "Which word is an inclusive pronoun that makes the audience feel on the same side?",
+     "answer": "we",
+     "choices": [
+      "they",
+      "it",
+      "he"
+     ],
+     "explain": "“We” and “us” bring the audience into your team."
+    },
+    {
+     "id": "en-pe-12",
+     "type": "tf",
+     "stem": "A good persuasive piece only ever gives one side and never mentions the other view.",
+     "answer": false,
+     "explain": "Mentioning and answering the other side (counter-argument) makes your argument stronger."
+    },
+    {
+     "id": "en-pe-13",
+     "type": "tf",
+     "stem": "“Join the campaign today!” is an imperative (a command).",
+     "answer": true,
+     "explain": "It starts with a command verb, “Join” — useful in a call to action."
+    },
+    {
+     "id": "en-pe-14",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Write a persuasive paragraph (4–6 sentences) for a speech arguing that your school should have a longer lunch break. Use at least three different persuasive techniques.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a clear point of view (lunch should be longer)"
+       },
+       {
+        "point": "direct address (you / your)"
+       },
+       {
+        "point": "a rhetorical question"
+       },
+       {
+        "point": "emotive language"
+       },
+       {
+        "point": "a statistic or a fact"
+       },
+       {
+        "point": "a triplet / rule of three"
+       },
+       {
+        "point": "alliteration"
+       },
+       {
+        "point": "a counter-argument answered (Some say… however…)"
+       },
+       {
+        "point": "a call to action or an imperative"
+       }
+      ],
+      "award": {
+       "1": "a clear point of view with one technique",
+       "2": "two different techniques used",
+       "3": "three different techniques used well",
+       "4": "three or more techniques used well in a fluent, convincing paragraph, including a counter-argument or call to action"
+      },
+      "modelAnswer": "Wouldn't you work harder after a proper break? At the moment, our lunch break is just thirty minutes, and half of that is spent queuing. Pupils are rushed, hungry and exhausted by the afternoon. Some people say a longer lunch means a longer day; however, a rested brain learns faster, so the time is not wasted. Give us the break we need — vote for a longer lunch today!"
+     },
+     "tip": "Name your techniques in your head as you write — DAFOREST — and make sure you use at least three different ones."
+    },
+    {
+     "id": "en-pe-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Read this (our own): “Every day, 1 in 3 children walks to school past dangerous traffic. Do we really want to wait for an accident? Our children deserve safe, slow, sensible streets.” Identify three persuasive techniques and explain the effect of one of them.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "statistic: “1 in 3 children”"
+       },
+       {
+        "point": "rhetorical question: “Do we really want to wait for an accident?”"
+       },
+       {
+        "point": "emotive language: “dangerous”, “accident”, “Our children deserve”"
+       },
+       {
+        "point": "triplet / alliteration: “safe, slow, sensible”"
+       },
+       {
+        "point": "inclusive pronoun: “we” / “Our”"
+       },
+       {
+        "point": "an effect explained (e.g. the statistic makes the problem seem real and big; the question makes the reader feel they must act)"
+       }
+      ],
+      "award": {
+       "1": "one technique identified with an example",
+       "2": "two techniques identified",
+       "3": "three techniques identified",
+       "4": "three techniques identified and the effect of one explained"
+      },
+      "modelAnswer": "The writer uses a statistic, “1 in 3 children”, a rhetorical question, “Do we really want to wait for an accident?”, and a triplet with alliteration, “safe, slow, sensible”. The statistic makes the danger seem real and widespread, so the reader feels the problem is serious and must be dealt with now."
+     }
+    }
+   ]
+  },
+  {
+   "id": "creative",
+   "number": 16,
+   "title": "Creative writing and the end-of-year paper",
+   "source": "Our notes — the school's Year 7 English criteria list this; no class sheet yet. The notes, example sentences and questions are ours. The paper's layout (a short reading question, then a longer piece of writing from a picture or a written prompt) follows the school's description; the practice text is ours.",
+   "summary": "Describing a picture or setting with the five senses, showing not telling, varied sentence openers, a strong opening and ending — and practice for the short “list four things” reading question.",
+   "table": {
+    "title": "Ways to start a sentence",
+    "head": [
+     "Opener",
+     "Example"
+    ],
+    "rows": [
+     [
+      "-ing word",
+      "Shivering, she pulled her coat tighter."
+     ],
+     [
+      "-ed word",
+      "Exhausted, the travellers sat down."
+     ],
+     [
+      "Adverb",
+      "Silently, the door swung open."
+     ],
+     [
+      "Preposition",
+      "Beneath the bridge, the water churned."
+     ],
+     [
+      "Simile",
+      "Like a ghost, the fog crept over the field."
+     ],
+     [
+      "Short sentence",
+      "Nothing moved."
+     ],
+     [
+      "Conjunction (subordinate clause first)",
+      "Although the sun was up, the street stayed dark."
+     ]
+    ]
+   },
+   "facts": [
+    "**Five senses:** describe what you can **see, hear, smell, touch (feel)** and **taste** — not only what you see.",
+    "**Show, don't tell:** instead of *She was scared*, show it: *Her hands trembled and she couldn't swallow.* Let the reader work out the feeling.",
+    "**Vary your sentences:** mix long descriptive sentences with **short ones for tension**. Don't start every sentence with *The* or *I*.",
+    "**Zoom in:** describe a picture like a camera — the whole scene first, then zoom in on one small, telling detail.",
+    "**Strong openings:** drop the reader into the action, start with dialogue, a striking image, a short mysterious sentence or a question.",
+    "**Strong endings:** go back to the opening (a **circular** ending), end with a short punchy sentence, a change of mood, or a **cliffhanger**. Avoid “and then I woke up — it was all a dream”.",
+    "**Plan first:** a few minutes on ideas, then paragraphs — change paragraph for a new time, place, person or topic (**TiPToP**).",
+    "**The “list four things” question:** find **four separate points** from the right part of the text, write each **briefly**, in a list. Copying short phrases is fine. One mark each — don't explain or analyse.",
+    "**Check your work:** capital letters, full stops, paragraphs, spelling of key words, and that every sentence makes sense."
+   ],
+   "keywords": [
+    [
+     "five senses",
+     "sight, sound, smell, touch, taste"
+    ],
+    [
+     "show, don't tell",
+     "show a feeling through actions and details"
+    ],
+    [
+     "sentence opener",
+     "the first word or phrase of a sentence"
+    ],
+    [
+     "atmosphere",
+     "the mood of a place"
+    ],
+    [
+     "cliffhanger",
+     "an ending that leaves the reader in suspense"
+    ],
+    [
+     "circular ending",
+     "ending that links back to the opening"
+    ],
+    [
+     "retrieve",
+     "find information in a text"
+    ],
+    [
+     "TiPToP",
+     "new paragraph for new Time, Place, Topic or Person"
+    ]
+   ],
+   "added": "2026-12-17",
+   "images": [],
+   "questions": [
+    {
+     "id": "en-cw-01",
+     "type": "mcq",
+     "stem": "Which sentence <b>shows</b> rather than tells that a character is nervous?",
+     "answer": "He chewed his nails and kept glancing at the door.",
+     "choices": [
+      "He was very nervous.",
+      "He felt nervous and scared.",
+      "Nervous was how he felt."
+     ],
+     "explain": "We work out his feeling from what he does — that is showing."
+    },
+    {
+     "id": "en-cw-02",
+     "type": "mcq",
+     "stem": "Which detail uses the sense of <b>smell</b>?",
+     "answer": "the sharp tang of smoke and burnt toast",
+     "choices": [
+      "the clatter of pans",
+      "the rough, cold wall",
+      "the grey sky"
+     ],
+     "explain": "“Tang of smoke” is something you smell. The others are sound, touch and sight."
+    },
+    {
+     "id": "en-cw-03",
+     "type": "mcq",
+     "stem": "Which sentence starts with a <b>preposition</b>?",
+     "answer": "Beneath the floorboards, something scratched.",
+     "choices": [
+      "Slowly, the door opened.",
+      "Shaking, Amir stood up.",
+      "The rain fell."
+     ],
+     "explain": "“Beneath” is a preposition — it tells us where."
+    },
+    {
+     "id": "en-cw-04",
+     "type": "mcq",
+     "stem": "Which is the strongest opening for a story?",
+     "answer": "Nobody heard the scream except me.",
+     "choices": [
+      "One day I woke up and had breakfast.",
+      "This is a story about a girl.",
+      "Once upon a time there was a house."
+     ],
+     "explain": "It is short, mysterious and makes the reader want to know more."
+    },
+    {
+     "id": "en-cw-05",
+     "type": "mcq",
+     "stem": "Why might a writer use a very short sentence like “Silence.”?",
+     "answer": "to build tension or make a moment stand out",
+     "choices": [
+      "because they ran out of ideas",
+      "to show a list of things",
+      "because short sentences are always wrong"
+     ],
+     "explain": "A short sentence after longer ones makes the reader stop and pay attention."
+    },
+    {
+     "id": "en-cw-06",
+     "type": "tf",
+     "stem": "In the “list four things” question you should explain and analyse each point.",
+     "answer": false,
+     "explain": "Just find four separate points and list them briefly — one mark each."
+    },
+    {
+     "id": "en-cw-07",
+     "type": "tf",
+     "stem": "A circular ending links back to the opening of the story.",
+     "answer": true,
+     "explain": "It gives a satisfying, rounded feeling."
+    },
+    {
+     "id": "en-cw-08",
+     "type": "mcq",
+     "stem": "When should you start a new paragraph?",
+     "answer": "when the time, place, topic or person changes",
+     "choices": [
+      "after exactly three sentences",
+      "only at the end of the story",
+      "whenever you use a comma"
+     ],
+     "explain": "Remember TiPToP: Time, Place, Topic, Person."
+    },
+    {
+     "id": "en-cw-09",
+     "type": "short",
+     "stem": "“Exhausted, the soldiers sat down.” What kind of sentence opener is “Exhausted”?",
+     "answer": "-ed word",
+     "accept": [
+      "ed word",
+      "-ed opener",
+      "ed opener",
+      "past participle",
+      "-ed"
+     ],
+     "choices": [
+      "adverb",
+      "preposition",
+      "simile"
+     ],
+     "explain": "Starting with an -ed word gives the reader a feeling first."
+    },
+    {
+     "id": "en-cw-10",
+     "type": "mcq",
+     "stem": "Read: “The harbour woke slowly. Gulls screamed over the fishing boats, a man in a yellow coat untied the ropes, the smell of diesel hung in the air, and a girl sat on the wall eating chips.” Which is <b>one</b> thing the man was doing?",
+     "answer": "untying the ropes",
+     "choices": [
+      "eating chips",
+      "screaming",
+      "sitting on the wall"
+     ],
+     "explain": "The text says “a man in a yellow coat untied the ropes”."
+    },
+    {
+     "id": "en-cw-11",
+     "type": "mcq",
+     "stem": "Read: “The harbour woke slowly. Gulls screamed over the fishing boats, a man in a yellow coat untied the ropes, the smell of diesel hung in the air, and a girl sat on the wall eating chips.” What could be <b>smelled</b> in the harbour?",
+     "answer": "diesel",
+     "choices": [
+      "chips",
+      "seaweed",
+      "smoke"
+     ],
+     "explain": "“the smell of diesel hung in the air” — chips are being eaten, but the text doesn't say they could be smelled."
+    },
+    {
+     "id": "en-cw-12",
+     "type": "short",
+     "stem": "Read: “The harbour woke slowly. Gulls screamed over the fishing boats, a man in a yellow coat untied the ropes, the smell of diesel hung in the air, and a girl sat on the wall eating chips.” What colour was the man's coat?",
+     "answer": "yellow",
+     "accept": [],
+     "choices": [
+      "red",
+      "blue",
+      "green"
+     ],
+     "explain": "“a man in a yellow coat” — retrieval means finding the exact detail."
+    },
+    {
+     "id": "en-cw-13",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Read this (our own): “The evacuees climbed down from the train. Each child wore a brown label tied to a button. Some carried small suitcases, others clutched paper bags. A boy at the back held a gas-mask box in one hand and his sister's hand in the other. Nobody spoke.” List four things you learn about the children.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "they climbed down from the train / arrived by train"
+       },
+       {
+        "point": "each wore a brown label (tied to a button)"
+       },
+       {
+        "point": "some carried small suitcases"
+       },
+       {
+        "point": "others carried / clutched paper bags"
+       },
+       {
+        "point": "a boy carried a gas-mask box"
+       },
+       {
+        "point": "a boy held his sister's hand"
+       },
+       {
+        "point": "nobody spoke / they were silent"
+       },
+       {
+        "point": "they were evacuees"
+       }
+      ],
+      "award": {
+       "1": "one correct point",
+       "2": "two correct points",
+       "3": "three correct points",
+       "4": "four separate correct points"
+      },
+      "modelAnswer": "1. They got off a train. 2. Each one wore a brown label. 3. Some carried small suitcases. 4. A boy was holding his sister's hand."
+     },
+     "tip": "Four separate facts, one per line, straight from the text. No need to explain."
+    },
+    {
+     "id": "en-cw-14",
+     "type": "explain",
+     "marks": 5,
+     "stem": "Look at this picture prompt in your mind: an empty fairground at night, after a storm. Write five sentences describing the setting.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "uses at least two senses beyond sight (sound, smell, touch, taste)"
+       },
+       {
+        "point": "a varied sentence opener (-ing, -ed, adverb, preposition, simile)"
+       },
+       {
+        "point": "a simile, metaphor or personification"
+       },
+       {
+        "point": "a short sentence for effect"
+       },
+       {
+        "point": "show, don't tell — atmosphere built through details, not stated"
+       },
+       {
+        "point": "precise, ambitious vocabulary (not “nice”, “big”, “scary”)"
+       },
+       {
+        "point": "accurate punctuation and capital letters"
+       },
+       {
+        "point": "a zoomed-in detail (one small object described closely)"
+       }
+      ],
+      "award": {
+       "1": "a simple description, some details",
+       "2": "two features from the scheme",
+       "3": "three or four features, mostly accurate",
+       "4": "five or more features, a clear atmosphere",
+       "5": "five well-crafted sentences using most features with accurate punctuation"
+      },
+      "modelAnswer": "Rainwater dripped from the frozen horses of the carousel, tapping like slow fingers on the metal floor. Beneath the Ferris wheel, a torn ticket floated in a puddle that reflected the moon. The air smelled of wet sawdust and burnt sugar. Creaking in the wind, a single carriage swung back and forth. Nothing else moved."
+     },
+     "tip": "Use at least two senses, vary how your sentences start, and include one short sentence."
+    }
+   ]
+  }
+ ]
+}

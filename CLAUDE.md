@@ -200,6 +200,8 @@ docs/REBUILD_PLAN.md    # v2 SATs standards, schema
 - **Practice runs** (revision + vocab) use `render/round.js`: a slim top bar (✕ = Finish / Stop test, progress track, count), a
   "🔥 N in a row" streak, and **practise in rounds of 10** (`ROUND`) — after ten, a round-end screen (score, how many more became
   known, best streak, the missed ones with answers; Another round / Done). Tests keep their length. One `recordAttempt` per run.
+  After a round with 9+ of 10 right: "Too easy? Make it harder" — Type the answers instead (when picking) and Longer answers
+  (up to 6 marks each; revision subjects with explain questions) — `harder` in `roundEndHtml`.
 - **New topics (`added: "YYYY-MM-DD"` on a topic, non-science banks):** ticked once for a child who already chose topics, so Continue includes new homework (by topic id, `prefs.addedIds`). Give new homework topics an `added` date.
 - **Wide screens (≥ 1100 px):** the header is a left sidebar with the tabs and every subject (`nav.side-subjects`, built in `buildChrome`).
 - **Each page renders into its own `div.page`** inside `#view` (`route()`); async work checks it's still showing. AI marking that may
@@ -359,8 +361,9 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
 - **Source:** the learning criteria the school publishes for each Year 7 report (autumn, spring, summer; links from Finn's first report,
   Dec 2026, and the school's "reporting and interim reviews" page). Lines are **our wording** ("I can …"), never the school's name; the
   school's BBC / National Archives links are kept per term. Finn's grades and the report itself never go on the site or in the repo.
-- **Data:** `{ year, source, subjects: { history|geography|rs|science|maths7|de|fr: { autumn|spring|summer: { units: [{ title, items:
-  [{ id, text, topics?|qs?|sections?|verbs?|href? }] }], links } } } }` — `topics` (revision topic ids) / `qs` (question ids), `sections`
+- **Data:** `{ year, source, subjects: { english7|citizenship|computing|history|geography|rs|science|maths7|de|fr: { autumn|spring|summer: { units: [{ title, items:
+  [{ id, text, topics?|qs?|sections?|verbs?|href?, home?, practical? }] }], links } } } }` — `home` = for families to talk about,
+  `practical` = done in lessons (neither counts as a gap) — `topics` (revision topic ids) / `qs` (question ids), `sections`
   and `verbs` for languages (`href` = verb-only lines open the verb page). A line with none of these = "not in Study Den yet".
 - **Child side:** a fold "What your teachers look for · <term>" on each subject page (revision.js and vocab.js `renderSetup`), only for
   the criteria's year (`forYear`, science's Year 7 view) and children who see the class's material (`seesClassSheets()`). Each line is
@@ -370,6 +373,24 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
 - **Grown-ups → School criteria** (`#/grown-ups/criteria`, `views/criteria-admin.js`): each term's lines with how many questions practise
   them and what's still to build — the plan for content before each term. When a new unit is built, map its lines in criteria.json.
 - **Check:** `node tools/test-criteria.mjs` (ids, every topic/section/verb exists, https links; `--gaps` lists what's unbuilt).
+
+## Secondary: English, citizenship and computing (Dec 2026, `revision.js` with `ENGLISH`, `CITIZENSHIP`, `COMPUTING`)
+- **Why:** Finn's first report; built from the school's published Year 7 criteria for all three terms (criteria.json), no class
+  material yet — notes and questions are ours (`source` lines say so). Same trainer and topic format as RS/history, with explain
+  questions marked by AI levels `ks3-english`, `ks3-citizenship`, `ks3-computing` (`ks3_teacher_prompt()` in `api/prompts.php`).
+- **English** (`english.json`, code/subject `english7` — apart from SATs `reading`/`gps`; area `english`, `--c-english`): 16 topics —
+  autumn culture and identity (poetry terms, our own poem "Two Kitchens" and prose extract in the topic tables, the writers as
+  facts only, register, speaking, paragraphs, sentences, punctuation/spelling), spring (word classes, analysis/PEE, dialogue, war and
+  displacement context), summer (Shakespeare, persuasive DAFOREST, creative writing + "list four things"). **Copyright:** never quote
+  in-copyright poems or the diary (Angelou, Hughes, Anne Frank); our own texts or out-of-copyright ones (Owen, Shakespeare) only.
+- **Citizenship** (`citizenship.json`, 12 topics): human and children's rights, peers, digital footprint and privacy, online safety,
+  rights and responsibilities, prejudice and the Equality Act, rights by age ("in 2026" — check when laws change, e.g. voting at 16),
+  case studies, enterprise and profit/loss. Puberty, bereavement, body image, relationships: **not quizzed** (the school asks families
+  to talk about them) — criteria lines `home: true` ("one to talk about at home").
+- **Computing** (`computing.json`): computer systems, storage, binary (generated: `gen/computing.js` `COMPUTING_GENERATORS`, marked by
+  `core/computing-match.js` `checkComputing`, `match` binary/denary), the web, searching, algorithms, network and e-safety, websites,
+  spreadsheets, programming. `node tools/test-computing.mjs`.
+- Edit the three banks directly (the one-off builder scripts weren't kept); add questions at the end of a topic, never renumber.
 
 ## Secondary: maths revision (`views/secondary/revision.js` with `MATHS`, `#/secondary/maths[/learn/<topicId>]`)
 - **Source:** the test reminder on Arbor (7y/Ma1c, test Mon 16 Nov 2026): place value, factors and multiples,
@@ -725,7 +746,8 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   new session. `recordAttempt()` calls `noteAttempt()` (answer tally + a named result); the spelling
   trainer calls `noteAnswer()`. Records queue in localStorage `ks2_activity` and go to `api/track.php`
   (op `log`, **no key** — every device counts without setup) about once a minute and when the page is
-  hidden; nothing typed is sent. Guards: same-site Origin, 64 KB bodies, 300 posts/hour per address
+  hidden; nothing typed is sent. A result record also carries `style` (type | choose) and `secs`; the Day by day view shows per
+  child "How: runs · typed / picked from 4 · tests · longer answers · % right" and flags "finds it easy" (≥ 90 % right, mostly picked). Guards: same-site Origin, 64 KB bodies, 300 posts/hour per address
   (hashed, `state/track-rate.json`), strict record checks, 20 MB per month. Op `report` needs the upload
   password (same lockout/alerts as uploads).
 - Storage `api/activity.php`: `state/activity/<YYYY-MM>.jsonl`, append-only, newest line per id wins.

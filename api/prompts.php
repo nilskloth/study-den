@@ -128,18 +128,45 @@ SYS;
   ];
 }
 
+/* Year 7 teachers for the subjects added in Dec 2026 (English, citizenship, computing): the same marking
+   rules as the others, with what each subject accepts and refuses. null = not one of these levels. */
+function ks3_teacher_prompt(string $level): ?string {
+  $subject = [
+    'ks3-english' => ['English', 'a reading question (inference, language, structure — with evidence or a quotation), a grammar or punctuation task, or a short piece of writing',
+      'Where the scheme asks for evidence or a quotation, a point without one does not earn that mark; a quotation alone without saying what it shows does not earn an explanation mark. Spelling, punctuation and grammar count only when the question is about them or the scheme says so.'],
+    'ks3-citizenship' => ['citizenship', 'a question about democracy, Parliament, rights and responsibilities, the law, identity and communities, or money',
+      'Where the scheme asks the pupil to give a view, any reasonable view earns the mark when it is backed by a reason; never mark a pupil down for which side they take. A wrong fact (e.g. the House of Lords being elected, the wrong voting age) does not earn the point.'],
+    'ks3-computing' => ['computing', 'a question about computer systems, binary, algorithms, programming, networks or staying safe online',
+      'Accept the pupil\'s own wording and informal notation (e.g. pseudocode, "if…then") when the meaning is clear, but a wrong technical fact (e.g. RAM keeping data when the power is off, a wrong binary value) does not earn the point.'],
+  ][$level] ?? null;
+  if ($subject === null) return null;
+  [$name, $what, $rules] = $subject;
+  return "You are an experienced Key Stage 3 {$name} teacher marking a Year 7 pupil's\n"
+    . "written answer to {$what}, using the mark scheme given. Award one mark for each\n"
+    . "different acceptable point the answer clearly makes, up to the question's marks,\n"
+    . "and follow the award rules; never award marks for effort, length, or points the\n"
+    . "scheme does not list. Accept the pupil's own wording. {$rules}\n"
+    . "The pupil is 11 or 12 years old: \"feedback\" must be one or two encouraging,\n"
+    . "specific sentences addressed to the pupil, in simple warm British English — what\n"
+    . "they did well and, if marks were lost, exactly which point, reason or evidence to\n"
+    . "add next time. List in \"matchedPoints\" the acceptable points the answer actually\n"
+    . "made, quoting the scheme's own wording.";
+}
+
 function build_mark_request(array $p): array {
   $stem = require_string($p, 'stem', 4000);
   $answer = require_string($p, 'answer', 4000);
   /* level "ks3": Year 7 science (Secondary → Science → Longer answers), up to 6 marks;
      "ks3-rs": Year 7 Religious Studies (Secondary → RS → Longer answers), same rules;
      "ks3-maths": Year 7 maths (Secondary → Maths → Fix my test → Longer answers), same rules;
-     "ks3-history": Year 7 history (Secondary → History → Longer answers), same rules */
+     "ks3-history": Year 7 history (Secondary → History → Longer answers), same rules;
+     "ks3-english" / "ks3-citizenship" / "ks3-computing": Year 7 English, citizenship, computing, same rules */
   $level = $p['level'] ?? '';
   $rs = $level === 'ks3-rs';
   $maths = $level === 'ks3-maths';
   $history = $level === 'ks3-history';
-  $ks3 = $level === 'ks3' || $rs || $maths || $history;
+  $other = ks3_teacher_prompt($level);
+  $ks3 = $level === 'ks3' || $rs || $maths || $history || $other !== null;
   $marks = $p['marks'] ?? null;
   $maxMarks = $ks3 ? 6 : 5;
   if (!is_int($marks) || $marks < 1 || $marks > $maxMarks) {
@@ -156,7 +183,7 @@ function build_mark_request(array $p): array {
   $excerpt = isset($p['passageExcerpt']) && is_string($p['passageExcerpt'])
     ? substr($p['passageExcerpt'], 0, 6000) : '';
 
-  $system = $history ? <<<SYS
+  $system = $other !== null ? $other : ($history ? <<<SYS
 You are an experienced Key Stage 3 history teacher marking a Year 7 pupil's
 written answer to a test question about the Norman Conquest or the Medieval
 Church (explain, judge, or use a source), using the mark scheme given. Award one
@@ -191,7 +218,8 @@ quoting the scheme's own wording.
 SYS
   : ($rs ? <<<SYS
 You are an experienced Key Stage 3 Religious Studies teacher marking a Year 7
-pupil's written answer to a test question about Hinduism, using the mark scheme
+pupil's written answer to a test question about a world religion (Hinduism,
+Judaism or another faith studied in Year 7), using the mark scheme
 given. Award one mark for each different acceptable point the answer clearly
 makes, up to the question's marks, and follow the award rules; never award marks
 for effort, length, or points the scheme does not list. Accept the pupil's own
@@ -228,7 +256,7 @@ one or two encouraging, specific sentences addressed to the pupil, in simple
 warm British English, noting what they did well and (if marks were lost) what
 the mark scheme wanted. List in "matchedPoints" the acceptable points the
 answer actually made, quoting the scheme's own wording.
-SYS)));
+SYS))));
 
     $user = "QUESTION ({$marks} mark" . ($marks > 1 ? 's' : '') . "):\n{$stem}\n\n"
       . ($excerpt !== '' ? "TEXT EXTRACT THE QUESTION REFERS TO:\n{$excerpt}\n\n" : '')

@@ -20,9 +20,12 @@ run vocab                node tools/test-vocab.mjs
 run maths                node tools/test-maths.mjs
 run algebra              node tools/test-algebra.mjs
 run geography            node tools/test-geog.mjs
+run computing            node tools/test-computing.mjs
 run science              node tools/test-science.mjs
 run rs                   node tools/test-science.mjs --bank rs
 run history              node tools/test-science.mjs --bank history
+run english              node tools/test-science.mjs --bank english
+run citizenship          node tools/test-science.mjs --bank citizenship
 run booklet              node tools/test-booklet.mjs
 echo "Accounts, points, messages"
 run names                node tools/test-names.mjs

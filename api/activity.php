@@ -101,7 +101,9 @@ function act_clean($r): ?array {
       'area' => act_str($r['area'] ?? '', 20), 'child' => act_child($r['child'] ?? ''),
       'name' => act_name($r['name'] ?? ''), 'mode' => act_str($r['mode'] ?? '', 30),
       'label' => act_str($r['label'] ?? '', 80),
-      'earned' => act_int($r['earned'] ?? 0, 0, 100000), 'marks' => act_int($r['marks'] ?? 0, 0, 100000)];
+      'earned' => act_int($r['earned'] ?? 0, 0, 100000), 'marks' => act_int($r['marks'] ?? 0, 0, 100000),
+      'style' => in_array($r['style'] ?? '', ['type', 'choose'], true) ? $r['style'] : '',
+      'secs' => act_int($r['secs'] ?? 0, 0, 36000)];
   }
   return null;
 }

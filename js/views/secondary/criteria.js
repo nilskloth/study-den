@@ -84,18 +84,20 @@ export function criteriaCard(terms, { measure, prefs, canPractise = () => true }
   const [cur, ...next] = terms;
   const items = cur.units.flatMap(u => u.items);
   const res = new Map(items.map(it => [it.id, has(it) ? measure(it) : null]));
-  const good = items.filter(it => res.get(it.id)?.rag === "green").length;
+  const good = items.filter(it => !it.home && !it.practical && res.get(it.id)?.rag === "green").length;
+  const counted = items.filter(it => !it.home && !it.practical).length;
   const line = it => {
     const r = res.get(it.id);
-    const state = !r || !r.total && !it.href ? "gap" : r.rag || "none";
-    const what = state === "gap" ? "not in Study Den yet"
+    const state = it.home || it.practical ? "home" : !r || !r.total && !it.href ? "gap" : r.rag || "none";
+    const what = state === "home" ? (it.practical ? "practical work in lessons — not quizzed here" : "one to talk about at home — not quizzed here")
+      : state === "gap" ? "not in Study Den yet"
       : state === "none" ? (r.tried ? `${r.tried} of ${r.total} tried — answer a few more to see` : "not tried yet")
       : `${RAG[state]} · ${r.pct}% right · ${r.tried} of ${r.total} tried`;
     return `<li class="crit-line crit-${state}">
       <span class="crit-dot" aria-hidden="true"></span>
       <div class="crit-main"><p>${esc(it.text)}</p><small class="muted">${esc(what)}</small></div>
       ${it.href ? `<a class="btn" href="${esc(it.href)}">Open</a>`
-        : state !== "gap" && canPractise(it) ? `<button type="button" data-crit="${esc(it.id)}">Practise</button>` : ""}
+        : state !== "gap" && state !== "home" && canPractise(it) ? `<button type="button" data-crit="${esc(it.id)}">Practise</button>` : ""}
     </li>`;
   };
   const units = (term, fn) => term.units.map(u => `
@@ -105,7 +107,7 @@ export function criteriaCard(terms, { measure, prefs, canPractise = () => true }
   return `
     <details class="card setup-card crit-card" data-crit-card${prefs.critOpen ? " open" : ""}>
       <summary><span><strong>What your teachers look for</strong> <span class="muted">· ${esc(TERM_NAMES[cur.id])}</span></span>
-        <small class="muted">${good} of ${items.length} going well</small></summary>
+        <small class="muted">${good} of ${counted} going well</small></summary>
       <p class="muted crit-intro">Your school report says how often you show these: rarely, sometimes, most of the time, or almost always.
         The dots show how your answers here are going.</p>
       ${units(cur, line)}
@@ -113,8 +115,8 @@ export function criteriaCard(terms, { measure, prefs, canPractise = () => true }
         <ul>${links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></li>`).join("")}</ul></div>` : ""}
       ${next.map(t => `<details class="crit-next">
         <summary>Coming up: ${esc(TERM_NAMES[t.id])}</summary>
-        ${units(t, it => `<li class="crit-line crit-${has(it) ? "none" : "gap"}"><span class="crit-dot" aria-hidden="true"></span>
-          <div class="crit-main"><p>${esc(it.text)}</p>${has(it) ? "" : `<small class="muted">not in Study Den yet</small>`}</div></li>`)}
+        ${units(t, it => `<li class="crit-line crit-${it.home || it.practical ? "home" : has(it) ? "none" : "gap"}"><span class="crit-dot" aria-hidden="true"></span>
+          <div class="crit-main"><p>${esc(it.text)}</p>${it.home || it.practical ? `<small class="muted">${it.practical ? "practical work in lessons" : "one to talk about at home"}</small>` : has(it) ? "" : `<small class="muted">not in Study Den yet</small>`}</div></li>`)}
       </details>`).join("")}
     </details>`;
 }

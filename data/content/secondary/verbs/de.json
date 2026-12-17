@@ -422,6 +422,75 @@
         "you (all) will",
         "they will"
       ]
+    },
+    {
+      "id": "de-v-durfen",
+      "inf": "dürfen",
+      "en": "to be allowed to, may",
+      "extra": true,
+      "note": "ich and er/sie/es are the same, and the other verb goes to the end: Darf ich gehen? Man darf nicht essen.",
+      "forms": [
+        "darf",
+        "darfst",
+        "darf",
+        "dürfen",
+        "dürft",
+        "dürfen"
+      ],
+      "formsEn": [
+        "I am allowed to",
+        "you are allowed to",
+        "he/she/it is allowed to",
+        "we are allowed to",
+        "you (all) are allowed to",
+        "they are allowed to"
+      ]
+    },
+    {
+      "id": "de-v-mussen",
+      "inf": "müssen",
+      "en": "to have to, must",
+      "extra": true,
+      "note": "ich and er/sie/es are the same, and the other verb goes to the end: Man muss leise sein.",
+      "forms": [
+        "muss",
+        "musst",
+        "muss",
+        "müssen",
+        "müsst",
+        "müssen"
+      ],
+      "formsEn": [
+        "I have to",
+        "you have to",
+        "he/she/it has to",
+        "we have to",
+        "you (all) have to",
+        "they have to"
+      ]
+    },
+    {
+      "id": "de-v-wollen",
+      "inf": "wollen",
+      "en": "to want to",
+      "extra": true,
+      "note": "ich will = I want (not I will!). ich and er/sie/es are the same: Ich will reiten.",
+      "forms": [
+        "will",
+        "willst",
+        "will",
+        "wollen",
+        "wollt",
+        "wollen"
+      ],
+      "formsEn": [
+        "I want to",
+        "you want to",
+        "he/she/it wants to",
+        "we want to",
+        "you (all) want to",
+        "they want to"
+      ]
     }
   ]
 }

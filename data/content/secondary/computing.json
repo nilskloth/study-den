@@ -1,0 +1,3339 @@
+{
+ "subject": "computing",
+ "label": "Computing",
+ "unit": "Year 7 — computer systems, binary, the web, algorithms and programming",
+ "source": "Our notes and questions, built from the learning criteria the school publishes for each Year 7 computing report. No class sheets yet.",
+ "topics": [
+  {
+   "id": "io",
+   "number": 1,
+   "title": "Input, output and storage devices",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Every device plugged into a computer has a job: getting data in (input), getting results out (output), or keeping data for later (storage). The CPU does the processing in the middle.",
+   "images": [],
+   "facts": [
+    "An **input device** puts data **into** the computer: keyboard, mouse, microphone, webcam, scanner, touch screen, games controller, sensors (e.g. a temperature sensor).",
+    "An **output device** gets information **out** of the computer for people (or machines) to use: monitor, printer, speakers, headphones, projector, motors.",
+    "A **storage device** keeps data and programs so they are still there next time: hard disk drive, solid state drive, USB flash drive, memory card, CD/DVD.",
+    "A **touch screen** is both an input device (you touch it) and an output device (it shows the picture).",
+    "Choose devices for the **job and the user**: a microphone for voice control, a braille keyboard or screen reader for a blind user, a barcode scanner at a shop till.",
+    "The **processing** happens in the **CPU**: it follows instructions to turn the input into output."
+   ],
+   "keywords": [
+    [
+     "input device",
+     "puts data into a computer (keyboard, mouse, microphone)"
+    ],
+    [
+     "output device",
+     "gets information out of a computer (monitor, printer, speakers)"
+    ],
+    [
+     "storage device",
+     "keeps data for later (hard drive, SSD, USB stick)"
+    ],
+    [
+     "sensor",
+     "an input device that measures something, like light or temperature"
+    ],
+    [
+     "processing",
+     "what the CPU does to turn input into output"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-io-01",
+     "type": "short",
+     "stem": "Is a keyboard an input or an output device?",
+     "answer": "input",
+     "accept": [
+      "input device",
+      "an input"
+     ],
+     "choices": [
+      "output",
+      "storage",
+      "processing"
+     ],
+     "explain": "You press keys to put letters and commands into the computer, so it's an input device."
+    },
+    {
+     "id": "co-io-02",
+     "type": "short",
+     "stem": "Is a printer an input or an output device?",
+     "answer": "output",
+     "accept": [
+      "output device",
+      "an output"
+     ],
+     "choices": [
+      "input",
+      "storage",
+      "processing"
+     ],
+     "explain": "A printer puts information out onto paper, so it's an output device."
+    },
+    {
+     "id": "co-io-03",
+     "type": "mcq",
+     "stem": "Which of these is an input device?",
+     "answer": "Microphone",
+     "choices": [
+      "Speaker",
+      "Monitor",
+      "Printer"
+     ],
+     "explain": "A microphone takes sound in and turns it into data for the computer."
+    },
+    {
+     "id": "co-io-04",
+     "type": "mcq",
+     "stem": "Which of these is an output device?",
+     "answer": "Speakers",
+     "choices": [
+      "Webcam",
+      "Scanner",
+      "Mouse"
+     ],
+     "explain": "Speakers send sound out of the computer for you to hear."
+    },
+    {
+     "id": "co-io-05",
+     "type": "mcq",
+     "stem": "Which of these is a storage device?",
+     "answer": "USB flash drive",
+     "choices": [
+      "Keyboard",
+      "Projector",
+      "Webcam"
+     ],
+     "explain": "A USB flash drive keeps files for later — it's for storage."
+    },
+    {
+     "id": "co-io-06",
+     "type": "mcq",
+     "stem": "Which device is both an input and an output device?",
+     "answer": "Touch screen",
+     "choices": [
+      "Keyboard",
+      "Printer",
+      "Microphone"
+     ],
+     "explain": "You touch it to give input, and it shows you the output."
+    },
+    {
+     "id": "co-io-07",
+     "type": "short",
+     "stem": "Which output device shows pictures on a big wall or screen in a classroom?",
+     "answer": "projector",
+     "accept": [
+      "a projector",
+      "data projector",
+      "interactive whiteboard"
+     ],
+     "choices": [
+      "scanner",
+      "webcam",
+      "printer"
+     ],
+     "explain": "A projector shines the computer's picture onto a wall or board."
+    },
+    {
+     "id": "co-io-08",
+     "type": "short",
+     "stem": "Which input device turns a paper document into a digital image?",
+     "answer": "scanner",
+     "accept": [
+      "a scanner",
+      "flatbed scanner"
+     ],
+     "choices": [
+      "printer",
+      "projector",
+      "monitor"
+     ],
+     "explain": "A scanner reads a page and sends a picture of it into the computer.",
+     "reject": [
+      "scanners"
+     ]
+    },
+    {
+     "id": "co-io-09",
+     "type": "mcq",
+     "stem": "A thermostat measures the room's temperature. What kind of input device does it use?",
+     "answer": "A sensor",
+     "choices": [
+      "A printer",
+      "A speaker",
+      "A projector"
+     ],
+     "explain": "Sensors measure things like temperature, light or movement and send the readings in as data."
+    },
+    {
+     "id": "co-io-10",
+     "type": "mcq",
+     "stem": "Which device would help a blind person hear what is on the screen?",
+     "answer": "Speakers or headphones with a screen reader",
+     "choices": [
+      "A bigger monitor",
+      "A webcam",
+      "A scanner"
+     ],
+     "explain": "A screen reader turns the text into speech, which comes out through speakers or headphones."
+    },
+    {
+     "id": "co-io-11",
+     "type": "mcq",
+     "stem": "A shop till reads the stripes on a packet. Which input device is that?",
+     "answer": "Barcode scanner",
+     "choices": [
+      "Printer",
+      "Monitor",
+      "Speaker"
+     ],
+     "explain": "A barcode scanner reads the pattern of lines and inputs the product's number."
+    },
+    {
+     "id": "co-io-12",
+     "type": "tf",
+     "stem": "A monitor is an input device.",
+     "answer": false,
+     "explain": "A monitor shows information to you, so it's an output device."
+    },
+    {
+     "id": "co-io-13",
+     "type": "tf",
+     "stem": "A webcam is an input device.",
+     "answer": true,
+     "explain": "A webcam captures video and sends it into the computer."
+    },
+    {
+     "id": "co-io-14",
+     "type": "mcq",
+     "stem": "Which part does the processing — turning input into output?",
+     "answer": "The CPU",
+     "choices": [
+      "The monitor",
+      "The keyboard",
+      "The USB stick"
+     ],
+     "explain": "The CPU (processor) follows instructions to process the data."
+    },
+    {
+     "id": "co-io-15",
+     "type": "explain",
+     "stem": "Name one input device and one output device you might use in a video call, and say what each one does.",
+     "marks": 2,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Input: a webcam / microphone captures your picture / voice and sends it into the computer."
+       },
+       {
+        "point": "Output: a monitor / screen / speakers / headphones show or play the other person."
+       },
+       {
+        "point": "Correctly says which is input and which is output with its job."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well."
+      },
+      "modelAnswer": "A webcam is an input device: it captures my picture and sends it into the computer. Speakers are an output device: they play the other person's voice."
+     },
+     "explain": "Input brings data in; output sends information out."
+    }
+   ]
+  },
+  {
+   "id": "components",
+   "number": 2,
+   "title": "Inside a computer",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "The main parts inside a computer and what each one does: the CPU, RAM, ROM, the motherboard, the graphics card (GPU), the power supply and storage.",
+   "images": [],
+   "facts": [
+    "The **CPU** (central processing unit, or processor) is the **“brain”**: it **fetches, decodes and carries out (executes) instructions**, billions of times a second.",
+    "**Clock speed** is how many instruction cycles the CPU does each second, measured in **gigahertz (GHz)** — 3 GHz is about 3 billion a second. More **cores** means it can work on more things at once.",
+    "**RAM** (random access memory) holds the programs and data **in use right now**. It is **volatile**: everything in it is **lost when the power goes off**.",
+    "**ROM** (read-only memory) holds the **start-up instructions** (the BIOS) that get the computer going. It is **non-volatile**: it keeps its contents with the power off.",
+    "The **motherboard** is the main circuit board: everything plugs into it, and it connects the parts so they can pass data to each other.",
+    "The **GPU** (graphics processing unit, on a graphics card or built into the CPU) draws the images, video and games you see on screen.",
+    "The **power supply unit (PSU)** changes mains electricity into the low-voltage power the parts need. **Fans and heat sinks** stop the CPU overheating.",
+    "**Storage** (a hard drive or SSD) keeps your files and programs when the computer is switched off."
+   ],
+   "keywords": [
+    [
+     "CPU",
+     "central processing unit: fetches, decodes and executes instructions"
+    ],
+    [
+     "RAM",
+     "volatile memory holding programs and data in use"
+    ],
+    [
+     "ROM",
+     "non-volatile memory holding the start-up instructions"
+    ],
+    [
+     "motherboard",
+     "the main circuit board that connects all the parts"
+    ],
+    [
+     "GPU",
+     "graphics processing unit: draws images and video"
+    ],
+    [
+     "PSU",
+     "power supply unit: turns mains power into what the parts need"
+    ],
+    [
+     "volatile",
+     "loses its contents when the power is off"
+    ],
+    [
+     "clock speed",
+     "instruction cycles per second, in GHz"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-cm-01",
+     "type": "short",
+     "stem": "Which component is often called the “brain” of the computer?",
+     "answer": "CPU",
+     "accept": [
+      "the CPU",
+      "processor",
+      "central processing unit",
+      "the processor",
+      "microprocessor"
+     ],
+     "choices": [
+      "RAM",
+      "ROM",
+      "GPU"
+     ],
+     "explain": "The CPU processes every instruction — it's the part that 'thinks'."
+    },
+    {
+     "id": "co-cm-02",
+     "type": "short",
+     "stem": "What does CPU stand for?",
+     "answer": "central processing unit",
+     "accept": [],
+     "choices": [
+      "computer power unit",
+      "central program utility",
+      "control printing unit"
+     ],
+     "explain": "CPU = Central Processing Unit."
+    },
+    {
+     "id": "co-cm-03",
+     "type": "short",
+     "stem": "What does RAM stand for?",
+     "answer": "random access memory",
+     "accept": [],
+     "choices": [
+      "read all memory",
+      "rapid action memory",
+      "read access memory"
+     ],
+     "explain": "RAM = Random Access Memory.",
+     "reject": [
+      "read access memory"
+     ]
+    },
+    {
+     "id": "co-cm-04",
+     "type": "short",
+     "stem": "What does ROM stand for?",
+     "answer": "read only memory",
+     "accept": [
+      "read-only memory"
+     ],
+     "choices": [
+      "random only memory",
+      "run on memory",
+      "random access memory"
+     ],
+     "explain": "ROM = Read-Only Memory: it is read, not changed, in normal use."
+    },
+    {
+     "id": "co-cm-05",
+     "type": "mcq",
+     "stem": "What happens to the data in RAM when you switch the computer off?",
+     "answer": "It is lost",
+     "choices": [
+      "It is saved automatically",
+      "It moves to the CPU",
+      "It is printed"
+     ],
+     "explain": "RAM is volatile: it needs power to keep its contents."
+    },
+    {
+     "id": "co-cm-06",
+     "type": "short",
+     "stem": "Which kind of memory holds the start-up instructions and keeps them with the power off?",
+     "answer": "ROM",
+     "accept": [
+      "read only memory",
+      "read-only memory",
+      "BIOS"
+     ],
+     "choices": [
+      "RAM",
+      "CPU",
+      "GPU"
+     ],
+     "explain": "ROM is non-volatile and holds the BIOS, the instructions that start the computer."
+    },
+    {
+     "id": "co-cm-07",
+     "type": "short",
+     "stem": "Which main circuit board connects all the parts together?",
+     "answer": "motherboard",
+     "accept": [
+      "the motherboard",
+      "mainboard",
+      "main board",
+      "logic board"
+     ],
+     "choices": [
+      "power supply",
+      "graphics card",
+      "hard drive"
+     ],
+     "explain": "Everything plugs into the motherboard, which carries data between the parts."
+    },
+    {
+     "id": "co-cm-08",
+     "type": "mcq",
+     "stem": "Which part is best at drawing 3D graphics for games?",
+     "answer": "GPU (graphics card)",
+     "choices": [
+      "PSU",
+      "ROM",
+      "Hard drive"
+     ],
+     "explain": "The GPU is built to draw lots of pixels at once."
+    },
+    {
+     "id": "co-cm-09",
+     "type": "mcq",
+     "stem": "What does the power supply unit do?",
+     "answer": "Turns mains electricity into the power the parts need",
+     "choices": [
+      "Stores your files",
+      "Draws the pictures on screen",
+      "Connects to the internet"
+     ],
+     "explain": "Mains is high-voltage AC; the parts need low-voltage DC, so the PSU changes it."
+    },
+    {
+     "id": "co-cm-10",
+     "type": "mcq",
+     "stem": "Clock speed is measured in…",
+     "answer": "gigahertz (GHz)",
+     "choices": [
+      "gigabytes (GB)",
+      "megapixels",
+      "bits"
+     ],
+     "explain": "Hertz means 'per second'; 1 GHz is a billion cycles a second. GB measures storage, not speed."
+    },
+    {
+     "id": "co-cm-11",
+     "type": "mcq",
+     "stem": "What are the three steps the CPU repeats for every instruction?",
+     "answer": "Fetch, decode, execute",
+     "choices": [
+      "Input, save, print",
+      "Load, copy, delete",
+      "Start, stop, restart"
+     ],
+     "explain": "The CPU fetches an instruction from memory, decodes (works out) what it means, then executes (does) it."
+    },
+    {
+     "id": "co-cm-12",
+     "type": "tf",
+     "stem": "RAM is volatile.",
+     "answer": true,
+     "explain": "Volatile means it loses its contents without power — that's RAM."
+    },
+    {
+     "id": "co-cm-13",
+     "type": "tf",
+     "stem": "ROM loses its contents when the computer is turned off.",
+     "answer": false,
+     "explain": "ROM is non-volatile: the start-up instructions are still there next time."
+    },
+    {
+     "id": "co-cm-14",
+     "type": "mcq",
+     "stem": "Why do computers have fans and heat sinks?",
+     "answer": "To stop the CPU overheating",
+     "choices": [
+      "To make the computer faster at the internet",
+      "To store data",
+      "To cool the screen"
+     ],
+     "explain": "The CPU gets hot when it works hard; too hot and it slows down or gets damaged."
+    },
+    {
+     "id": "co-cm-15",
+     "type": "mcq",
+     "stem": "Which change would most likely let a computer run more programs at once without slowing down?",
+     "answer": "Adding more RAM",
+     "choices": [
+      "A bigger monitor",
+      "A louder speaker",
+      "A new mouse"
+     ],
+     "explain": "Programs in use live in RAM; more RAM means more can be open at once."
+    },
+    {
+     "id": "co-cm-16",
+     "type": "explain",
+     "stem": "Explain why a computer needs both RAM and secondary storage.",
+     "marks": 4,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "RAM holds the programs and data being used right now."
+       },
+       {
+        "point": "RAM is fast, so the CPU can get to the data quickly."
+       },
+       {
+        "point": "RAM is volatile: it loses everything when the power goes off."
+       },
+       {
+        "point": "Secondary storage is non-volatile: it keeps files and programs when the computer is off."
+       },
+       {
+        "point": "Secondary storage holds much more (bigger capacity) and is cheaper per gigabyte than RAM."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well.",
+       "4": "Four correct points, or fewer points explained in detail."
+      },
+      "modelAnswer": "RAM holds the programs and data the CPU is using right now, and it is fast so the CPU doesn't have to wait. But RAM is volatile, so everything in it is lost when the power goes off. Secondary storage, like a hard drive or SSD, is non-volatile, so it keeps our files and programs until next time. It also holds far more data and is cheaper per gigabyte."
+     },
+     "explain": "RAM = fast but forgets; storage = keeps things when the power is off.",
+     "tip": "Give a point about RAM and a point about storage, and say WHY each is needed (volatile / non-volatile)."
+    },
+    {
+     "id": "co-cm-17",
+     "type": "explain",
+     "stem": "Describe what the CPU does.",
+     "marks": 2,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "It processes data / carries out (executes) instructions."
+       },
+       {
+        "point": "It fetches instructions from memory, decodes them and executes them."
+       },
+       {
+        "point": "It controls the other parts of the computer."
+       },
+       {
+        "point": "It does calculations / makes decisions very fast (billions a second)."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well."
+      },
+      "modelAnswer": "The CPU carries out the instructions of programs. It fetches each instruction from memory, decodes it and executes it, billions of times a second."
+     },
+     "explain": "Fetch, decode, execute."
+    }
+   ]
+  },
+  {
+   "id": "hw-sw",
+   "number": 3,
+   "title": "Hardware and software",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Hardware is the parts you can touch; software is the programs that tell the hardware what to do. System software (like the operating system) runs the computer; application software does jobs for you. Inside, everything is input → process → output, and everything is binary.",
+   "images": [],
+   "facts": [
+    "**Hardware** = the physical parts of a computer you can **touch**: CPU, keyboard, monitor, hard drive.",
+    "**Software** = the **programs** (instructions) that make the hardware do things. You can't touch software.",
+    "**System software** runs the computer itself. The most important is the **operating system (OS)** — e.g. **Windows, macOS, Linux, Android, iOS**. It manages files, memory, the CPU, devices and users, and gives you a user interface.",
+    "**Utility software** is system software that looks after the computer: antivirus, backup, disk clean-up.",
+    "**Application software (apps)** does a job for the user: word processor, web browser, spreadsheet, games, photo editor.",
+    "**How computers think:** **input → process → storage → output**. E.g. you type 5 + 3 (input), the CPU adds them (process), the answer 8 appears (output).",
+    "A computer can only follow **instructions** — exactly, very fast, and without understanding. A list of instructions is a **program**.",
+    "Inside the computer, **everything** — numbers, text, pictures, sound, programs — is stored as **binary**: 0s and 1s."
+   ],
+   "keywords": [
+    [
+     "hardware",
+     "the physical parts of a computer you can touch"
+    ],
+    [
+     "software",
+     "programs: instructions that tell the hardware what to do"
+    ],
+    [
+     "operating system",
+     "system software that runs the computer (Windows, macOS, Android)"
+    ],
+    [
+     "application",
+     "software that does a job for the user (word processor, browser)"
+    ],
+    [
+     "utility",
+     "system software that maintains the computer (antivirus, backup)"
+    ],
+    [
+     "program",
+     "a set of instructions a computer follows"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-hs-01",
+     "type": "short",
+     "stem": "What do we call the physical parts of a computer that you can touch?",
+     "answer": "hardware",
+     "accept": [],
+     "choices": [
+      "software",
+      "firmware",
+      "malware"
+     ],
+     "explain": "If you can touch it, it's hardware.",
+     "reject": [
+      "software",
+      "firmware"
+     ]
+    },
+    {
+     "id": "co-hs-02",
+     "type": "short",
+     "stem": "What do we call the programs that tell a computer what to do?",
+     "answer": "software",
+     "accept": [
+      "programs",
+      "apps",
+      "applications",
+      "application",
+      "software programs"
+     ],
+     "choices": [
+      "hardware",
+      "firmware",
+      "malware"
+     ],
+     "explain": "Software is the instructions; you can't touch it.",
+     "reject": [
+      "hardware",
+      "firmware"
+     ]
+    },
+    {
+     "id": "co-hs-03",
+     "type": "mcq",
+     "stem": "Which of these is software?",
+     "answer": "A web browser",
+     "choices": [
+      "A keyboard",
+      "A motherboard",
+      "A printer"
+     ],
+     "explain": "A browser is a program — software. The others are hardware."
+    },
+    {
+     "id": "co-hs-04",
+     "type": "mcq",
+     "stem": "Which of these is hardware?",
+     "answer": "A hard disk drive",
+     "choices": [
+      "Windows",
+      "A word processor",
+      "A game app"
+     ],
+     "explain": "A hard drive is a physical part; the others are programs."
+    },
+    {
+     "id": "co-hs-05",
+     "type": "short",
+     "stem": "What is the name of the system software that runs the computer and manages everything else?",
+     "answer": "operating system",
+     "accept": [
+      "the operating system",
+      "OS",
+      "an operating system"
+     ],
+     "choices": [
+      "application",
+      "browser",
+      "spreadsheet"
+     ],
+     "explain": "The operating system (OS) manages memory, files, devices and the user interface."
+    },
+    {
+     "id": "co-hs-06",
+     "type": "mcq",
+     "stem": "Which of these is an operating system?",
+     "answer": "Windows",
+     "choices": [
+      "Microsoft Word",
+      "Google Chrome",
+      "Minecraft"
+     ],
+     "explain": "Windows runs the whole computer. Word, Chrome and Minecraft are applications that run on it."
+    },
+    {
+     "id": "co-hs-07",
+     "type": "mcq",
+     "stem": "Which of these is application software?",
+     "answer": "A word processor",
+     "choices": [
+      "Windows",
+      "Linux",
+      "The BIOS"
+     ],
+     "explain": "A word processor does a job for you (writing documents), so it's an application."
+    },
+    {
+     "id": "co-hs-08",
+     "type": "mcq",
+     "stem": "Antivirus and backup programs are examples of…",
+     "answer": "utility software",
+     "choices": [
+      "hardware",
+      "operating systems",
+      "input devices"
+     ],
+     "explain": "Utilities are system software that look after the computer."
+    },
+    {
+     "id": "co-hs-09",
+     "type": "mcq",
+     "stem": "Which is NOT a job of the operating system?",
+     "answer": "Writing your essay for you",
+     "choices": [
+      "Managing files and folders",
+      "Sharing memory between programs",
+      "Talking to devices like printers"
+     ],
+     "explain": "The OS manages the computer; writing an essay is something you do in an application."
+    },
+    {
+     "id": "co-hs-10",
+     "type": "mcq",
+     "stem": "Put these in the right order for how a computer works.",
+     "answer": "Input → process → output",
+     "choices": [
+      "Output → input → process",
+      "Process → output → input",
+      "Input → output → process"
+     ],
+     "explain": "Data goes in, gets processed by the CPU, and the result comes out."
+    },
+    {
+     "id": "co-hs-11",
+     "type": "mcq",
+     "stem": "You press 7 × 6 on a calculator app and see 42. Which step is the CPU working out 42?",
+     "answer": "Process",
+     "choices": [
+      "Input",
+      "Output",
+      "Storage"
+     ],
+     "explain": "Pressing the keys is input, working it out is processing, showing 42 is output."
+    },
+    {
+     "id": "co-hs-12",
+     "type": "mcq",
+     "stem": "How is everything stored inside a computer?",
+     "answer": "As binary — 0s and 1s",
+     "choices": [
+      "As letters A to Z",
+      "As denary numbers 0–9",
+      "As tiny pictures"
+     ],
+     "explain": "Text, pictures, sound and programs are all turned into patterns of 0s and 1s."
+    },
+    {
+     "id": "co-hs-13",
+     "type": "tf",
+     "stem": "A computer understands what a program is for, so it can fix your mistakes in it.",
+     "answer": false,
+     "explain": "A computer follows instructions exactly — it can't tell what you meant."
+    },
+    {
+     "id": "co-hs-14",
+     "type": "tf",
+     "stem": "An app on a phone is software.",
+     "answer": true,
+     "explain": "Apps are programs, so they are software."
+    },
+    {
+     "id": "co-hs-15",
+     "type": "explain",
+     "stem": "Explain the difference between system software and application software. Give an example of each.",
+     "marks": 4,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "System software runs / manages the computer itself."
+       },
+       {
+        "point": "An example of system software: an operating system such as Windows / macOS / Android, or a utility such as antivirus."
+       },
+       {
+        "point": "Application software does a job / task for the user."
+       },
+       {
+        "point": "An example of an application: word processor / browser / spreadsheet / game."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well.",
+       "4": "Four correct points, or fewer points explained in detail."
+      },
+      "modelAnswer": "System software runs the computer itself, for example the operating system Windows, which manages files, memory and devices. Application software does a task for the user, for example a word processor for writing letters."
+     },
+     "explain": "System = runs the computer; application = does a job for you."
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "number": 4,
+   "title": "Secondary storage and units",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Why we need storage that keeps data with the power off, the main kinds (hard disk, SSD, optical, USB flash, cloud) and how to pick one, plus the units: bits, bytes, kilobytes up to terabytes.",
+   "images": [],
+   "facts": [
+    "**Primary memory** (RAM) is fast but **volatile**. **Secondary storage** is **non-volatile**: it keeps files and programs when the power is off.",
+    "**Hard disk drive (HDD):** **magnetic** spinning disks read by a moving arm. **Big capacity, cheap per gigabyte**, but has moving parts, so slower and can break if dropped.",
+    "**Solid state drive (SSD):** **flash memory**, **no moving parts**. **Faster**, quieter, tougher and uses less power — but costs more per gigabyte. Used in most laptops and phones.",
+    "**Optical discs** (CD, DVD, Blu-ray) are read by a **laser**. Cheap and portable, but small capacity (CD about 700 MB, DVD 4.7 GB, Blu-ray 25 GB) and easily scratched.",
+    "**USB flash drives** and **memory cards** use flash memory too: small, **portable**, but easy to lose.",
+    "**Cloud storage** keeps your files on **someone else's servers**, reached **over the internet**. You can get them from any device and they're backed up — but you **need an internet connection** and you trust the company with your data.",
+    "To choose storage, think about **capacity** (how much it holds), **speed**, **portability**, **durability** (how tough), **cost**, and **reliability**.",
+    "**Units:** 1 **bit** is a single 0 or 1. **4 bits = 1 nibble**. **8 bits = 1 byte** (about one letter of text).",
+    "**1 kilobyte (KB) = 1,000 bytes**; **1 megabyte (MB) = 1,000 KB**; **1 gigabyte (GB) = 1,000 MB**; **1 terabyte (TB) = 1,000 GB**. Some books and teachers use **1,024** instead of 1,000 (strictly that's a *kibibyte*, KiB) — **both are accepted** in our questions."
+   ],
+   "keywords": [
+    [
+     "secondary storage",
+     "non-volatile storage that keeps data with the power off"
+    ],
+    [
+     "HDD",
+     "hard disk drive: magnetic spinning disks"
+    ],
+    [
+     "SSD",
+     "solid state drive: flash memory, no moving parts"
+    ],
+    [
+     "optical disc",
+     "CD, DVD or Blu-ray, read by a laser"
+    ],
+    [
+     "cloud storage",
+     "files kept on remote servers, reached over the internet"
+    ],
+    [
+     "capacity",
+     "how much data a device can hold"
+    ],
+    [
+     "bit",
+     "a single binary digit, 0 or 1"
+    ],
+    [
+     "byte",
+     "8 bits"
+    ],
+    [
+     "non-volatile",
+     "keeps its data without power"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-st-01",
+     "type": "mcq",
+     "stem": "Why do we need secondary storage?",
+     "answer": "RAM loses its data when the power goes off",
+     "choices": [
+      "The CPU is too slow",
+      "Monitors need somewhere to keep pictures",
+      "It makes the internet faster"
+     ],
+     "explain": "RAM is volatile; secondary storage keeps our work until next time."
+    },
+    {
+     "id": "co-st-02",
+     "type": "mcq",
+     "stem": "Which type of storage has spinning magnetic disks?",
+     "answer": "Hard disk drive (HDD)",
+     "choices": [
+      "Solid state drive (SSD)",
+      "USB flash drive",
+      "Blu-ray disc"
+     ],
+     "explain": "An HDD stores data magnetically on spinning platters."
+    },
+    {
+     "id": "co-st-03",
+     "type": "mcq",
+     "stem": "Which type of storage has no moving parts and uses flash memory?",
+     "answer": "Solid state drive (SSD)",
+     "choices": [
+      "Hard disk drive (HDD)",
+      "DVD",
+      "CD"
+     ],
+     "explain": "SSDs use flash memory chips, so nothing moves."
+    },
+    {
+     "id": "co-st-04",
+     "type": "mcq",
+     "stem": "Optical discs (CD, DVD, Blu-ray) are read using…",
+     "answer": "a laser",
+     "choices": [
+      "a magnet",
+      "a moving needle",
+      "the internet"
+     ],
+     "explain": "A laser reads tiny pits on the disc's surface."
+    },
+    {
+     "id": "co-st-05",
+     "type": "mcq",
+     "stem": "Which is the best reason a laptop uses an SSD rather than an HDD?",
+     "answer": "It's faster and tougher if the laptop is knocked",
+     "choices": [
+      "It's cheaper per gigabyte",
+      "It holds the most data for the money",
+      "It's read by a laser"
+     ],
+     "explain": "No moving parts makes an SSD fast and robust; an HDD is cheaper per gigabyte."
+    },
+    {
+     "id": "co-st-06",
+     "type": "mcq",
+     "stem": "Which storage would you choose to keep 10 years of family videos as cheaply as possible?",
+     "answer": "An external hard disk drive",
+     "choices": [
+      "A CD",
+      "A USB stick",
+      "RAM"
+     ],
+     "explain": "HDDs give the most space for the money."
+    },
+    {
+     "id": "co-st-07",
+     "type": "mcq",
+     "stem": "What is one disadvantage of cloud storage?",
+     "answer": "You need an internet connection to get your files",
+     "choices": [
+      "You can only use it on one computer",
+      "It has no capacity",
+      "It stops working when the power goes off"
+     ],
+     "explain": "Cloud files live on servers you reach over the internet."
+    },
+    {
+     "id": "co-st-08",
+     "type": "mcq",
+     "stem": "Which storage is the most portable for carrying homework between school and home?",
+     "answer": "USB flash drive",
+     "choices": [
+      "Internal hard drive",
+      "Desktop computer",
+      "Server"
+     ],
+     "explain": "A USB stick fits in your pocket (but back it up — they're easy to lose!)."
+    },
+    {
+     "id": "co-st-09",
+     "type": "short",
+     "stem": "What word describes how much data a storage device can hold?",
+     "answer": "capacity",
+     "accept": [
+      "storage capacity",
+      "size"
+     ],
+     "choices": [
+      "speed",
+      "durability",
+      "portability"
+     ],
+     "explain": "Capacity is measured in GB or TB."
+    },
+    {
+     "id": "co-st-10",
+     "type": "short",
+     "stem": "How many bits are there in one byte?",
+     "answer": "8",
+     "accept": [
+      "eight"
+     ],
+     "choices": [
+      "4",
+      "10",
+      "16"
+     ],
+     "explain": "8 bits = 1 byte.",
+     "match": "denary"
+    },
+    {
+     "id": "co-st-11",
+     "type": "short",
+     "stem": "How many bits are there in a nibble?",
+     "answer": "4",
+     "accept": [
+      "four"
+     ],
+     "choices": [
+      "8",
+      "2",
+      "16"
+     ],
+     "explain": "A nibble is half a byte: 4 bits.",
+     "match": "denary"
+    },
+    {
+     "id": "co-st-12",
+     "type": "mcq",
+     "stem": "Which list is in order from smallest to largest?",
+     "answer": "bit, byte, kilobyte, megabyte, gigabyte, terabyte",
+     "choices": [
+      "byte, bit, megabyte, kilobyte, terabyte, gigabyte",
+      "bit, kilobyte, byte, gigabyte, megabyte, terabyte",
+      "terabyte, gigabyte, megabyte, kilobyte, byte, bit"
+     ],
+     "explain": "Each step up is about 1,000 times bigger (after bit → byte, which is × 8)."
+    },
+    {
+     "id": "co-st-13",
+     "type": "mcq",
+     "stem": "Which is bigger: 2 GB or 1,500 MB?",
+     "answer": "2 GB",
+     "choices": [
+      "1,500 MB",
+      "They are the same",
+      "You can't compare them"
+     ],
+     "explain": "2 GB = 2,000 MB, which is more than 1,500 MB."
+    },
+    {
+     "id": "co-st-14",
+     "type": "short",
+     "gen": "units"
+    },
+    {
+     "id": "co-st-15",
+     "type": "short",
+     "gen": "units"
+    },
+    {
+     "id": "co-st-16",
+     "type": "short",
+     "gen": "units"
+    },
+    {
+     "id": "co-st-17",
+     "type": "short",
+     "gen": "units"
+    },
+    {
+     "id": "co-st-18",
+     "type": "explain",
+     "stem": "A student wants to store their coursework so they can use it at school and at home. Compare a USB flash drive and cloud storage for this.",
+     "marks": 4,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "USB: portable / small and works without the internet."
+       },
+       {
+        "point": "USB: can be lost, stolen or damaged / forgotten at home."
+       },
+       {
+        "point": "Cloud: can get the files from any device with internet."
+       },
+       {
+        "point": "Cloud: needs an internet connection."
+       },
+       {
+        "point": "Cloud: files are backed up / safe if a device breaks."
+       },
+       {
+        "point": "Cloud: you rely on the company / account security (a strong password)."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well.",
+       "4": "Four correct points, or fewer points explained in detail."
+      },
+      "modelAnswer": "A USB flash drive is small and works without the internet, but it is easy to lose or forget, and then the work is gone. Cloud storage lets them open the files on any device at school or home and keeps them backed up, but it needs an internet connection and a strong password. Cloud is probably better, as long as there is internet at both places."
+     },
+     "explain": "Cloud wins on access and backup; USB wins when there's no internet.",
+     "tip": "Give a good and a bad point for EACH, then say which you'd pick."
+    }
+   ]
+  },
+  {
+   "id": "binary",
+   "number": 5,
+   "title": "Binary",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Why computers use binary, the place values 128 64 32 16 8 4 2 1, and how to convert between binary and denary. The questions here get fresh numbers every time.",
+   "images": [],
+   "facts": [
+    "A computer is made of billions of tiny switches (**transistors**) that are either **on or off**. So it uses **binary**: **1 = on, 0 = off**. Two states are easy to store and hard to mix up.",
+    "We count in **denary** (base 10, digits 0–9). Binary is **base 2** (digits 0 and 1).",
+    "Binary place values **double** from right to left: **128, 64, 32, 16, 8, 4, 2, 1** (for 8 bits).",
+    "**Binary → denary:** write the place values over the bits and **add up the ones with a 1**. 1010 (4-bit) = 8 + 2 = **10**.",
+    "**Denary → binary:** go along the place values from the **biggest**: if it fits, write 1 and take it away; if not, write 0. 13 = 8 + 4 + 1 → **1101**.",
+    "**4 bits** store 0 to **15** (16 values). **8 bits (a byte)** store 0 to **255** (256 values). Each extra bit **doubles** the number of values.",
+    "**Leading zeros** don't change the value: 0000 1010 = 1010 = 10. We often write a byte as 8 bits, in two groups of 4.",
+    "Text, pictures and sound are binary too: each character has a binary **code** (e.g. ASCII: A = 65), and each pixel's colour is stored as a binary number."
+   ],
+   "keywords": [
+    [
+     "binary",
+     "base 2: a number system with only 0 and 1"
+    ],
+    [
+     "denary",
+     "base 10: our everyday numbers, digits 0–9"
+    ],
+    [
+     "bit",
+     "binary digit: one 0 or 1"
+    ],
+    [
+     "byte",
+     "8 bits — stores 0 to 255"
+    ],
+    [
+     "transistor",
+     "a tiny switch, on (1) or off (0)"
+    ],
+    [
+     "place value",
+     "what a column is worth: 1, 2, 4, 8, 16…"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-bi-01",
+     "type": "mcq",
+     "stem": "Why do computers use binary?",
+     "answer": "Their switches (transistors) have two states: on and off",
+     "choices": [
+      "Binary numbers are shorter than denary",
+      "Computers can only count to 2",
+      "It was invented by Microsoft"
+     ],
+     "explain": "On and off map onto 1 and 0."
+    },
+    {
+     "id": "co-bi-02",
+     "type": "short",
+     "stem": "What is the binary number system also called?",
+     "answer": "base 2",
+     "accept": [
+      "base two",
+      "base-2"
+     ],
+     "choices": [
+      "base 10",
+      "base 8",
+      "base 16"
+     ],
+     "explain": "Binary has two digits, 0 and 1, so it's base 2.",
+     "reject": [
+      "base 10",
+      "base 8",
+      "base 16"
+     ]
+    },
+    {
+     "id": "co-bi-03",
+     "type": "short",
+     "stem": "What do we call our everyday base 10 number system?",
+     "answer": "denary",
+     "accept": [
+      "decimal",
+      "base 10"
+     ],
+     "choices": [
+      "binary",
+      "hexadecimal",
+      "octal"
+     ],
+     "explain": "Denary (decimal) uses the ten digits 0–9.",
+     "reject": [
+      "base 16",
+      "base 2",
+      "base 8"
+     ]
+    },
+    {
+     "id": "co-bi-04",
+     "type": "mcq",
+     "stem": "What are the place values of an 8-bit binary number, from left to right?",
+     "answer": "128 64 32 16 8 4 2 1",
+     "choices": [
+      "1 2 4 8 16 32 64 128",
+      "100 90 80 70 60 50 40 30",
+      "8 7 6 5 4 3 2 1"
+     ],
+     "explain": "They double each time, with the biggest on the left."
+    },
+    {
+     "id": "co-bi-05",
+     "type": "short",
+     "stem": "What is the largest number an 8-bit byte can store, in denary?",
+     "answer": "255",
+     "accept": [],
+     "choices": [
+      "256",
+      "128",
+      "100"
+     ],
+     "explain": "11111111 = 128+64+32+16+8+4+2+1 = 255.",
+     "match": "denary"
+    },
+    {
+     "id": "co-bi-06",
+     "type": "short",
+     "stem": "Write the largest 4-bit number in binary.",
+     "answer": "1111",
+     "accept": [],
+     "choices": [
+      "0000",
+      "1000",
+      "0111"
+     ],
+     "explain": "All four bits on: 8 + 4 + 2 + 1 = 15.",
+     "match": "binary"
+    },
+    {
+     "id": "co-bi-07",
+     "type": "tf",
+     "stem": "0000 1010 and 1010 are the same number.",
+     "answer": true,
+     "explain": "Leading zeros are like writing 007 for 7 — they don't change the value."
+    },
+    {
+     "id": "co-bi-08",
+     "type": "tf",
+     "stem": "Adding one more bit doubles how many different values you can store.",
+     "answer": true,
+     "explain": "Each bit doubles the patterns: 4 bits = 16, 5 bits = 32, 8 bits = 256."
+    },
+    {
+     "id": "co-bi-09",
+     "type": "short",
+     "gen": "den2bin4"
+    },
+    {
+     "id": "co-bi-10",
+     "type": "short",
+     "gen": "den2bin4"
+    },
+    {
+     "id": "co-bi-11",
+     "type": "short",
+     "gen": "bin2den4"
+    },
+    {
+     "id": "co-bi-12",
+     "type": "short",
+     "gen": "bin2den4"
+    },
+    {
+     "id": "co-bi-13",
+     "type": "short",
+     "gen": "den2bin8"
+    },
+    {
+     "id": "co-bi-14",
+     "type": "short",
+     "gen": "den2bin8"
+    },
+    {
+     "id": "co-bi-15",
+     "type": "short",
+     "gen": "den2bin8"
+    },
+    {
+     "id": "co-bi-16",
+     "type": "short",
+     "gen": "bin2den8"
+    },
+    {
+     "id": "co-bi-17",
+     "type": "short",
+     "gen": "bin2den8"
+    },
+    {
+     "id": "co-bi-18",
+     "type": "short",
+     "gen": "bin2den8"
+    },
+    {
+     "id": "co-bi-19",
+     "type": "short",
+     "gen": "bin-max"
+    },
+    {
+     "id": "co-bi-20",
+     "type": "short",
+     "gen": "bin-max"
+    },
+    {
+     "id": "co-bi-21",
+     "type": "explain",
+     "stem": "Explain why computers store data in binary.",
+     "marks": 2,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "A computer is made of switches / transistors / circuits."
+       },
+       {
+        "point": "They only have two states: on and off."
+       },
+       {
+        "point": "On and off can stand for 1 and 0."
+       },
+       {
+        "point": "Two states are simple and reliable to store / hard to mix up."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well."
+      },
+      "modelAnswer": "A computer is built from billions of tiny switches called transistors. Each one can only be on or off, which stands for 1 or 0, so all data has to be stored as binary."
+     },
+     "explain": "Switches, two states, 1 and 0."
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "number": 6,
+   "title": "The internet, the web and browsers",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "The internet is the network; the World Wide Web is the pages on it; a browser is the program you use to view them; a search engine finds them. Plus what the parts of a URL mean.",
+   "images": [],
+   "facts": [
+    "The **internet** is a **worldwide network of networks**: millions of computers joined by cables, Wi-Fi, routers and satellites. It is the **hardware and connections**.",
+    "The **World Wide Web (WWW)** is the huge collection of **web pages and websites**, joined by **hyperlinks**, that you reach **over the internet**. It is a **service that uses the internet** — so are email, online games and video calls.",
+    "The web was invented by **Tim Berners-Lee** in **1989** (first website 1991). The internet is older: it grew from **ARPANET** (1969).",
+    "A **web browser** is the **program** you use to view web pages: **Chrome, Edge, Safari, Firefox**.",
+    "A **search engine** is a **website** that finds pages for you: **Google, Bing, DuckDuckGo**. It searches an **index** of pages it has already visited with programs called **crawlers**.",
+    "A **URL** (uniform resource locator) is a **web address**, e.g. **https://www.example.co.uk/news/sport**: **https://** = the protocol (the rules), **www.example.co.uk** = the **domain name**, **/news/sport** = the path to the page.",
+    "**HTTPS** (with a **padlock**) means the connection is **encrypted** (scrambled) so others can't read it. HTTP is the plain version.",
+    "Domain endings hint at who runs a site: **.gov.uk** (UK government), **.ac.uk** (UK university), **.sch.uk** (UK school), **.org** (often charities), **.com / .co.uk** (often businesses).",
+    "A **hyperlink** is text or a picture you click to go to another page. A **web server** is a computer that stores websites and sends pages to browsers."
+   ],
+   "keywords": [
+    [
+     "internet",
+     "a worldwide network of networks (the hardware and connections)"
+    ],
+    [
+     "World Wide Web",
+     "all the web pages and websites, joined by links, reached over the internet"
+    ],
+    [
+     "web browser",
+     "a program for viewing web pages (Chrome, Safari)"
+    ],
+    [
+     "search engine",
+     "a website that finds pages (Google, Bing)"
+    ],
+    [
+     "URL",
+     "a web address"
+    ],
+    [
+     "domain name",
+     "the name part of a URL, e.g. bbc.co.uk"
+    ],
+    [
+     "HTTPS",
+     "secure, encrypted way of sending web pages"
+    ],
+    [
+     "hyperlink",
+     "clickable text or picture that goes to another page"
+    ],
+    [
+     "web server",
+     "a computer that stores websites and sends out pages"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-wb-01",
+     "type": "mcq",
+     "stem": "What is the internet?",
+     "answer": "A worldwide network of networks",
+     "choices": [
+      "All the web pages in the world",
+      "A program for viewing websites",
+      "A search engine"
+     ],
+     "explain": "The internet is the connections and hardware; the web is the pages."
+    },
+    {
+     "id": "co-wb-02",
+     "type": "mcq",
+     "stem": "What is the World Wide Web?",
+     "answer": "All the web pages and websites, linked together, that you reach over the internet",
+     "choices": [
+      "The cables under the sea",
+      "A type of computer",
+      "Google"
+     ],
+     "explain": "The web is one service that runs on the internet."
+    },
+    {
+     "id": "co-wb-03",
+     "type": "tf",
+     "stem": "The internet and the World Wide Web are the same thing.",
+     "answer": false,
+     "explain": "The web is a service that uses the internet — like email, which also uses it."
+    },
+    {
+     "id": "co-wb-04",
+     "type": "mcq",
+     "stem": "Which of these uses the internet but is NOT the World Wide Web?",
+     "answer": "Sending an email in an email app",
+     "choices": [
+      "Reading a news website",
+      "Clicking a hyperlink",
+      "Looking at a web page"
+     ],
+     "explain": "Email is a separate service that also travels over the internet."
+    },
+    {
+     "id": "co-wb-05",
+     "type": "short",
+     "stem": "Who invented the World Wide Web?",
+     "answer": "Tim Berners-Lee",
+     "accept": [
+      "Berners-Lee",
+      "Tim Berners Lee",
+      "Sir Tim Berners-Lee"
+     ],
+     "choices": [
+      "Bill Gates",
+      "Steve Jobs",
+      "Alan Turing"
+     ],
+     "explain": "Tim Berners-Lee came up with the web in 1989 while working at CERN."
+    },
+    {
+     "id": "co-wb-06",
+     "type": "mcq",
+     "stem": "Which of these is a web browser?",
+     "answer": "Firefox",
+     "choices": [
+      "Google Search",
+      "Windows",
+      "Wi-Fi"
+     ],
+     "explain": "Firefox is a program for viewing web pages. Google Search is a search engine (a website)."
+    },
+    {
+     "id": "co-wb-07",
+     "type": "mcq",
+     "stem": "Which of these is a search engine?",
+     "answer": "Bing",
+     "choices": [
+      "Safari",
+      "Edge",
+      "Chrome"
+     ],
+     "explain": "Bing finds pages; Safari, Edge and Chrome are browsers you view them in."
+    },
+    {
+     "id": "co-wb-08",
+     "type": "short",
+     "stem": "What do the letters URL stand for?",
+     "answer": "uniform resource locator",
+     "accept": [
+      "universal resource locator"
+     ],
+     "choices": [
+      "useful reading link",
+      "united resource line",
+      "user reference location"
+     ],
+     "explain": "A URL is the full address of a page."
+    },
+    {
+     "id": "co-wb-09",
+     "type": "mcq",
+     "stem": "In https://www.example.co.uk/news, which part is the domain name?",
+     "answer": "www.example.co.uk",
+     "choices": [
+      "https://",
+      "/news",
+      ".uk only"
+     ],
+     "explain": "The domain name says which website; the path (/news) says which page on it."
+    },
+    {
+     "id": "co-wb-10",
+     "type": "mcq",
+     "stem": "What does the padlock and https:// in the address bar tell you?",
+     "answer": "The connection is encrypted",
+     "choices": [
+      "The website is always telling the truth",
+      "The website is free",
+      "The page has no adverts"
+     ],
+     "explain": "HTTPS scrambles the data on the way — but a scam site can have a padlock too."
+    },
+    {
+     "id": "co-wb-11",
+     "type": "mcq",
+     "stem": "Which domain ending is used by the UK government?",
+     "answer": ".gov.uk",
+     "choices": [
+      ".com",
+      ".org",
+      ".co.uk"
+     ],
+     "explain": "Only government bodies can use .gov.uk."
+    },
+    {
+     "id": "co-wb-12",
+     "type": "mcq",
+     "stem": "What does a search engine actually search when you type in a search?",
+     "answer": "Its index of pages it has already visited",
+     "choices": [
+      "Every computer in the world, live",
+      "Only your own files",
+      "Your browser history only"
+     ],
+     "explain": "Programs called crawlers visit pages ahead of time and build an index."
+    },
+    {
+     "id": "co-wb-13",
+     "type": "short",
+     "stem": "What do we call clickable text or a picture that takes you to another page?",
+     "answer": "hyperlink",
+     "accept": [
+      "link",
+      "a link",
+      "a hyperlink"
+     ],
+     "choices": [
+      "URL",
+      "browser",
+      "domain"
+     ],
+     "explain": "Hyperlinks join the pages of the web together."
+    },
+    {
+     "id": "co-wb-14",
+     "type": "explain",
+     "stem": "Explain the difference between the internet and the World Wide Web.",
+     "marks": 3,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "The internet is a worldwide network of networks / connected computers."
+       },
+       {
+        "point": "The internet is the hardware / cables / connections."
+       },
+       {
+        "point": "The web is the collection of web pages / websites."
+       },
+       {
+        "point": "The web is accessed / runs over the internet (it is a service that uses the internet)."
+       },
+       {
+        "point": "Other services also use the internet, e.g. email / online gaming."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well."
+      },
+      "modelAnswer": "The internet is a worldwide network of networks — the computers, cables and routers that are joined together. The World Wide Web is the collection of web pages and websites, linked by hyperlinks, that we reach over the internet using a browser. So the web is one service that uses the internet; email is another."
+     },
+     "explain": "Internet = network (roads); web = pages (one kind of traffic on the roads).",
+     "tip": "Say what each one IS, then how they are linked."
+    }
+   ]
+  },
+  {
+   "id": "searching",
+   "number": 7,
+   "title": "Searching well",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "How to find what you need with fewer, better results: good keywords, AND / OR / NOT, quotation marks for exact phrases — and how to tell whether a website can be trusted.",
+   "images": [],
+   "facts": [
+    "Use a few **keywords**, not a whole sentence: *volcano eruption 2010 Iceland* works better than *what was the volcano that erupted in Iceland in 2010*.",
+    "**AND** — pages must have **both** words: *cats AND dogs*. It **narrows** the search (fewer results). Most search engines add AND between words for you.",
+    "**OR** — pages with **either** word: *football OR soccer*. It **widens** the search (more results).",
+    "**NOT** — leaves a word **out**: *jaguar NOT car*. In Google you type a **minus** sign instead: *jaguar -car*.",
+    "**Quotation marks** search for the **exact phrase** in that order: *\"Great Fire of London\"*.",
+    "**Is it reliable?** Check **who wrote it** (an expert? an organisation?), **when** (is it up to date?), **why** (to inform, or to sell or persuade?), and **check it on two or three other sites**.",
+    "Warning signs: lots of adverts, spelling mistakes, no author or date, one-sided opinions, a site anyone can edit (a wiki — good for a start, but check its sources).",
+    "The **first result is not always the best** — the top ones may be **adverts** (marked “Sponsored”)."
+   ],
+   "keywords": [
+    [
+     "keyword",
+     "an important word you type into a search"
+    ],
+    [
+     "AND",
+     "both words must appear — narrows the search"
+    ],
+    [
+     "OR",
+     "either word — widens the search"
+    ],
+    [
+     "NOT",
+     "leave a word out (- in Google)"
+    ],
+    [
+     "quotation marks",
+     "search for an exact phrase"
+    ],
+    [
+     "reliable",
+     "can be trusted to be accurate"
+    ],
+    [
+     "bias",
+     "showing only one side of an argument"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-se-01",
+     "type": "short",
+     "stem": "Which Boolean operator finds pages that contain both words?",
+     "answer": "AND",
+     "accept": [],
+     "choices": [
+      "OR",
+      "NOT",
+      "NOR"
+     ],
+     "explain": "AND needs both words, so it narrows the search."
+    },
+    {
+     "id": "co-se-02",
+     "type": "short",
+     "stem": "Which Boolean operator finds pages with either word?",
+     "answer": "OR",
+     "accept": [],
+     "choices": [
+      "AND",
+      "NOT",
+      "NOR"
+     ],
+     "explain": "OR is happy with either word, so it widens the search."
+    },
+    {
+     "id": "co-se-03",
+     "type": "short",
+     "stem": "Which Boolean operator leaves a word out of the results?",
+     "answer": "NOT",
+     "accept": [
+      "minus",
+      "minus sign"
+     ],
+     "choices": [
+      "AND",
+      "OR",
+      "NOR"
+     ],
+     "explain": "NOT removes pages with that word: jaguar NOT car."
+    },
+    {
+     "id": "co-se-04",
+     "type": "mcq",
+     "stem": "You want pages about the animal jaguar, not the car. Which search is best?",
+     "answer": "jaguar -car",
+     "choices": [
+      "jaguar AND car",
+      "jaguar OR car",
+      "car"
+     ],
+     "explain": "The minus sign (NOT) removes pages about the car."
+    },
+    {
+     "id": "co-se-05",
+     "type": "mcq",
+     "stem": "You want pages about the exact phrase Great Fire of London. Which search is best?",
+     "answer": "\"Great Fire of London\"",
+     "choices": [
+      "Great OR Fire OR London",
+      "Great -Fire London",
+      "fire"
+     ],
+     "explain": "Quotation marks keep the words together in that order."
+    },
+    {
+     "id": "co-se-06",
+     "type": "mcq",
+     "stem": "Which search will give the MOST results?",
+     "answer": "football OR soccer",
+     "choices": [
+      "football AND soccer",
+      "football -soccer",
+      "\"football soccer\""
+     ],
+     "explain": "OR accepts pages with either word, so it finds the most."
+    },
+    {
+     "id": "co-se-07",
+     "type": "mcq",
+     "stem": "Which search will give the FEWEST results?",
+     "answer": "\"the cat sat on the mat\"",
+     "choices": [
+      "cat OR mat",
+      "cat",
+      "cat mat"
+     ],
+     "explain": "An exact phrase is the most specific search."
+    },
+    {
+     "id": "co-se-08",
+     "type": "mcq",
+     "stem": "Which is the best search to find out when the Eiffel Tower was built?",
+     "answer": "Eiffel Tower built year",
+     "choices": [
+      "I want to know about a tower in France please",
+      "tower",
+      "France"
+     ],
+     "explain": "A few key words work better than a sentence or a single word."
+    },
+    {
+     "id": "co-se-09",
+     "type": "tf",
+     "stem": "Using AND narrows a search, so you get fewer results.",
+     "answer": true,
+     "explain": "Both words have to appear, so fewer pages match."
+    },
+    {
+     "id": "co-se-10",
+     "type": "tf",
+     "stem": "The first result in a search engine is always the most reliable.",
+     "answer": false,
+     "explain": "Top results may be adverts, and ranking isn't the same as truth."
+    },
+    {
+     "id": "co-se-11",
+     "type": "mcq",
+     "stem": "Which is the best sign that a website is reliable?",
+     "answer": "It is written by an expert organisation and the facts match other sites",
+     "choices": [
+      "It has lots of adverts",
+      "It has bright colours",
+      "It is the first result"
+     ],
+     "explain": "Check who wrote it and cross-check with other sources."
+    },
+    {
+     "id": "co-se-12",
+     "type": "mcq",
+     "stem": "Which is a warning sign that a website might NOT be reliable?",
+     "answer": "No author, no date and lots of spelling mistakes",
+     "choices": [
+      "It ends in .gov.uk",
+      "It lists its sources",
+      "It was updated this year"
+     ],
+     "explain": "Without an author or date you can't check who wrote it or if it's current."
+    },
+    {
+     "id": "co-se-13",
+     "type": "mcq",
+     "stem": "Why should you check a fact on more than one website?",
+     "answer": "One site may be wrong or biased",
+     "choices": [
+      "Search engines need you to",
+      "It makes the internet faster",
+      "To get more adverts"
+     ],
+     "explain": "If several trustworthy sites agree, the fact is more likely to be right."
+    },
+    {
+     "id": "co-se-14",
+     "type": "explain",
+     "stem": "Describe three things you could check to decide whether a website is reliable.",
+     "marks": 3,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Who wrote it — the author / organisation is an expert or well known."
+       },
+       {
+        "point": "When it was written or updated — it's up to date."
+       },
+       {
+        "point": "Why it was written — to inform rather than to sell / persuade (bias)."
+       },
+       {
+        "point": "Whether the facts match other trustworthy websites (cross-check)."
+       },
+       {
+        "point": "The domain, e.g. .gov.uk / .ac.uk / a known organisation."
+       },
+       {
+        "point": "Spelling and grammar / lots of adverts / sources listed."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well."
+      },
+      "modelAnswer": "I would check who wrote it, to see if they are an expert or a trusted organisation. I would check the date, to make sure it is up to date. And I would check the same facts on two or three other websites to see if they agree."
+     },
+     "explain": "Who, when, why — and check elsewhere."
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "number": 8,
+   "title": "Algorithms and problem solving",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Computational thinking: decomposition, abstraction, pattern recognition and algorithms; flowchart symbols; sequence, selection and iteration; and following and fixing a simple algorithm.",
+   "images": [],
+   "facts": [
+    "An **algorithm** is a **step-by-step set of instructions** to solve a problem or do a task. A recipe is an algorithm. A **program** is an algorithm written in a language a computer understands.",
+    "**Decomposition** = **breaking a big problem into smaller parts** that are easier to solve (making a game → the player, the scoring, the levels…).",
+    "**Abstraction** = **leaving out the detail that doesn't matter** and keeping what does. A London Underground map shows the stops and lines, not the real bends and distances.",
+    "**Pattern recognition** = **spotting things that are the same** (or similar) so you can solve them the same way.",
+    "**Sequence** = steps done **in order**. **Selection** = a **decision** (if … then … else). **Iteration** = **repeating** steps (a loop).",
+    "**Flowchart symbols:** **oval (rounded box) = start / end**; **parallelogram = input / output**; **rectangle = process** (a step, e.g. a calculation); **diamond = decision** (a yes/no question, with two arrows out); **arrows** show the order.",
+    "**Pseudocode** is an algorithm written in plain, code-like English, not any real programming language.",
+    "To **follow** (trace) an algorithm, do exactly what each step says, in order, and write down the values as they change. If the result is wrong, look for the **step that is missing, in the wrong order, or has the wrong condition** — that's **debugging**."
+   ],
+   "keywords": [
+    [
+     "algorithm",
+     "step-by-step instructions to solve a problem"
+    ],
+    [
+     "decomposition",
+     "breaking a problem into smaller parts"
+    ],
+    [
+     "abstraction",
+     "removing unnecessary detail"
+    ],
+    [
+     "pattern recognition",
+     "spotting similarities to reuse a solution"
+    ],
+    [
+     "sequence",
+     "steps in order"
+    ],
+    [
+     "selection",
+     "a decision: if … else"
+    ],
+    [
+     "iteration",
+     "repeating steps (a loop)"
+    ],
+    [
+     "flowchart",
+     "a diagram of an algorithm using symbols and arrows"
+    ],
+    [
+     "pseudocode",
+     "an algorithm written in code-like plain English"
+    ],
+    [
+     "debugging",
+     "finding and fixing errors"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-al-01",
+     "type": "short",
+     "stem": "What do we call a step-by-step set of instructions to solve a problem?",
+     "answer": "algorithm",
+     "accept": [
+      "an algorithm"
+     ],
+     "choices": [
+      "abstraction",
+      "decomposition",
+      "iteration"
+     ],
+     "explain": "An algorithm is the plan; a program is that plan written in code."
+    },
+    {
+     "id": "co-al-02",
+     "type": "short",
+     "stem": "What is it called when you break a big problem into smaller, easier parts?",
+     "answer": "decomposition",
+     "accept": [],
+     "choices": [
+      "abstraction",
+      "iteration",
+      "selection"
+     ],
+     "explain": "De-compose: take it apart into pieces."
+    },
+    {
+     "id": "co-al-03",
+     "type": "short",
+     "stem": "What is it called when you remove detail that isn't needed?",
+     "answer": "abstraction",
+     "accept": [],
+     "choices": [
+      "decomposition",
+      "selection",
+      "iteration"
+     ],
+     "explain": "Abstraction keeps only the important information."
+    },
+    {
+     "id": "co-al-04",
+     "type": "short",
+     "stem": "What is it called when you spot things that are the same, so you can solve them in the same way?",
+     "answer": "pattern recognition",
+     "accept": [
+      "patterns",
+      "recognising patterns",
+      "pattern spotting"
+     ],
+     "choices": [
+      "abstraction",
+      "decomposition",
+      "sequence"
+     ],
+     "explain": "Seeing a pattern lets you reuse a solution."
+    },
+    {
+     "id": "co-al-05",
+     "type": "mcq",
+     "stem": "A Tube map leaves out the real distances and the streets. This is an example of…",
+     "answer": "abstraction",
+     "choices": [
+      "decomposition",
+      "iteration",
+      "a loop"
+     ],
+     "explain": "It keeps only what travellers need: the stations and the lines."
+    },
+    {
+     "id": "co-al-06",
+     "type": "mcq",
+     "stem": "Planning a school trip by splitting it into transport, food, money and permission slips is…",
+     "answer": "decomposition",
+     "choices": [
+      "abstraction",
+      "iteration",
+      "selection"
+     ],
+     "explain": "You've broken one big job into smaller jobs."
+    },
+    {
+     "id": "co-al-07",
+     "type": "short",
+     "stem": "Which flowchart shape is used for a decision?",
+     "answer": "diamond",
+     "accept": [
+      "a diamond",
+      "rhombus"
+     ],
+     "choices": [
+      "rectangle",
+      "oval",
+      "parallelogram"
+     ],
+     "explain": "A diamond asks a yes/no question and has two arrows out.",
+     "reject": [
+      "rectangle",
+      "oval",
+      "parallelogram"
+     ]
+    },
+    {
+     "id": "co-al-08",
+     "type": "short",
+     "stem": "Which flowchart shape is used for input or output?",
+     "answer": "parallelogram",
+     "accept": [
+      "a parallelogram"
+     ],
+     "choices": [
+      "diamond",
+      "rectangle",
+      "oval"
+     ],
+     "explain": "A parallelogram (slanted box) shows data going in or out.",
+     "reject": [
+      "rectangle",
+      "diamond",
+      "oval"
+     ]
+    },
+    {
+     "id": "co-al-09",
+     "type": "short",
+     "stem": "Which flowchart shape is used for start and end?",
+     "answer": "oval",
+     "accept": [
+      "an oval",
+      "rounded rectangle",
+      "terminator",
+      "ellipse"
+     ],
+     "choices": [
+      "diamond",
+      "rectangle",
+      "parallelogram"
+     ],
+     "explain": "The oval (terminator) begins and ends the flowchart.",
+     "reject": [
+      "rectangle",
+      "diamond",
+      "parallelogram"
+     ]
+    },
+    {
+     "id": "co-al-10",
+     "type": "short",
+     "stem": "Which flowchart shape is used for a process, like a calculation?",
+     "answer": "rectangle",
+     "accept": [
+      "a rectangle",
+      "box"
+     ],
+     "choices": [
+      "diamond",
+      "oval",
+      "parallelogram"
+     ],
+     "explain": "A plain rectangle is a step that does something.",
+     "reject": [
+      "diamond",
+      "oval",
+      "parallelogram"
+     ]
+    },
+    {
+     "id": "co-al-11",
+     "type": "short",
+     "stem": "What is the name for repeating steps in an algorithm?",
+     "answer": "iteration",
+     "accept": [
+      "loop",
+      "a loop",
+      "looping",
+      "repetition"
+     ],
+     "choices": [
+      "selection",
+      "sequence",
+      "abstraction"
+     ],
+     "explain": "Iteration means repeating — loops like repeat, for and while."
+    },
+    {
+     "id": "co-al-12",
+     "type": "short",
+     "stem": "What is the name for making a decision (if … else) in an algorithm?",
+     "answer": "selection",
+     "accept": [
+      "if statement",
+      "decision"
+     ],
+     "choices": [
+      "sequence",
+      "iteration",
+      "abstraction"
+     ],
+     "explain": "Selection chooses which steps to do."
+    },
+    {
+     "id": "co-al-13",
+     "type": "short",
+     "stem": "What is the name for steps carried out one after another, in order?",
+     "answer": "sequence",
+     "accept": [
+      "sequencing"
+     ],
+     "choices": [
+      "selection",
+      "iteration",
+      "abstraction"
+     ],
+     "explain": "Sequence is order: do step 1, then step 2…"
+    },
+    {
+     "id": "co-al-14",
+     "type": "mcq",
+     "stem": "An algorithm says: 1. Put toast in the toaster. 2. Butter the bread. 3. Get the bread out. What is wrong?",
+     "answer": "The steps are in the wrong order",
+     "choices": [
+      "It needs a loop",
+      "It needs a decision",
+      "Nothing is wrong"
+     ],
+     "explain": "You need the bread out before you can toast or butter it — sequence matters."
+    },
+    {
+     "id": "co-al-15",
+     "type": "mcq",
+     "stem": "An algorithm: “Set total to 0. Repeat 3 times: add 5 to total. Output total.” What is output?",
+     "answer": "15",
+     "choices": [
+      "5",
+      "8",
+      "0"
+     ],
+     "explain": "Total goes 5, 10, 15, then 15 is output."
+    },
+    {
+     "id": "co-al-16",
+     "type": "mcq",
+     "stem": "An algorithm should output “Adult” for anyone aged 18 or over, but it says: “If age > 18, output Adult, else output Child.” What goes wrong?",
+     "answer": "An 18-year-old is called a Child",
+     "choices": [
+      "Nobody is called an Adult",
+      "A 10-year-old is called an Adult",
+      "Nothing — it works"
+     ],
+     "explain": "> means 'more than', so 18 doesn't count. It should be age >= 18."
+    },
+    {
+     "id": "co-al-17",
+     "type": "short",
+     "gen": "scratch-repeat"
+    },
+    {
+     "id": "co-al-18",
+     "type": "explain",
+     "stem": "Explain what abstraction and decomposition mean, with an example of each.",
+     "marks": 4,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Decomposition: breaking a problem down into smaller parts."
+       },
+       {
+        "point": "A sensible example of decomposition (e.g. making a game: graphics, scoring, levels)."
+       },
+       {
+        "point": "Abstraction: removing / ignoring detail that isn't needed, keeping what matters."
+       },
+       {
+        "point": "A sensible example of abstraction (e.g. a Tube map, a game character not needing every real detail)."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well.",
+       "4": "Four correct points, or fewer points explained in detail."
+      },
+      "modelAnswer": "Decomposition means breaking a big problem into smaller parts, like splitting making a game into the characters, the scoring and the levels. Abstraction means leaving out details that don't matter, like a Tube map that shows the stations but not the real streets."
+     },
+     "explain": "Decomposition = break it down; abstraction = leave out detail."
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "number": 9,
+   "title": "E-safety and the school network",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Using the school network safely and sensibly: your username and a strong password, logging off, sensible file names and folders, backups — and staying safe online.",
+   "images": [],
+   "facts": [
+    "A **network** is computers **connected together** to share files, printers and the internet. At school, a **server** stores everyone's work and checks who logs on.",
+    "Your **username** says **who you are**; your **password** proves it. **Never share your password** — anything done on your account looks like you did it.",
+    "A **strong password** is **long** (at least 8 characters, longer is better), mixes **upper and lower case, numbers and symbols**, and is **not** your name, birthday or pet. Three random words work well: *PurpleTigerSpoon7!*",
+    "**Log off** (or **lock** the screen: **Windows key + L**) whenever you leave a computer, so nobody can use your account.",
+    "Give files **sensible names** that say what they are: *Science-Cells-Homework* not *Document1*. Keep them in **folders** by subject, so you can find them again.",
+    "A **backup** is a **copy** of your files kept somewhere else, so you don't lose them if something goes wrong. Save often!",
+    "**Online safety:** keep **personal information** private (full name, address, school, phone number, photos in uniform). People online may not be who they say they are.",
+    "**Phishing** = fake messages pretending to be from a real company to trick you into giving your password or clicking a bad link. Don't click — check with an adult.",
+    "If anything online upsets or worries you — **cyberbullying**, strange messages, someone asking to meet — **don't reply, keep evidence (screenshot), block, and tell a trusted adult**."
+   ],
+   "keywords": [
+    [
+     "network",
+     "computers connected to share resources"
+    ],
+    [
+     "server",
+     "a computer that provides services (files, logins) to others on a network"
+    ],
+    [
+     "username",
+     "the name that identifies you on a system"
+    ],
+    [
+     "password",
+     "a secret that proves you are you"
+    ],
+    [
+     "log off",
+     "sign out so no one else can use your account"
+    ],
+    [
+     "backup",
+     "a copy of files kept somewhere else"
+    ],
+    [
+     "phishing",
+     "fake messages that try to steal your details"
+    ],
+    [
+     "cyberbullying",
+     "bullying using technology"
+    ],
+    [
+     "personal information",
+     "details that identify you: name, address, school, phone"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-nw-01",
+     "type": "mcq",
+     "stem": "Which is the strongest password?",
+     "answer": "Blue!Kettle7Moon",
+     "choices": [
+      "password123",
+      "Sam2014",
+      "qwerty"
+     ],
+     "explain": "Long, mixed case, numbers and symbols, and not about you."
+    },
+    {
+     "id": "co-nw-02",
+     "type": "mcq",
+     "stem": "Why should you never tell a friend your password?",
+     "answer": "Anything done on your account would look like you did it",
+     "choices": [
+      "It wears the password out",
+      "The computer will slow down",
+      "Passwords only work once"
+     ],
+     "explain": "Your account is your identity on the network."
+    },
+    {
+     "id": "co-nw-03",
+     "type": "mcq",
+     "stem": "What should you do when you leave a school computer, even for a minute?",
+     "answer": "Log off or lock the screen",
+     "choices": [
+      "Turn the monitor off only",
+      "Leave it so you can come back",
+      "Unplug the keyboard"
+     ],
+     "explain": "Otherwise anyone could use your account."
+    },
+    {
+     "id": "co-nw-04",
+     "type": "mcq",
+     "stem": "Which is the best file name for your history homework?",
+     "answer": "History-Normans-Homework",
+     "choices": [
+      "Document1",
+      "asdfgh",
+      "homework homework homework"
+     ],
+     "explain": "A good name tells you what's inside without opening it."
+    },
+    {
+     "id": "co-nw-05",
+     "type": "short",
+     "stem": "What is a copy of your files, kept somewhere else in case the original is lost, called?",
+     "answer": "backup",
+     "accept": [
+      "a backup",
+      "back up",
+      "back-up",
+      "copy"
+     ],
+     "choices": [
+      "virus",
+      "folder",
+      "server"
+     ],
+     "explain": "Backups save you when a file is deleted, corrupted or a device breaks."
+    },
+    {
+     "id": "co-nw-06",
+     "type": "short",
+     "stem": "What do we call computers connected together to share files, printers and the internet?",
+     "answer": "network",
+     "accept": [
+      "a network",
+      "computer network",
+      "LAN"
+     ],
+     "choices": [
+      "server",
+      "browser",
+      "router"
+     ],
+     "explain": "A school network links all its computers."
+    },
+    {
+     "id": "co-nw-07",
+     "type": "mcq",
+     "stem": "On the school network, where is your work actually stored?",
+     "answer": "On a server",
+     "choices": [
+      "In the keyboard",
+      "In the monitor",
+      "On the printer"
+     ],
+     "explain": "The server stores files so you can get them from any school computer."
+    },
+    {
+     "id": "co-nw-08",
+     "type": "mcq",
+     "stem": "Why should you organise files into folders?",
+     "answer": "So you can find them again quickly",
+     "choices": [
+      "To make them smaller",
+      "To stop viruses",
+      "Folders make the computer faster"
+     ],
+     "explain": "A folder for each subject keeps work tidy and easy to find."
+    },
+    {
+     "id": "co-nw-09",
+     "type": "mcq",
+     "stem": "You get an email saying “Your account is locked — click here and type your password”. What is this most likely to be?",
+     "answer": "Phishing",
+     "choices": [
+      "A backup",
+      "A firewall",
+      "A browser update"
+     ],
+     "explain": "Real companies don't ask for your password by email."
+    },
+    {
+     "id": "co-nw-10",
+     "type": "mcq",
+     "stem": "Which of these is safe to share on a public profile?",
+     "answer": "Your favourite film",
+     "choices": [
+      "Your home address",
+      "Your school name and form",
+      "Your phone number"
+     ],
+     "explain": "Personal information could let a stranger find you."
+    },
+    {
+     "id": "co-nw-11",
+     "type": "mcq",
+     "stem": "Someone keeps sending you nasty messages online. What should you do first?",
+     "answer": "Don't reply, screenshot it, block them and tell a trusted adult",
+     "choices": [
+      "Send something nasty back",
+      "Delete everything and say nothing",
+      "Share your password with them"
+     ],
+     "explain": "Keep evidence and get help — it's not your fault."
+    },
+    {
+     "id": "co-nw-12",
+     "type": "tf",
+     "stem": "A password made from your pet's name and your birthday is a strong password.",
+     "answer": false,
+     "explain": "People who know you (or see your posts) could guess it."
+    },
+    {
+     "id": "co-nw-13",
+     "type": "tf",
+     "stem": "You should log off a shared computer when you finish.",
+     "answer": true,
+     "explain": "Logging off stops the next person using your account."
+    },
+    {
+     "id": "co-nw-14",
+     "type": "explain",
+     "stem": "Give three tips for keeping your account and work safe on the school network, and say why each one helps.",
+     "marks": 3,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Use a strong password, so it's hard to guess."
+       },
+       {
+        "point": "Never share your password, so no one can pretend to be you."
+       },
+       {
+        "point": "Log off / lock the screen when you leave, so no one uses your account."
+       },
+       {
+        "point": "Save work with sensible names in folders, so it isn't lost / you can find it."
+       },
+       {
+        "point": "Back up / save often, so you don't lose work if something goes wrong."
+       },
+       {
+        "point": "Don't click links in suspicious emails (phishing), so your password isn't stolen."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well."
+      },
+      "modelAnswer": "Use a strong password that is long and not about you, so nobody can guess it. Never share it, because anything done on your account looks like you. And always log off when you leave a computer, so nobody else can use your account or delete your work."
+     },
+     "explain": "Strong password, don't share, log off."
+    }
+   ]
+  },
+  {
+   "id": "websites",
+   "number": 10,
+   "title": "Multimedia and making websites",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Planning a multimedia product for its audience, the basics of HTML (tags like h1, p, a and img) and what makes a web page well or badly designed.",
+   "images": [],
+   "facts": [
+    "**Multimedia** means using **several kinds of media together**: text, images, sound, video and animation (a website, a presentation, a game).",
+    "Before you make anything, decide its **purpose** (to inform, entertain, persuade…) and its **target audience** (who it's for — age, interests, needs). They decide the words, colours, fonts and pictures you choose.",
+    "Only use images, music and video you're **allowed** to: your own, or ones with permission (e.g. Creative Commons — and credit them). Copying others' work can break **copyright**.",
+    "Web pages are written in **HTML** (HyperText Markup Language). **Tags** in angle brackets mark up the content, and most come in pairs: an opening tag and a **closing tag with a /**: <p>Hello</p>.",
+    "Key tags: **<h1>** main heading (h2, h3 smaller headings); **<p>** paragraph; **<a href=\"page.html\">** link (a = anchor, href = where it goes); **<img src=\"cat.jpg\" alt=\"A ginger cat\">** image (src = which file, alt = text describing it). <img> has no closing tag.",
+    "A page's structure: **<html>** around everything; **<head>** (with the **<title>** shown on the browser tab); **<body>** (everything you see on the page).",
+    "**CSS** (Cascading Style Sheets) sets the **style**: colours, fonts, sizes, layout. HTML = content and structure; CSS = how it looks.",
+    "**Good web design:** clear **navigation** (menu on every page), **consistent** layout and colours, easy-to-read fonts with good **contrast**, short text in chunks, pictures that load quickly, **alt text** for people using screen readers.",
+    "**Bad web design:** clashing colours, tiny or fancy fonts, walls of text, flashing things, broken links, no way back to the home page."
+   ],
+   "keywords": [
+    [
+     "multimedia",
+     "combining text, images, sound, video and animation"
+    ],
+    [
+     "target audience",
+     "the people a product is made for"
+    ],
+    [
+     "HTML",
+     "HyperText Markup Language — the code for web pages"
+    ],
+    [
+     "tag",
+     "an HTML instruction in angle brackets, like <p>"
+    ],
+    [
+     "CSS",
+     "code that sets the style: colours, fonts, layout"
+    ],
+    [
+     "alt text",
+     "words that describe an image for screen readers"
+    ],
+    [
+     "navigation",
+     "the menu and links that help you move around a site"
+    ],
+    [
+     "copyright",
+     "the law that protects people's creative work"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-ws-01",
+     "type": "short",
+     "stem": "What does HTML stand for?",
+     "answer": "hypertext markup language",
+     "accept": [
+      "hyper text markup language"
+     ],
+     "choices": [
+      "home tool markup language",
+      "high text making language",
+      "hyperlink text main language"
+     ],
+     "explain": "HTML = HyperText Markup Language."
+    },
+    {
+     "id": "co-ws-02",
+     "type": "short",
+     "stem": "Which HTML tag makes the main (biggest) heading?",
+     "answer": "<h1>",
+     "accept": [
+      "h1",
+      "<h1></h1>"
+     ],
+     "choices": [
+      "<p>",
+      "<a>",
+      "<img>"
+     ],
+     "explain": "h1 = heading level 1, the most important heading."
+    },
+    {
+     "id": "co-ws-03",
+     "type": "short",
+     "stem": "Which HTML tag makes a paragraph?",
+     "answer": "<p>",
+     "accept": [
+      "p",
+      "<p></p>"
+     ],
+     "choices": [
+      "<h1>",
+      "<a>",
+      "<img>"
+     ],
+     "explain": "p = paragraph."
+    },
+    {
+     "id": "co-ws-04",
+     "type": "short",
+     "stem": "Which HTML tag puts a picture on a page?",
+     "answer": "<img>",
+     "accept": [
+      "img",
+      "<img src>"
+     ],
+     "choices": [
+      "<p>",
+      "<a>",
+      "<h1>"
+     ],
+     "explain": "img = image; it uses src to say which file."
+    },
+    {
+     "id": "co-ws-05",
+     "type": "short",
+     "stem": "Which HTML tag makes a link?",
+     "answer": "<a>",
+     "accept": [
+      "a",
+      "<a href>",
+      "a href",
+      "<a></a>"
+     ],
+     "choices": [
+      "<p>",
+      "<img>",
+      "<h1>"
+     ],
+     "explain": "a = anchor; href says where the link goes."
+    },
+    {
+     "id": "co-ws-06",
+     "type": "mcq",
+     "stem": "In <a href=\"games.html\">Games</a>, what does href do?",
+     "answer": "Says which page the link goes to",
+     "choices": [
+      "Makes the text bold",
+      "Adds a picture",
+      "Makes a heading"
+     ],
+     "explain": "href = hypertext reference: the link's destination."
+    },
+    {
+     "id": "co-ws-07",
+     "type": "mcq",
+     "stem": "Which is a correct closing tag?",
+     "answer": "</p>",
+     "choices": [
+      "<p/>",
+      "<\\p>",
+      "<close p>"
+     ],
+     "explain": "A closing tag has a forward slash after the <."
+    },
+    {
+     "id": "co-ws-08",
+     "type": "mcq",
+     "stem": "In <img src=\"dog.jpg\" alt=\"A puppy\">, what is the alt text for?",
+     "answer": "Describing the picture for screen readers, or if it doesn't load",
+     "choices": [
+      "Making the picture bigger",
+      "Linking to another page",
+      "Choosing the font"
+     ],
+     "explain": "Alt text makes the page accessible to blind users."
+    },
+    {
+     "id": "co-ws-09",
+     "type": "mcq",
+     "stem": "Which part of an HTML page holds everything you see on the page?",
+     "answer": "<body>",
+     "choices": [
+      "<head>",
+      "<title>",
+      "<html> only"
+     ],
+     "explain": "The body is the visible page; the head holds information like the title."
+    },
+    {
+     "id": "co-ws-10",
+     "type": "mcq",
+     "stem": "Which language sets the colours, fonts and layout of a web page?",
+     "answer": "CSS",
+     "choices": [
+      "HTML",
+      "Python",
+      "URL"
+     ],
+     "explain": "HTML is the content; CSS is the style."
+    },
+    {
+     "id": "co-ws-11",
+     "type": "mcq",
+     "stem": "A website for 6-year-olds about animals should mostly have…",
+     "answer": "big pictures, simple words and bright colours",
+     "choices": [
+      "long paragraphs and small text",
+      "lots of adverts",
+      "black text on a dark grey background"
+     ],
+     "explain": "Design for the target audience."
+    },
+    {
+     "id": "co-ws-12",
+     "type": "mcq",
+     "stem": "Which is an example of bad web design?",
+     "answer": "Yellow text on a white background",
+     "choices": [
+      "A menu on every page",
+      "Short paragraphs with headings",
+      "Alt text on images"
+     ],
+     "explain": "Poor contrast makes text hard to read."
+    },
+    {
+     "id": "co-ws-13",
+     "type": "mcq",
+     "stem": "You want a song for your class video. Which is the right thing to do?",
+     "answer": "Use music you're allowed to (e.g. copyright-free) and credit it",
+     "choices": [
+      "Copy any song from the internet",
+      "Use it if you change the title",
+      "Use it if nobody finds out"
+     ],
+     "explain": "Other people's work is protected by copyright."
+    },
+    {
+     "id": "co-ws-14",
+     "type": "short",
+     "stem": "What is the word for the group of people a product is made for?",
+     "answer": "target audience",
+     "accept": [
+      "audience",
+      "the target audience",
+      "users"
+     ],
+     "choices": [
+      "purpose",
+      "multimedia",
+      "navigation"
+     ],
+     "explain": "Knowing your audience shapes every design choice."
+    },
+    {
+     "id": "co-ws-15",
+     "type": "tf",
+     "stem": "Multimedia means using only text.",
+     "answer": false,
+     "explain": "Multi = many: text, images, sound, video, animation."
+    },
+    {
+     "id": "co-ws-16",
+     "type": "explain",
+     "stem": "Describe three features of a well-designed website and explain why each helps the user.",
+     "marks": 3,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Clear navigation / menu on every page — easy to find your way."
+       },
+       {
+        "point": "Consistent layout / colours — looks professional, easy to learn."
+       },
+       {
+        "point": "Readable fonts and good contrast — easy to read."
+       },
+       {
+        "point": "Short chunks of text with headings — easy to scan."
+       },
+       {
+        "point": "Alt text / accessible — works for screen reader users."
+       },
+       {
+        "point": "Suits the target audience — e.g. simple words for young children."
+       },
+       {
+        "point": "Fast loading / working links — not frustrating."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well."
+      },
+      "modelAnswer": "A good website has a clear menu on every page so users can find what they want. It uses readable fonts with good contrast so the text is easy to read. And it puts alt text on images so blind users with screen readers know what the pictures show."
+     },
+     "explain": "Navigation, readability, accessibility."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "number": 11,
+   "title": "Spreadsheets and data",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Spreadsheet words (cell, row, column, range), formulas and the functions SUM, AVERAGE, MAX and MIN, sorting and filtering data, and choosing a chart.",
+   "images": [],
+   "facts": [
+    "A spreadsheet is a grid of **cells**. **Columns** go **down** and are named with **letters** (A, B, C…); **rows** go **across** and are numbered (1, 2, 3…).",
+    "A **cell reference** names one cell: column letter then row number, e.g. **B3**. A **range** is a block of cells: **A1:A5** means A1 to A5.",
+    "A **formula** starts with **=** and works something out: **=B2+C2**, **=A1*2**. Use * (star) to multiply and / to divide.",
+    "If you change a number, every formula that uses it **updates automatically** — that's why spreadsheets are used for “what if?” questions and budgets.",
+    "**Functions** are ready-made formulas: **=SUM(A1:A5)** adds them up; **=AVERAGE(A1:A5)** finds the mean; **=MAX(A1:A5)** the biggest; **=MIN(A1:A5)** the smallest; **=COUNT(A1:A5)** how many numbers.",
+    "**Sorting** puts rows in order: **ascending** (A→Z, smallest→largest) or **descending** (Z→A, largest→smallest). **Filtering** **hides** the rows that don't match, e.g. only Year 7.",
+    "**Charts:** a **bar/column chart** compares amounts; a **pie chart** shows parts of a whole (percentages); a **line graph** shows change over time. Give it a **title** and **labelled axes**.",
+    "**Data** = raw facts and figures; **information** = data with meaning (data 12, 15 → information: “Year 7 had 12 detentions in March”). A **data set** is a collection of data; a **field** is one category (column) and a **record** is one row."
+   ],
+   "keywords": [
+    [
+     "cell",
+     "one box in a spreadsheet"
+    ],
+    [
+     "cell reference",
+     "column letter + row number, e.g. B3"
+    ],
+    [
+     "range",
+     "a block of cells, e.g. A1:A5"
+    ],
+    [
+     "formula",
+     "a calculation that starts with ="
+    ],
+    [
+     "function",
+     "a ready-made formula such as SUM or AVERAGE"
+    ],
+    [
+     "sort",
+     "put rows in order (ascending or descending)"
+    ],
+    [
+     "filter",
+     "show only the rows that match"
+    ],
+    [
+     "ascending",
+     "smallest to largest, A to Z"
+    ],
+    [
+     "descending",
+     "largest to smallest, Z to A"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-dt-01",
+     "type": "short",
+     "stem": "What is one box in a spreadsheet called?",
+     "answer": "cell",
+     "accept": [
+      "a cell"
+     ],
+     "choices": [
+      "row",
+      "column",
+      "range"
+     ],
+     "explain": "Each box in the grid is a cell."
+    },
+    {
+     "id": "co-dt-02",
+     "type": "mcq",
+     "stem": "In a spreadsheet, columns are named with…",
+     "answer": "letters",
+     "choices": [
+      "numbers",
+      "colours",
+      "symbols"
+     ],
+     "explain": "Columns are A, B, C…; rows are 1, 2, 3…"
+    },
+    {
+     "id": "co-dt-03",
+     "type": "mcq",
+     "stem": "What is the cell reference of the cell in column C, row 4?",
+     "answer": "C4",
+     "choices": [
+      "4C",
+      "C:4",
+      "R4C"
+     ],
+     "explain": "Column letter first, then row number."
+    },
+    {
+     "id": "co-dt-04",
+     "type": "mcq",
+     "stem": "What symbol must every spreadsheet formula start with?",
+     "answer": "=",
+     "choices": [
+      "+",
+      "*",
+      "#"
+     ],
+     "explain": "The = tells the spreadsheet to work something out."
+    },
+    {
+     "id": "co-dt-05",
+     "type": "mcq",
+     "stem": "Which formula adds up the cells A1 to A5?",
+     "answer": "=SUM(A1:A5)",
+     "choices": [
+      "=ADD(A1-A5)",
+      "SUM A1 to A5",
+      "=A1:A5"
+     ],
+     "explain": "SUM adds a range; the colon means 'to'."
+    },
+    {
+     "id": "co-dt-06",
+     "type": "short",
+     "stem": "Which function finds the largest number in a range?",
+     "answer": "MAX",
+     "accept": [
+      "=MAX",
+      "MAX()"
+     ],
+     "choices": [
+      "MIN",
+      "SUM",
+      "AVERAGE"
+     ],
+     "explain": "MAX = maximum, the biggest."
+    },
+    {
+     "id": "co-dt-07",
+     "type": "short",
+     "stem": "Which function finds the smallest number in a range?",
+     "answer": "MIN",
+     "accept": [
+      "=MIN",
+      "MIN()"
+     ],
+     "choices": [
+      "MAX",
+      "SUM",
+      "AVERAGE"
+     ],
+     "explain": "MIN = minimum, the smallest."
+    },
+    {
+     "id": "co-dt-08",
+     "type": "short",
+     "stem": "Which function finds the mean of a range of numbers?",
+     "answer": "AVERAGE",
+     "accept": [
+      "=AVERAGE",
+      "AVERAGE()",
+      "MEAN"
+     ],
+     "choices": [
+      "SUM",
+      "MAX",
+      "COUNT"
+     ],
+     "explain": "AVERAGE adds them up and divides by how many there are."
+    },
+    {
+     "id": "co-dt-09",
+     "type": "mcq",
+     "stem": "Cells A1 to A4 hold 2, 4, 6 and 8. What does =AVERAGE(A1:A4) show?",
+     "answer": "5",
+     "choices": [
+      "20",
+      "8",
+      "4"
+     ],
+     "explain": "(2 + 4 + 6 + 8) ÷ 4 = 20 ÷ 4 = 5."
+    },
+    {
+     "id": "co-dt-10",
+     "type": "mcq",
+     "stem": "Cells A1 to A4 hold 7, 3, 9 and 1. What does =MAX(A1:A4) show?",
+     "answer": "9",
+     "choices": [
+      "1",
+      "20",
+      "7"
+     ],
+     "explain": "9 is the biggest."
+    },
+    {
+     "id": "co-dt-11",
+     "type": "mcq",
+     "stem": "Which symbol means multiply in a spreadsheet formula?",
+     "answer": "*",
+     "choices": [
+      "x",
+      "×",
+      "#"
+     ],
+     "explain": "Spreadsheets use * for times and / for divide."
+    },
+    {
+     "id": "co-dt-12",
+     "type": "short",
+     "stem": "Sorting from smallest to largest (or A to Z) is called…",
+     "answer": "ascending",
+     "accept": [
+      "ascending order"
+     ],
+     "choices": [
+      "descending",
+      "filtering",
+      "averaging"
+     ],
+     "explain": "Ascending goes up.",
+     "reject": [
+      "descending"
+     ]
+    },
+    {
+     "id": "co-dt-13",
+     "type": "mcq",
+     "stem": "You only want to see the rows for pupils in Year 7. What should you use?",
+     "answer": "A filter",
+     "choices": [
+      "A pie chart",
+      "=SUM",
+      "Sort descending"
+     ],
+     "explain": "A filter hides the rows that don't match."
+    },
+    {
+     "id": "co-dt-14",
+     "type": "mcq",
+     "stem": "Which chart best shows how the temperature changed over a week?",
+     "answer": "Line graph",
+     "choices": [
+      "Pie chart",
+      "Table of names",
+      "Bar chart of favourite colours"
+     ],
+     "explain": "Line graphs show change over time."
+    },
+    {
+     "id": "co-dt-15",
+     "type": "mcq",
+     "stem": "Which chart best shows what fraction of the class chose each lunch option?",
+     "answer": "Pie chart",
+     "choices": [
+      "Line graph",
+      "Scatter graph",
+      "A formula"
+     ],
+     "explain": "A pie chart shows the parts of one whole."
+    },
+    {
+     "id": "co-dt-16",
+     "type": "tf",
+     "stem": "If you change a number in a cell, formulas that use it update automatically.",
+     "answer": true,
+     "explain": "That's one of the most useful things about spreadsheets."
+    },
+    {
+     "id": "co-dt-17",
+     "type": "explain",
+     "stem": "Explain why someone might use a spreadsheet rather than paper to work out a class budget.",
+     "marks": 3,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Formulas do the calculations automatically / accurately."
+       },
+       {
+        "point": "When a number changes, totals update automatically (what if?)."
+       },
+       {
+        "point": "Functions like SUM / AVERAGE save time."
+       },
+       {
+        "point": "Data can be sorted / filtered quickly."
+       },
+       {
+        "point": "Charts can be made from the data easily."
+       },
+       {
+        "point": "Easy to edit, save, copy and share."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well.",
+       "3": "Three correct points, or two explained well."
+      },
+      "modelAnswer": "A spreadsheet does the sums with formulas, so there are fewer mistakes. If a price changes, the totals update automatically, so they can try out different plans. They can also sort the data and make a chart to show the class quickly."
+     },
+     "explain": "Automatic, accurate, updates, charts."
+    }
+   ]
+  },
+  {
+   "id": "programming",
+   "number": 12,
+   "title": "Programming: variables, selection and loops",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written for the school's Year 7 computing criteria — no class sheet yet.",
+   "summary": "Programming in Scratch and Python: sequence, variables, input and print, if / elif / else, loops (repeat, forever, for, while), and tracing what a short program prints. The program questions are drawn fresh each time.",
+   "images": [],
+   "facts": [
+    "A **program** is a set of instructions in a **programming language**. **Scratch** uses **blocks** you snap together; **Python** is **typed** text.",
+    "A **variable** is a **named box** in memory that holds a value that can change: score = 0 stores 0 in score; score = score + 1 adds one.",
+    "print(\"Hello\") **outputs** text on the screen. name = input(\"Name? \") asks the user and **stores what they type** in a variable. int(input(...)) turns what they type into a **whole number** so you can do maths with it.",
+    "Text in quotation marks is a **string**: print(\"name\") prints the word name; print(name) prints what's **in** the variable.",
+    "**Selection** — if, elif (else if), else — runs **one** branch depending on a **condition**. Python needs a **colon** at the end of the if line and **indents** the lines inside it.",
+    "Comparisons: == equal to (one = stores a value!), != not equal, < less than, > more than, <= at most, >= at least.",
+    "**Iteration (loops):** for i in range(5): repeats **5 times** (i = 0 to 4). range(1, 6) gives 1 to **5** — it stops **before** the second number. while count < 10: repeats **while** the condition is True.",
+    "In **Scratch**: **repeat 10** = a fixed loop (like for); **forever** = never stops; **repeat until** = stops when something is true (like while); **if … then … else** = selection; **when green flag clicked** starts the script.",
+    "**Errors:** a **syntax error** breaks the rules of the language (a missing colon or bracket) so it won't run; a **logic error** runs but gives the wrong answer (using > instead of >=)."
+   ],
+   "keywords": [
+    [
+     "variable",
+     "a named store for a value that can change"
+    ],
+    [
+     "string",
+     "text, in quotation marks"
+    ],
+    [
+     "integer",
+     "a whole number (int)"
+    ],
+    [
+     "input",
+     "gets data from the user: input()"
+    ],
+    [
+     "output",
+     "shows data: print()"
+    ],
+    [
+     "condition",
+     "something that is True or False, e.g. score > 10"
+    ],
+    [
+     "selection",
+     "if / elif / else"
+    ],
+    [
+     "iteration",
+     "a loop: for, while, repeat, forever"
+    ],
+    [
+     "syntax error",
+     "breaks the language's rules, so it won't run"
+    ],
+    [
+     "logic error",
+     "runs but gives the wrong result"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "co-pr-01",
+     "type": "short",
+     "stem": "What do we call a named store in a program that holds a value that can change?",
+     "answer": "variable",
+     "accept": [
+      "a variable"
+     ],
+     "choices": [
+      "constant",
+      "loop",
+      "string"
+     ],
+     "explain": "Variables hold things like a score or a name."
+    },
+    {
+     "id": "co-pr-02",
+     "type": "short",
+     "stem": "Which Python command shows text on the screen?",
+     "answer": "print",
+     "accept": [
+      "print()",
+      "print( )"
+     ],
+     "choices": [
+      "input",
+      "show",
+      "write"
+     ],
+     "explain": "print(\"Hi\") outputs Hi.",
+     "reject": [
+      "input"
+     ]
+    },
+    {
+     "id": "co-pr-03",
+     "type": "short",
+     "stem": "Which Python command asks the user to type something?",
+     "answer": "input",
+     "accept": [
+      "input()",
+      "input( )"
+     ],
+     "choices": [
+      "print",
+      "ask",
+      "type"
+     ],
+     "explain": "input() waits for the user and gives back what they typed.",
+     "reject": [
+      "print"
+     ]
+    },
+    {
+     "id": "co-pr-04",
+     "type": "mcq",
+     "stem": "Which Python line correctly checks whether score is equal to 10?",
+     "answer": "if score == 10:",
+     "choices": [
+      "if score = 10:",
+      "if score == 10",
+      "if (score is 10)"
+     ],
+     "explain": "== compares; = stores. The colon is needed at the end."
+    },
+    {
+     "id": "co-pr-05",
+     "type": "mcq",
+     "stem": "Why does this need fixing? if age > 12  print(\"Teen\")",
+     "answer": "It's missing the colon (and the indent)",
+     "choices": [
+      "print should be PRINT",
+      "> should be =",
+      "Nothing is wrong"
+     ],
+     "explain": "Python needs a colon after the condition and the next line indented."
+    },
+    {
+     "id": "co-pr-06",
+     "type": "mcq",
+     "stem": "What kind of error is a missing bracket, so the program won't run?",
+     "answer": "A syntax error",
+     "choices": [
+      "A logic error",
+      "A hardware error",
+      "A virus"
+     ],
+     "explain": "Breaking the language's rules is a syntax error."
+    },
+    {
+     "id": "co-pr-07",
+     "type": "mcq",
+     "stem": "A program runs but says 2 + 2 = 5. What kind of error is that?",
+     "answer": "A logic error",
+     "choices": [
+      "A syntax error",
+      "A typing error by the computer",
+      "No error"
+     ],
+     "explain": "It runs, but the instructions give the wrong answer."
+    },
+    {
+     "id": "co-pr-08",
+     "type": "mcq",
+     "stem": "Which Scratch block keeps repeating and never stops?",
+     "answer": "forever",
+     "choices": [
+      "repeat 10",
+      "if … then",
+      "wait 1 seconds"
+     ],
+     "explain": "forever is an endless loop."
+    },
+    {
+     "id": "co-pr-09",
+     "type": "mcq",
+     "stem": "Which Scratch block is an example of selection?",
+     "answer": "if … then … else",
+     "choices": [
+      "repeat 10",
+      "forever",
+      "move 10 steps"
+     ],
+     "explain": "if … then … else chooses what to do."
+    },
+    {
+     "id": "co-pr-10",
+     "type": "mcq",
+     "stem": "How many times does for i in range(3): repeat?",
+     "answer": "3",
+     "choices": [
+      "2",
+      "4",
+      "1"
+     ],
+     "explain": "range(3) gives 0, 1, 2 — three numbers."
+    },
+    {
+     "id": "co-pr-11",
+     "type": "mcq",
+     "stem": "What is the difference between print(\"name\") and print(name)?",
+     "answer": "The first prints the word name; the second prints what is stored in the variable name",
+     "choices": [
+      "There is no difference",
+      "The first is a syntax error",
+      "The second prints the word name"
+     ],
+     "explain": "Quotation marks make a string — the exact text."
+    },
+    {
+     "id": "co-pr-12",
+     "type": "mcq",
+     "stem": "Which loop would you use to keep asking for a password until it's right?",
+     "answer": "while",
+     "choices": [
+      "for i in range(3)",
+      "if",
+      "print"
+     ],
+     "explain": "A while loop repeats until the condition changes — you don't know how many tries it will take."
+    },
+    {
+     "id": "co-pr-13",
+     "type": "short",
+     "gen": "py-vars"
+    },
+    {
+     "id": "co-pr-14",
+     "type": "short",
+     "gen": "py-vars"
+    },
+    {
+     "id": "co-pr-15",
+     "type": "short",
+     "gen": "py-if"
+    },
+    {
+     "id": "co-pr-16",
+     "type": "short",
+     "gen": "py-if"
+    },
+    {
+     "id": "co-pr-17",
+     "type": "short",
+     "gen": "py-for-count"
+    },
+    {
+     "id": "co-pr-18",
+     "type": "short",
+     "gen": "py-for-last"
+    },
+    {
+     "id": "co-pr-19",
+     "type": "short",
+     "gen": "py-for-total"
+    },
+    {
+     "id": "co-pr-20",
+     "type": "short",
+     "gen": "py-while"
+    },
+    {
+     "id": "co-pr-21",
+     "type": "short",
+     "gen": "py-input"
+    },
+    {
+     "id": "co-pr-22",
+     "type": "explain",
+     "stem": "Explain what a variable is and give an example of how a game might use one.",
+     "marks": 2,
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "A variable is a named store / place in memory for a value."
+       },
+       {
+        "point": "Its value can change while the program runs."
+       },
+       {
+        "point": "Example: a score / lives / timer / player name that changes during the game."
+       }
+      ],
+      "award": {
+       "1": "One correct point.",
+       "2": "Two correct points, or one point explained well."
+      },
+      "modelAnswer": "A variable is a named store in the computer's memory that holds a value which can change. A game might have a variable called score that goes up by one each time you catch a coin."
+     },
+     "explain": "Named box, value can change."
+    }
+   ]
+  }
+ ]
+}

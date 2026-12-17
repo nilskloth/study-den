@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 const root = new URL("../", import.meta.url).pathname;
 const J = p => JSON.parse(readFileSync(root + p, "utf8"));
 const crit = J("data/content/secondary/criteria.json");
-const BANKS = { history: "history", geography: "geography", rs: "rs", science: "science", maths7: "maths" };
+const BANKS = { history: "history", geography: "geography", rs: "rs", science: "science", maths7: "maths", english7: "english", citizenship: "citizenship", computing: "computing" };
 let fail = 0;
 const bad = m => { fail++; console.log("✗ " + m); };
 const ids = new Set();
@@ -30,7 +30,7 @@ for (const [subject, terms] of Object.entries(crit.subjects)) {
       for (const x of it.verbs || []) if (!verbs.includes(x)) bad(`${it.id}: no verb ${x} in ${subject}`);
       for (const x of it.qs || []) if (!lang && !bank.topics.some(t => t.questions.some(q => q.id === x))) bad(`${it.id}: no question ${x} in ${subject}`);
       if (it.href && !/^#\/secondary\//.test(it.href)) bad(`${it.id}: href ${it.href}`);
-      if (!(it.topics || []).length && !(it.qs || []).length && !(it.sections || []).length && !(it.verbs || []).length && !it.href) gaps.push(`${subject} ${term} ${it.id}: ${it.text}`);
+      if (!(it.topics || []).length && !(it.qs || []).length && !(it.sections || []).length && !(it.verbs || []).length && !it.href && !it.home && !it.practical) gaps.push(`${subject} ${term} ${it.id}: ${it.text}`);
     }
   }
 }

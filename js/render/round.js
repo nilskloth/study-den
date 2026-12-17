@@ -62,7 +62,10 @@ function cheer(right, total) {
 }
 
 /* rows: [{ prompt, answer, lang? }] for the ones missed this round */
-export function roundEndHtml({ round, right, total, gained, best, rows, noun = "questions" }) {
+/* harder: { type?: true (offer typing instead of picking), longer?: href (Longer answers) } — shown after a round with 9+ right,
+   for children who find it easy (feedback Dec 2026: "too easy, we need questions that give more marks") */
+export function roundEndHtml({ round, right, total, gained, best, rows, noun = "questions", harder = null }) {
+  const easy = harder && (harder.type || harder.longer) && total >= 8 && right >= total - 1;
   return `
     <div class="card round-end">
       <p class="sd-eyebrow">Round ${round} done</p>
@@ -77,6 +80,14 @@ export function roundEndHtml({ round, right, total, gained, best, rows, noun = "
         <ul class="round-missed">
           ${rows.map(r => `<li><span${r.lang ? ` lang="${r.lang}"` : ""}>${esc(r.prompt)}</span><strong>${esc(r.answer)}</strong></li>`).join("")}
         </ul>` : ""}
+      ${easy ? `
+        <div class="round-harder">
+          <p class="round-sub"><strong>Too easy?</strong> Make it harder:</p>
+          <div class="round-actions">
+            ${harder.type ? `<button type="button" data-round-type>Type the answers instead</button>` : ""}
+            ${harder.longer ? `<a class="btn" href="${harder.longer}">Longer answers — up to 6 marks each</a>` : ""}
+          </div>
+        </div>` : ""}
       <div class="round-actions">
         <button class="primary" data-round-more>Another round</button>
         <button type="button" data-round-done>Done</button>

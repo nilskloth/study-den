@@ -82,7 +82,7 @@ export function eventsFromAttempt(attempt, opts) {
    (typed or picked isn't known); old "I was right" (self in vocab/science runs) is uncertain. */
 function rebuiltConf(attempt, it) {
   const act = actOf(attempt.mode);
-  if (it.marking === "self" && /^(vocab|science|maths|geography|rs|history)-(practise|test)$/.test(String(attempt.mode))) return "uncertain";
+  if (it.marking === "self" && /^(vocab|science|maths|geography|rs|history|english|citizenship|computing)-(practise|test)$/.test(String(attempt.mode))) return "uncertain";
   if (act === "practise" && !String(attempt.mode).startsWith("y1-") && !String(attempt.mode).endsWith("-explain")) return "uncertain";
   return "firm";
 }

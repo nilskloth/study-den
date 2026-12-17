@@ -22,7 +22,7 @@ import { loadObjectives } from "../core/learning/catalog.js";
 import { planRebuild, runRebuild, rebuiltAlready } from "../core/learning/rebuild.js";
 import { syncSoon } from "../core/learning/sync.js";
 
-const SUBJECTS = { science: "Science", maths7: "Maths (Year 7)", geography: "Geography", rs: "RS", history: "History", german: "German", french: "French",
+const SUBJECTS = { science: "Science", maths7: "Maths (Year 7)", geography: "Geography", rs: "RS", history: "History", english7: "English (Year 7)", citizenship: "Citizenship", computing: "Computing", german: "German", french: "French",
   reading: "SATs reading", gps: "SATs grammar", maths: "SATs maths", spelling: "Spelling", phonics: "Phonics", tricky: "Tricky words" };
 const MODE_TEXT = {
   off: "Off — no answers are recorded for the model on this device.",

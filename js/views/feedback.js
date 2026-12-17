@@ -24,7 +24,7 @@ const KINDS = {
 
 export const SUBJECTS = [
   ["german", "German"], ["french", "French"], ["maths", "Maths"], ["science", "Science"], ["geography", "Geography"],
-  ["history", "History"], ["rs", "RS"], ["english", "English / SATs"], ["phonics", "Phonics / reading"], ["other", "Something else"]
+  ["history", "History"], ["rs", "RS"], ["english", "English"], ["citizenship", "Citizenship"], ["computing", "Computing"], ["sats", "Year 6 SATs"], ["phonics", "Phonics / reading"], ["other", "Something else"]
 ];
 
 export const STATUS_KID = {
@@ -35,7 +35,7 @@ export const STATUS_KID = {
 const ROUTE_NAMES = [
   [/^#\/secondary\/(de|fr)\/verbs/, "verb tables"], [/^#\/secondary\/de/, "German"], [/^#\/secondary\/fr/, "French"],
   [/^#\/secondary\/maths/, "Maths"], [/^#\/secondary\/science/, "Science"], [/^#\/secondary\/geography/, "Geography"],
-  [/^#\/secondary\/rs/, "RS"], [/^#\/secondary\/history/, "History"], [/^#\/secondary/, "the home page"],
+  [/^#\/secondary\/rs/, "RS"], [/^#\/secondary\/history/, "History"], [/^#\/secondary\/english/, "English"], [/^#\/secondary\/citizenship/, "Citizenship"], [/^#\/secondary\/computing/, "Computing"], [/^#\/secondary/, "the home page"],
   [/^#\/year1/, "Year 1"], [/^#\/papers/, "the SATs papers"], [/^#\/practice/, "SATs practice"], [/^#\/home/, "the home page"],
   [/^#\/board/, "the leaderboard"]
 ];

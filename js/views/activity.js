@@ -430,6 +430,7 @@ function dayBlock(d) {
     return `
       <div class="act-kid">
         <p class="act-kid-head"><strong>${esc(k.name)}</strong> <span class="muted">${fmt(k.secs)} learning</span></p>
+        ${howTheyPractise(Object.values(k.areas).flatMap(ar => ar.runs))}
         ${areas.map(([a, ar]) => {
           const acts = Object.entries(ar.acts).sort((x, y) => y[1] - x[1]);
           const detail = acts.length > 1 || ar.runs.length;
@@ -442,7 +443,7 @@ function dayBlock(d) {
               <summary>${head}</summary>
               <ul class="act-detail">
                 ${acts.map(([label, secs]) => `<li><span>${esc(label)}</span><span>${fmt(secs)}</span></li>`).join("")}
-                ${ar.runs.map(r => `<li class="act-run"><span>${esc(timeLabel(r.ts))} ${esc(r.label)}</span><span><strong>${r.earned}/${r.marks}</strong> <span class="muted">${pct(r.earned, r.marks)}</span></span></li>`).join("")}
+                ${ar.runs.map(r => `<li class="act-run"><span>${esc(timeLabel(r.ts))} ${esc(r.label)}${r.style ? ` <span class="muted">· ${r.style === "type" ? "typed" : "picked from 4"}</span>` : ""}</span><span><strong>${r.earned}/${r.marks}</strong> <span class="muted">${pct(r.earned, r.marks)}</span></span></li>`).join("")}
               </ul>
             </details>`;
         }).join("")}
@@ -466,6 +467,21 @@ function dayBlock(d) {
         </table>
       </details>
     </section>`;
+}
+
+/* How a child practises (from their runs): typed or picked, practise / test / longer answers, how hard it is for them.
+   Mostly picked from 4 and almost all right = ready for typing, tests and longer answers. */
+function howTheyPractise(runs) {
+  if (!runs.length) return "";
+  const n = (f) => runs.filter(f).length;
+  const typed = n(r => r.style === "type"), picked = n(r => r.style === "choose");
+  const tests = n(r => /test|paper/.test(r.mode)), longer = n(r => /explain|booklet/.test(r.mode));
+  const marks = runs.reduce((s, r) => s + r.marks, 0), earned = runs.reduce((s, r) => s + r.earned, 0);
+  const parts = [`${runs.length} run${runs.length === 1 ? "" : "s"}`];
+  if (typed || picked) parts.push(`${typed} typed · ${picked} picked from 4`);
+  parts.push(`${tests} test${tests === 1 ? "" : "s"}`, `${longer} longer answer${longer === 1 ? "" : "s"}`, `${pct(earned, marks)} right`);
+  const easy = marks >= 20 && earned / marks >= 0.9 && picked > typed;
+  return `<p class="muted act-how">How: ${parts.join(" · ")}${easy ? ` — <strong>finds it easy:</strong> suggest Type it, a Test, or Longer answers` : ""}</p>`;
 }
 
 /* =========================

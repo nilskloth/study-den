@@ -1,0 +1,3294 @@
+{
+ "subject": "citizenship",
+ "label": "Citizenship",
+ "unit": "Year 7 — rights, responsibilities, staying safe online and enterprise",
+ "source": "Our notes and questions, written in our own words from the learning criteria for the Year 7 citizenship reports. The personal topics families are asked to talk about at home (puberty, bereavement, body image, relationships and sex education) are not quizzed here. Ages and laws are as in 2026.",
+ "topics": [
+  {
+   "id": "why",
+   "number": 1,
+   "title": "What citizenship is",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "What a citizen is, what citizenship lessons cover, and why we study it at school: knowing your rights, the law and how to make a difference.",
+   "images": [],
+   "facts": [
+    "A **citizen** is a member of a community or country, with **rights** (things you are entitled to) and **responsibilities** (things you should do).",
+    "**Citizenship** is about how we live together: our **rights and responsibilities**, the **law**, **democracy**, **communities**, **money** and **staying safe**.",
+    "We study it at school so that we know our **rights**, understand the **law**, can **make informed decisions** and can **take part** in our community and in democracy.",
+    "You can be an **active citizen** at any age: volunteering, raising money for a charity, joining the school council, signing a petition, or helping a neighbour.",
+    "Citizenship helps us **respect** people who are different from us and **disagree politely**, using facts and reasons.",
+    "In England citizenship has been part of the secondary school curriculum since **2002**."
+   ],
+   "keywords": [
+    [
+     "citizen",
+     "a member of a community or country, with rights and responsibilities"
+    ],
+    [
+     "citizenship",
+     "learning how to live together and take part in society"
+    ],
+    [
+     "right",
+     "something you are entitled to have or do"
+    ],
+    [
+     "responsibility",
+     "something you are expected to do (a duty)"
+    ],
+    [
+     "community",
+     "a group of people who live in the same place or share something"
+    ],
+    [
+     "active citizen",
+     "someone who gets involved to make their community better"
+    ],
+    [
+     "democracy",
+     "a system where people choose their leaders by voting"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-wh-01",
+     "type": "short",
+     "stem": "What word means a member of a community or country, with rights and responsibilities?",
+     "answer": "citizen",
+     "accept": [
+      "a citizen",
+      "citizens"
+     ],
+     "choices": [
+      "tourist",
+      "visitor",
+      "ruler"
+     ],
+     "explain": "A citizen belongs to a community or country and has both rights and responsibilities."
+    },
+    {
+     "id": "ci-wh-02",
+     "type": "short",
+     "stem": "Something you are entitled to have or do is called a…",
+     "answer": "right",
+     "accept": [
+      "rights",
+      "a right"
+     ],
+     "choices": [
+      "duty",
+      "rule",
+      "wish"
+     ],
+     "explain": "A right is something you are entitled to — like the right to education."
+    },
+    {
+     "id": "ci-wh-03",
+     "type": "short",
+     "stem": "Something you are expected to do, like a duty, is called a…",
+     "answer": "responsibility",
+     "accept": [
+      "responsibilities",
+      "duty"
+     ],
+     "choices": [
+      "right",
+      "freedom",
+      "choice"
+     ],
+     "explain": "A responsibility is a duty — what you should do for others."
+    },
+    {
+     "id": "ci-wh-04",
+     "type": "short",
+     "stem": "What word means a group of people who live in the same place or share something in common?",
+     "answer": "community",
+     "accept": [
+      "communities"
+     ],
+     "choices": [
+      "country",
+      "council",
+      "committee"
+     ],
+     "explain": "Your school, your street and your town are all communities.",
+     "reject": [
+      "committee"
+     ]
+    },
+    {
+     "id": "ci-wh-05",
+     "type": "short",
+     "stem": "What is the word for a system where people choose their leaders by voting?",
+     "answer": "democracy",
+     "accept": [],
+     "choices": [
+      "monarchy",
+      "dictatorship",
+      "anarchy"
+     ],
+     "explain": "In a democracy, people vote for who leads them."
+    },
+    {
+     "id": "ci-wh-06",
+     "type": "mcq",
+     "stem": "Which of these is the best description of citizenship?",
+     "answer": "learning how we live together: rights, responsibilities, the law and taking part",
+     "choices": [
+      "learning how to get a passport",
+      "learning the names of every king and queen",
+      "learning how to become famous"
+     ],
+     "explain": "Citizenship is about living together and taking part in society."
+    },
+    {
+     "id": "ci-wh-07",
+     "type": "mcq",
+     "stem": "Which of these is an example of being an active citizen?",
+     "answer": "volunteering at a local food bank",
+     "choices": [
+      "watching TV all weekend",
+      "dropping litter in the park",
+      "ignoring a school council vote"
+     ],
+     "explain": "An active citizen gets involved to make their community better."
+    },
+    {
+     "id": "ci-wh-08",
+     "type": "mcq",
+     "stem": "Which of these is a good reason for studying citizenship at school?",
+     "answer": "so you know your rights and how to take part in society",
+     "choices": [
+      "so you never have to follow rules",
+      "so you can avoid paying for things",
+      "so you only learn about other countries"
+     ],
+     "explain": "Knowing your rights and how society works helps you make good decisions and take part."
+    },
+    {
+     "id": "ci-wh-09",
+     "type": "tf",
+     "stem": "You have to be an adult to be an active citizen.",
+     "answer": false,
+     "explain": "Anyone can be an active citizen — joining the school council or volunteering counts."
+    },
+    {
+     "id": "ci-wh-10",
+     "type": "tf",
+     "stem": "Citizens have both rights and responsibilities.",
+     "answer": true,
+     "explain": "Every right comes with responsibilities, like respecting other people's rights."
+    },
+    {
+     "id": "ci-wh-11",
+     "type": "tf",
+     "stem": "Citizenship includes learning about money and staying safe online.",
+     "answer": true,
+     "explain": "Citizenship covers the law, rights, democracy, communities, money and safety."
+    },
+    {
+     "id": "ci-wh-12",
+     "type": "mcq",
+     "stem": "Which of these is something a school council does?",
+     "answer": "lets pupils vote for people who share their views with the school",
+     "choices": [
+      "decides the exam results",
+      "chooses the teachers",
+      "sets the school holidays"
+     ],
+     "explain": "A school council is a small democracy: pupils elect representatives."
+    },
+    {
+     "id": "ci-wh-13",
+     "type": "explain",
+     "marks": 2,
+     "stem": "Explain two reasons why we study citizenship at school.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "to know our rights (and the rights of others)"
+       },
+       {
+        "point": "to understand our responsibilities"
+       },
+       {
+        "point": "to understand the law / how the country is run"
+       },
+       {
+        "point": "to make informed decisions / think critically about the news"
+       },
+       {
+        "point": "to take part / be an active citizen / make a difference in the community"
+       },
+       {
+        "point": "to respect people who are different / live together well"
+       }
+      ],
+      "award": {
+       "2": "one mark for each point, up to 2"
+      },
+      "modelAnswer": "We study citizenship so that we know our rights and the rights of others, which helps us stand up for ourselves and treat people fairly. It also teaches us how society and the law work, so we can make informed decisions and take part as active citizens, for example by volunteering or voting when we are older."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rights",
+   "number": 2,
+   "title": "Human rights",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "What human rights are and why we need them; universal, inalienable and indivisible; the Universal Declaration of Human Rights (1948) and examples of rights.",
+   "images": [],
+   "table": {
+    "title": "Three words that describe human rights",
+    "head": [
+     "Word",
+     "What it means"
+    ],
+    "rows": [
+     [
+      "Universal",
+      "They belong to everyone, everywhere, just because they are human"
+     ],
+     [
+      "Inalienable",
+      "They cannot be taken away or given away (only limited in rare cases set by law, e.g. prison)"
+     ],
+     [
+      "Indivisible / interdependent",
+      "They are all equally important and linked: one right depends on others"
+     ]
+    ]
+   },
+   "facts": [
+    "**Human rights** are the basic rights and freedoms that belong to **every person** in the world, from birth, just because they are human.",
+    "We need them to protect people's **dignity**, **freedom** and **safety**, and to stop governments or powerful people treating others unfairly.",
+    "After the horrors of the **Second World War** (1939–45), including the Holocaust, the new **United Nations** wanted to make sure that never happened again.",
+    "The **Universal Declaration of Human Rights** (UDHR) was adopted by the UN on **10 December 1948**. It has **30 articles**. **10 December** is now **Human Rights Day**.",
+    "**Eleanor Roosevelt**, the widow of US President Franklin D. Roosevelt, **chaired** the committee that wrote it.",
+    "Human rights are **universal** (for everyone), **inalienable** (can't be taken away) and **indivisible** or **interdependent** (all equally important and linked — e.g. the right to education helps you use your right to free speech).",
+    "Examples: the right to **life**, to be **free from slavery** and **torture**, to a **fair trial**, to **freedom of speech**, to **freedom of religion**, to **education**, to **privacy**, to be **treated equally**.",
+    "In the UK, the **Human Rights Act 1998** made the rights in the European Convention on Human Rights part of UK law."
+   ],
+   "keywords": [
+    [
+     "human rights",
+     "basic rights and freedoms that belong to everyone"
+    ],
+    [
+     "universal",
+     "for everyone, everywhere"
+    ],
+    [
+     "inalienable",
+     "cannot be taken away or given away"
+    ],
+    [
+     "indivisible / interdependent",
+     "all equally important and linked together"
+    ],
+    [
+     "UDHR",
+     "Universal Declaration of Human Rights, 1948, 30 articles"
+    ],
+    [
+     "United Nations (UN)",
+     "an organisation of the world's countries, set up in 1945"
+    ],
+    [
+     "dignity",
+     "being treated with respect, as someone who matters"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-hr-01",
+     "type": "short",
+     "stem": "In which year was the Universal Declaration of Human Rights adopted?",
+     "answer": "1948",
+     "accept": [
+      "in 1948"
+     ],
+     "choices": [
+      "1918",
+      "1945",
+      "1989"
+     ],
+     "explain": "It was adopted on 10 December 1948, three years after the Second World War ended."
+    },
+    {
+     "id": "ci-hr-02",
+     "type": "short",
+     "stem": "Who chaired the committee that wrote the Universal Declaration of Human Rights?",
+     "answer": "Eleanor Roosevelt",
+     "accept": [
+      "Roosevelt",
+      "Mrs Roosevelt",
+      "Anna Eleanor Roosevelt"
+     ],
+     "choices": [
+      "Winston Churchill",
+      "Emmeline Pankhurst",
+      "Rosa Parks"
+     ],
+     "explain": "Eleanor Roosevelt, the former First Lady of the USA, led the drafting committee."
+    },
+    {
+     "id": "ci-hr-03",
+     "type": "short",
+     "stem": "Which organisation adopted the Universal Declaration of Human Rights? (two words, or the letters)",
+     "answer": "United Nations",
+     "accept": [
+      "UN",
+      "the UN",
+      "U.N."
+     ],
+     "choices": [
+      "European Union",
+      "Parliament",
+      "NATO"
+     ],
+     "explain": "The United Nations was set up in 1945; it adopted the UDHR in 1948."
+    },
+    {
+     "id": "ci-hr-04",
+     "type": "short",
+     "stem": "How many articles does the Universal Declaration of Human Rights have?",
+     "answer": "30",
+     "accept": [
+      "thirty"
+     ],
+     "choices": [
+      "10",
+      "54",
+      "100"
+     ],
+     "explain": "The UDHR has 30 articles. (The children's rights convention has 54.)"
+    },
+    {
+     "id": "ci-hr-05",
+     "type": "short",
+     "stem": "Which word means that human rights belong to everyone, everywhere?",
+     "answer": "universal",
+     "accept": [],
+     "choices": [
+      "inalienable",
+      "indivisible",
+      "optional"
+     ],
+     "explain": "Universal = for every human being in the world."
+    },
+    {
+     "id": "ci-hr-06",
+     "type": "short",
+     "stem": "Which word means that human rights cannot be taken away or given away?",
+     "answer": "inalienable",
+     "accept": [
+      "unalienable"
+     ],
+     "choices": [
+      "universal",
+      "indivisible",
+      "illegal"
+     ],
+     "explain": "Inalienable = they are yours for life; nobody can sell or remove them."
+    },
+    {
+     "id": "ci-hr-07",
+     "type": "short",
+     "stem": "Which war came just before the Universal Declaration was written?",
+     "answer": "Second World War",
+     "accept": [
+      "World War 2",
+      "World War Two",
+      "WW2",
+      "WWII",
+      "the Second World War",
+      "World War II"
+     ],
+     "choices": [
+      "First World War",
+      "Cold War",
+      "Hundred Years War"
+     ],
+     "explain": "After the horrors of the Second World War, the world wanted rights written down for everyone."
+    },
+    {
+     "id": "ci-hr-08",
+     "type": "mcq",
+     "stem": "What does it mean that human rights are indivisible (interdependent)?",
+     "answer": "they are all equally important and depend on each other",
+     "choices": [
+      "they can be split up and sold",
+      "only some people have them",
+      "they only apply in one country"
+     ],
+     "explain": "You can't pick and choose: one right helps you use the others."
+    },
+    {
+     "id": "ci-hr-09",
+     "type": "mcq",
+     "stem": "Which of these is a human right in the Universal Declaration?",
+     "answer": "the right to education",
+     "choices": [
+      "the right to a mobile phone",
+      "the right to be rich",
+      "the right to never pay tax"
+     ],
+     "explain": "Education is Article 26. Phones and riches are wants, not rights."
+    },
+    {
+     "id": "ci-hr-10",
+     "type": "mcq",
+     "stem": "Why do we need human rights?",
+     "answer": "to protect everyone's dignity, freedom and safety from unfair treatment",
+     "choices": [
+      "so that the government can do whatever it likes",
+      "so that only adults are protected",
+      "so that people never have to follow laws"
+     ],
+     "explain": "Rights protect people — especially from powerful people or governments."
+    },
+    {
+     "id": "ci-hr-11",
+     "type": "mcq",
+     "stem": "Which UK law made the European Convention on Human Rights part of UK law?",
+     "answer": "the Human Rights Act 1998",
+     "choices": [
+      "the Equality Act 2010",
+      "Magna Carta 1215",
+      "the Education Act 1944"
+     ],
+     "explain": "The Human Rights Act 1998 lets people use these rights in UK courts."
+    },
+    {
+     "id": "ci-hr-12",
+     "type": "tf",
+     "stem": "A person loses all their human rights if they go to prison.",
+     "answer": false,
+     "explain": "Rights are inalienable. Some, like liberty, can be limited by law, but prisoners still have rights such as freedom from torture."
+    },
+    {
+     "id": "ci-hr-13",
+     "type": "tf",
+     "stem": "Human Rights Day is on 10 December each year.",
+     "answer": true,
+     "explain": "It marks the day the UDHR was adopted in 1948."
+    },
+    {
+     "id": "ci-hr-14",
+     "type": "tf",
+     "stem": "The right not to be tortured is an example of a human right.",
+     "answer": true,
+     "explain": "Freedom from torture is Article 5 of the UDHR."
+    },
+    {
+     "id": "ci-hr-15",
+     "type": "explain",
+     "marks": 2,
+     "stem": "Explain why human rights are inalienable.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "inalienable means they cannot be taken away (or given away)"
+       },
+       {
+        "point": "you have them just because you are human / from birth"
+       },
+       {
+        "point": "they belong to everyone equally, so no person or government can remove them"
+       },
+       {
+        "point": "even when rights are limited by law (e.g. prison) people keep their basic rights"
+       }
+      ],
+      "award": {
+       "2": "one mark for each point, up to 2"
+      },
+      "modelAnswer": "Human rights are inalienable because you have them simply because you are a human being, from the moment you are born. That means no person or government can take them away, and you can't give them away either. Even someone in prison keeps basic rights like not being tortured."
+     }
+    },
+    {
+     "id": "ci-hr-16",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain why the Universal Declaration of Human Rights was written in 1948.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "the Second World War had just ended"
+       },
+       {
+        "point": "terrible abuses happened in the war, e.g. the Holocaust / millions killed"
+       },
+       {
+        "point": "the United Nations was set up (1945) to keep peace"
+       },
+       {
+        "point": "countries wanted it never to happen again"
+       },
+       {
+        "point": "to set out rights that belong to everyone in every country (universal)"
+       },
+       {
+        "point": "Eleanor Roosevelt's committee wrote it to protect dignity and freedom"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "The Second World War had just ended, and during it millions of people were killed and terrible crimes such as the Holocaust took place. The new United Nations wanted to make sure that never happened again, so a committee led by Eleanor Roosevelt wrote down the rights every person should have, in every country. It was adopted on 10 December 1948."
+     }
+    }
+   ]
+  },
+  {
+   "id": "children",
+   "number": 3,
+   "title": "Children's rights",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "The UN Convention on the Rights of the Child (1989): who it covers, what it promises, when the UK agreed to it, and how children's rights differ from human rights.",
+   "images": [],
+   "facts": [
+    "The **UN Convention on the Rights of the Child** (UNCRC) was adopted by the United Nations on **20 November 1989**.",
+    "It has **54 articles**. The first 42 set out children's rights; the rest say how countries should make them happen.",
+    "It covers **everyone under 18**.",
+    "The **UK** signed it in 1990 and **ratified** it (agreed to be bound by it) in **1991**. Almost every country in the world has ratified it — it is the most widely agreed human rights treaty.",
+    "Four key ideas: **no discrimination** (every child, whoever they are), the child's **best interests** come first, the right to **life and to develop**, and the right to **be heard** (say what you think about decisions that affect you).",
+    "Examples: the right to **education** (Article 28), to **play and rest** (Article 31), to **health care**, to be **protected from harm**, to an **identity** and a name, to **privacy**, to a say in decisions about you.",
+    "**How they differ from human rights:** children have all human rights too, but extra ones because they are still growing and need **protection** and **care** — and some adult rights (like voting) come only later.",
+    "**UNICEF** is the part of the UN that works for children around the world."
+   ],
+   "keywords": [
+    [
+     "UNCRC",
+     "UN Convention on the Rights of the Child, 1989, 54 articles"
+    ],
+    [
+     "child (in the UNCRC)",
+     "anyone under 18"
+    ],
+    [
+     "ratify",
+     "for a country to agree to be bound by a treaty"
+    ],
+    [
+     "convention",
+     "an agreement between countries"
+    ],
+    [
+     "best interests",
+     "what is best for the child must come first"
+    ],
+    [
+     "UNICEF",
+     "the UN organisation that works for children"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-cr-01",
+     "type": "short",
+     "stem": "In which year was the UN Convention on the Rights of the Child adopted?",
+     "answer": "1989",
+     "accept": [
+      "in 1989"
+     ],
+     "choices": [
+      "1948",
+      "1991",
+      "1998"
+     ],
+     "explain": "20 November 1989. The UDHR was 1948."
+    },
+    {
+     "id": "ci-cr-02",
+     "type": "short",
+     "stem": "How many articles does the UN Convention on the Rights of the Child have?",
+     "answer": "54",
+     "accept": [
+      "fifty-four",
+      "fifty four"
+     ],
+     "choices": [
+      "30",
+      "42",
+      "100"
+     ],
+     "explain": "54 articles: rights first, then how countries must carry them out."
+    },
+    {
+     "id": "ci-cr-03",
+     "type": "short",
+     "stem": "The UN Convention on the Rights of the Child covers everyone under what age?",
+     "answer": "18",
+     "accept": [
+      "eighteen",
+      "under 18"
+     ],
+     "choices": [
+      "16",
+      "12",
+      "21"
+     ],
+     "explain": "Everyone under 18 counts as a child in the convention."
+    },
+    {
+     "id": "ci-cr-04",
+     "type": "short",
+     "stem": "In which year did the UK ratify (agree to be bound by) the Convention on the Rights of the Child?",
+     "answer": "1991",
+     "accept": [
+      "in 1991"
+     ],
+     "choices": [
+      "1989",
+      "1948",
+      "2010"
+     ],
+     "explain": "The UK signed in 1990 and ratified it in December 1991."
+    },
+    {
+     "id": "ci-cr-05",
+     "type": "short",
+     "stem": "Which UN organisation works for children around the world?",
+     "answer": "UNICEF",
+     "accept": [
+      "Unicef",
+      "United Nations Children's Fund"
+     ],
+     "choices": [
+      "NSPCC",
+      "NATO",
+      "Oxfam"
+     ],
+     "explain": "UNICEF is part of the UN; it promotes the convention and helps children in need."
+    },
+    {
+     "id": "ci-cr-06",
+     "type": "short",
+     "stem": "What word means for a country to agree to be bound by a treaty?",
+     "answer": "ratify",
+     "accept": [
+      "ratified",
+      "ratification"
+     ],
+     "choices": [
+      "veto",
+      "repeal",
+      "abolish"
+     ],
+     "explain": "Ratify = formally agree to follow it."
+    },
+    {
+     "id": "ci-cr-07",
+     "type": "mcq",
+     "stem": "Which of these is a right in the Convention on the Rights of the Child?",
+     "answer": "the right to play and rest",
+     "choices": [
+      "the right to stay up as late as you want",
+      "the right to a new phone every year",
+      "the right to choose your own teachers"
+     ],
+     "explain": "Article 31 is the right to rest, play and leisure."
+    },
+    {
+     "id": "ci-cr-08",
+     "type": "mcq",
+     "stem": "What does the right to be heard mean?",
+     "answer": "children can give their views on decisions that affect them, and adults should take them seriously",
+     "choices": [
+      "children always get what they want",
+      "children can shout in class",
+      "children must be listened to on the radio"
+     ],
+     "explain": "Article 12: your view counts, though adults still decide what is in your best interests."
+    },
+    {
+     "id": "ci-cr-09",
+     "type": "mcq",
+     "stem": "How are children's rights different from human rights?",
+     "answer": "children have all human rights, plus extra rights to protection and care because they are still growing",
+     "choices": [
+      "children have no human rights until they are 18",
+      "children's rights only apply at school",
+      "children's rights are the same as adults' in every way"
+     ],
+     "explain": "Children need extra protection, and some adult rights (like voting) come later."
+    },
+    {
+     "id": "ci-cr-10",
+     "type": "mcq",
+     "stem": "What must come first in every decision about a child, under the convention?",
+     "answer": "the child's best interests",
+     "choices": [
+      "the parents' wishes",
+      "how much it costs",
+      "what the government wants"
+     ],
+     "explain": "Article 3: the best interests of the child must be a top priority."
+    },
+    {
+     "id": "ci-cr-11",
+     "type": "tf",
+     "stem": "The Convention on the Rights of the Child applies to every child, whatever their race, religion or ability.",
+     "answer": true,
+     "explain": "No discrimination: every right is for every child."
+    },
+    {
+     "id": "ci-cr-12",
+     "type": "tf",
+     "stem": "Children lose their human rights when they get extra children's rights.",
+     "answer": false,
+     "explain": "Children keep all their human rights and get extra ones on top."
+    },
+    {
+     "id": "ci-cr-13",
+     "type": "tf",
+     "stem": "Almost every country in the world has ratified the Convention on the Rights of the Child.",
+     "answer": true,
+     "explain": "It is the most widely ratified human rights treaty in history."
+    },
+    {
+     "id": "ci-cr-14",
+     "type": "tf",
+     "stem": "The right to an education is one of the rights in the convention.",
+     "answer": true,
+     "explain": "Article 28 is the right to education."
+    },
+    {
+     "id": "ci-cr-15",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain how children's rights are different from adult human rights.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "children have all the same human rights as adults"
+       },
+       {
+        "point": "children have extra rights because they are young / still growing / more vulnerable"
+       },
+       {
+        "point": "e.g. the right to be protected from harm / to play / to education / to be cared for"
+       },
+       {
+        "point": "children's best interests must come first"
+       },
+       {
+        "point": "some rights / responsibilities come only with age, e.g. voting at 18"
+       },
+       {
+        "point": "the UNCRC (1989) sets out children's rights for under-18s"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "Children have all the same human rights as adults, because they are human too. But the UN Convention on the Rights of the Child (1989) gives under-18s extra rights, because they are still growing and need more protection and care — for example the right to play and the right to be protected from harm. Some rights, like voting, only come when you are older."
+     }
+    }
+   ]
+  },
+  {
+   "id": "peers",
+   "number": 4,
+   "title": "Friendships and peer influence",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "Friendships change as you grow, and that's normal. Peer influence can be good or bad: how to make your own decisions and say no in a friendly, confident way.",
+   "images": [],
+   "facts": [
+    "Starting secondary school is a big change, and **friendships change** too. Making new friends while keeping some old ones is completely **normal**.",
+    "A **good friend** is kind, trustworthy, a good listener, respects your choices and is happy for you.",
+    "Your **peers** are people your own age. **Peer influence** is how they affect what you think and do. It can be **positive** (joining a club, working hard) or **negative**.",
+    "**Peer pressure** is feeling pushed to do something you don't want to do, so you fit in.",
+    "**Making your own decisions:** stop and think — Is it safe? Is it kind? Would I be happy if my family knew? What might happen next?",
+    "**Ways to say no:** say it clearly (“No thanks”), give a reason or not — you don't owe one, repeat it calmly (the **broken record** technique), suggest something else, use humour, or walk away.",
+    "Being **assertive** means saying what you think calmly and confidently while respecting others — not passive (giving in) and not aggressive (shouting).",
+    "A real friend accepts your “no”. If something worries you, talk to a **trusted adult**."
+   ],
+   "keywords": [
+    [
+     "peers",
+     "people around your own age"
+    ],
+    [
+     "peer influence",
+     "how people your age affect what you think and do"
+    ],
+    [
+     "peer pressure",
+     "feeling pushed to do something to fit in"
+    ],
+    [
+     "assertive",
+     "saying what you think calmly and confidently, respecting others"
+    ],
+    [
+     "passive",
+     "giving in and not saying what you think"
+    ],
+    [
+     "aggressive",
+     "forcing your view in an angry or hurtful way"
+    ],
+    [
+     "trusted adult",
+     "a grown-up you can talk to, e.g. a parent, teacher or carer"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-pe-01",
+     "type": "short",
+     "stem": "What word means people around your own age?",
+     "answer": "peers",
+     "accept": [
+      "peer",
+      "peer group"
+     ],
+     "choices": [
+      "parents",
+      "teachers",
+      "elders"
+     ],
+     "explain": "Your peers are people your own age, like your classmates.",
+     "reject": [
+      "peel",
+      "peas"
+     ]
+    },
+    {
+     "id": "ci-pe-02",
+     "type": "short",
+     "stem": "What is it called when people your age push you to do something so you fit in? (two words)",
+     "answer": "peer pressure",
+     "accept": [
+      "peer-pressure"
+     ],
+     "choices": [
+      "self-esteem",
+      "team spirit",
+      "good manners"
+     ],
+     "explain": "Peer pressure can be spoken (“Go on!”) or unspoken (everyone else is doing it)."
+    },
+    {
+     "id": "ci-pe-03",
+     "type": "short",
+     "stem": "Which word means saying what you think calmly and confidently, while respecting others?",
+     "answer": "assertive",
+     "accept": [
+      "being assertive",
+      "assertiveness"
+     ],
+     "choices": [
+      "aggressive",
+      "passive",
+      "bossy"
+     ],
+     "explain": "Assertive sits between passive (giving in) and aggressive (forcing)."
+    },
+    {
+     "id": "ci-pe-04",
+     "type": "short",
+     "stem": "Saying “no” calmly again and again, using the same words, is called the ___ ___ technique.",
+     "answer": "broken record",
+     "accept": [
+      "broken-record"
+     ],
+     "choices": [
+      "silent treatment",
+      "big shout",
+      "secret code"
+     ],
+     "explain": "Like a record stuck on one line: “No thanks… no thanks.”"
+    },
+    {
+     "id": "ci-pe-05",
+     "type": "mcq",
+     "stem": "Which of these is an example of POSITIVE peer influence?",
+     "answer": "a friend persuades you to join the football club with them",
+     "choices": [
+      "a friend dares you to skip a lesson",
+      "friends tell you to leave someone out",
+      "friends push you to share a rude photo"
+     ],
+     "explain": "Influence is positive when it helps you do something good for you."
+    },
+    {
+     "id": "ci-pe-06",
+     "type": "mcq",
+     "stem": "Which of these is a good way to say no to something you don't want to do?",
+     "answer": "“No thanks, I'm not into that. Shall we play football instead?”",
+     "choices": [
+      "say yes and hope it goes away",
+      "shout at them and push them",
+      "say nothing and do it anyway"
+     ],
+     "explain": "Say no clearly, then suggest something else — friendly and firm."
+    },
+    {
+     "id": "ci-pe-07",
+     "type": "mcq",
+     "stem": "Which of these is a question to ask yourself before you decide?",
+     "answer": "Is it safe, and would I be happy if my family knew?",
+     "choices": [
+      "Will everyone think I'm cool?",
+      "Can I get away with it?",
+      "What would the loudest person do?"
+     ],
+     "explain": "Think about safety, kindness and what happens next."
+    },
+    {
+     "id": "ci-pe-08",
+     "type": "mcq",
+     "stem": "Which of these shows a good friend?",
+     "answer": "they respect your choices even when you say no",
+     "choices": [
+      "they only talk to you when they need something",
+      "they share your secrets",
+      "they make fun of you in front of others"
+     ],
+     "explain": "A good friend is kind, trustworthy and respects your decisions."
+    },
+    {
+     "id": "ci-pe-09",
+     "type": "tf",
+     "stem": "It is normal for friendships to change when you start secondary school.",
+     "answer": true,
+     "explain": "New classes and clubs mean new friends; that's part of growing up."
+    },
+    {
+     "id": "ci-pe-10",
+     "type": "tf",
+     "stem": "You always have to give a reason when you say no.",
+     "answer": false,
+     "explain": "You can give a reason if you want, but “No thanks” is enough."
+    },
+    {
+     "id": "ci-pe-11",
+     "type": "tf",
+     "stem": "Peer influence is always a bad thing.",
+     "answer": false,
+     "explain": "It can be positive too — friends can encourage you to try new things or work harder."
+    },
+    {
+     "id": "ci-pe-12",
+     "type": "tf",
+     "stem": "If something a friend is doing worries you, it's a good idea to talk to a trusted adult.",
+     "answer": true,
+     "explain": "A parent, teacher or carer can help you work out what to do."
+    },
+    {
+     "id": "ci-pe-13",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain three ways a Year 7 pupil could say no to peer pressure.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "say no clearly and calmly / be assertive"
+       },
+       {
+        "point": "repeat it (broken record technique)"
+       },
+       {
+        "point": "give a reason (or say you don't need one)"
+       },
+       {
+        "point": "suggest something else to do instead"
+       },
+       {
+        "point": "use humour / change the subject"
+       },
+       {
+        "point": "walk away / leave the situation"
+       },
+       {
+        "point": "stay with friends who respect your choices / talk to a trusted adult"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "First, they could say no clearly and calmly, for example “No thanks, I'm not into that.” If people keep asking, they could repeat it, like a broken record. They could also suggest something else to do instead, or simply walk away and find friends who respect their choice."
+     }
+    }
+   ]
+  },
+  {
+   "id": "footprint",
+   "number": 5,
+   "title": "Digital footprint and privacy online",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "Your digital footprint, what's OK to post and what can happen if you post the wrong thing; strong passwords, privacy settings and keeping personal information private.",
+   "images": [],
+   "facts": [
+    "Your **digital footprint** is the trail of information you leave online: posts, photos, comments, likes, searches and the sites you visit.",
+    "An **active** footprint is what you choose to share (a post, a comment). A **passive** footprint is collected without you noticing (your location, cookies, search history).",
+    "Things online can be **permanent**: a post can be **screenshotted** and shared even after you delete it.",
+    "**Think before you post:** Is it true? Is it kind? Would I mind my family, a teacher or a future employer seeing it? Does it give away personal information?",
+    "**Consequences** of posting the wrong thing: hurting someone, losing friends, trouble at school, a bad reputation, and some posts (threats, hate, sharing other people's private photos) can be **against the law**.",
+    "**Personal information** to keep private: full name with your school, home address, phone number, passwords, date of birth, and photos showing your school uniform or where you live.",
+    "A **strong password** is long (at least 12 characters, or three random words), mixes upper and lower case, numbers and symbols, isn't your name or birthday, and is **different for each account**. Never share it — except with a parent or carer.",
+    "**Two-step verification** (2FA) adds a code sent to your phone, so a stolen password isn't enough.",
+    "Use **privacy settings** (who can see your posts: friends only), turn off **location sharing**, and only accept friend requests from people you know in real life."
+   ],
+   "keywords": [
+    [
+     "digital footprint",
+     "the trail of information you leave online"
+    ],
+    [
+     "active footprint",
+     "what you choose to share online"
+    ],
+    [
+     "passive footprint",
+     "what is collected about you without you noticing"
+    ],
+    [
+     "personal information",
+     "details that identify you, e.g. address, school, phone number"
+    ],
+    [
+     "privacy settings",
+     "controls that decide who can see what you share"
+    ],
+    [
+     "two-step verification",
+     "a second check, e.g. a code, as well as your password"
+    ],
+    [
+     "screenshot",
+     "a picture of what is on a screen, which can be shared"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-fp-01",
+     "type": "short",
+     "stem": "What is the trail of information you leave online called? (two words)",
+     "answer": "digital footprint",
+     "accept": [
+      "a digital footprint",
+      "footprint",
+      "online footprint",
+      "digital footprints"
+     ],
+     "choices": [
+      "search engine",
+      "web browser",
+      "cloud storage"
+     ],
+     "explain": "Every post, like and search adds to your digital footprint."
+    },
+    {
+     "id": "ci-fp-02",
+     "type": "short",
+     "stem": "What kind of footprint is collected about you without you noticing, like your location or search history?",
+     "answer": "passive",
+     "accept": [
+      "passive footprint",
+      "a passive footprint"
+     ],
+     "choices": [
+      "active",
+      "private",
+      "public"
+     ],
+     "explain": "Passive = collected in the background. Active = what you choose to post."
+    },
+    {
+     "id": "ci-fp-03",
+     "type": "short",
+     "stem": "What kind of footprint is made of things you choose to share, like posts and comments?",
+     "answer": "active",
+     "accept": [
+      "active footprint",
+      "an active footprint"
+     ],
+     "choices": [
+      "passive",
+      "hidden",
+      "secret"
+     ],
+     "explain": "Active = you did it on purpose."
+    },
+    {
+     "id": "ci-fp-04",
+     "type": "short",
+     "stem": "What do you call the settings that control who can see your posts? (two words)",
+     "answer": "privacy settings",
+     "accept": [
+      "privacy",
+      "privacy setting"
+     ],
+     "choices": [
+      "sound settings",
+      "display settings",
+      "battery settings"
+     ],
+     "explain": "Set your accounts so only friends you know in real life can see them."
+    },
+    {
+     "id": "ci-fp-05",
+     "type": "mcq",
+     "stem": "Which of these is the strongest password?",
+     "answer": "Purple-Kettle-Rain-82!",
+     "choices": [
+      "password123",
+      "Finley2014",
+      "123456"
+     ],
+     "explain": "Three random words plus numbers and symbols: long and hard to guess, and not a name or birthday."
+    },
+    {
+     "id": "ci-fp-06",
+     "type": "mcq",
+     "stem": "Which of these is personal information you should NOT share online?",
+     "answer": "your home address",
+     "choices": [
+      "your favourite colour",
+      "the name of a book you liked",
+      "your favourite football team"
+     ],
+     "explain": "Your address shows where you live — keep it private."
+    },
+    {
+     "id": "ci-fp-07",
+     "type": "mcq",
+     "stem": "Why might a post still exist after you delete it?",
+     "answer": "someone may have screenshotted or shared it",
+     "choices": [
+      "deleting always removes it everywhere",
+      "the internet never stores anything",
+      "only teachers can see deleted posts"
+     ],
+     "explain": "Screenshots and shares mean a post can be permanent."
+    },
+    {
+     "id": "ci-fp-08",
+     "type": "mcq",
+     "stem": "Which of these is a good question to ask before you post something?",
+     "answer": "Would I be happy for my family or a teacher to see this?",
+     "choices": [
+      "Will this get the most likes?",
+      "Can I post it before anyone stops me?",
+      "Will this make someone jealous?"
+     ],
+     "explain": "If you wouldn't want them to see it, don't post it."
+    },
+    {
+     "id": "ci-fp-09",
+     "type": "mcq",
+     "stem": "What does two-step verification do?",
+     "answer": "asks for a second check, like a code on your phone, as well as your password",
+     "choices": [
+      "shows your password to your friends",
+      "makes your password shorter",
+      "posts everything twice"
+     ],
+     "explain": "Even if someone steals your password, they also need the code."
+    },
+    {
+     "id": "ci-fp-10",
+     "type": "mcq",
+     "stem": "Which of these could be a consequence of posting something unkind about someone?",
+     "answer": "it could hurt them and get you into trouble at school",
+     "choices": [
+      "nothing — online posts don't matter",
+      "it will definitely make you popular",
+      "it gets deleted automatically after a day"
+     ],
+     "explain": "Online words hurt like real ones and can have real consequences."
+    },
+    {
+     "id": "ci-fp-11",
+     "type": "tf",
+     "stem": "You should use the same password for every account so you don't forget it.",
+     "answer": false,
+     "explain": "If one account is hacked, all of them are. Use a different password for each (a password manager or a parent can help)."
+    },
+    {
+     "id": "ci-fp-12",
+     "type": "tf",
+     "stem": "A future employer or college might look at your online posts.",
+     "answer": true,
+     "explain": "Your digital footprint can be found years later."
+    },
+    {
+     "id": "ci-fp-13",
+     "type": "tf",
+     "stem": "Turning off location sharing helps keep you safe online.",
+     "answer": true,
+     "explain": "It stops strangers finding out where you are."
+    },
+    {
+     "id": "ci-fp-14",
+     "type": "tf",
+     "stem": "It's fine to share your password with your best friend.",
+     "answer": false,
+     "explain": "Only share passwords with a parent or carer. Friendships change, and friends can make mistakes."
+    },
+    {
+     "id": "ci-fp-15",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain three ways a young person can protect their privacy online.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "use strong passwords (long, mixed, not personal) / a different one for each account"
+       },
+       {
+        "point": "never share passwords (except with a parent or carer)"
+       },
+       {
+        "point": "set accounts to private / use privacy settings"
+       },
+       {
+        "point": "don't share personal information (address, school, phone number)"
+       },
+       {
+        "point": "turn off location sharing"
+       },
+       {
+        "point": "only accept friend requests from people you know in real life"
+       },
+       {
+        "point": "use two-step verification"
+       },
+       {
+        "point": "think before posting photos (school uniform, house)"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "They can use a strong, different password for each account and never share it, except with a parent. They should set their accounts to private so only friends they know in real life can see their posts. They should also keep personal information like their address and school off the internet, and turn off location sharing."
+     }
+    },
+    {
+     "id": "ci-fp-16",
+     "type": "explain",
+     "marks": 2,
+     "stem": "Explain why you should think carefully before posting a photo online.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "it becomes part of your digital footprint / can be permanent"
+       },
+       {
+        "point": "it can be screenshotted or shared even after you delete it"
+       },
+       {
+        "point": "it might give away personal information (school uniform, location)"
+       },
+       {
+        "point": "it could upset someone or affect your reputation / future jobs"
+       },
+       {
+        "point": "you need permission to post photos of other people"
+       }
+      ],
+      "award": {
+       "2": "one mark for each point, up to 2"
+      },
+      "modelAnswer": "Once a photo is online it can be screenshotted and shared, so it may never really disappear and becomes part of your digital footprint. It might also give away personal information, like your school uniform or where you live."
+     }
+    }
+   ]
+  },
+  {
+   "id": "online-safety",
+   "number": 6,
+   "title": "Staying safe from strangers online",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "Not everyone online is who they say they are: warning signs to look out for, never meeting up, telling a trusted adult, and how to block and report (CEOP, Childline).",
+   "images": [],
+   "facts": [
+    "People online can **pretend** to be someone else — a different name, age or photo. This is sometimes called a **fake profile**.",
+    "**Warning signs:** they ask lots of personal questions, give lots of compliments or gifts, ask you to **keep secrets**, want to move to a **private** chat or app, ask for **photos**, or ask to **meet up**.",
+    "**Never meet up** with someone you only know online. If anyone asks, tell a trusted adult straight away.",
+    "**Tell a trusted adult** — a parent, carer or teacher — if anything online makes you feel worried, uncomfortable or scared. You won't be in trouble.",
+    "**Block** the person and **report** them using the app's report button. **Save** the evidence (a screenshot) for a grown-up.",
+    "**CEOP** (Child Exploitation and Online Protection) is part of the **National Crime Agency**: you or an adult can report worrying contact online to them.",
+    "**Childline** is free and confidential for under-19s: phone **0800 1111** or use the website.",
+    "In an emergency, call **999**."
+   ],
+   "keywords": [
+    [
+     "fake profile",
+     "an account pretending to be someone else"
+    ],
+    [
+     "block",
+     "stop someone contacting you"
+    ],
+    [
+     "report",
+     "tell the app, a trusted adult or CEOP about someone"
+    ],
+    [
+     "CEOP",
+     "Child Exploitation and Online Protection — where to report worrying contact"
+    ],
+    [
+     "Childline",
+     "free, confidential help for young people: 0800 1111"
+    ],
+    [
+     "trusted adult",
+     "a parent, carer or teacher you can talk to"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-os-01",
+     "type": "short",
+     "stem": "What is the phone number for Childline?",
+     "answer": "0800 1111",
+     "accept": [
+      "08001111",
+      "0800-1111"
+     ],
+     "choices": [
+      "999",
+      "111",
+      "0800 2222"
+     ],
+     "explain": "Childline is free and confidential: 0800 1111."
+    },
+    {
+     "id": "ci-os-02",
+     "type": "short",
+     "stem": "Which organisation, part of the National Crime Agency, takes reports of worrying contact with children online? (four letters)",
+     "answer": "CEOP",
+     "accept": [
+      "Child Exploitation and Online Protection"
+     ],
+     "choices": [
+      "NSPCC",
+      "UNICEF",
+      "BBC"
+     ],
+     "explain": "CEOP = Child Exploitation and Online Protection."
+    },
+    {
+     "id": "ci-os-03",
+     "type": "short",
+     "stem": "What is an account called that pretends to be someone else? (two words)",
+     "answer": "fake profile",
+     "accept": [
+      "fake account",
+      "a fake profile",
+      "fake profiles"
+     ],
+     "choices": [
+      "private account",
+      "school account",
+      "group chat"
+     ],
+     "explain": "Names, photos and ages online can all be made up."
+    },
+    {
+     "id": "ci-os-04",
+     "type": "short",
+     "stem": "Which number do you call in an emergency in the UK?",
+     "answer": "999",
+     "accept": [
+      "112"
+     ],
+     "choices": [
+      "101",
+      "111",
+      "0800 1111"
+     ],
+     "explain": "999 (or 112) for police, fire or ambulance in an emergency."
+    },
+    {
+     "id": "ci-os-05",
+     "type": "mcq",
+     "stem": "Which of these is a warning sign that someone online may not be who they say they are?",
+     "answer": "they ask you to keep your chats secret",
+     "choices": [
+      "they play the same game as you",
+      "they use a cartoon picture",
+      "they talk about football"
+     ],
+     "explain": "Asking for secrets is a big warning sign: tell a trusted adult."
+    },
+    {
+     "id": "ci-os-06",
+     "type": "mcq",
+     "stem": "Someone you only know online asks to meet up. What should you do?",
+     "answer": "say no and tell a trusted adult straight away",
+     "choices": [
+      "go, but take a friend",
+      "go, but only in the daytime",
+      "keep it a secret so you don't get in trouble"
+     ],
+     "explain": "Never meet someone you only know online. Tell a grown-up."
+    },
+    {
+     "id": "ci-os-07",
+     "type": "mcq",
+     "stem": "What should you do first if a message makes you feel uncomfortable?",
+     "answer": "stop replying, save a screenshot, and tell a trusted adult",
+     "choices": [
+      "reply angrily",
+      "delete everything and say nothing",
+      "send it to everyone in your class"
+     ],
+     "explain": "Stop, save, tell — then block and report."
+    },
+    {
+     "id": "ci-os-08",
+     "type": "mcq",
+     "stem": "Which of these is a warning sign?",
+     "answer": "they ask you to move to a private app",
+     "choices": [
+      "they say hello",
+      "they like the same band as you",
+      "they spell a word wrong"
+     ],
+     "explain": "Moving you somewhere private makes it harder for others to see — a red flag."
+    },
+    {
+     "id": "ci-os-09",
+     "type": "mcq",
+     "stem": "What does blocking someone do?",
+     "answer": "stops them contacting you on that app",
+     "choices": [
+      "tells their parents",
+      "deletes your account",
+      "gets them arrested"
+     ],
+     "explain": "Block AND report, then tell an adult."
+    },
+    {
+     "id": "ci-os-10",
+     "type": "tf",
+     "stem": "You will be in trouble if you tell an adult about something that worried you online.",
+     "answer": false,
+     "explain": "It's never your fault. Telling a trusted adult is the right thing to do."
+    },
+    {
+     "id": "ci-os-11",
+     "type": "tf",
+     "stem": "Childline is free and you don't have to give your name.",
+     "answer": true,
+     "explain": "Childline is free and confidential."
+    },
+    {
+     "id": "ci-os-12",
+     "type": "tf",
+     "stem": "Someone who gives you lots of compliments and gifts online must be a real friend.",
+     "answer": false,
+     "explain": "Lots of compliments or gifts from someone you don't know can be a way to gain your trust — a warning sign."
+    },
+    {
+     "id": "ci-os-13",
+     "type": "tf",
+     "stem": "A person's profile photo always shows what they really look like.",
+     "answer": false,
+     "explain": "Anyone can use someone else's photo."
+    },
+    {
+     "id": "ci-os-14",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain what a young person should do if someone they only know online starts making them feel uncomfortable.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "stop replying / don't share any more information"
+       },
+       {
+        "point": "never agree to meet them"
+       },
+       {
+        "point": "tell a trusted adult (parent, carer, teacher)"
+       },
+       {
+        "point": "save evidence / take a screenshot"
+       },
+       {
+        "point": "block the person"
+       },
+       {
+        "point": "report them on the app or to CEOP"
+       },
+       {
+        "point": "contact Childline (0800 1111) for help"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "They should stop replying and never agree to meet up. They should take a screenshot as evidence, then block and report the person using the app. Most importantly, they should tell a trusted adult like a parent or teacher, who can report it to CEOP; they can also call Childline on 0800 1111."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rights-resp",
+   "number": 7,
+   "title": "Rights and responsibilities",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "Every right comes with responsibilities: to respect other people's rights, follow the law and take part. Examples at home, at school, in the community and online.",
+   "images": [],
+   "table": {
+    "title": "Rights and the responsibilities that go with them",
+    "head": [
+     "Right",
+     "Responsibility"
+    ],
+    "rows": [
+     [
+      "To an education",
+      "To attend school, listen and let others learn"
+     ],
+     [
+      "Freedom of speech",
+      "Not to use words to spread hate, threaten or lie about people"
+     ],
+     [
+      "To be safe",
+      "Not to harm others; follow safety rules"
+     ],
+     [
+      "To privacy",
+      "Respect other people's privacy (don't share their photos or secrets)"
+     ],
+     [
+      "To vote (at 18)",
+      "To find out about the choices and use your vote"
+     ]
+    ]
+   },
+   "facts": [
+    "A **right** is something you are entitled to. A **responsibility** is something you are expected to do.",
+    "**Every right comes with a responsibility** — mostly the responsibility to **respect other people's same right**.",
+    "**Freedom of speech** is a right, but it has limits: you can't use it to threaten people, stir up hatred or spread lies that damage someone (that can break the law).",
+    "Responsibilities at **school**: attend, be on time, respect others, let others learn. At **home**: help out, respect family. In the **community**: obey the law, look after the environment, help others.",
+    "**Rights can clash**: e.g. your freedom of speech and someone else's right to privacy. Then people (and courts) have to balance them.",
+    "Some responsibilities are **legal** (you must, e.g. obey the law, pay tax as an adult) and some are **moral** (you should, e.g. help a friend in need)."
+   ],
+   "keywords": [
+    [
+     "right",
+     "something you are entitled to"
+    ],
+    [
+     "responsibility",
+     "something you are expected to do"
+    ],
+    [
+     "legal responsibility",
+     "a duty the law says you must do"
+    ],
+    [
+     "moral responsibility",
+     "something you should do because it is right"
+    ],
+    [
+     "freedom of speech",
+     "the right to say what you think, within the law"
+    ],
+    [
+     "clash",
+     "when two rights pull against each other"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-rr-01",
+     "type": "short",
+     "stem": "Which word means a duty that the law says you must do: a ___ responsibility?",
+     "answer": "legal",
+     "accept": [],
+     "choices": [
+      "moral",
+      "optional",
+      "secret"
+     ],
+     "explain": "Legal = by law. Moral = because it's the right thing."
+    },
+    {
+     "id": "ci-rr-02",
+     "type": "short",
+     "stem": "Which word means a duty you should do because it is right, even if no law says so: a ___ responsibility?",
+     "answer": "moral",
+     "accept": [],
+     "choices": [
+      "legal",
+      "illegal",
+      "financial"
+     ],
+     "explain": "Helping a friend in need is a moral responsibility."
+    },
+    {
+     "id": "ci-rr-03",
+     "type": "short",
+     "stem": "Which right lets you say what you think, within the law? (three words)",
+     "answer": "freedom of speech",
+     "accept": [
+      "free speech",
+      "freedom of expression",
+      "right to free speech"
+     ],
+     "choices": [
+      "freedom of movement",
+      "right to privacy",
+      "right to vote"
+     ],
+     "explain": "Freedom of speech has limits: no threats or hate."
+    },
+    {
+     "id": "ci-rr-04",
+     "type": "mcq",
+     "stem": "You have the right to an education. Which responsibility goes with it?",
+     "answer": "to attend school and let others learn",
+     "choices": [
+      "to tell the teacher what to teach",
+      "to choose your own holidays",
+      "to get top marks in every test"
+     ],
+     "explain": "Your right to learn comes with the responsibility not to stop others learning."
+    },
+    {
+     "id": "ci-rr-05",
+     "type": "mcq",
+     "stem": "You have the right to privacy. Which responsibility goes with it?",
+     "answer": "to respect other people's privacy too",
+     "choices": [
+      "to read other people's messages",
+      "to post your friends' photos without asking",
+      "to keep all your homework secret"
+     ],
+     "explain": "Rights work both ways: respect others' privacy."
+    },
+    {
+     "id": "ci-rr-06",
+     "type": "mcq",
+     "stem": "Which of these is NOT protected by freedom of speech?",
+     "answer": "threatening someone online",
+     "choices": [
+      "saying you disagree with a law",
+      "writing a review of a film",
+      "saying which team you support"
+     ],
+     "explain": "Threats and stirring up hatred are against the law."
+    },
+    {
+     "id": "ci-rr-07",
+     "type": "mcq",
+     "stem": "Which of these is an example of two rights clashing?",
+     "answer": "a newspaper wants to print a story (free speech) that invades someone's privacy",
+     "choices": [
+      "two pupils both have the right to education",
+      "you vote and your neighbour votes",
+      "you have a right to play and a right to rest"
+     ],
+     "explain": "Free speech vs privacy is a classic clash that courts have to balance."
+    },
+    {
+     "id": "ci-rr-08",
+     "type": "mcq",
+     "stem": "Which of these is a responsibility in the community?",
+     "answer": "obeying the law and not dropping litter",
+     "choices": [
+      "only helping people you know",
+      "staying at home all the time",
+      "making as much noise as you like"
+     ],
+     "explain": "Looking after your community is part of being a good citizen."
+    },
+    {
+     "id": "ci-rr-09",
+     "type": "tf",
+     "stem": "Every right comes with a responsibility.",
+     "answer": true,
+     "explain": "Mostly the responsibility to respect other people's same right."
+    },
+    {
+     "id": "ci-rr-10",
+     "type": "tf",
+     "stem": "Freedom of speech means you can say anything you like about anyone, with no limits.",
+     "answer": false,
+     "explain": "Threats, hate speech and damaging lies are against the law."
+    },
+    {
+     "id": "ci-rr-11",
+     "type": "tf",
+     "stem": "Helping a friend who is upset is a moral responsibility.",
+     "answer": true,
+     "explain": "No law says you must, but it's the right thing to do."
+    },
+    {
+     "id": "ci-rr-12",
+     "type": "tf",
+     "stem": "Paying tax as an adult is a legal responsibility.",
+     "answer": true,
+     "explain": "Adults must pay tax by law."
+    },
+    {
+     "id": "ci-rr-13",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain why rights come with responsibilities. Use examples.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "my rights are only safe if others respect them, and theirs if I respect them"
+       },
+       {
+        "point": "every right comes with the responsibility to respect other people's same right"
+       },
+       {
+        "point": "example: right to education — responsibility to attend and let others learn"
+       },
+       {
+        "point": "example: freedom of speech — responsibility not to threaten / spread hate"
+       },
+       {
+        "point": "example: right to be safe — responsibility not to harm others"
+       },
+       {
+        "point": "without responsibilities, rights would clash / society would not work fairly"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "Rights come with responsibilities because everyone has the same rights, so I can only enjoy mine if other people respect them, and the same goes for theirs. For example, I have the right to an education, so I have the responsibility to attend school and let others learn. I have freedom of speech, but the responsibility not to use it to threaten people. Without responsibilities, people's rights would keep clashing."
+     }
+    }
+   ]
+  },
+  {
+   "id": "prejudice",
+   "number": 8,
+   "title": "Prejudice, discrimination and stereotyping",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "What prejudice, discrimination and stereotyping mean, examples and their impact; the Equality Act 2010 and its nine protected characteristics.",
+   "images": [],
+   "table": {
+    "title": "The nine protected characteristics (Equality Act 2010)",
+    "head": [
+     "Protected characteristic"
+    ],
+    "rows": [
+     [
+      "Age"
+     ],
+     [
+      "Disability"
+     ],
+     [
+      "Gender reassignment"
+     ],
+     [
+      "Marriage and civil partnership"
+     ],
+     [
+      "Pregnancy and maternity"
+     ],
+     [
+      "Race"
+     ],
+     [
+      "Religion or belief"
+     ],
+     [
+      "Sex"
+     ],
+     [
+      "Sexual orientation"
+     ]
+    ]
+   },
+   "facts": [
+    "A **stereotype** is a fixed, over-simple idea about a whole group of people (“all teenagers are lazy”). It ignores that everyone is different.",
+    "**Prejudice** means *pre-judging*: having an opinion about someone (usually negative) because of the group they belong to, **before** getting to know them. It's a **thought or feeling**.",
+    "**Discrimination** is **acting** on prejudice: treating someone **unfairly** because of who they are (e.g. not giving someone a job because of their religion).",
+    "Remember: stereotype → **thinking**, prejudice → **feeling/opinion**, discrimination → **doing**.",
+    "**Impact:** people feel hurt, left out, scared or angry; lose confidence; miss chances like jobs or education; communities become divided. At worst, prejudice can lead to **hate crime** and violence.",
+    "The **Equality Act 2010** brought older anti-discrimination laws together into one law. It makes discrimination illegal in work, education, shops and services.",
+    "It protects **nine protected characteristics**: **age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex, sexual orientation**.",
+    "Challenging prejudice: don't join in, speak up if it's safe, support the person, report it to a trusted adult, and get to know people instead of judging them."
+   ],
+   "keywords": [
+    [
+     "stereotype",
+     "a fixed, over-simple idea about a whole group"
+    ],
+    [
+     "prejudice",
+     "pre-judging someone because of their group, before knowing them"
+    ],
+    [
+     "discrimination",
+     "treating someone unfairly because of who they are"
+    ],
+    [
+     "Equality Act 2010",
+     "UK law against discrimination, nine protected characteristics"
+    ],
+    [
+     "protected characteristic",
+     "a feature the Equality Act protects from discrimination"
+    ],
+    [
+     "hate crime",
+     "a crime against someone because of who they are"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-pj-01",
+     "type": "short",
+     "stem": "What word means pre-judging someone because of the group they belong to, before getting to know them?",
+     "answer": "prejudice",
+     "accept": [
+      "prejudiced"
+     ],
+     "choices": [
+      "discrimination",
+      "stereotype",
+      "respect"
+     ],
+     "explain": "Pre-judice = pre-judging. It's a thought or feeling."
+    },
+    {
+     "id": "ci-pj-02",
+     "type": "short",
+     "stem": "What word means treating someone unfairly because of who they are?",
+     "answer": "discrimination",
+     "accept": [
+      "discriminate",
+      "discriminating"
+     ],
+     "choices": [
+      "prejudice",
+      "stereotype",
+      "equality"
+     ],
+     "explain": "Discrimination is an action — acting on prejudice."
+    },
+    {
+     "id": "ci-pj-03",
+     "type": "short",
+     "stem": "What word means a fixed, over-simple idea about a whole group of people?",
+     "answer": "stereotype",
+     "accept": [
+      "stereotypes",
+      "stereotyping"
+     ],
+     "choices": [
+      "prejudice",
+      "discrimination",
+      "opinion"
+     ],
+     "explain": "“All boys like football” is a stereotype."
+    },
+    {
+     "id": "ci-pj-04",
+     "type": "short",
+     "stem": "In which year was the Equality Act passed?",
+     "answer": "2010",
+     "accept": [
+      "in 2010"
+     ],
+     "choices": [
+      "1998",
+      "1948",
+      "2001"
+     ],
+     "explain": "The Equality Act 2010 replaced older laws with one."
+    },
+    {
+     "id": "ci-pj-05",
+     "type": "short",
+     "stem": "How many protected characteristics are there in the Equality Act 2010?",
+     "answer": "9",
+     "accept": [
+      "nine"
+     ],
+     "choices": [
+      "5",
+      "7",
+      "12"
+     ],
+     "explain": "Age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex, sexual orientation."
+    },
+    {
+     "id": "ci-pj-06",
+     "type": "mcq",
+     "stem": "Which of these is a stereotype?",
+     "answer": "“All old people are bad with technology.”",
+     "choices": [
+      "“My grandad likes gardening.”",
+      "“Some people enjoy maths.”",
+      "“Our class has 28 pupils.”"
+     ],
+     "explain": "It puts everyone in a group into one box."
+    },
+    {
+     "id": "ci-pj-07",
+     "type": "mcq",
+     "stem": "Which of these is an example of discrimination?",
+     "answer": "a shop refuses to serve someone because of their religion",
+     "choices": [
+      "a pupil thinks girls can't play rugby but says nothing",
+      "a teacher praises good work",
+      "a friend chooses vanilla ice cream"
+     ],
+     "explain": "Refusing service is an action — discrimination, and illegal under the Equality Act."
+    },
+    {
+     "id": "ci-pj-08",
+     "type": "mcq",
+     "stem": "What is the difference between prejudice and discrimination?",
+     "answer": "prejudice is a thought or feeling; discrimination is an action",
+     "choices": [
+      "they mean exactly the same",
+      "prejudice is always illegal; discrimination never is",
+      "discrimination is a thought; prejudice is an action"
+     ],
+     "explain": "Thinking vs doing."
+    },
+    {
+     "id": "ci-pj-09",
+     "type": "mcq",
+     "stem": "Which of these is one of the nine protected characteristics?",
+     "answer": "religion or belief",
+     "choices": [
+      "favourite sport",
+      "height",
+      "where you went on holiday"
+     ],
+     "explain": "Religion or belief is protected; the others are not on the list."
+    },
+    {
+     "id": "ci-pj-10",
+     "type": "mcq",
+     "stem": "Which of these is also a protected characteristic?",
+     "answer": "disability",
+     "choices": [
+      "hair colour",
+      "football team",
+      "star sign"
+     ],
+     "explain": "Disability is one of the nine."
+    },
+    {
+     "id": "ci-pj-11",
+     "type": "mcq",
+     "stem": "Which of these is a good way to challenge prejudice at school?",
+     "answer": "support the person and tell a trusted adult",
+     "choices": [
+      "laugh along so you fit in",
+      "share the comment online",
+      "ignore it every time"
+     ],
+     "explain": "Don't join in; support, and report it."
+    },
+    {
+     "id": "ci-pj-12",
+     "type": "tf",
+     "stem": "Prejudice can lead to discrimination.",
+     "answer": true,
+     "explain": "When people act on their prejudice, that's discrimination."
+    },
+    {
+     "id": "ci-pj-13",
+     "type": "tf",
+     "stem": "Under the Equality Act 2010, it is legal to refuse someone a job because of their race.",
+     "answer": false,
+     "explain": "Race is a protected characteristic; that is illegal discrimination."
+    },
+    {
+     "id": "ci-pj-14",
+     "type": "tf",
+     "stem": "Age is a protected characteristic.",
+     "answer": true,
+     "explain": "Age is one of the nine."
+    },
+    {
+     "id": "ci-pj-15",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain the difference between a stereotype, prejudice and discrimination, using examples.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a stereotype is a fixed / over-simple idea about a whole group"
+       },
+       {
+        "point": "example of a stereotype, e.g. all teenagers are lazy"
+       },
+       {
+        "point": "prejudice is pre-judging someone (a thought/feeling) because of their group"
+       },
+       {
+        "point": "discrimination is acting on prejudice / treating someone unfairly"
+       },
+       {
+        "point": "example of discrimination, e.g. refusing a job because of religion"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "A stereotype is a fixed idea about a whole group, like “all teenagers are lazy”. Prejudice is pre-judging a person because of a group they belong to — it's a thought or feeling. Discrimination is when someone acts on that prejudice, for example refusing someone a job because of their religion, which is illegal under the Equality Act 2010."
+     }
+    },
+    {
+     "id": "ci-pj-16",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain the impact prejudice and discrimination can have on people and communities.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "people feel hurt / upset / left out / scared"
+       },
+       {
+        "point": "loss of confidence / self-esteem / mental health"
+       },
+       {
+        "point": "people miss out on chances, e.g. jobs, education, services"
+       },
+       {
+        "point": "communities become divided / less trust"
+       },
+       {
+        "point": "can lead to bullying, hate crime or violence"
+       },
+       {
+        "point": "it is unfair and can be illegal (Equality Act 2010)"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "Prejudice and discrimination can make people feel hurt, scared and left out, and they may lose confidence. People can miss out on fair chances, like a job or a place at a club. Whole communities can become divided, with people not trusting each other, and at worst it can lead to bullying and hate crime."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ages",
+   "number": 9,
+   "title": "Rights at different ages",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria. Ages are the law in England as in 2026; some may change (the UK government has said it plans to lower the voting age to 16).",
+   "summary": "In the UK, rights and responsibilities grow as you get older: criminal responsibility at 10, part-time work at 13, leaving school at 16, voting at 18 — and where Scotland and Wales differ.",
+   "images": [],
+   "table": {
+    "title": "Some ages in the law (England, in 2026)",
+    "head": [
+     "Age",
+     "What you can (or must) do"
+    ],
+    "rows": [
+     [
+      "10",
+      "Age of criminal responsibility (England and Wales): you can be charged with a crime"
+     ],
+     [
+      "13",
+      "Part-time work (light jobs, limited hours); most social media apps' minimum age"
+     ],
+     [
+      "16",
+      "Leave school (end of Year 11) — but stay in education or training until 18; vote in Scottish and Welsh parliament elections; buy a pet"
+     ],
+     [
+      "17",
+      "Learn to drive a car"
+     ],
+     [
+      "18",
+      "Adult: vote in UK general elections; buy alcohol; get married; get a tattoo; sit on a jury"
+     ]
+    ]
+   },
+   "facts": [
+    "**Age of criminal responsibility: 10** in England and Wales — from 10 you can be arrested and charged with a crime (in **Scotland it is 12**).",
+    "**Part-time work from 13**, with limits: not during school hours, not before 7am or after 7pm, at most **2 hours on a school day** and 12 hours in a school week. Only light jobs (e.g. a paper round).",
+    "**Leaving school at 16:** you can leave at the end of Year 11, but in **England** you must **stay in education or training until 18** — sixth form, college, an apprenticeship, or work with part-time training.",
+    "**Voting at 18** in UK general elections (in 2026). In **Scotland** and **Wales**, 16-year-olds can vote in their parliament elections. The UK government has said it plans to lower the voting age to 16 for all UK elections.",
+    "**Social media:** most apps say you must be at least **13** to have an account.",
+    "**18 = adult:** buy alcohol, get married (18 in England and Wales since 2023), get a tattoo, sit on a jury, stand as an MP.",
+    "Rights come step by step because people think children need **protection** and time to gain **experience and judgement**. People disagree about where the lines should be."
+   ],
+   "keywords": [
+    [
+     "age of criminal responsibility",
+     "the age you can be charged with a crime (10 in England and Wales)"
+    ],
+    [
+     "part-time work",
+     "a job for a few hours a week, allowed from 13 with limits"
+    ],
+    [
+     "education or training",
+     "what you must do until 18 in England (school, college, apprenticeship)"
+    ],
+    [
+     "general election",
+     "the vote for MPs across the UK"
+    ],
+    [
+     "apprenticeship",
+     "a job with training, leading to a qualification"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-ag-01",
+     "type": "short",
+     "stem": "What is the age of criminal responsibility in England and Wales?",
+     "answer": "10",
+     "accept": [
+      "ten"
+     ],
+     "choices": [
+      "12",
+      "16",
+      "18"
+     ],
+     "explain": "From 10 you can be charged with a crime in England and Wales (12 in Scotland)."
+    },
+    {
+     "id": "ci-ag-02",
+     "type": "short",
+     "stem": "From what age can you usually do part-time work in the UK?",
+     "answer": "13",
+     "accept": [
+      "thirteen"
+     ],
+     "choices": [
+      "10",
+      "16",
+      "18"
+     ],
+     "explain": "From 13, light work for limited hours — not in school time."
+    },
+    {
+     "id": "ci-ag-03",
+     "type": "short",
+     "stem": "Until what age must young people in England stay in education or training?",
+     "answer": "18",
+     "accept": [
+      "eighteen"
+     ],
+     "choices": [
+      "16",
+      "17",
+      "21"
+     ],
+     "explain": "You can leave school at 16, but must stay in education or training (college, sixth form, an apprenticeship) until 18."
+    },
+    {
+     "id": "ci-ag-04",
+     "type": "short",
+     "stem": "At what age can you vote in a UK general election (in 2026)?",
+     "answer": "18",
+     "accept": [
+      "eighteen"
+     ],
+     "choices": [
+      "16",
+      "17",
+      "21"
+     ],
+     "explain": "18 in 2026 — though the government has said it plans to lower it to 16."
+    },
+    {
+     "id": "ci-ag-05",
+     "type": "short",
+     "stem": "At what age can you vote in Scottish and Welsh parliament elections?",
+     "answer": "16",
+     "accept": [
+      "sixteen"
+     ],
+     "choices": [
+      "18",
+      "14",
+      "21"
+     ],
+     "explain": "Scotland and Wales let 16- and 17-year-olds vote in their own parliament elections."
+    },
+    {
+     "id": "ci-ag-06",
+     "type": "short",
+     "stem": "What is the minimum age for most social media apps?",
+     "answer": "13",
+     "accept": [
+      "thirteen"
+     ],
+     "choices": [
+      "10",
+      "16",
+      "18"
+     ],
+     "explain": "Most apps' rules say 13+."
+    },
+    {
+     "id": "ci-ag-07",
+     "type": "short",
+     "stem": "What is the age of criminal responsibility in Scotland?",
+     "answer": "12",
+     "accept": [
+      "twelve"
+     ],
+     "choices": [
+      "10",
+      "16",
+      "8"
+     ],
+     "explain": "Scotland raised it to 12 in 2021."
+    },
+    {
+     "id": "ci-ag-08",
+     "type": "short",
+     "stem": "At what age can you learn to drive a car in the UK?",
+     "answer": "17",
+     "accept": [
+      "seventeen"
+     ],
+     "choices": [
+      "16",
+      "18",
+      "15"
+     ],
+     "explain": "You can get a provisional licence and learn to drive a car at 17."
+    },
+    {
+     "id": "ci-ag-09",
+     "type": "mcq",
+     "stem": "A 13-year-old has a paper round. Which of these is allowed?",
+     "answer": "working 1 hour before school, starting at 7am",
+     "choices": [
+      "working during lessons",
+      "working 6 hours on a school day",
+      "working until 10pm on a school night"
+     ],
+     "explain": "13-year-olds can't work before 7am, after 7pm, in school hours, or more than 2 hours on a school day."
+    },
+    {
+     "id": "ci-ag-10",
+     "type": "mcq",
+     "stem": "A 16-year-old in England wants to leave school. What must they do?",
+     "answer": "carry on in education or training, such as college or an apprenticeship, until 18",
+     "choices": [
+      "nothing — they can stop learning for good",
+      "get a full-time job with no training",
+      "stay at the same school until they are 21"
+     ],
+     "explain": "In England you must stay in education or training until 18."
+    },
+    {
+     "id": "ci-ag-11",
+     "type": "mcq",
+     "stem": "Which of these can you legally do only from 18?",
+     "answer": "buy alcohol",
+     "choices": [
+      "get a part-time job",
+      "open a library account",
+      "join a sports club"
+     ],
+     "explain": "Buying alcohol is 18 in the UK."
+    },
+    {
+     "id": "ci-ag-12",
+     "type": "tf",
+     "stem": "A 10-year-old in England can be charged with a crime.",
+     "answer": true,
+     "explain": "10 is the age of criminal responsibility in England and Wales."
+    },
+    {
+     "id": "ci-ag-13",
+     "type": "tf",
+     "stem": "In England you can get married at 16 with your parents' permission (in 2026).",
+     "answer": false,
+     "explain": "Since 2023 the minimum age to marry in England and Wales is 18."
+    },
+    {
+     "id": "ci-ag-14",
+     "type": "tf",
+     "stem": "Everyone in the UK votes at 18 in every election.",
+     "answer": false,
+     "explain": "In Scotland and Wales 16-year-olds can vote in their own parliament and local elections."
+    },
+    {
+     "id": "ci-ag-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Do you think the voting age for all UK elections should be 16? Give reasons for and against, and say what you think.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "FOR: 16-year-olds can work / pay tax, so should have a say (no taxation without representation)"
+       },
+       {
+        "point": "FOR: decisions (e.g. climate, education) affect young people's future"
+       },
+       {
+        "point": "FOR: it already works in Scotland and Wales"
+       },
+       {
+        "point": "FOR: voting young may become a habit / more young people take part"
+       },
+       {
+        "point": "AGAINST: some think 16-year-olds lack experience / may be easily influenced"
+       },
+       {
+        "point": "AGAINST: most other adult rights start at 18, so it should match"
+       },
+       {
+        "point": "AGAINST: some may not be interested / know enough about politics yet"
+       },
+       {
+        "point": "a clear judgement (either side) backed by a reason"
+       }
+      ],
+      "award": {
+       "4": "one mark per reason, up to 3, with at least one reason on each side for full marks; one mark for a clear view backed by a reason — any view can earn it"
+      },
+      "modelAnswer": "Some people say 16-year-olds should vote because they can work and pay tax, and decisions about things like climate change and schools affect their future most. It already works in Scotland and Wales. Others say that most adult rights begin at 18 and that some 16-year-olds may not yet know much about politics. I think it should be 16, because young people are affected by decisions for longest, and lessons like citizenship can help them prepare."
+     },
+     "tip": "Give at least one reason on each side, then your own view with a reason. Either view can get full marks."
+    }
+   ]
+  },
+  {
+   "id": "fight",
+   "number": 10,
+   "title": "Fighting for rights: case studies",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "Four campaigns that won rights: Rosa Parks and the Montgomery bus boycott, the suffragettes, the Bristol bus boycott (1963) and Malala Yousafzai.",
+   "images": [],
+   "table": {
+    "title": "Four fights for rights",
+    "head": [
+     "Who / what",
+     "When and where",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "Rosa Parks and the Montgomery bus boycott",
+      "1955–56, Alabama, USA",
+      "Arrested for not giving up her bus seat to a white passenger; Black people boycotted the buses for 381 days; the courts ended bus segregation"
+     ],
+     [
+      "The suffragettes",
+      "1903–1918, UK",
+      "Women campaigned for the vote; some women over 30 got it in 1918, all women over 21 in 1928"
+     ],
+     [
+      "The Bristol bus boycott",
+      "1963, Bristol, UK",
+      "A bus company refused to employ Black and Asian crews; a boycott made it end the colour bar; helped lead to the Race Relations Act 1965"
+     ],
+     [
+      "Malala Yousafzai",
+      "2009 onwards, Pakistan and the UK",
+      "Spoke out for girls' education; shot by the Taliban in 2012; recovered in Birmingham; Nobel Peace Prize 2014"
+     ]
+    ]
+   },
+   "facts": [
+    "**Rosa Parks:** on **1 December 1955** in **Montgomery, Alabama**, she refused to give up her bus seat to a white passenger and was **arrested**. Black people then **boycotted** (refused to use) the buses for **381 days**, led by **Martin Luther King Jr**. In 1956 the US **Supreme Court** ruled bus segregation illegal.",
+    "**Suffragettes:** the **Women's Social and Political Union**, founded by **Emmeline Pankhurst** in **1903**, campaigned for women's votes with the motto **“Deeds not words”** — marches, chaining themselves to railings, breaking windows; many went to prison and went on **hunger strike**. The **suffragists** (led by **Millicent Fawcett**) campaigned peacefully.",
+    "In **1918** some women over **30** got the vote; in **1928** women got the vote on the **same terms as men** (21).",
+    "**Bristol bus boycott (1963):** the Bristol Omnibus Company refused to employ **Black or Asian** people as bus crews. Led by **Paul Stephenson** with Roy Hackett, Guy Bailey and others, people boycotted the buses. On **28 August 1963** the company gave in. It helped lead to the **Race Relations Act 1965**, the UK's first law against race discrimination.",
+    "**Malala Yousafzai** (born 1997, Swat Valley, **Pakistan**) spoke out for **girls' right to education** when the Taliban banned girls from school. In **2012**, aged 15, she was **shot** by the Taliban. She recovered in **Birmingham**, UK, and in **2014** became the **youngest-ever Nobel Peace Prize** winner, aged 17.",
+    "**Ways to campaign:** petitions, protests and marches, boycotts, speeches, the media and social media, going to court, lobbying politicians. Peaceful ways tend to win more support."
+   ],
+   "keywords": [
+    [
+     "boycott",
+     "refusing to use or buy something as a protest"
+    ],
+    [
+     "segregation",
+     "keeping people apart by race"
+    ],
+    [
+     "suffrage",
+     "the right to vote"
+    ],
+    [
+     "suffragette",
+     "a woman in the WSPU who campaigned, sometimes with direct action, for the vote"
+    ],
+    [
+     "suffragist",
+     "a person who campaigned peacefully for women's votes"
+    ],
+    [
+     "campaign",
+     "a planned set of actions to bring about change"
+    ],
+    [
+     "civil rights",
+     "the rights of citizens to equal treatment and freedom"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-fg-01",
+     "type": "short",
+     "stem": "What word means refusing to use or buy something as a protest?",
+     "answer": "boycott",
+     "accept": [
+      "boycotting",
+      "a boycott"
+     ],
+     "choices": [
+      "petition",
+      "strike",
+      "march"
+     ],
+     "explain": "Montgomery and Bristol both used bus boycotts."
+    },
+    {
+     "id": "ci-fg-02",
+     "type": "short",
+     "stem": "Which American woman was arrested in 1955 for refusing to give up her bus seat?",
+     "answer": "Rosa Parks",
+     "accept": [
+      "Parks",
+      "Rosa Louise Parks"
+     ],
+     "choices": [
+      "Malala Yousafzai",
+      "Eleanor Roosevelt",
+      "Emmeline Pankhurst"
+     ],
+     "explain": "Rosa Parks, in Montgomery, Alabama, on 1 December 1955."
+    },
+    {
+     "id": "ci-fg-03",
+     "type": "short",
+     "stem": "Who led the Montgomery bus boycott?",
+     "answer": "Martin Luther King Jr",
+     "accept": [
+      "Martin Luther King",
+      "Dr King",
+      "MLK",
+      "Martin Luther King Junior",
+      "Dr Martin Luther King"
+     ],
+     "choices": [
+      "Paul Stephenson",
+      "Nelson Mandela",
+      "Abraham Lincoln"
+     ],
+     "explain": "Martin Luther King Jr was a young pastor in Montgomery at the time."
+    },
+    {
+     "id": "ci-fg-04",
+     "type": "short",
+     "stem": "Which city in England had a bus boycott in 1963?",
+     "answer": "Bristol",
+     "accept": [],
+     "choices": [
+      "Birmingham",
+      "London",
+      "Manchester"
+     ],
+     "explain": "The Bristol bus boycott ended the bus company's colour bar."
+    },
+    {
+     "id": "ci-fg-05",
+     "type": "short",
+     "stem": "Who led the Bristol bus boycott?",
+     "answer": "Paul Stephenson",
+     "accept": [
+      "Stephenson"
+     ],
+     "choices": [
+      "Martin Luther King Jr",
+      "Roy Jenkins",
+      "Winston Churchill"
+     ],
+     "explain": "Paul Stephenson, with Roy Hackett, Guy Bailey and others."
+    },
+    {
+     "id": "ci-fg-06",
+     "type": "short",
+     "stem": "Who founded the suffragettes' Women's Social and Political Union in 1903?",
+     "answer": "Emmeline Pankhurst",
+     "accept": [
+      "Pankhurst",
+      "Mrs Pankhurst"
+     ],
+     "choices": [
+      "Millicent Fawcett",
+      "Emily Davison",
+      "Queen Victoria"
+     ],
+     "explain": "Emmeline Pankhurst, with her daughters, founded the WSPU in Manchester."
+    },
+    {
+     "id": "ci-fg-07",
+     "type": "short",
+     "stem": "In which country was Malala Yousafzai born?",
+     "answer": "Pakistan",
+     "accept": [],
+     "choices": [
+      "Afghanistan",
+      "India",
+      "England"
+     ],
+     "explain": "She was born in the Swat Valley, Pakistan, in 1997."
+    },
+    {
+     "id": "ci-fg-08",
+     "type": "short",
+     "stem": "In which year did Malala win the Nobel Peace Prize?",
+     "answer": "2014",
+     "accept": [
+      "in 2014"
+     ],
+     "choices": [
+      "2012",
+      "1997",
+      "2020"
+     ],
+     "explain": "In 2014, aged 17 — the youngest winner ever."
+    },
+    {
+     "id": "ci-fg-09",
+     "type": "mcq",
+     "stem": "What was the suffragettes' motto?",
+     "answer": "Deeds not words",
+     "choices": [
+      "Votes for all men",
+      "Keep calm and carry on",
+      "Peace and quiet"
+     ],
+     "explain": "They used direct action — deeds — not only speeches."
+    },
+    {
+     "id": "ci-fg-10",
+     "type": "mcq",
+     "stem": "When did women in the UK first get the vote on the same terms as men?",
+     "answer": "1928",
+     "choices": [
+      "1918",
+      "1903",
+      "1948"
+     ],
+     "explain": "1918: some women over 30. 1928: equal with men, at 21."
+    },
+    {
+     "id": "ci-fg-11",
+     "type": "mcq",
+     "stem": "What did Malala campaign for?",
+     "answer": "girls' right to an education",
+     "choices": [
+      "the right to vote at 16",
+      "lower bus fares",
+      "the right to own land"
+     ],
+     "explain": "The Taliban had banned girls from school; Malala spoke out."
+    },
+    {
+     "id": "ci-fg-12",
+     "type": "mcq",
+     "stem": "Which UK law did the Bristol bus boycott help to bring about?",
+     "answer": "the Race Relations Act 1965",
+     "choices": [
+      "the Equality Act 2010",
+      "the Human Rights Act 1998",
+      "the Representation of the People Act 1918"
+     ],
+     "explain": "The 1965 Act was the UK's first law against race discrimination."
+    },
+    {
+     "id": "ci-fg-13",
+     "type": "tf",
+     "stem": "The suffragists campaigned peacefully, while some suffragettes used direct action such as breaking windows.",
+     "answer": true,
+     "explain": "Suffragists (Millicent Fawcett) were peaceful; suffragettes (Pankhurst) used “deeds not words”."
+    },
+    {
+     "id": "ci-fg-14",
+     "type": "tf",
+     "stem": "The Montgomery bus boycott lasted only one day.",
+     "answer": false,
+     "explain": "It lasted 381 days, until the courts ended bus segregation."
+    },
+    {
+     "id": "ci-fg-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Choose one person or group who fought for rights. Explain what they did and what difference it made.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "names a person or group correctly (e.g. Rosa Parks, suffragettes, Paul Stephenson / Bristol bus boycott, Malala)"
+       },
+       {
+        "point": "what they did, e.g. refused to give up her seat / boycott / marches, hunger strikes / speaking out"
+       },
+       {
+        "point": "an accurate date or place"
+       },
+       {
+        "point": "what they were fighting against, e.g. segregation, no votes for women, colour bar, girls banned from school"
+       },
+       {
+        "point": "the result, e.g. Supreme Court ended bus segregation / women's vote 1918 and 1928 / colour bar lifted and Race Relations Act 1965 / Nobel Peace Prize, girls' education campaign"
+       },
+       {
+        "point": "wider impact: inspired others / changed the law / raised awareness"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "Rosa Parks refused to give up her seat on a bus to a white passenger in Montgomery, Alabama, in 1955, because buses there were segregated. She was arrested, and Black people boycotted the buses for 381 days, led by Martin Luther King Jr. In 1956 the US Supreme Court ruled bus segregation illegal, and her protest inspired the wider civil rights movement."
+     }
+    }
+   ]
+  },
+  {
+   "id": "enterprise",
+   "number": 11,
+   "title": "Enterprise: entrepreneurs and the enterprise process",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "What makes an entrepreneur, the steps of an enterprise project (idea, research, plan, make, market, present, review), and the difference between needs and wants.",
+   "images": [],
+   "table": {
+    "title": "The enterprise process",
+    "head": [
+     "Step",
+     "What you do"
+    ],
+    "rows": [
+     [
+      "1 Idea",
+      "Spot a problem or a gap and think of a product or service"
+     ],
+     [
+      "2 Research",
+      "Find out what customers want and what others sell (surveys, looking at rivals)"
+     ],
+     [
+      "3 Plan",
+      "Decide jobs, costs, price, timings"
+     ],
+     [
+      "4 Make",
+      "Make the product or set up the service"
+     ],
+     [
+      "5 Market",
+      "Tell people about it: posters, social media, word of mouth"
+     ],
+     [
+      "6 Present",
+      "Pitch or sell it to your audience or customers"
+     ],
+     [
+      "7 Review",
+      "Look back: what went well, even better if…"
+     ]
+    ]
+   },
+   "facts": [
+    "An **entrepreneur** is someone who starts a business or project, taking a **risk** in the hope of making a **profit** (or doing good).",
+    "**Qualities of an entrepreneur:** **creative** (new ideas), **determined / resilient** (keeps going after failure), **willing to take risks**, **confident**, good at **communication**, **organised**, a **team player**, a **problem-solver**.",
+    "Example: the inventor **James Dyson** made thousands of prototypes of his bagless vacuum cleaner before one worked — **resilience**.",
+    "**Enterprise** means having an idea and making it happen. The **enterprise process**: **idea → research → plan → make → market → present → review**.",
+    "**Market research** finds out what customers want: **surveys**, interviews, looking at **competitors**.",
+    "**Needs** are things you must have to live: food, water, shelter, warmth, clothing. **Wants** are nice to have but you can live without them: games, trainers, sweets.",
+    "Businesses sell **goods** (things you can touch) or **services** (something done for you, like a haircut)."
+   ],
+   "keywords": [
+    [
+     "entrepreneur",
+     "someone who starts a business, taking a risk"
+    ],
+    [
+     "enterprise",
+     "having an idea and making it happen"
+    ],
+    [
+     "market research",
+     "finding out what customers want"
+    ],
+    [
+     "marketing",
+     "telling people about a product so they buy it"
+    ],
+    [
+     "competitor",
+     "another business selling something similar"
+    ],
+    [
+     "need",
+     "something you must have to live"
+    ],
+    [
+     "want",
+     "something nice to have that you can live without"
+    ],
+    [
+     "goods / services",
+     "things you can touch / things done for you"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-en-01",
+     "type": "short",
+     "stem": "What word means someone who starts a business, taking a risk to make a profit?",
+     "answer": "entrepreneur",
+     "accept": [
+      "an entrepreneur",
+      "entrepreneurs"
+     ],
+     "choices": [
+      "employee",
+      "customer",
+      "accountant"
+     ],
+     "explain": "Entrepreneurs spot a chance and take a risk."
+    },
+    {
+     "id": "ci-en-02",
+     "type": "short",
+     "stem": "What is it called when you find out what customers want, e.g. with a survey? (two words)",
+     "answer": "market research",
+     "accept": [
+      "research"
+     ],
+     "choices": [
+      "marketing",
+      "stock taking",
+      "advertising"
+     ],
+     "explain": "Market research comes before you plan and make."
+    },
+    {
+     "id": "ci-en-03",
+     "type": "short",
+     "stem": "Which quality means bouncing back and keeping going after something goes wrong?",
+     "answer": "resilience",
+     "accept": [
+      "resilient",
+      "determination",
+      "determined",
+      "perseverance"
+     ],
+     "choices": [
+      "laziness",
+      "shyness",
+      "greed"
+     ],
+     "explain": "Entrepreneurs often fail before they succeed."
+    },
+    {
+     "id": "ci-en-04",
+     "type": "short",
+     "stem": "Something you must have to live, like food or shelter, is a…",
+     "answer": "need",
+     "accept": [
+      "needs",
+      "a need"
+     ],
+     "choices": [
+      "want",
+      "luxury",
+      "treat"
+     ],
+     "explain": "Needs: food, water, shelter, warmth, clothing."
+    },
+    {
+     "id": "ci-en-05",
+     "type": "short",
+     "stem": "Something nice to have that you can live without, like a games console, is a…",
+     "answer": "want",
+     "accept": [
+      "wants",
+      "a want"
+     ],
+     "choices": [
+      "need",
+      "right",
+      "bill"
+     ],
+     "explain": "Wants are nice extras."
+    },
+    {
+     "id": "ci-en-06",
+     "type": "short",
+     "stem": "What is the last step of the enterprise process, where you look back at what went well?",
+     "answer": "review",
+     "accept": [
+      "evaluate",
+      "evaluation",
+      "reviewing"
+     ],
+     "choices": [
+      "research",
+      "make",
+      "plan"
+     ],
+     "explain": "Review: what went well, and what would be even better next time.",
+     "reject": [
+      "reviews"
+     ]
+    },
+    {
+     "id": "ci-en-07",
+     "type": "mcq",
+     "stem": "What is the right order of the enterprise process?",
+     "answer": "idea, research, plan, make, market, present, review",
+     "choices": [
+      "make, idea, review, plan, market, research, present",
+      "market, make, idea, present, plan, review, research",
+      "review, present, market, make, plan, research, idea"
+     ],
+     "explain": "Idea → research → plan → make → market → present → review."
+    },
+    {
+     "id": "ci-en-08",
+     "type": "mcq",
+     "stem": "Which of these is a quality of a good entrepreneur?",
+     "answer": "being creative and willing to take risks",
+     "choices": [
+      "giving up at the first problem",
+      "never talking to anyone",
+      "copying exactly what everyone else does"
+     ],
+     "explain": "Creativity and risk-taking help an entrepreneur succeed."
+    },
+    {
+     "id": "ci-en-09",
+     "type": "mcq",
+     "stem": "Which of these is a NEED?",
+     "answer": "clean water",
+     "choices": [
+      "a new phone",
+      "a holiday",
+      "designer trainers"
+     ],
+     "explain": "Water keeps you alive; the others are wants."
+    },
+    {
+     "id": "ci-en-10",
+     "type": "mcq",
+     "stem": "Which of these is a service rather than goods?",
+     "answer": "a haircut",
+     "choices": [
+      "a cake",
+      "a T-shirt",
+      "a pencil case"
+     ],
+     "explain": "A service is something done for you."
+    },
+    {
+     "id": "ci-en-11",
+     "type": "mcq",
+     "stem": "Which of these is marketing?",
+     "answer": "making posters and social media posts about your product",
+     "choices": [
+      "counting the money at the end",
+      "buying the ingredients",
+      "asking a survey question before you start"
+     ],
+     "explain": "Marketing tells people about your product so they buy it. (A survey is market research.)"
+    },
+    {
+     "id": "ci-en-12",
+     "type": "tf",
+     "stem": "A competitor is a business that sells something similar to you.",
+     "answer": true,
+     "explain": "Looking at competitors is part of market research."
+    },
+    {
+     "id": "ci-en-13",
+     "type": "tf",
+     "stem": "Successful entrepreneurs never fail.",
+     "answer": false,
+     "explain": "Most fail many times first — like James Dyson's thousands of prototypes."
+    },
+    {
+     "id": "ci-en-14",
+     "type": "tf",
+     "stem": "Needs can be different from person to person, but food and shelter are needs for everyone.",
+     "answer": true,
+     "explain": "Everyone needs food, water and shelter."
+    },
+    {
+     "id": "ci-en-15",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain three qualities that make a good entrepreneur.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "creative — comes up with new ideas"
+       },
+       {
+        "point": "resilient / determined — keeps going after failure"
+       },
+       {
+        "point": "willing to take risks"
+       },
+       {
+        "point": "good communicator — can persuade / pitch"
+       },
+       {
+        "point": "organised / good at planning"
+       },
+       {
+        "point": "team player / leadership"
+       },
+       {
+        "point": "confident / problem-solver"
+       }
+      ],
+      "award": {
+       "3": "one mark for each quality with a reason or example, up to 3"
+      },
+      "modelAnswer": "A good entrepreneur is creative, so they can come up with new ideas that people want. They are resilient, because most new businesses have setbacks and they need to keep going. They are also willing to take risks, as they may have to spend money before they know whether the idea will sell."
+     }
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "number": 12,
+   "title": "Enterprise: profit, loss and risk",
+   "added": "2026-12-17",
+   "source": "Our notes and questions, written in our own words from the Year 7 citizenship report criteria.",
+   "summary": "Income, costs, profit and loss — with simple sums (profit = income − costs) — plus fixed and variable costs and financial risk.",
+   "images": [],
+   "table": {
+    "title": "The money words",
+    "head": [
+     "Word",
+     "What it means",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Income (revenue)",
+      "Money coming in from sales",
+      "40 cakes × £1.50 = £60"
+     ],
+     [
+      "Costs",
+      "Money going out to run the business",
+      "ingredients £18 + stall £10 = £28"
+     ],
+     [
+      "Profit",
+      "Income − costs, when income is bigger",
+      "£60 − £28 = £32 profit"
+     ],
+     [
+      "Loss",
+      "When costs are bigger than income",
+      "£25 income − £40 costs = £15 loss"
+     ]
+    ]
+   },
+   "facts": [
+    "**Income** (or **revenue**) is the money a business takes from sales: **price × number sold**.",
+    "**Costs** are money going out. **Fixed costs** stay the same however much you sell (stall hire, rent). **Variable costs** go up the more you make (ingredients, materials).",
+    "**Profit = income − costs.** If costs are bigger than income, you make a **loss**.",
+    "If income exactly equals costs you **break even** (no profit, no loss).",
+    "**Financial risk** is the chance of **losing money**: you spend on costs before you know whether people will buy. You can cut risk with **market research**, starting **small**, keeping costs **low** and setting a sensible **price**.",
+    "**Price** must cover costs, but if it's too high customers won't buy.",
+    "**Budget:** a plan of money coming in and going out."
+   ],
+   "keywords": [
+    [
+     "income / revenue",
+     "money coming in from sales"
+    ],
+    [
+     "costs",
+     "money going out"
+    ],
+    [
+     "fixed costs",
+     "costs that stay the same whatever you sell"
+    ],
+    [
+     "variable costs",
+     "costs that rise the more you make"
+    ],
+    [
+     "profit",
+     "income minus costs (when positive)"
+    ],
+    [
+     "loss",
+     "when costs are more than income"
+    ],
+    [
+     "break even",
+     "income equals costs"
+    ],
+    [
+     "financial risk",
+     "the chance of losing money"
+    ],
+    [
+     "budget",
+     "a plan for money in and out"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "ci-mo-01",
+     "type": "short",
+     "stem": "Write the formula: profit = income − ___",
+     "answer": "costs",
+     "accept": [
+      "cost",
+      "expenses",
+      "spending"
+     ],
+     "choices": [
+      "price",
+      "sales",
+      "tax"
+     ],
+     "explain": "Profit = income − costs."
+    },
+    {
+     "id": "ci-mo-02",
+     "type": "short",
+     "stem": "A stall sells £60 of cakes. Its costs are £28. What is the profit in pounds?",
+     "answer": "32",
+     "accept": [
+      "£32",
+      "32 pounds",
+      "£32.00"
+     ],
+     "choices": [
+      "88",
+      "28",
+      "60"
+     ],
+     "explain": "£60 − £28 = £32."
+    },
+    {
+     "id": "ci-mo-03",
+     "type": "short",
+     "stem": "A school stall takes £25 but spent £40. How much money did it lose, in pounds?",
+     "answer": "15",
+     "accept": [
+      "£15",
+      "15 pounds",
+      "£15.00"
+     ],
+     "choices": [
+      "65",
+      "25",
+      "40"
+     ],
+     "explain": "£40 − £25 = £15 loss."
+    },
+    {
+     "id": "ci-mo-04",
+     "type": "short",
+     "stem": "You sell 20 bracelets at £2 each. What is your income in pounds?",
+     "answer": "40",
+     "accept": [
+      "£40",
+      "40 pounds",
+      "£40.00"
+     ],
+     "choices": [
+      "22",
+      "10",
+      "18"
+     ],
+     "explain": "Income = price × number sold = £2 × 20 = £40."
+    },
+    {
+     "id": "ci-mo-05",
+     "type": "short",
+     "stem": "Income £50, costs £50. What is this called? (two words)",
+     "answer": "break even",
+     "accept": [
+      "breaking even",
+      "break-even",
+      "breakeven"
+     ],
+     "choices": [
+      "make a loss",
+      "make a profit",
+      "go bankrupt"
+     ],
+     "explain": "No profit and no loss."
+    },
+    {
+     "id": "ci-mo-06",
+     "type": "short",
+     "stem": "What do you make when your costs are bigger than your income?",
+     "answer": "loss",
+     "accept": [
+      "a loss"
+     ],
+     "choices": [
+      "profit",
+      "income",
+      "budget"
+     ],
+     "explain": "Costs > income = a loss."
+    },
+    {
+     "id": "ci-mo-07",
+     "type": "short",
+     "stem": "Another word for income from sales is…",
+     "answer": "revenue",
+     "accept": [
+      "takings",
+      "sales"
+     ],
+     "choices": [
+      "profit",
+      "costs",
+      "budget"
+     ],
+     "explain": "Revenue = money coming in. It isn't profit until you take away costs."
+    },
+    {
+     "id": "ci-mo-08",
+     "type": "mcq",
+     "stem": "Which of these is a fixed cost for a school stall?",
+     "answer": "the £10 fee to hire the table",
+     "choices": [
+      "flour for each batch of cakes",
+      "the wrapping for each cake",
+      "the cups for each drink"
+     ],
+     "explain": "Table hire is the same whether you sell 5 cakes or 50."
+    },
+    {
+     "id": "ci-mo-09",
+     "type": "mcq",
+     "stem": "Which of these is a variable cost?",
+     "answer": "ingredients, which you buy more of as you make more",
+     "choices": [
+      "rent for a shop",
+      "insurance for a year",
+      "a website that costs the same each month"
+     ],
+     "explain": "Variable costs rise the more you make."
+    },
+    {
+     "id": "ci-mo-10",
+     "type": "mcq",
+     "stem": "What is financial risk?",
+     "answer": "the chance of losing money",
+     "choices": [
+      "the chance of making new friends",
+      "a type of bank account",
+      "money you always get back"
+     ],
+     "explain": "You pay costs before you know if people will buy."
+    },
+    {
+     "id": "ci-mo-11",
+     "type": "mcq",
+     "stem": "Which of these REDUCES financial risk?",
+     "answer": "doing market research and starting small",
+     "choices": [
+      "spending all your savings on stock at once",
+      "setting a price lower than your costs",
+      "skipping the plan"
+     ],
+     "explain": "Research and starting small mean less to lose."
+    },
+    {
+     "id": "ci-mo-12",
+     "type": "mcq",
+     "stem": "Cookies cost 30p each to make and you sell 50 at 80p each. What is the profit?",
+     "answer": "£25",
+     "choices": [
+      "£40",
+      "£15",
+      "£55"
+     ],
+     "explain": "Income 50 × 80p = £40; costs 50 × 30p = £15; profit £40 − £15 = £25."
+    },
+    {
+     "id": "ci-mo-13",
+     "type": "tf",
+     "stem": "Income and profit mean the same thing.",
+     "answer": false,
+     "explain": "Income is all the money in; profit is what is left after costs."
+    },
+    {
+     "id": "ci-mo-14",
+     "type": "tf",
+     "stem": "If you set your price lower than your costs, you will make a loss on each item.",
+     "answer": true,
+     "explain": "You spend more making it than you get for it."
+    },
+    {
+     "id": "ci-mo-15",
+     "type": "explain",
+     "marks": 3,
+     "stem": "A Year 7 class wants to run a cake stall. Explain how they could reduce the financial risk.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "do market research / ask people what they would buy and at what price"
+       },
+       {
+        "point": "start small / don't make too many at first"
+       },
+       {
+        "point": "keep costs low, e.g. compare prices, use cheaper ingredients, borrow equipment"
+       },
+       {
+        "point": "set a price that covers costs (so each sale makes a profit)"
+       },
+       {
+        "point": "make a plan / budget before spending"
+       },
+       {
+        "point": "market it well so people know about it / pick a busy time and place"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "They could do market research first, asking pupils what cakes they would buy and how much they'd pay. They should keep costs low, for example by comparing shop prices, and start with a small batch so they don't waste money if they don't sell. They should set a price that covers the cost of each cake so every sale makes a profit."
+     }
+    }
+   ]
+  }
+ ]
+}

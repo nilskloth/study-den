@@ -17,6 +17,9 @@
 [data-subject="geography"] { --subject: var(--c-geography); }
 [data-subject="rs"]       { --subject: var(--c-rs); }
 [data-subject="history"]  { --subject: var(--c-history); }
+[data-subject="english"]  { --subject: var(--c-english); }
+[data-subject="citizenship"] { --subject: var(--c-citizenship); }
+[data-subject="computing"] { --subject: var(--c-computing); }
 [data-subject="phonics"]  { --subject: var(--c-phonics); }
 [data-subject="tricky"]   { --subject: var(--c-tricky); }
 
