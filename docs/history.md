@@ -38,6 +38,7 @@ Add a line to the timeline and the decisions list whenever something big ships o
   retention never collapsed into one number.
 - **Releases:** live changes are fine while the user base is small; a staging copy exists for bigger changes; deploy only when the
   parent says so.
+- **Year 6 SATs (17 Dec 2026):** only Year 6 pupils see it; Year 7 children (Finn too) no longer have Year 6 as a year to pick.
 - **Year 1 and Year 6:** redesign on hold (Dec 2026) — secondary first.
 
 ## Roadmap — where we are (16 Dec 2026)

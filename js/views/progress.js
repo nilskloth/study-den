@@ -201,6 +201,9 @@ export function renderProgress(el, params = []) {
       <p><strong>${weeks} weeks</strong> until ${examDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.
         ${attempts.length} practice ${attempts.length === 1 ? "session" : "sessions"} recorded.</p>
       <p style="margin-bottom:0;">Recent papers: ${trend}</p>
+    </div>` : recentPapers.length ? `<div class="card" style="margin-bottom:var(--sp-4);">
+      <h2 style="margin-top:0;">SATs papers from Year 6</h2>
+      <p style="margin-bottom:0;">${trend}</p>
     </div>` : ""}
 
     ${shown ? `<div class="card" style="margin-bottom:var(--sp-4);">

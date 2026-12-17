@@ -300,7 +300,8 @@ function renderClaim(el, g) {
 
 /* Which year? "Carry on" with the last one used, then the schools
    (primary, secondary); a school with several years opens a second
-   step (#/start/year/<stage>), one with a single year goes straight in. */
+   step (#/start/year/<stage>), one with a single year goes straight in.
+   All years in one school (every child today): the other years, directly. */
 const SCHOOL = {
   year1: "Primary school", primary: "Primary school", secondary: "Secondary school"
 };
@@ -337,7 +338,7 @@ function renderYear(el, stage) {
         <div class="level-grid">${yearCard(last, true)}</div>
         <p class="start-label start-years-head">Or choose</p>
         <div class="level-grid">
-          ${stages.map(st => {
+          ${stages.length === 1 ? ys.filter(y => y !== last).map(y => yearCard(y, false)).join("") : stages.map(st => {
             const list = inStage(st);
             return list.length === 1
               ? card({ href: HOME[st], name: SCHOOL[st], line: `${list[0].year} — ${list[0].sub}`, subject: subjectOf(list[0]), attrs: `data-year="${esc(list[0].year)}"` })

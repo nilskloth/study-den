@@ -29,6 +29,7 @@ run names                node tools/test-names.mjs
 run points               node tools/test-points.mjs
 run overrule             node tools/test-overrule.mjs
 run child-lock           node tools/test-childlock.mjs
+run years                node tools/test-years.mjs
 run tickets              php tools/test-tickets.php
 echo "Learning model"
 run learning-rules       node tools/test-learning.mjs

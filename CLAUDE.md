@@ -9,7 +9,7 @@ they show on the League). Each child has their own saved progress and a stage:
 - **Oskar — Year 1** (`year1`): phonics (sounds, read real/alien words, real or alien?, which
   word?) and tricky words, with sound buttons (below)
 - **Finn — Year 7** (`secondary`): German and French vocabulary, verb tables, maths, science, geography, RS and history revision;
-  Finn can also open **Primary** (`primary`): Year 6 (KS2) SATs papers and practice
+- **Year 6 pupils only** (`primary`): KS2 SATs papers and practice. Year 7 children, Finn included, never see it (Dec 2026)
 
 Child-first, bright editorial design (see **Design system**): the child drives sessions on their own from four tabs
 (Today · Subjects · Progress · League); a parent checks progress afterwards in "Grown-ups" (behind the upload password):
@@ -136,7 +136,7 @@ docs/REBUILD_PLAN.md    # v2 SATs standards, schema
   capitalised ("sam brown" → "Sam Brown"). Used for joining, claiming and Grown-ups → Kids' accounts → **Rename** (`kid-rename`; id,
   progress and points stay); the list marks older names that break the rules. Signing in still accepts older names (loose `cleanName`).
 - **Guests = kids' accounts** (`#/start/guest`, `/guest/new`, `/guest/login`, `/guest/claim/<id>`; Dec 2026): a name
-  (the rules above) + Year 6 (`primary`) or Year 7 (`secondary` + `primary`), no Year 1, + a **passcode** (4–8 digits)
+  (the rules above) + Year 6 (`primary`) or Year 7 (`secondary`), no Year 1, + a **passcode** (4–8 digits)
   → an account on the server (`api/kids.php`, `state/kids.json`, password_hash only; `core/kids.js` client). Names are unique
   (any case; Finn/Oskar reserved) — "Sam is taken, add your surname's first letter". Sign-up is open to anyone for now (parent's
   choice; proper sign-up/maintenance to be looked at later). "I've been here before" = name + passcode on another device (same id,
@@ -168,13 +168,13 @@ docs/REBUILD_PLAN.md    # v2 SATs standards, schema
   repeating easy questions scores nothing) — and "I was right" answers stay wrong, so they earn none. The server cuts
   points to ≤ right; old lines without a third value count right answers. Rows: first name, points, active time,
   % right. Records with no child count as Finn's; device-only guests aren't on it.
-- **School years (`years` on a profile, `yearsOf(p)`):** Finn and Year 7 guests have Year 7 · Year 8 · Year 6 (primary).
-  Choosing such a child goes to `#/start/year`: the last used year first ("Year 7 — carry on"), then **Primary school** /
-  **Secondary school**; a school with several years opens `#/start/year/<stage>` (Year 7 / Year 8), one with a single
-  year (Year 6) goes straight in.
+- **School years (`years` on a profile, `yearsOf(p)`):** Finn and Year 7 guests have Year 7 · Year 8 — **never Year 6**: the SATs area is
+  for Year 6 pupils only (`tools/test-years.mjs`). Choosing such a child goes to `#/start/year`: the last used year first
+  ("Year 7 — carry on"), then the other year. (If a child ever has years in two schools, the page offers the schools, then
+  `#/start/year/<stage>`.) Finn's old SATs results stay in his saved progress and in Grown-ups.
   The pick is `settings.year` (+ its stage as `settings.level`) via `setYear`; `currentYear()` reads it (falls back to
   the first year in the stage in use). The profile (`#/me`) shows the year and a "Switch year" link to `#/start/year` (which links "← Not Finn?"); one-year children's button opens `#/start`. Year 8 only changes science for now
-  (Year 8 science topics); a deep link into primary sets Year 6. One-year children (Oskar, Year 6 guests) skip the page.
+  (Year 8 science topics); a link into primary sends a Year 7 child to Today. One-year children (Oskar, Year 6 guests) skip the page.
 - The router sends a child only to their own `stages`; another stage's URL goes to their home.
   Grown-ups works without a child chosen.
 - The shared key (`settings.proxyToken`) belongs to the device: `setProxyToken` writes it into

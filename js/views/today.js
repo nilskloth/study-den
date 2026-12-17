@@ -29,7 +29,7 @@ const greeting = () => { const h = new Date().getHours(); return h < 12 ? "Good 
 export async function renderToday(el) {
   const p = getProfile();
   const list = subjectList(p);
-  const recent = recentWork(getStore(), 4).filter(w => list.some(s => s.codes.includes(w.subject)));
+  const recent = recentWork(getStore(), 40).filter(w => list.some(s => s.codes.includes(w.subject))).slice(0, 4);
   el.innerHTML = `
     <section class="sd-page">
       <header class="sd-hello">

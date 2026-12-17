@@ -23,11 +23,11 @@
 
 /* The years a secondary child can pick after choosing their name:
    their own first; Year 8 only changes science for now (the other
-   subjects are Year 7 material); Year 6 = the primary SATs area. */
+   subjects are Year 7 material). Never Year 6: the SATs area is for
+   Year 6 pupils only (the parent's decision, 17 Dec 2026). */
 const SECONDARY_YEARS = [
   { year: "Year 7", stage: "secondary", sub: "Languages, maths, science, geography, RS and history" },
-  { year: "Year 8", stage: "secondary", sub: "Year 8 science (the other subjects stay Year 7 for now)" },
-  { year: "Year 6", stage: "primary", sub: "SATs papers and practice" }
+  { year: "Year 8", stage: "secondary", sub: "Year 8 science (the other subjects stay Year 7 for now)" }
 ];
 
 export const FAMILY = [
@@ -35,14 +35,14 @@ export const FAMILY = [
     sub: "Sounds, reading words and tricky words", subject: "phonics", family: true },
   { id: "finn", name: "Finn", year: "Year 7", stage: "secondary", key: "ks2_sats_v2",
     sub: "Languages, maths, science, geography, RS and history", subject: "german", family: true,
-    stages: ["secondary", "primary"], years: SECONDARY_YEARS }     // can still open the Year 6 SATs area
+    years: SECONDARY_YEARS }
 ];
 
 /* What a guest can pick (Year 1 stays for the family). */
 export const GUEST_YEARS = [
   { year: "Year 6", stage: "primary", sub: "SATs papers and practice", subject: "reading" },
   { year: "Year 7", stage: "secondary", sub: "Languages, maths, science, geography, RS and history", subject: "german",
-    stages: ["secondary", "primary"], years: SECONDARY_YEARS }
+    years: SECONDARY_YEARS }
 ];
 
 const ACTIVE_KEY = "studyden_profile";
