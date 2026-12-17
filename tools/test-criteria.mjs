@@ -28,8 +28,9 @@ for (const [subject, terms] of Object.entries(crit.subjects)) {
       for (const x of it.topics || []) if (!topics.has(x)) bad(`${it.id}: no topic ${x} in ${subject}`);
       for (const x of it.sections || []) if (!sections.has(x)) bad(`${it.id}: no section ${x} in ${subject}`);
       for (const x of it.verbs || []) if (!verbs.includes(x)) bad(`${it.id}: no verb ${x} in ${subject}`);
+      for (const x of it.qs || []) if (!lang && !bank.topics.some(t => t.questions.some(q => q.id === x))) bad(`${it.id}: no question ${x} in ${subject}`);
       if (it.href && !/^#\/secondary\//.test(it.href)) bad(`${it.id}: href ${it.href}`);
-      if (!(it.topics || []).length && !(it.sections || []).length && !(it.verbs || []).length && !it.href) gaps.push(`${subject} ${term} ${it.id}: ${it.text}`);
+      if (!(it.topics || []).length && !(it.qs || []).length && !(it.sections || []).length && !(it.verbs || []).length && !it.href) gaps.push(`${subject} ${term} ${it.id}: ${it.text}`);
     }
   }
 }
