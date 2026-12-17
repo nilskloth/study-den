@@ -60,6 +60,7 @@ import { judgeTyped } from "./rev/judge.js";
 import { labelGroups, labelSets, renderLabel } from "./rev/label.js";
 import { topicPicker } from "./rev/picker.js";
 import { startRun } from "./rev/run.js";
+import { loadCriteria, termsFor, forYear, criteriaCard, wireCriteria, measureRevision, lineIds } from "./criteria.js";
 
 /* code: store.vocab key · subject: recorded attempts · theme: colour */
 export const SCIENCE = {
@@ -95,7 +96,7 @@ export const RS = {
   title: "RS revision", noun: "RS", mode: "rs", paperId: "rs", aiLevel: "ks3-rs",
   labelTitle: "Name the symbols", labelText: "Fill in every symbol on one god's picture, then check them all.",
   typeHint: "Type your answers — spelling slips are forgiven, but you'll see the proper spelling.",
-  setupText: "Hinduism: each topic has key facts and key words; the gods' pictures show their symbols. Longer answers are marked like the test."
+  setupText: "Hinduism and Judaism: each topic has key facts and key words; the Hindu gods' pictures show their symbols. Longer answers are marked like the test."
 };
 export const HISTORY = {
   code: "history", label: "History", subject: "history", theme: "history",
@@ -185,15 +186,15 @@ export function pastTest(t, today = localToday()) {
 async function renderRevision(el, params = [], S) {
   el.dataset.subject = S.theme;
   el.innerHTML = `<div class="card"><p class="muted">Loading the ${S.noun} notes…</p></div>`;
-  let bank;
+  let bank, crit;
   try {
-    [bank] = await Promise.all([loadRevision(S), loadClasses()]);
+    [bank, , crit] = await Promise.all([loadRevision(S), loadClasses(), loadCriteria()]);
   } catch (err) {
     el.innerHTML = `<div class="card"><p>The ${S.noun} questions couldn't load. Check your connection and refresh.</p>
       <p class="muted">${esc(err.message)}</p></div>`;
     return;
   }
-  const ctx = { el, bank, S, order: bank.ideas ? await loadIdeaOrder(bank) : null };
+  const ctx = { el, bank, S, crit, order: bank.ideas ? await loadIdeaOrder(bank) : null };
   if (params[0] === "learn" && params[1]) return renderLearn(ctx, params[1]);
   if (params[0] === "label" && params[1]) return renderLabel(ctx, params[1]);
   if (params[0] === "booklet") return renderBooklet(ctx, params[1], { stateOf, mountFigure, judge: judgeOf(S) });
@@ -373,6 +374,12 @@ export function renderSetup(ctx) {
   const masteredIn = t => t.questions.filter(q => mastered(state.stats[q.id])).length;
 
   const started = Object.keys(state.stats || {}).length > 0;
+  /* the school's report criteria for this term (Year 7, children who see the class's material) */
+  const critTerms = ctx.crit && forYear(ctx.crit) && seesClassSheets() && (!view || view.year === "1") ? termsFor(ctx.crit, S.code) : [];
+  const critPool = it => {
+    const ids = new Set(lineIds(bank, it));
+    return bank.topics.filter(classOK).flatMap(t => t.questions.filter(q => quick(q) && ids.has(q.id)).map(q => ({ ...q, topic: t })));
+  };
   el.innerHTML = `<div data-setup>
     <div class="run-bar"><h2>${esc(S.title)}</h2><span class="muted">${esc(bank.unit)}</span></div>
 
@@ -381,6 +388,9 @@ export function renderSetup(ctx) {
       <p class="go-what" data-count></p>
       <p class="go-topics muted" data-go-topics></p>
     </div>
+
+    ${critTerms.length ? criteriaCard(critTerms, { prefs, measure: it => measureRevision(bank, state, it),
+      canPractise: it => critPool(it).length > 0 }) : ""}
 
     ${fixCards(bank, S, state, t => (!t.idea || t.prep) && shown(t))}
 
@@ -454,6 +464,7 @@ export function renderSetup(ctx) {
     ${aboutHtml(bank)}
   </div>`;
   wireAbout(el, () => renderSetup(ctx));
+  wireCriteria(el, critTerms, prefs, it => startRun(ctx, { pool: critPool(it), style: prefs.style || "type", test: 0 }));
   el.querySelector("[data-more]").addEventListener("toggle", e => { prefs.moreOpen = e.target.open; saveStore(); });
 
   ["style:type", "mode:practise"].forEach(d => {

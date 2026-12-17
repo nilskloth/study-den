@@ -15,6 +15,7 @@ import { renderActivity } from "./activity.js";
 import { renderKidsAdmin } from "./kids-admin.js";
 import { renderLearningAdmin } from "./learning-admin.js";
 import { renderClassesAdmin } from "./classes-admin.js";
+import { renderCriteriaAdmin } from "./criteria-admin.js";
 import { renderTicketsAdmin, newMessageCount } from "./tickets-admin.js";
 import { grownUpsPassword, unlockGrownUps } from "../core/grownups-lock.js";
 import { loadScience, loadIdeaOrder } from "./secondary/revision.js";
@@ -91,6 +92,7 @@ export function renderProgress(el, params = []) {
   if (params[0] === "kids") return renderKidsAdmin(el);
   if (params[0] === "learning") return renderLearningAdmin(el, params.slice(1));
   if (params[0] === "classes") return renderClassesAdmin(el);
+  if (params[0] === "criteria") return renderCriteriaAdmin(el);
   if (params[0] === "messages") return renderTicketsAdmin(el, params.slice(1));
   /* #/grown-ups/<child>: whose progress to show (this device's copy) */
   const here = deviceProfiles();
@@ -143,6 +145,7 @@ export function renderProgress(el, params = []) {
         ${row("#/grown-ups/messages", "Messages", "Flagged questions, every “I was right”, problems, ideas and school sheets", ` <span class="count" data-new-messages hidden></span>`)}
         ${row("#/grown-ups/kids", "Kids' accounts", "School code, approving new names, passcodes, removing accounts")}
         ${row("#/grown-ups/classes", "Classes", "Who is in which form — class sheets and tests follow it")}
+        ${row("#/grown-ups/criteria", "School criteria", "What each term's report judges, and what Study Den still needs to cover")}
         ${row("#/grown-ups/activity", "Activity", "How long, when and on what the site is used — every device")}
         ${row("#/grown-ups/learning", "Learning model", "Being checked: what each child knows and remembers, per topic")}
       </ul>

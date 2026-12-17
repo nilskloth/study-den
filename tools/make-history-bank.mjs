@@ -1275,10 +1275,93 @@ topics.push(topic("ct", {
 ]));
 
 /* ------------------------------------------------------------------ */
+topics.push(topic("in", {
+  id: "interpretations", number: 12, added: "2026-12-17",
+  title: "Interpretations: Harold's death and William",
+  source: "For the autumn-term criteria (different interpretations of Harold's death and of William the Conqueror). The notes and questions are ours. The writers named are real medieval chroniclers; who wrote what, and when, is still argued about by historians — the notes say where.",
+  summary: "People in the past and historians today tell the same story in different ways. How did Harold die — an arrow in the eye, or cut down by knights? Was William a strong ruler who brought order, or a brutal conqueror?",
+  images: [{ file: "tapestry", caption: "The Bayeux Tapestry, 1070s: “HIC HAROLD REX INTERFECTUS EST” — “Here King Harold was killed”. Which figure is Harold — the man with the arrow, the man cut down by the knight, or both?" }],
+  table: {
+    title: "Two big disagreements",
+    head: ["Question", "One interpretation", "Another interpretation", "Why they differ"],
+    rows: [
+      ["How did Harold die?", "shot by an arrow in (or near) the eye", "cut down by Norman knights with swords", "the Tapestry scene is unclear and was repaired later; writers wrote at different times, for different people"],
+      ["What was William like?", "a strong ruler who brought order: castles, the Domesday Book, a reformed Church, firm law", "a brutal conqueror: the Harrying of the North, land taken from the English, heavy taxes", "Norman writers worked for him; English writers lived under him; each chose different evidence"]
+    ]
+  },
+  facts: [
+    "An **interpretation** is someone's **view or explanation** of the past. People can use the **same sources** and still reach **different interpretations**, because of **who** they are, **when** they wrote, **why** they wrote and **which evidence** they chose.",
+    "**Harold's death — the Bayeux Tapestry:** under the words “Harold the King is killed” there are **two figures**: one holding an **arrow near his eye**, and one being **cut down by a knight** on horseback. Historians disagree: is Harold the first, the second, or **both** (shot, then cut down)?",
+    "The Tapestry was **repaired (restored) in the 1800s**. Drawings made **before** the repairs show the first figure holding something that may be a **spear** rather than an arrow — so some historians think the arrow was **changed or added** later. Others disagree.",
+    "**Early writers disagree too.** **William of Poitiers**, **William's own chaplain**, wrote in the 1070s that Harold was killed but **doesn't say how**. A poem, the *Song of the Battle of Hastings*, probably by **Guy, Bishop of Amiens** (its date is argued about), says **four knights, William among them, cut Harold down**. **Amatus of Montecassino**, writing in **Italy around 1080**, is often said to be the **first to mention an arrow in the eye** (his book only survives in a later French translation).",
+    "Writers **after 1100** (e.g. **William of Malmesbury**, 1120s) usually tell the **arrow** story, sometimes with a knight striking Harold as he fell. The later a writer, the more they may be **repeating stories** rather than using evidence from the time.",
+    "Why might the arrow matter? Some historians think it was meant to look like **God punishing Harold** for **breaking his oath** to William — useful **Norman propaganda**.",
+    "**William the Conqueror — a strong ruler?** He built about **500 castles**, ended rebellions, made the **Domesday Book** (1086), reformed the **Church** (Lanfranc, new stone cathedrals) and kept **firm law and order**. **William of Poitiers** praised him as a brave, fair king chosen by God.",
+    "**A brutal conqueror?** The **Harrying of the North** (1069–70) burned villages and crops, and many thousands starved. The English lost their land to Norman barons. **Orderic Vitalis**, a monk with an English mother and a Norman father (writing in the 1120s–1130s), praised William elsewhere but called the Harrying **cruel** and said God would punish it. The **Anglo-Saxon Chronicle**, written by English monks, said at his death (1087) that he was **very wise and powerful** but **stern and harsh**, built castles and **oppressed the poor**.",
+    "**In extended writing** use the key terms: **interpretation**, **source**, **provenance**, **purpose**, **bias**, **reliable**, **evidence** — and end with your own **judgement** (“Overall, I think … because …”)."
+  ],
+  keywords: [
+    ["interpretation", "someone's view or explanation of the past"],
+    ["chronicler", "a person (often a monk) who wrote down events year by year"],
+    ["chaplain", "a priest who works for one person or household — William of Poitiers was William's"],
+    ["propaganda", "information made to make people believe one side"],
+    ["restoration", "repairing an old object — the Tapestry was restored in the 1800s"],
+    ["reliable", "able to be trusted as evidence"],
+    ["judgement", "your own conclusion, backed up with reasons"]
+  ]
+}, () => [
+  S("What word means a person's view or explanation of the past?", "interpretation", ["provenance", "chronology", "inference"], "An interpretation — people can interpret the same events differently.", { accept: ["an interpretation", "interpretations"] }),
+  M("Why can two people have different interpretations of the same event?", "who they are, when and why they wrote, and which evidence they chose all shape their view", ["one of them must be lying", "the event never happened", "only one of them could read"], "Different backgrounds, purposes and evidence lead to different views — that doesn't make one of them a liar."),
+  M("What does the Bayeux Tapestry show under the words “Harold the King is killed”?", "one figure with an arrow near his eye and another being cut down by a knight on horseback", ["Harold being crowned", "Harold escaping by boat", "Harold kneeling to William"], "Two figures — which is why the scene can be read in different ways."),
+  M("Why is the Tapestry's picture of Harold's death hard to interpret?", "it isn't clear which figure is Harold — the man with the arrow, the man cut down by the knight, or both", ["the scene is missing", "the words are in Old English", "Harold isn't named"], "Harold is named above the scene, but the name sits over both figures."),
+  T("The Bayeux Tapestry was repaired in the 1800s, and some historians think the arrow may have been changed or added then.", true,
+    "True — drawings made before the repairs show the figure holding something that may be a spear. Historians still argue about it."),
+  M("The poem probably written by Guy, Bishop of Amiens, says Harold was killed how?", "four knights, William among them, cut him down", ["an arrow in the eye", "he drowned crossing the Channel", "he died of illness years later"], "This early account has no arrow at all."),
+  M("Amatus of Montecassino, writing in Italy around 1080, is often said to be the first writer to mention…", "an arrow in Harold's eye", ["the Domesday Book", "Harold's coronation", "the feigned retreat"], "But Amatus was far away in Italy, and his book only survives in a later French translation."),
+  M("William of Poitiers was William's chaplain. Why might his account of 1066 be one-sided?", "he worked for William, so he wanted to show William as the rightful, heroic king", ["he was English and hated the Normans", "he wrote 500 years later", "he was Harold's brother"], "Check the provenance: who wrote it and why."),
+  M("Some historians think the Normans liked the “arrow in the eye” story because…", "it made Harold's death look like God's punishment for breaking his oath to William", ["arrows were a new invention", "the English had no archers", "Harold asked to be shot"], "If God punished Harold, William's claim looked right — propaganda."),
+  T("Every writer from the 1000s agrees exactly how Harold died.", false, "False — some say knights cut him down, some an arrow, and William's chaplain doesn't say how."),
+  M("Which interpretation of William would a Norman writer like William of Poitiers most likely give?", "a brave, fair ruler chosen by God who brought order", ["a cruel tyrant who destroyed the north", "a weak king who lost control", "a Viking raider"], "He worked for William and praised him."),
+  M("Orderic Vitalis had an English mother and a Norman father. What did he write about the Harrying of the North?", "it was cruel, and God would punish William for it", ["it never happened", "it was William's greatest achievement", "it helped the people of the north"], "Even though he praised William elsewhere — a mixed interpretation."),
+  M("When William died in 1087, the Anglo-Saxon Chronicle said he was very wise and powerful, but also…", "stern and harsh — he built castles and oppressed the poor", ["kind and gentle to everyone", "never in England", "a great sailor"], "Written by English monks: it gives both sides."),
+  M("Which evidence supports the interpretation that William was a strong ruler who brought order?", "about 500 castles, the Domesday Book and a reorganised Church", ["the Harrying of the North", "the English losing their land", "the Battle of Stamford Bridge"], "These show organisation and control."),
+  M("Which evidence supports the interpretation that William was a brutal conqueror?", "the Harrying of the North, 1069–70", ["building stone cathedrals", "making Lanfranc archbishop", "being crowned on Christmas Day"], "Villages and crops burned; many thousands starved."),
+  T("Two historians can use the same sources and still reach different interpretations.", true, "True — they may ask different questions or weigh the evidence differently."),
+  E("Historians disagree about how King Harold died at Hastings. Explain why there are different interpretations of his death.", 4,
+    ["the Bayeux Tapestry is unclear: two figures (arrow near the eye / cut down by a knight) under Harold's name",
+      "the Tapestry was restored in the 1800s; the arrow may have been changed or added",
+      "early writers disagree: Guy of Amiens' poem says knights cut him down; Amatus (around 1080) and later writers say an arrow",
+      "William of Poitiers (William's chaplain) doesn't say how he died",
+      "purpose: the arrow could be Norman propaganda (God punishing the oath-breaker)",
+      "many accounts were written long after, or far away, so they may repeat stories"],
+    { "2": "one reason explained", "4": "two or more reasons explained with detail (sources named)" },
+    "There are different interpretations because the evidence is unclear. On the Bayeux Tapestry, Harold's name is above two figures, one with an arrow near his eye and one cut down by a knight, and the Tapestry was restored in the 1800s, so the arrow may have been changed. The written accounts also disagree: the poem probably by Guy of Amiens says four knights, including William, cut Harold down, while Amatus, writing in Italy around 1080, mentions an arrow in the eye. The arrow story may also have suited the Normans, because it made Harold's death look like God's punishment for breaking his oath.",
+    "Name the sources (the Tapestry, Guy of Amiens, Amatus) and say WHY they differ — don't just say what each one says."),
+  E("“William the Conqueror was a strong ruler who brought order to England.” How far do you agree?", 6,
+    ["agree: castles (about 500) crushed rebellions and kept order",
+      "agree: the Domesday Book (1086) — knew what everyone owned and what to tax",
+      "agree: reformed the Church (Lanfranc, Norman bishops, stone cathedrals) / firm law",
+      "disagree: the Harrying of the North (1069–70) — villages and crops burned, many thousands starved",
+      "disagree: the English lost their land to Norman barons / heavy taxes",
+      "interpretations: Norman writers (William of Poitiers) praised him; English writers (Anglo-Saxon Chronicle, Orderic Vitalis) called him harsh or cruel",
+      "a clear judgement backed by a reason"],
+    { "2": "one side explained", "4": "both sides explained with detail", "6": "both sides explained, interpretations/sources used, and a supported judgement" },
+    "I partly agree. William did bring order: he built about 500 castles so Norman soldiers could crush rebellions, he reformed the Church under Lanfranc, and the Domesday Book of 1086 let him tax the whole country. William of Poitiers, his chaplain, praised him as a fair king chosen by God. However, the order came through brutal force. In the Harrying of the North in 1069–70 his men burned villages and crops and many thousands starved, and the English lost their land to Norman barons. Orderic Vitalis called the Harrying cruel, and the Anglo-Saxon Chronicle said he was stern and oppressed the poor. Overall, I think he was a strong ruler who brought order, but only by being a brutal conqueror first — so both interpretations are partly right.",
+    "Use the key terms (interpretation, evidence, reliable) and finish with “Overall, I think … because …”."),
+  E("Why might a Norman writer and an English writer give different interpretations of William the Conqueror?", 4,
+    ["a Norman writer (e.g. William of Poitiers, his chaplain) worked for William / wanted to praise him",
+      "an English writer (e.g. the Anglo-Saxon Chronicle, Orderic Vitalis) lived under Norman rule / saw the English suffer",
+      "they chose different evidence: castles, Domesday, order vs the Harrying of the North, land taken",
+      "purpose and audience: to justify the conquest vs to record what happened to the English"],
+    { "2": "one side explained", "4": "both explained, with an example" },
+    "A Norman writer like William of Poitiers was William's chaplain, so he wanted to show William as a brave, fair king chosen by God, and wrote about his victories and the order he brought. An English writer, like the monks of the Anglo-Saxon Chronicle, lived under Norman rule and saw the English lose their land, so they said he was stern and harsh and oppressed the poor. Their different backgrounds and purposes made them choose different evidence.")
+]));
+
+/* ------------------------------------------------------------------ */
 topics.push(topic("bf", {
-  id: "before1066", number: 12, extra: true,
-  title: "Before 1066: Romans, Anglo-Saxons and Vikings (extra)",
-  source: "From Finn's workbook, September 2026 (the first history lessons: what history is, the Romans in Britain, Londinium fact sheet, the Anglo-Saxons and Old English, the Vikings and the Danelaw). Not in the revision booklet, so not in Friday's assessment — extra, unticked to start with. The questions are ours.",
+  id: "before1066", number: 13, added: "2026-12-17",
+  title: "Before 1066: Romans, Anglo-Saxons and Vikings",
+  source: "From Finn's workbook, September 2026 (the first history lessons: what history is, the Romans in Britain, Londinium fact sheet, the Anglo-Saxons and Old English, the Vikings and the Danelaw). Migration to Britain before 1066 is part of the autumn-term criteria. The questions are ours.",
   summary: "The Romans invaded in AD 43 and ruled for nearly 400 years; then came the Anglo-Saxons, who brought Old English, and the Vikings, who settled the Danelaw.",
   images: [],
   table: {

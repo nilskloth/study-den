@@ -1,0 +1,2206 @@
+{
+ "year": "Year 7",
+ "source": "Our own wording of the learning criteria the school publishes for each Year 7 report (autumn, spring and summer), checked December 2026. The dots are worked out from answers on this site only — the report itself is the teachers' judgement.",
+ "subjects": {
+  "history": {
+   "autumn": {
+    "units": [
+     {
+      "title": "What you should be able to do",
+      "items": [
+       {
+        "id": "hi-a1",
+        "text": "I can name the groups who came to Britain before 1066 and say what each was like.",
+        "topics": [
+         "before1066"
+        ]
+       },
+       {
+        "id": "hi-a2",
+        "text": "I can explain why Edward the Confessor dying without an heir caused trouble, name the claimants and judge their claims.",
+        "topics": [
+         "succession"
+        ]
+       },
+       {
+        "id": "hi-a3",
+        "text": "I can explain what happened after Edward died, and what the feigned retreat at Hastings led to.",
+        "topics": [
+         "battles",
+         "hastings"
+        ]
+       },
+       {
+        "id": "hi-a4",
+        "text": "I can explain the different versions of how Harold died at Hastings.",
+        "topics": [
+         "interpretations"
+        ]
+       },
+       {
+        "id": "hi-a5",
+        "text": "I can describe changes that came with Norman rule.",
+        "topics": [
+         "castles",
+         "feudal",
+         "harrying",
+         "domesday",
+         "control"
+        ]
+       },
+       {
+        "id": "hi-a6",
+        "text": "I can explain why the Church mattered so much in medieval England.",
+        "topics": [
+         "norman-church",
+         "medieval-church"
+        ]
+       },
+       {
+        "id": "hi-a7",
+        "text": "I can describe what a source shows and say how reliable it is.",
+        "topics": [
+         "sources"
+        ]
+       },
+       {
+        "id": "hi-a8",
+        "text": "I know people see William the Conqueror in different ways, and can explain why.",
+        "topics": [
+         "interpretations"
+        ]
+       },
+       {
+        "id": "hi-a9",
+        "text": "I can use history key words in a longer answer.",
+        "topics": [
+         "booklet"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "The big questions",
+      "items": [
+       {
+        "id": "hi-a10",
+        "text": "How did migration shape England before 1066?",
+        "topics": [
+         "before1066"
+        ]
+       },
+       {
+        "id": "hi-a11",
+        "text": "How did the Norman Conquest change England?",
+        "topics": [
+         "control",
+         "feudal",
+         "castles",
+         "domesday",
+         "harrying"
+        ]
+       },
+       {
+        "id": "hi-a12",
+        "text": "Why did the medieval Church matter to ordinary people?",
+        "topics": [
+         "medieval-church"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Teach: class clips (1066)",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zm3m382"
+     },
+     {
+      "title": "BBC Teach: article",
+      "url": "https://www.bbc.co.uk/teach/articles/z7ff2sg"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/z6tfhcw"
+     },
+     {
+      "title": "The National Archives: study resources",
+      "url": "https://www.nationalarchives.gov.uk/education/students/study-resources/"
+     },
+     {
+      "title": "The National Archives: medieval sessions and resources",
+      "url": "https://www.nationalarchives.gov.uk/education/sessions-and-resources/?time-period=medieval"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "King John, Henry VIII and Elizabeth I",
+      "items": [
+       {
+        "id": "hi-b1",
+        "text": "I can explain what made a good king in the Middle Ages."
+       },
+       {
+        "id": "hi-b2",
+        "text": "I can use events from John's reign as evidence to judge him as a king."
+       },
+       {
+        "id": "hi-b3",
+        "text": "I can explain what kind of sources tell us about King John, and how reliable they are."
+       },
+       {
+        "id": "hi-b4",
+        "text": "I can explain the different views of King John — and give my own."
+       },
+       {
+        "id": "hi-b5",
+        "text": "I know the basics of the Reformation and the Renaissance and how they might change England."
+       },
+       {
+        "id": "hi-b6",
+        "text": "I can explain the changes Henry VIII and Elizabeth I made, and why they mattered."
+       },
+       {
+        "id": "hi-b7",
+        "text": "I can compare how much Henry's and Elizabeth's changes mattered, thinking about the times and about gender."
+       },
+       {
+        "id": "hi-b8",
+        "text": "I can place a new period on my timeline and link it to 1066 and the Normans.",
+        "topics": [
+         "before1066",
+         "succession"
+        ]
+       },
+       {
+        "id": "hi-b9",
+        "text": "I can judge a monarch of my choice, using John, Henry and Elizabeth as examples."
+       }
+      ]
+     },
+     {
+      "title": "The big questions",
+      "items": [
+       {
+        "id": "hi-b10",
+        "text": "Was King John good, bad or unlucky?"
+       },
+       {
+        "id": "hi-b11",
+        "text": "Was it harder to be a female ruler in Tudor times?"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "The National Archives: Magna Carta",
+      "url": "https://www.nationalarchives.gov.uk/education/resources/magna-carta-exhibition/"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zjfp382"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/z4c3nrd"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zf8nqp3"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zvr392p"
+     },
+     {
+      "title": "The National Archives: early modern resources",
+      "url": "https://www.nationalarchives.gov.uk/education/sessions-and-resources/?time-period=early-modern"
+     },
+     {
+      "title": "The National Archives: enquiring into Elizabeth",
+      "url": "https://www.nationalarchives.gov.uk/education/sessions/enquiring-into-elizabeth/"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "The Black Death, Tang China and the Industrial Revolution",
+      "items": [
+       {
+        "id": "hi-c1",
+        "text": "I can explain why the Black Death and the Industrial Revolution happened — sorting, ranking and linking causes."
+       },
+       {
+        "id": "hi-c2",
+        "text": "I can pick the right facts about medieval England, Tang China, the Industrial Revolution and the Black Death for my writing."
+       },
+       {
+        "id": "hi-c3",
+        "text": "I can back up my explanations with detail and evidence."
+       },
+       {
+        "id": "hi-c4",
+        "text": "I can compare change in Tang China and medieval England, and link changes across times and places."
+       },
+       {
+        "id": "hi-c5",
+        "text": "I can judge how significant the Black Death was, using criteria I choose."
+       },
+       {
+        "id": "hi-c6",
+        "text": "I can make inferences from sources and judge them by nature, origin and purpose.",
+        "topics": [
+         "sources"
+        ]
+       },
+       {
+        "id": "hi-c7",
+        "text": "I know different sources can lead to different interpretations.",
+        "topics": [
+         "interpretations"
+        ]
+       },
+       {
+        "id": "hi-c8",
+        "text": "I can write a story about the past using real historical detail."
+       }
+      ]
+     },
+     {
+      "title": "The big questions",
+      "items": [
+       {
+        "id": "hi-c9",
+        "text": "How alike were medieval England and Tang China?"
+       },
+       {
+        "id": "hi-c10",
+        "text": "How much did the Black Death and the Industrial Revolution change society?"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zdcwjhv"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zdkssk7"
+     },
+     {
+      "title": "Khan Academy: the Tang dynasty",
+      "url": "https://www.khanacademy.org/humanities/art-asia/imperial-china/tang-dynasty/a/tang-dynasty-618907-an-introduction"
+     },
+     {
+      "title": "The National Archives: citizenship resources",
+      "url": "https://www.nationalarchives.gov.uk/education/resources/citizenship/"
+     }
+    ]
+   }
+  },
+  "geography": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Fantastic places",
+      "items": [
+       {
+        "id": "ge-a1",
+        "text": "I can read a world map and find places and features on it.",
+        "topics": [
+         "continents-oceans",
+         "wonders"
+        ]
+       },
+       {
+        "id": "ge-a2",
+        "text": "I can tell human and physical geography apart, with examples of each.",
+        "topics": [
+         "human-physical"
+        ]
+       },
+       {
+        "id": "ge-a3",
+        "text": "I can explain the threats to coral reefs and say which matter most.",
+        "topics": [
+         "reef"
+        ]
+       },
+       {
+        "id": "ge-a4",
+        "text": "I can give the key features of Antarctica and explain why it's important.",
+        "topics": [
+         "antarctica"
+        ]
+       },
+       {
+        "id": "ge-a5",
+        "text": "I can explain why the population of Easter Island collapsed.",
+        "topics": [
+         "easter-island"
+        ]
+       },
+       {
+        "id": "ge-a6",
+        "text": "I can use 4- and 6-figure grid references, distance, scale and an atlas.",
+        "topics": [
+         "grid-refs",
+         "scale",
+         "compass",
+         "contours",
+         "atlas"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: world map skills",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zsk4r2p/articles/zp4jdp3"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zvjfsk7"
+     },
+     {
+      "title": "BBC Bitesize: revision guide",
+      "url": "https://www.bbc.co.uk/bitesize/guides/z6j6fg8/revision/1"
+     },
+     {
+      "title": "BBC Bitesize: revision guide",
+      "url": "https://www.bbc.co.uk/bitesize/guides/ztqtyrd/revision/1"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z72q7yc"
+     },
+     {
+      "title": "Ordnance Survey MapZone",
+      "url": "https://www.ordnancesurvey.co.uk/mapzone/"
+     },
+     {
+      "title": "History Extra: what happened to the Rapa Nui",
+      "url": "https://www.historyextra.com/period/medieval/rapa-nui-people-what-happened/"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Cold and hot environments",
+      "items": [
+       {
+        "id": "ge-b1",
+        "text": "I can describe the main features of glacial and desert places.",
+        "topics": [
+         "antarctica"
+        ]
+       },
+       {
+        "id": "ge-b2",
+        "text": "I can explain how a corrie forms, and one kind of glacial erosion."
+       },
+       {
+        "id": "ge-b3",
+        "text": "I can say what tundra and taiga are and find them on a map."
+       },
+       {
+        "id": "ge-b4",
+        "text": "I can explain how the Inuit survive in the Arctic."
+       },
+       {
+        "id": "ge-b5",
+        "text": "I can give two ways plants and animals are adapted to cold and to hot places.",
+        "topics": [
+         "antarctica"
+        ]
+       },
+       {
+        "id": "ge-b6",
+        "text": "I can write about what happened to the Ice Man, using geography."
+       },
+       {
+        "id": "ge-b7",
+        "text": "I understand a food web and how energy passes along it.",
+        "topics": [
+         "antarctica"
+        ]
+       },
+       {
+        "id": "ge-b8",
+        "text": "I can explain how people survive in hot deserts."
+       },
+       {
+        "id": "ge-b9",
+        "text": "I can explain what causes desertification and how to slow it down."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: KS3 geography",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zsk4r2p"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zbg3bqt"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zn64d6f"
+     },
+     {
+      "title": "British Antarctic Survey: Discovering Antarctica",
+      "url": "https://www.bas.ac.uk/science/science-and-society/education/discovering-antarctica/"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Our island: weather and fieldwork",
+      "items": [
+       {
+        "id": "ge-c1",
+        "text": "I can tell weather and climate apart."
+       },
+       {
+        "id": "ge-c2",
+        "text": "I can name weather instruments and describe how weather is measured."
+       },
+       {
+        "id": "ge-c3",
+        "text": "I can read a weather (synoptic) chart using its key."
+       },
+       {
+        "id": "ge-c4",
+        "text": "I can explain how clouds and rain form."
+       },
+       {
+        "id": "ge-c5",
+        "text": "I can use mean, median and mode on weather data."
+       },
+       {
+        "id": "ge-c6",
+        "text": "I can collect fieldwork data, draw graphs and answer an enquiry question with it."
+       },
+       {
+        "id": "ge-c7",
+        "text": "I can describe the weather as a depression passes over."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: weather",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zx38q6f/articles/zqnb3j6"
+     },
+     {
+      "title": "BBC Bitesize: weather",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zx38q6f/articles/zqqvf82"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zjq9wty"
+     },
+     {
+      "title": "BBC Teach: class clips",
+      "url": "https://www.bbc.co.uk/teach/class-clips-video/articles/zr3py9q"
+     },
+     {
+      "title": "BBC Bitesize: revision guide",
+      "url": "https://www.bbc.co.uk/bitesize/guides/z9xx4qt/revision/4"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z2cwxg8"
+     }
+    ]
+   }
+  },
+  "rs": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Hindu beliefs",
+      "items": [
+       {
+        "id": "rs-a1",
+        "text": "I can explain the key words of the Hindu beliefs topic.",
+        "topics": [
+         "brahman",
+         "beliefs"
+        ]
+       },
+       {
+        "id": "rs-a2",
+        "text": "I can name the main Hindu gods.",
+        "topics": [
+         "brahman",
+         "brahma",
+         "vishnu",
+         "shiva"
+        ]
+       },
+       {
+        "id": "rs-a3",
+        "text": "I can retell stories from the Hindu holy books.",
+        "topics": [
+         "scriptures",
+         "holika"
+        ]
+       },
+       {
+        "id": "rs-a4",
+        "text": "I can describe the cycle of samsara.",
+        "topics": [
+         "beliefs"
+        ]
+       },
+       {
+        "id": "rs-a5",
+        "text": "I can explain how karma affects a Hindu's life.",
+        "topics": [
+         "beliefs"
+        ]
+       },
+       {
+        "id": "rs-a6",
+        "text": "I can describe the four stages of life.",
+        "topics": [
+         "ashramas"
+        ]
+       },
+       {
+        "id": "rs-a7",
+        "text": "I understand how different groups of Hindus differ.",
+        "topics": [
+         "traditions"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Jewish beliefs",
+      "items": [
+       {
+        "id": "rs-a8",
+        "text": "I can explain the key words of the Jewish beliefs topic.",
+        "topics": [
+         "j-keywords"
+        ]
+       },
+       {
+        "id": "rs-a9",
+        "text": "I understand how different kinds of Jews differ.",
+        "topics": [
+         "j-types"
+        ]
+       },
+       {
+        "id": "rs-a10",
+        "text": "I can describe the key beliefs of Judaism.",
+        "topics": [
+         "j-beliefs"
+        ]
+       },
+       {
+        "id": "rs-a11",
+        "text": "I can retell stories from the Jewish holy books.",
+        "topics": [
+         "j-stories"
+        ]
+       },
+       {
+        "id": "rs-a12",
+        "text": "I can explain what Jews believe about the founding fathers.",
+        "topics": [
+         "j-fathers"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": []
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Buddhist beliefs",
+      "items": [
+       {
+        "id": "rs-b1",
+        "text": "I can explain the key words of the Buddhist beliefs topic."
+       },
+       {
+        "id": "rs-b2",
+        "text": "I can explain why key events in the Buddha's life matter to Buddhists."
+       },
+       {
+        "id": "rs-b3",
+        "text": "I understand how different kinds of Buddhists differ."
+       },
+       {
+        "id": "rs-b4",
+        "text": "I can explain what Buddhists basically believe."
+       },
+       {
+        "id": "rs-b5",
+        "text": "I can retell stories from the Buddhist holy books."
+       }
+      ]
+     },
+     {
+      "title": "Christian beliefs",
+      "items": [
+       {
+        "id": "rs-b6",
+        "text": "I can explain the key words of the Christian beliefs topic."
+       },
+       {
+        "id": "rs-b7",
+        "text": "I can describe the Trinity."
+       },
+       {
+        "id": "rs-b8",
+        "text": "I can explain why key events in Jesus's life matter to Christians."
+       },
+       {
+        "id": "rs-b9",
+        "text": "I can describe the two greatest commandments."
+       },
+       {
+        "id": "rs-b10",
+        "text": "I can describe what Christians believe about life after death."
+       },
+       {
+        "id": "rs-b11",
+        "text": "I understand how different groups of Christians differ."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: key facts about Buddhism",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zmcsmfr"
+     },
+     {
+      "title": "BBC Bitesize: key facts about Christianity",
+      "url": "https://www.bbc.co.uk/bitesize/topics/z4tb4wx/articles/zk4fxyc"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Muslim beliefs",
+      "items": [
+       {
+        "id": "rs-c1",
+        "text": "I can explain the key words of the Muslim beliefs topic."
+       },
+       {
+        "id": "rs-c2",
+        "text": "I can describe Tawhid, Risalah and Akhirah."
+       },
+       {
+        "id": "rs-c3",
+        "text": "I can explain why key events in the Prophet Muhammad's life matter to Muslims."
+       },
+       {
+        "id": "rs-c4",
+        "text": "I understand how different groups of Muslims differ."
+       },
+       {
+        "id": "rs-c5",
+        "text": "I can retell stories from the Qur'an."
+       }
+      ]
+     },
+     {
+      "title": "Sikh beliefs",
+      "items": [
+       {
+        "id": "rs-c6",
+        "text": "I can explain the key words of the Sikh beliefs topic."
+       },
+       {
+        "id": "rs-c7",
+        "text": "I can describe the key beliefs of Sikhism."
+       },
+       {
+        "id": "rs-c8",
+        "text": "I can explain why Guru Nanak's life and the ten Gurus matter to Sikhs."
+       },
+       {
+        "id": "rs-c9",
+        "text": "I can retell stories from the Guru Granth Sahib."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: key facts about Islam",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zfwhfg8/articles/znhjcqt"
+     },
+     {
+      "title": "BBC Bitesize: key facts about Sikhism",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zyqnvcw/articles/znpq47h"
+     }
+    ]
+   }
+  },
+  "science": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Biology: cells and organisation",
+      "items": [
+       {
+        "id": "sc-a1",
+        "text": "I can give examples of cells, tissues, organs and organ systems, in order.",
+        "topics": [
+         "org"
+        ]
+       },
+       {
+        "id": "sc-a2",
+        "text": "I can describe what the skeleton does and how it's built, including joints.",
+        "topics": [
+         "skel",
+         "joints",
+         "sheet-skel",
+         "sheet-rev"
+        ]
+       },
+       {
+        "id": "sc-a3",
+        "text": "I can describe what the main muscle groups do and how antagonistic pairs work.",
+        "topics": [
+         "musc"
+        ]
+       },
+       {
+        "id": "sc-a4",
+        "text": "I can explain how to use a microscope to look at cells, including amoeba.",
+        "topics": [
+         "micro"
+        ]
+       },
+       {
+        "id": "sc-a5",
+        "text": "I can compare plant and animal cells.",
+        "topics": [
+         "cells"
+        ]
+       },
+       {
+        "id": "sc-a6",
+        "text": "I know some cells are specialised for a job, with examples.",
+        "topics": [
+         "spec"
+        ]
+       },
+       {
+        "id": "sc-a7",
+        "text": "I can describe diffusion and why it matters in living things.",
+        "topics": [
+         "diff"
+        ]
+       },
+       {
+        "id": "sc-a8",
+        "text": "I can describe how an amoeba is built and how it lives.",
+        "topics": [
+         "uni"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Chemistry: materials and particles",
+      "items": [
+       {
+        "id": "sc-a9",
+        "text": "I can explain why substances behave differently from how their particles are arranged, including density.",
+        "topics": [
+         "mt-particles"
+        ]
+       },
+       {
+        "id": "sc-a10",
+        "text": "I can compare solids, liquids and gases — their particles and how they move — and tell the state from what I see.",
+        "topics": [
+         "mt-particles"
+        ]
+       },
+       {
+        "id": "sc-a11",
+        "text": "I can say when and why substances change state, with the right words.",
+        "topics": [
+         "mt-changes"
+        ]
+       },
+       {
+        "id": "sc-a12",
+        "text": "I can describe diffusion.",
+        "topics": [
+         "mt-diffusion"
+        ]
+       },
+       {
+        "id": "sc-a13",
+        "text": "I can describe gas pressure and predict how it changes.",
+        "topics": [
+         "mt-diffusion"
+        ]
+       },
+       {
+        "id": "sc-a14",
+        "text": "I can pick out atoms, molecules and elements in models.",
+        "topics": [
+         "mt-inside",
+         "mt-elements"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Physics: energy",
+      "items": [
+       {
+        "id": "sc-a15",
+        "text": "I know energy is conserved, and can name energy stores and simple transfers.",
+        "topics": [
+         "en-stores",
+         "en-transfers"
+        ]
+       },
+       {
+        "id": "sc-a16",
+        "text": "I can name renewable and non-renewable resources and explain how a fossil-fuel power station makes electricity.",
+        "topics": [
+         "en-resources"
+        ]
+       },
+       {
+        "id": "sc-a17",
+        "text": "I can compare the energy in different foods.",
+        "topics": [
+         "en-food"
+        ]
+       },
+       {
+        "id": "sc-a18",
+        "text": "I can calculate power and efficiency, and say why efficient appliances are better.",
+        "topics": [
+         "en-bills",
+         "en-wasted"
+        ]
+       },
+       {
+        "id": "sc-a19",
+        "text": "I know what machines are for (work) and can name simple machines.",
+        "topics": [
+         "en-work",
+         "en-machines"
+        ]
+       },
+       {
+        "id": "sc-a20",
+        "text": "I know temperature is about energy, and how to investigate conduction.",
+        "topics": [
+         "en-temperature",
+         "en-heat-transfer"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: cells and organisation",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zkm7wnb"
+     },
+     {
+      "title": "BBC Bitesize: solids, liquids and gases",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z3qyydm"
+     },
+     {
+      "title": "BBC Bitesize: energy",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zc3g87h/articles/zg2sn9q"
+     },
+     {
+      "title": "BBC Bitesize: energy",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zc3g87h/articles/zm6yf82"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Biology: ecosystems",
+      "items": [
+       {
+        "id": "sc-b1",
+        "text": "I can describe what food chains and food webs show, and what affects them.",
+        "topics": [
+         "ec-foodwebs",
+         "ec-populations",
+         "ec-recycling"
+        ]
+       },
+       {
+        "id": "sc-b2",
+        "text": "I can describe habitats and communities, and how competition works.",
+        "topics": [
+         "ec-populations",
+         "gn-var-survival"
+        ]
+       },
+       {
+        "id": "sc-b3",
+        "text": "I can describe pollination, fertilisation and germination in plants.",
+        "topics": [
+         "ec-flower",
+         "ec-pollination"
+        ]
+       },
+       {
+        "id": "sc-b4",
+        "text": "I know some cells are specialised for a job, with examples.",
+        "topics": [
+         "spec"
+        ]
+       },
+       {
+        "id": "sc-b5",
+        "text": "I can describe how seeds are dispersed.",
+        "topics": [
+         "ec-dispersal"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Chemistry: reactions",
+      "items": [
+       {
+        "id": "sc-b6",
+        "text": "I can describe the signs of a chemical reaction.",
+        "topics": [
+         "rx-oxygen",
+         "rx-metals"
+        ]
+       },
+       {
+        "id": "sc-b7",
+        "text": "I can compare acids and alkalis and use pH to tell them apart.",
+        "topics": [
+         "rx-ph"
+        ]
+       },
+       {
+        "id": "sc-b8",
+        "text": "I can explain how to make a salt from an acid and a base.",
+        "topics": [
+         "rx-neutral"
+        ]
+       },
+       {
+        "id": "sc-b9",
+        "text": "I can describe reactions of metals and non-metals, with acids, water and oxygen.",
+        "topics": [
+         "rx-metals",
+         "rx-oxygen",
+         "rx-series"
+        ]
+       },
+       {
+        "id": "sc-b10",
+        "text": "I understand displacement and can place a new metal in the reactivity series.",
+        "topics": [
+         "rx-series"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Physics: forces",
+      "items": [
+       {
+        "id": "sc-b11",
+        "text": "I can say what a force is and give its unit.",
+        "topics": [
+         "f-motion"
+        ]
+       },
+       {
+        "id": "sc-b12",
+        "text": "I can explain force diagrams and work out the resultant force.",
+        "topics": [
+         "f-gravity",
+         "f-motion",
+         "f-equil"
+        ]
+       },
+       {
+        "id": "sc-b13",
+        "text": "I can calculate speed and describe a journey from a distance–time graph.",
+        "topics": [
+         "f-speed",
+         "f-dtgraph"
+        ]
+       },
+       {
+        "id": "sc-b14",
+        "text": "I know the difference between weight and mass, and how gravity changes.",
+        "topics": [
+         "f-weight",
+         "f-gravity"
+        ]
+       },
+       {
+        "id": "sc-b15",
+        "text": "I can describe and calculate pressure in gases, liquids and solids.",
+        "topics": [
+         "f-press",
+         "f-fluid",
+         "mt-diffusion"
+        ]
+       },
+       {
+        "id": "sc-b16",
+        "text": "I can describe and calculate the turning moment of a force.",
+        "topics": [
+         "en-machines"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: ecosystems",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zxhhvcw/articles/zjh4r2p"
+     },
+     {
+      "title": "BBC Bitesize: ecosystems",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zxhhvcw/articles/zw46m39"
+     },
+     {
+      "title": "BBC Bitesize: reactions",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zypsgk7/articles/zwxhk2p"
+     },
+     {
+      "title": "BBC Bitesize: reactions",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zypsgk7/articles/z9sptrd"
+     },
+     {
+      "title": "BBC Bitesize: forces",
+      "url": "https://www.bbc.co.uk/bitesize/topics/z4brd2p/articles/zs3896f"
+     },
+     {
+      "title": "BBC Bitesize: forces",
+      "url": "https://www.bbc.co.uk/bitesize/topics/z4brd2p/articles/zw9qwnb"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Biology: genes",
+      "items": [
+       {
+        "id": "sc-c1",
+        "text": "I can describe what causes variation — inherited or from the environment.",
+        "topics": [
+         "gn-variation",
+         "gn-var-graphs"
+        ]
+       },
+       {
+        "id": "sc-c2",
+        "text": "I can explain how living things adapt to changes around them.",
+        "topics": [
+         "gn-var-survival"
+        ]
+       },
+       {
+        "id": "sc-c3",
+        "text": "I can describe puberty, the reproductive organs and fertilisation.",
+        "topics": [
+         "gn-repro-systems",
+         "gn-repro-cycle"
+        ]
+       },
+       {
+        "id": "sc-c4",
+        "text": "I can describe how a foetus develops, and the menstrual cycle.",
+        "topics": [
+         "gn-repro-pregnancy",
+         "gn-repro-cycle"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Chemistry: Earth and space",
+      "items": [
+       {
+        "id": "sc-c5",
+        "text": "I can compare the layers of the Earth.",
+        "topics": [
+         "ea-inside"
+        ]
+       },
+       {
+        "id": "sc-c6",
+        "text": "I can explain the rock cycle and how the three rock types form.",
+        "topics": [
+         "ea-rocks",
+         "ea-cycle"
+        ]
+       },
+       {
+        "id": "sc-c7",
+        "text": "I can describe the properties of ceramics.",
+        "topics": [
+         "mt-materials"
+        ]
+       },
+       {
+        "id": "sc-c8",
+        "text": "I can describe the Universe, the Solar System and how it moves, and the Moon.",
+        "topics": [
+         "ea-solar",
+         "ea-scale"
+        ]
+       },
+       {
+        "id": "sc-c9",
+        "text": "I can explain day and night and the seasons.",
+        "topics": [
+         "ea-seasons"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Physics: investigation",
+      "items": [
+       {
+        "id": "sc-c10",
+        "text": "I can plan an investigation and name independent, dependent and control variables.",
+        "topics": [
+         "enq"
+        ]
+       },
+       {
+        "id": "sc-c11",
+        "text": "I know different ways to present results.",
+        "topics": [
+         "enq"
+        ]
+       },
+       {
+        "id": "sc-c12",
+        "text": "I can collect data carefully in a team and present my experiment."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: genes",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zpffr82/articles/z6s26yc"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zybbkqt/articles/zwb6xbk"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zgvbkqt/articles/zphthcw"
+     },
+     {
+      "title": "BBC Bitesize: article",
+      "url": "https://www.bbc.co.uk/bitesize/topics/z3fv4wx/articles/zpygcmn"
+     },
+     {
+      "title": "BBC Bitesize: investigations",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zb8fn9q/articles/zxn896f"
+     },
+     {
+      "title": "BBC Bitesize: investigations",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zb8fn9q/articles/zhmbvwx"
+     }
+    ]
+   }
+  },
+  "maths7": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Number",
+      "items": [
+       {
+        "id": "ma-a1",
+        "text": "I can add and subtract with column methods.",
+        "qs": [
+         "mw-g1",
+         "mw-g2",
+         "mw-g3",
+         "mw-g4",
+         "mw-g5",
+         "mw-01",
+         "mw-02"
+        ]
+       },
+       {
+        "id": "ma-a2",
+        "text": "I know how place value works in our base-10 number system.",
+        "topics": [
+         "place-value"
+        ]
+       },
+       {
+        "id": "ma-a3",
+        "text": "I can use a times or division fact I know to work out related ones.",
+        "qs": [
+         "mw-g6",
+         "mw-g7",
+         "mw-03",
+         "mw-05"
+        ]
+       },
+       {
+        "id": "ma-a4",
+        "text": "I can spot the commutative, associative and distributive laws.",
+        "qs": [
+         "mw-g8",
+         "mw-g9",
+         "mw-g10",
+         "mw-g11",
+         "mw-04"
+        ]
+       },
+       {
+        "id": "ma-a5",
+        "text": "I know what factors, multiples, primes, square and cube numbers are.",
+        "topics": [
+         "factors"
+        ]
+       },
+       {
+        "id": "ma-a6",
+        "text": "I can find common factors and common multiples.",
+        "topics": [
+         "factors"
+        ]
+       },
+       {
+        "id": "ma-a7",
+        "text": "I know + and − come equal, and × and ÷ come equal (work left to right).",
+        "qs": [
+         "oo-05",
+         "oo-06",
+         "oo-14",
+         "oo-20",
+         "oo-g3",
+         "oo-g4",
+         "oo-21",
+         "oo-22",
+         "oo-23"
+        ]
+       },
+       {
+        "id": "ma-a8",
+        "text": "I know which operations come first.",
+        "topics": [
+         "operations"
+        ]
+       },
+       {
+        "id": "ma-a9",
+        "text": "I can compare and calculate with positive and negative numbers.",
+        "topics": [
+         "negatives"
+        ]
+       },
+       {
+        "id": "ma-a10",
+        "text": "I can use fact families for × and ÷ with negative numbers.",
+        "qs": [
+         "pn-g5",
+         "pn-g6",
+         "pn-22",
+         "pn-23"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "MathsWatch (your school login)",
+      "url": "https://vle.mathswatch.co.uk/"
+     },
+     {
+      "title": "Oak National Academy: KS3 maths",
+      "url": "https://classroom.thenational.academy/subjects-by-key-stage/key-stage-3/subjects/maths"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Algebra and geometry",
+      "items": [
+       {
+        "id": "ma-b1",
+        "text": "I can collect like terms to simplify expressions.",
+        "topics": [
+         "brackets"
+        ]
+       },
+       {
+        "id": "ma-b2",
+        "text": "I can spot equivalent expressions using the distributive law.",
+        "topics": [
+         "brackets"
+        ]
+       },
+       {
+        "id": "ma-b3",
+        "text": "I can show expressions with arrays and bar models."
+       },
+       {
+        "id": "ma-b4",
+        "text": "I can draw and measure angles.",
+        "topics": [
+         "angles"
+        ]
+       },
+       {
+        "id": "ma-b5",
+        "text": "I can find unknown angles by writing and solving equations.",
+        "topics": [
+         "angles",
+         "hw71"
+        ]
+       },
+       {
+        "id": "ma-b6",
+        "text": "I can use corresponding, alternate and co-interior angles."
+       },
+       {
+        "id": "ma-b7",
+        "text": "I can sort polygons by symmetry, diagonals and parallel sides."
+       },
+       {
+        "id": "ma-b8",
+        "text": "I can construct triangles and quadrilaterals with ruler, protractor and compasses."
+       },
+       {
+        "id": "ma-b9",
+        "text": "I can name the parts of a circle."
+       },
+       {
+        "id": "ma-b10",
+        "text": "I can recognise congruent shapes."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "MathsWatch (your school login)",
+      "url": "https://vle.mathswatch.co.uk/"
+     },
+     {
+      "title": "Oak National Academy: KS3 maths",
+      "url": "https://classroom.thenational.academy/subjects-by-key-stage/key-stage-3/subjects/maths"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Coordinates, transformations and fractions",
+      "items": [
+       {
+        "id": "ma-c1",
+        "text": "I can find the midpoint of a line and use it to find other points."
+       },
+       {
+        "id": "ma-c2",
+        "text": "I can recognise and plot horizontal and vertical lines."
+       },
+       {
+        "id": "ma-c3",
+        "text": "I can find perimeter and area with the right units."
+       },
+       {
+        "id": "ma-c4",
+        "text": "I can do and describe reflections, rotations, translations and enlargements."
+       },
+       {
+        "id": "ma-c5",
+        "text": "I can find equivalent fractions."
+       },
+       {
+        "id": "ma-c6",
+        "text": "I can convert between fractions, decimals and percentages."
+       },
+       {
+        "id": "ma-c7",
+        "text": "I can add, subtract, multiply and divide fractions."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "MathsWatch (your school login)",
+      "url": "https://vle.mathswatch.co.uk/"
+     },
+     {
+      "title": "Oak National Academy: KS3 maths",
+      "url": "https://classroom.thenational.academy/subjects-by-key-stage/key-stage-3/subjects/maths"
+     }
+    ]
+   }
+  },
+  "de": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Sounds and spelling",
+      "items": [
+       {
+        "id": "de-a1",
+        "text": "I can say the German alphabet, and spell a word out loud."
+       },
+       {
+        "id": "de-a2",
+        "text": "I can pronounce German words and guess how new words sound and are spelt."
+       }
+      ]
+     },
+     {
+      "title": "Words",
+      "items": [
+       {
+        "id": "de-a3",
+        "text": "I can introduce myself and greet people.",
+        "sections": [
+         "k1-s1"
+        ]
+       },
+       {
+        "id": "de-a4",
+        "text": "I can use the numbers 1–100, and ask and give ages.",
+        "sections": [
+         "k1-s2",
+         "k2-s3"
+        ]
+       },
+       {
+        "id": "de-a5",
+        "text": "I can describe my character.",
+        "sections": [
+         "k1-s4",
+         "k2-s2"
+        ]
+       },
+       {
+        "id": "de-a6",
+        "text": "I can talk about favourite things and things I own.",
+        "sections": [
+         "k1-s5",
+         "k1-s6"
+        ]
+       },
+       {
+        "id": "de-a7",
+        "text": "I can say what pets I have and describe them.",
+        "sections": [
+         "k2-s1",
+         "k2-x3",
+         "k2-x4"
+        ]
+       },
+       {
+        "id": "de-a8",
+        "text": "I can say who is in my family and describe them, with colours and looks.",
+        "sections": [
+         "k2-s4",
+         "k2-s5",
+         "k2-s6",
+         "k2-x5"
+        ]
+       },
+       {
+        "id": "de-a9",
+        "text": "I can give dates and birthdays, and wish someone a happy birthday.",
+        "sections": [
+         "k2-s7",
+         "k2-s8",
+         "k2-x1",
+         "k2-x2"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Grammar",
+      "items": [
+       {
+        "id": "de-a10",
+        "text": "I know the three words for 'the' (der, die, das).",
+        "sections": [
+         "k1-s5",
+         "k2-s1"
+        ]
+       },
+       {
+        "id": "de-a11",
+        "text": "I can use every part of sein and haben.",
+        "verbs": [
+         "de-v-sein",
+         "de-v-haben"
+        ],
+        "href": "#/secondary/de/verbs/de-v-sein"
+       },
+       {
+        "id": "de-a12",
+        "text": "I can use every part of regular verbs like wohnen.",
+        "verbs": [
+         "de-v-wohnen",
+         "de-v-spielen",
+         "de-v-machen"
+        ],
+        "href": "#/secondary/de/verbs/de-v-wohnen"
+       },
+       {
+        "id": "de-a13",
+        "text": "I can use mein and dein, and the nominative and accusative.",
+        "sections": [
+         "k1-s6"
+        ]
+       },
+       {
+        "id": "de-a14",
+        "text": "I can use connectives and qualifiers.",
+        "sections": [
+         "k1-s8",
+         "k2-s9"
+        ]
+       },
+       {
+        "id": "de-a15",
+        "text": "I can ask questions with question words.",
+        "sections": [
+         "k1-s7"
+        ]
+       },
+       {
+        "id": "de-a16",
+        "text": "I can use plurals of nouns.",
+        "sections": [
+         "k2-x4"
+        ]
+       },
+       {
+        "id": "de-a17",
+        "text": "I can use kann with an infinitive.",
+        "verbs": [
+         "de-v-konnen"
+        ],
+        "href": "#/secondary/de/verbs/de-v-konnen"
+       },
+       {
+        "id": "de-a18",
+        "text": "I can change colours with hell- and dunkel- and adjectives with super-.",
+        "sections": [
+         "k2-s5",
+         "k2-s6"
+        ]
+       },
+       {
+        "id": "de-a19",
+        "text": "I can use ordinal numbers from 1st to 31st.",
+        "sections": [
+         "k2-x1"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: German sounds",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zrdvy9q/articles/zjdrnrd"
+     },
+     {
+      "title": "BBC Bitesize: German vocabulary",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zk7rgwx"
+     },
+     {
+      "title": "BBC Bitesize: German grammar",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zm3m47h"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Words",
+      "items": [
+       {
+        "id": "de-b1",
+        "text": "I can talk about sports and free-time activities, and how often I do them.",
+        "sections": [
+         "k3-s1",
+         "k3-s2",
+         "k3-s4"
+        ]
+       },
+       {
+        "id": "de-b2",
+        "text": "I can give opinions with ich finde … and es ist …",
+        "sections": [
+         "k3-s3"
+        ]
+       },
+       {
+        "id": "de-b3",
+        "text": "I can say how I use mobiles and computers.",
+        "sections": [
+         "k3-s5"
+        ]
+       },
+       {
+        "id": "de-b4",
+        "text": "I can talk about school subjects and say what I think of them.",
+        "sections": [
+         "k4-s1",
+         "k4-s2"
+        ]
+       },
+       {
+        "id": "de-b5",
+        "text": "I can use days of the week and 24-hour times, and talk about my timetable.",
+        "sections": [
+         "k4-s3"
+        ]
+       },
+       {
+        "id": "de-b6",
+        "text": "I can describe my teachers.",
+        "sections": [
+         "k4-s4"
+        ]
+       },
+       {
+        "id": "de-b7",
+        "text": "I can name things in school and say what is or isn't allowed.",
+        "sections": [
+         "k4-s5"
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Grammar",
+      "items": [
+       {
+        "id": "de-b8",
+        "text": "I can use every part of spielen, and er/sie/es forms of strong verbs.",
+        "verbs": [
+         "de-v-spielen",
+         "de-v-fahren",
+         "de-v-lesen",
+         "de-v-sehen",
+         "de-v-essen"
+        ],
+        "href": "#/secondary/de/verbs/de-v-spielen"
+       },
+       {
+        "id": "de-b9",
+        "text": "I can use gern and qualifiers to say what I like doing.",
+        "sections": [
+         "k3-s2",
+         "k3-s6"
+        ]
+       },
+       {
+        "id": "de-b10",
+        "text": "I can put the verb second after a time phrase, and talk about the future with a time phrase."
+       },
+       {
+        "id": "de-b11",
+        "text": "I can say why with weil.",
+        "sections": [
+         "k4-s2"
+        ]
+       },
+       {
+        "id": "de-b12",
+        "text": "I can use sein and ihr (his, her)."
+       },
+       {
+        "id": "de-b13",
+        "text": "I can use in, an, auf, neben with the dative, and es gibt with the accusative.",
+        "sections": [
+         "k4-s5"
+        ]
+       },
+       {
+        "id": "de-b14",
+        "text": "I can use dürfen (singular) and man."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: German vocabulary",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zk7rgwx"
+     },
+     {
+      "title": "BBC Bitesize: German grammar",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zm3m47h"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Words",
+      "items": [
+       {
+        "id": "de-c1",
+        "text": "I can say what there is in a town.",
+        "sections": [
+         "k5-s1"
+        ]
+       },
+       {
+        "id": "de-c2",
+        "text": "I can say what souvenirs I want, and buy snacks and drinks.",
+        "sections": [
+         "k5-s2",
+         "k5-s3",
+         "k5-s4"
+        ]
+       },
+       {
+        "id": "de-c3",
+        "text": "I can talk about holiday plans.",
+        "sections": [
+         "k5-s5"
+        ]
+       },
+       {
+        "id": "de-c4",
+        "text": "I know words from the film Ostwind and the fairy tale Rumpelstilzchen."
+       }
+      ]
+     },
+     {
+      "title": "Grammar",
+      "items": [
+       {
+        "id": "de-c5",
+        "text": "I can use kein to say what there isn't, and build compound nouns.",
+        "sections": [
+         "k5-s1"
+        ]
+       },
+       {
+        "id": "de-c6",
+        "text": "I can use ich möchte, and Sie to be polite.",
+        "sections": [
+         "k5-s3",
+         "k5-s4"
+        ],
+        "verbs": [
+         "de-v-mochten"
+        ]
+       },
+       {
+        "id": "de-c7",
+        "text": "I can use gern and nicht gern, and man kann.",
+        "verbs": [
+         "de-v-konnen"
+        ],
+        "href": "#/secondary/de/verbs/de-v-konnen"
+       },
+       {
+        "id": "de-c8",
+        "text": "I can use werden for the future.",
+        "verbs": [
+         "de-v-werden"
+        ],
+        "href": "#/secondary/de/verbs/de-v-werden"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: German vocabulary",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zk7rgwx"
+     },
+     {
+      "title": "BBC Bitesize: German grammar",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zm3m47h"
+     }
+    ]
+   }
+  },
+  "fr": {
+   "autumn": {
+    "units": [
+     {
+      "title": "Sounds and spelling",
+      "items": [
+       {
+        "id": "fr-a1",
+        "text": "I can say the French alphabet."
+       },
+       {
+        "id": "fr-a2",
+        "text": "I can pronounce é, i and u, and remember the silent letters."
+       }
+      ]
+     },
+     {
+      "title": "Words: describing myself and my school",
+      "items": [
+       {
+        "id": "fr-a3",
+        "text": "I can introduce myself: name, age, birthday, brothers and sisters.",
+        "sections": [
+         "k1-x2",
+         "k1-x6",
+         "k1-x8"
+        ]
+       },
+       {
+        "id": "fr-a4",
+        "text": "I can use numbers up to 31 and the days of the week.",
+        "sections": [
+         "k1-x1",
+         "k1-x8"
+        ]
+       },
+       {
+        "id": "fr-a5",
+        "text": "I can name things in the classroom.",
+        "sections": [
+         "k1-s1",
+         "k1-x5"
+        ]
+       },
+       {
+        "id": "fr-a6",
+        "text": "I can give opinions, and justify my opinion of school subjects.",
+        "sections": [
+         "k1-s2",
+         "k1-x4",
+         "k2-s2",
+         "k2-s3"
+        ]
+       },
+       {
+        "id": "fr-a7",
+        "text": "I can describe myself with adjectives that agree.",
+        "sections": [
+         "k1-s5",
+         "k1-x3"
+        ]
+       },
+       {
+        "id": "fr-a8",
+        "text": "I can say what I do, and what I'm looking forward to.",
+        "sections": [
+         "k1-x9"
+        ]
+       },
+       {
+        "id": "fr-a9",
+        "text": "I can say and recognise colours."
+       },
+       {
+        "id": "fr-a10",
+        "text": "I can tell the time, and ask about times and what you do."
+       },
+       {
+        "id": "fr-a11",
+        "text": "I can say what I study.",
+        "sections": [
+         "k2-s1"
+        ]
+       },
+       {
+        "id": "fr-a12",
+        "text": "I can describe my school uniform, what's in my school and my school day."
+       }
+      ]
+     },
+     {
+      "title": "Grammar",
+      "items": [
+       {
+        "id": "fr-a13",
+        "text": "I can use qualifiers and connectives.",
+        "sections": [
+         "k1-s6"
+        ]
+       },
+       {
+        "id": "fr-a14",
+        "text": "I can use un/une and le/la/les.",
+        "sections": [
+         "k1-s1",
+         "k1-x5"
+        ]
+       },
+       {
+        "id": "fr-a15",
+        "text": "I can put adjectives after nouns and make them agree.",
+        "sections": [
+         "k1-s5",
+         "k1-x3"
+        ]
+       },
+       {
+        "id": "fr-a16",
+        "text": "I can use être and avoir.",
+        "verbs": [
+         "fr-v-etre",
+         "fr-v-avoir"
+        ],
+        "href": "#/secondary/fr/verbs/fr-v-etre"
+       },
+       {
+        "id": "fr-a17",
+        "text": "I can use -er verbs like adorer, aimer, manger, chanter (and -ir and -re verbs).",
+        "verbs": [
+         "fr-v-aimer",
+         "fr-v-adorer",
+         "fr-v-detester",
+         "fr-v-jouer",
+         "fr-v-habiter"
+        ],
+        "href": "#/secondary/fr/verbs/fr-v-aimer"
+       },
+       {
+        "id": "fr-a18",
+        "text": "I can use question words: Comment ? Quel ? Qu'est-ce que … ?",
+        "sections": [
+         "k1-x2"
+        ]
+       },
+       {
+        "id": "fr-a19",
+        "text": "I can use opinion verbs with an infinitive (j'aime jouer …).",
+        "sections": [
+         "k1-x9",
+         "k1-x4"
+        ]
+       },
+       {
+        "id": "fr-a20",
+        "text": "I can use il y a and il n'y a pas de, and time expressions."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: French sounds",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zkqgbdm/articles/zbj9y9q"
+     },
+     {
+      "title": "BBC Bitesize: French vocabulary",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zjx947h"
+     },
+     {
+      "title": "BBC Bitesize: French grammar",
+      "url": "https://www.bbc.co.uk/bitesize/topics/z7t8kmn"
+     }
+    ]
+   },
+   "spring": {
+    "units": [
+     {
+      "title": "Words: free time and family",
+      "items": [
+       {
+        "id": "fr-b1",
+        "text": "I can describe the weather and seasons."
+       },
+       {
+        "id": "fr-b2",
+        "text": "I can say what sports and activities I do, how often, and what I think of them.",
+        "sections": [
+         "k1-x9"
+        ]
+       },
+       {
+        "id": "fr-b3",
+        "text": "I can ask questions with est-ce que … ? and qu'est-ce que … ?"
+       },
+       {
+        "id": "fr-b4",
+        "text": "I can talk about my pets and family, and describe how people look.",
+        "sections": [
+         "k1-x6",
+         "k1-x7"
+        ]
+       },
+       {
+        "id": "fr-b5",
+        "text": "I can count to 100."
+       },
+       {
+        "id": "fr-b6",
+        "text": "I can describe where I live and the rooms in my house."
+       },
+       {
+        "id": "fr-b7",
+        "text": "I can say what I eat and drink for breakfast."
+       }
+      ]
+     },
+     {
+      "title": "Grammar",
+      "items": [
+       {
+        "id": "fr-b8",
+        "text": "I can use -er, -ir and -re verbs, including -er verbs with nous.",
+        "verbs": [
+         "fr-v-jouer",
+         "fr-v-habiter",
+         "fr-v-aimer"
+        ],
+        "href": "#/secondary/fr/verbs/fr-v-jouer"
+       },
+       {
+        "id": "fr-b9",
+        "text": "I can use jouer, faire, être, aller and vouloir.",
+        "verbs": [
+         "fr-v-jouer",
+         "fr-v-faire",
+         "fr-v-etre",
+         "fr-v-aller"
+        ],
+        "href": "#/secondary/fr/verbs/fr-v-jouer"
+       },
+       {
+        "id": "fr-b10",
+        "text": "I can use mon/ma/mes and ton/ta/tes.",
+        "sections": [
+         "k1-x6"
+        ]
+       },
+       {
+        "id": "fr-b11",
+        "text": "I can use du, de la, de l' (some)."
+       },
+       {
+        "id": "fr-b12",
+        "text": "I can use il y a / il n'y a pas de, and time expressions."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: French vocabulary",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zjx947h"
+     },
+     {
+      "title": "BBC Bitesize: French grammar",
+      "url": "https://www.bbc.co.uk/bitesize/topics/z7t8kmn"
+     }
+    ]
+   },
+   "summer": {
+    "units": [
+     {
+      "title": "Words: my town",
+      "items": [
+       {
+        "id": "fr-c1",
+        "text": "I can say what there is (and isn't) in my town, and what I think of it."
+       },
+       {
+        "id": "fr-c2",
+        "text": "I can understand prices in euros, and order food and drink."
+       },
+       {
+        "id": "fr-c3",
+        "text": "I can say where I go at the weekend, and invite someone out."
+       },
+       {
+        "id": "fr-c4",
+        "text": "I can understand directions."
+       }
+      ]
+     },
+     {
+      "title": "Grammar",
+      "items": [
+       {
+        "id": "fr-c5",
+        "text": "I can use aller with au / à la / à l' / aux.",
+        "verbs": [
+         "fr-v-aller"
+        ],
+        "href": "#/secondary/fr/verbs/fr-v-aller"
+       },
+       {
+        "id": "fr-c6",
+        "text": "I know when to say tu and when vous."
+       },
+       {
+        "id": "fr-c7",
+        "text": "I can say what I'm going to do (near future), and use two tenses together."
+       },
+       {
+        "id": "fr-c8",
+        "text": "I can start to use the passé composé."
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "title": "BBC Bitesize: French vocabulary",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zjx947h"
+     },
+     {
+      "title": "BBC Bitesize: French grammar",
+      "url": "https://www.bbc.co.uk/bitesize/topics/z7t8kmn"
+     }
+    ]
+   }
+  }
+ }
+}

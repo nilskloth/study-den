@@ -777,4 +777,379 @@ const TEST1 = {
     };
   }
 };
-Object.assign(GENERATORS, TEST1, ANGLE_GENERATORS, ALGEBRA_GENERATORS);
+/* =========================================================
+   Written methods and related facts (autumn-term list, Dec 2026):
+   column addition / subtraction, missing digits, related facts,
+   the laws of arithmetic; plus left-to-right (operations) and
+   fact families with negatives (negatives).
+   ========================================================= */
+
+const COL = { 4: "ten thousands", 3: "thousands", 2: "hundreds", 1: "tens", 0: "ones", [-1]: "tenths", [-2]: "hundredths" };
+const COL_ONE = { 4: "ten thousand", 3: "thousand", 2: "hundred", 1: "ten", 0: "one", [-1]: "tenth", [-2]: "hundredth" };
+/* digit of n in column i (i = 0 is the rightmost) */
+const digitAt = (n, i) => Math.floor(n / 10 ** i) % 10;
+const nDigits = n => String(Math.abs(n)).length;
+/* "× 10", "÷ 100" … for a power of ten */
+const scaleWord = k => (k > 0 ? `× ${int(10 ** k)}` : `÷ ${int(10 ** -k)}`);
+/* a decimal with no 0 in its last place, so it shows all dp digits */
+const decNum = (lo, hi, dp) => { let n; do { n = randInt(lo, hi); } while (dp > 0 && n % 10 === 0); return n; };
+
+/* column addition of A + B (both scaled to dp places): steps, and the slip of never carrying */
+function addColumns(A, B, dp) {
+  const steps = [];
+  let carry = 0, noCarry = 0, carries = 0;
+  const len = Math.max(nDigits(A), nDigits(B));
+  for (let i = 0; i < len; i++) {
+    const a = digitAt(A, i), b = digitAt(B, i), s = a + b + carry;
+    noCarry += ((a + b) % 10) * 10 ** i;
+    const name = COL[i - dp];
+    steps.push(`${name}: ${a} + ${b}${carry ? " + 1" : ""} = ${s}${s >= 10 ? ` → write ${s % 10}, carry 1` : ""}`);
+    if (s >= 10) carries++;
+    carry = s >= 10 ? 1 : 0;
+  }
+  if (carry) steps.push(`the carried 1 goes in the ${COL[len - dp]} column`);
+  return { steps, noCarry, carries };
+}
+
+/* column subtraction of A − B (A > B, both scaled to dp places) */
+function subColumns(A, B, dp) {
+  const steps = [];
+  let borrow = 0, exchanges = 0, smallFromBig = 0, noReduce = 0;
+  for (let i = 0; i < nDigits(A); i++) {
+    const a = digitAt(A, i), b = digitAt(B, i), name = COL[i - dp];
+    smallFromBig += Math.abs(a - b) * 10 ** i;
+    noReduce += (a < b ? a + 10 - b : a - b) * 10 ** i;
+    if (!borrow && !b && 10 ** i > B) continue;          // nothing left to take away here
+    let top = a - borrow, text;
+    if (borrow && a === 0) text = `${name}: 0 has nothing to give, so it exchanges 1 from the next column first and becomes 10 − 1 = 9`;
+    else if (borrow) text = `${name}: ${a} gave 1 away, so it is ${top}`;
+    else text = `${name}: ${a}`;
+    const sep = borrow ? "; " : " ";
+    if (top < b) {
+      text += borrow && a === 0 ? `; 9 − ${b} = ${9 - b}` : `${borrow ? `; ${top}` : ""} is less than ${b}, so exchange 1 ${COL_ONE[i + 1 - dp]} → ${top + 10} − ${b} = ${top + 10 - b}`;
+      top += 10; borrow = 1; exchanges++;
+    } else {
+      text += `${sep}${borrow ? `${top} ` : ""}− ${b} = ${top - b}`;
+      borrow = 0;
+    }
+    steps.push(text);
+  }
+  return { steps, exchanges, smallFromBig, noReduce };
+}
+
+/* a column sum drawn as on paper: rows of digits (or "?"), the sign, a line */
+function columnSvg(top, bottom, result, sign) {
+  const cw = 30, cols = Math.max(top.length, bottom.length + 1, result.length) + 1;
+  const W = cols * cw + 16, H = 150;
+  const cell = (ch, c, y) => ch === "?"
+    ? `<rect x="${8 + c * cw + 2}" y="${y - 24}" width="${cw - 4}" height="32" rx="3" fill="#fff4cc" stroke="${INK}" stroke-width="2"/><text x="${8 + c * cw + cw / 2}" y="${y}" text-anchor="middle" font-size="22" font-weight="700">?</text>`
+    : `<text x="${8 + c * cw + cw / 2}" y="${y}" text-anchor="middle" font-size="22">${ch}</text>`;
+  const row = (digits, y) => [...digits].map((ch, k) => cell(ch, cols - digits.length + k, y)).join("");
+  let b = row(top, 34) + row(bottom, 74) + cell(sign, cols - bottom.length - 1, 74);
+  b += `<path d="M8 90h${cols * cw}" stroke="${INK}" stroke-width="2"/>`;
+  b += row(result, 124);
+  return svgWrap(W, H, b, "Column calculation", 240);
+}
+
+/* three different wrong digits, the given ones first */
+function wrongDigits(ans, cands) {
+  const out = [];
+  for (const d of [...cands, ...shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])]) {
+    const s = String(((d % 10) + 10) % 10);
+    if (s !== String(ans) && !out.includes(s)) out.push(s);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+const WRITTEN = {
+  /* column addition with carrying, whole numbers or decimals */
+  "mw-col-add"() {
+    let a, b, da, db, dp, A, B, col;
+    do {
+      if (Math.random() < 0.5) { da = db = 0; a = randInt(150, 9899); b = randInt(150, 9899); }
+      else { da = randInt(1, 2); db = randInt(1, 2); a = decNum(100, 9999, da); b = decNum(100, 9999, db); }
+      dp = Math.max(da, db);
+      A = a * 10 ** (dp - da); B = b * 10 ** (dp - db);
+      col = addColumns(A, B, dp);
+    } while (col.carries < (dp ? 1 : 2) || A + B > 99999);
+    const sum = A + B, answer = dec(sum, dp);
+    const cands = [dec(col.noCarry, dp)];
+    if (da !== db) cands.push(dec(a + b, dp));                 // decimal points not lined up
+    cands.push(dec(sum + 10 ** randInt(1, 2), dp), dec(sum - 10, dp), dec(sum + 1, dp));
+    const pad = da !== db ? ` Line up the decimal points and fill the gap with a zero: ${fixed(A, dp)} + ${fixed(B, dp)}.` : dp ? " Line up the decimal points." : "";
+    return {
+      stem: `Work out ${dec(a, da)} + ${dec(b, db)} using a column method.`,
+      answer,
+      choices: wrongs(answer, cands),
+      explain: `Ones under ones.${pad} Then from the right: ${col.steps.join("; ")}. Answer: ${answer}.`
+    };
+  },
+
+  /* column subtraction with exchanging, also across zeros and with decimals */
+  "mw-col-sub"() {
+    let a, b, da, db, dp, A, B, col;
+    do {
+      const kind = randInt(0, 2);
+      if (kind === 0) { da = db = 0; a = randInt(2, 9) * 1000 + randInt(0, 9) * (Math.random() < 0.5 ? 1 : 10); b = randInt(111, a - 100); }
+      else if (kind === 1) { da = db = 0; a = randInt(1200, 9999); b = randInt(150, a - 100); }
+      else { da = randInt(0, 2); db = randInt(1, 2); a = decNum(20 * 10 ** da, 999 * 10 ** da, da); b = decNum(100, 9999, db); }
+      dp = Math.max(da, db);
+      A = a * 10 ** (dp - da); B = b * 10 ** (dp - db);
+      col = A > B ? subColumns(A, B, dp) : null;
+    } while (!col || col.exchanges < 1 || A - B < 10 ** dp);
+    const diff = A - B, answer = dec(diff, dp);
+    const cands = [dec(col.smallFromBig, dp), dec(col.noReduce, dp)];
+    if (da !== db && a > b) cands.push(dec(a - b, dp));
+    cands.push(dec(diff + 10, dp), dec(diff - 10, dp), dec(diff + 100, dp));
+    const pad = da !== db ? ` Line up the decimal points and fill the gap with zeros: ${fixed(A, dp)} − ${fixed(B, dp)}.` : dp ? " Line up the decimal points." : "";
+    return {
+      stem: `Work out ${dec(a, da)} − ${dec(b, db)} using a column method.`,
+      answer,
+      choices: wrongs(answer, cands),
+      explain: `Bigger number on top, ones under ones.${pad} Then from the right: ${col.steps.join("; ")}. Answer: ${answer}. Check: ${answer} + ${dec(b, db)} = ${dec(a, da)}.`
+    };
+  },
+
+  /* a missing digit in a column addition or subtraction */
+  "mw-col-missing"() {
+    let a, b, c;
+    do { a = randInt(102, 899); b = randInt(102, 899); c = a + b; }
+    while (c > 999 || addColumns(a, b, 0).carries < 1);
+    const subtract = Math.random() < 0.45;
+    const rowName = pick(["a", "b", "c"]), i = randInt(0, 2);
+    const nums = { a, b, c };
+    const ans = digitAt(nums[rowName], i);
+    const show = n => { const s = String(nums[n]); return n === rowName ? s.slice(0, 2 - i) + "?" + s.slice(3 - i) : s; };
+    /* the column the ? is in, as an addition a + b = c */
+    const carryIn = i > 0 && digitAt(a, i - 1) + digitAt(b, i - 1) + (i > 1 && digitAt(a, 0) + digitAt(b, 0) >= 10 ? 1 : 0) >= 10 ? 1 : 0;
+    const ai = digitAt(a, i), bi = digitAt(b, i), ci = digitAt(c, i), s = ai + bi + carryIn;
+    const plus = carryIn ? " + 1 carried" : "";
+    const sh = (n, d) => (n === rowName ? "?" : d);
+    const col = rowName === "c"
+      ? `${ai} + ${bi}${plus} = ${s}, so the digit is ${ans}`
+      : `${sh("a", ai)} + ${sh("b", bi)}${plus} must end in ${ci}, so ? = ${ans}`;
+    const svg = subtract ? columnSvg(show("c"), show("b"), show("a"), "−") : columnSvg(show("a"), show("b"), show("c"), "+");
+    return {
+      stem: `Find the missing digit in this column ${subtract ? "subtraction" : "addition"}.`,
+      svg,
+      answer: String(ans),
+      choices: wrongDigits(ans, [ans + 1, ans - 1, ci, 10 - ans]),
+      explain: `${subtract ? `A subtraction can be checked by adding: ${show("a")} + ${show("b")} = ${show("c")}. ` : ""}Work from the right. In the ${COL[i]} column: ${col}. Check: ${int(a)} + ${int(b)} = ${int(c)}.`
+    };
+  },
+
+  /* use a given fact to work out related × and ÷ calculations */
+  "mw-related"() {
+    let a, b;
+    do { a = randInt(12, 99); b = randInt(12, 99); } while (a % 10 === 0 || b % 10 === 0 || a === b);
+    const p = a * b;
+    const fact = `${a} × ${b} = ${int(p)}`;
+    if (Math.random() < 0.55) {
+      let ea, eb;
+      do { ea = randInt(-2, 1); eb = randInt(-2, 1); } while ((!ea && !eb) || ea + eb < -3);
+      const e = ea + eb, answer = dec(p, -e);
+      const parts = [];
+      if (ea) parts.push(`${dec(a, -ea)} is ${a} ${scaleWord(ea)}`);
+      if (eb) parts.push(`${dec(b, -eb)} is ${b} ${scaleWord(eb)}`);
+      const last = e ? `so the answer is ${int(p)} ${ea && eb && ea !== e ? `${scaleWord(ea)} ${scaleWord(eb)}` : scaleWord(e)} = ${answer}` : `the two changes cancel out, so the answer is still ${answer}`;
+      return {
+        stem: `${fact}. Use this to work out ${dec(a, -ea)} × ${dec(b, -eb)}`,
+        answer,
+        choices: wrongs(answer, shuffle([dec(p, -(e + 1)), dec(p, -(e - 1)), dec(p, -(e + (e < 0 ? 2 : -2)))])),
+        explain: `${parts.join(" and ")}, ${last}. Check with an estimate: about ${dec(Math.round(a / 10) * 10, -ea)} × ${dec(Math.round(b / 10) * 10, -eb)}.`
+      };
+    }
+    /* division: (p × 10^ep) ÷ (f × 10^eb) = other × 10^(ep − eb) */
+    const [f, other] = Math.random() < 0.5 ? [b, a] : [a, b];
+    let ep, eb;
+    do { ep = randInt(-2, 1); eb = randInt(-1, 1); } while (ep - eb < -3 || ep - eb > 2);
+    const e = ep - eb, answer = dec(other, -e);
+    const D = dec(p, -ep), d = dec(f, -eb);
+    const parts = ep || eb ? [`From the fact, ${int(p)} ÷ ${f} = ${other}`] : [];
+    if (ep) parts.push(`${D} is ${int(p)} ${scaleWord(ep)}, so the answer is ${scaleWord(ep)} too`);
+    if (eb) parts.push(`${d} is ${f} ${scaleWord(eb)}, so the answer is ${scaleWord(-eb)} (dividing by a ${eb > 0 ? "bigger" : "smaller"} number gives a ${eb > 0 ? "smaller" : "bigger"} answer)`);
+    const last = !ep && !eb ? `× and ÷ are inverses: ${fact} means ${int(p)} ÷ ${f} = ${other}` : e ? `${other} ${scaleWord(e)} = ${answer}` : `the changes cancel out: ${answer}`;
+    return {
+      stem: `${fact}. Use this to work out ${D} ÷ ${d}`,
+      answer,
+      choices: wrongs(answer, shuffle([dec(other, -(e + 1)), dec(other, -(e - 1)), dec(f === a ? a : b, -e)])),
+      explain: ep || eb ? `${parts.join(". ")}. So: ${last}.` : `${last}.`
+    };
+  },
+
+  /* commutative, associative, distributive — name it, or true/false */
+  "mw-property"() {
+    let x, y, z;
+    do { x = randInt(2, 12); y = randInt(2, 12); z = randInt(2, 9); } while (x === y + 1 || x === y || y === z);
+    if (Math.random() < 0.6) {
+      const kind = pick(["commutative", "associative", "distributive"]);
+      const op = pick(["+", "×"]);
+      const eq = {
+        commutative: `${x} ${op} ${y + 1} = ${y + 1} ${op} ${x}`,
+        associative: `(${x} ${op} ${y}) ${op} ${z} = ${x} ${op} (${y} ${op} ${z})`,
+        distributive: pick([`${x} × (${y} + ${z}) = ${x} × ${y} + ${x} × ${z}`, `${x} × (${y + z + 2} − ${z}) = ${x} × ${y + z + 2} − ${x} × ${z}`, `(${y} + ${z}) × ${x} = ${y} × ${x} + ${z} × ${x}`])
+      }[kind];
+      const why = {
+        commutative: `Commutative: the two numbers swap places and the answer stays the same. It works for ${op === "+" ? "adding" : "multiplying"}, not for − or ÷.`,
+        associative: `Associative: the numbers stay in the same order, only the brackets move — it doesn't matter which pair you ${op === "+" ? "add" : "multiply"} first. It works for + and ×, not for − or ÷.`,
+        distributive: "Distributive: the number outside the bracket multiplies each part inside it, and the answers are added (or subtracted)."
+      }[kind];
+      return {
+        type: "mcq",
+        stem: `Which law does this show? ${eq}`,
+        answer: kind,
+        choices: shuffle(["commutative", "associative", "distributive", "inverse operations"].filter(k => k !== kind)),
+        explain: why
+      };
+    }
+    const m = randInt(2, 4), zz = randInt(2, 5), yy = zz * m, k = randInt(2, 5), xx = yy * zz * k;
+    const big = x + y + z;
+    const s = pick([
+      [`${big} − ${y} = ${y} − ${big}`, false, `False: ${big} − ${y} = ${big - y} but ${y} − ${big} = ${int(y - big)}. Subtraction is not commutative — the order matters.`],
+      [`${yy * 3} ÷ ${yy} = ${yy} ÷ ${yy * 3}`, false, `False: ${yy * 3} ÷ ${yy} = 3 but ${yy} ÷ ${yy * 3} is less than 1. Division is not commutative.`],
+      [`(${big} − ${y}) − ${z} = ${big} − (${y} − ${z})`, false, `False: the left side is ${big - y} − ${z} = ${big - y - z}, the right side is ${big} − ${br(y - z)} = ${big - y + z}. Subtraction is not associative.`],
+      [`(${xx} ÷ ${yy}) ÷ ${zz} = ${xx} ÷ (${yy} ÷ ${zz})`, false, `False: the left side is ${xx / yy} ÷ ${zz} = ${k}, the right side is ${xx} ÷ ${m} = ${xx / m}. Division is not associative.`],
+      [`${x} × (${y} + ${z}) = ${x} × ${y} + ${z}`, false, `False: the ${x} must multiply both parts: ${x} × ${y} + ${x} × ${z} = ${x * y + x * z}, not ${x * y + z}.`],
+      [`${x} × ${y + 1} = ${y + 1} × ${x}`, true, `True: multiplication is commutative — both are ${x * (y + 1)}.`],
+      [`(${x} + ${y}) + ${z} = ${x} + (${y} + ${z})`, true, `True: addition is associative — both are ${x + y + z}.`],
+      [`${x} × (${y} + ${z}) = ${x} × ${y} + ${x} × ${z}`, true, `True: the distributive law — both are ${x * (y + z)}.`],
+      [`(${x} × ${y}) × ${z} = ${x} × (${y} × ${z})`, true, `True: multiplication is associative — both are ${x * y * z}.`]
+    ]);
+    return { type: "tf", stem: `True or false? ${s[0]}`, answer: s[1], explain: s[2] };
+  },
+
+  /* use the distributive law to multiply in your head */
+  "mw-distrib"() {
+    const a = randInt(3, 9), form = randInt(0, 2);
+    if (form === 0) {
+      const t = randInt(2, 9), u = randInt(2, 9), b = 10 * t + u, answer = int(a * b);
+      return {
+        stem: `Work out ${a} × ${b} by splitting ${b} into ${10 * t} + ${u}.`,
+        answer,
+        choices: wrongs(answer, shuffle([int(a * 10 * t + u), int(a * t + a * u), int(a * 10 * t * u)])),
+        explain: `${a} × ${b} = ${a} × ${10 * t} + ${a} × ${u} = ${a * 10 * t} + ${a * u} = ${answer}. Multiply both parts — that's the distributive law.`
+      };
+    }
+    if (form === 1) {
+      const round = pick([20, 30, 40, 50, 60, 70, 80, 90, 100, 100]), k = randInt(1, 3), b = round - k, answer = int(a * b);
+      return {
+        stem: `Work out ${a} × ${b}. Hint: ${b} = ${round} − ${k}.`,
+        answer,
+        choices: wrongs(answer, shuffle([int(a * round - k), int(a * round + a * k), int(a * round)])),
+        explain: `${a} × ${b} = ${a} × ${round} − ${a} × ${k} = ${int(a * round)} − ${a * k} = ${answer}. Take away ${a} lots of ${k}, not just ${k}.`
+      };
+    }
+    const t = randInt(2, 9), u = randInt(2, 9), b = 10 * t + u;
+    return {
+      type: "mcq",
+      stem: `Which calculation has the same answer as ${a} × ${b}?`,
+      answer: `${a} × ${10 * t} + ${a} × ${u}`,
+      choices: shuffle([`${a} × ${10 * t} + ${u}`, `${a} × ${t} + ${a} × ${u}`, `${a} × ${10 * t} × ${u}`]),
+      explain: `Split ${b} into ${10 * t} + ${u} and multiply both parts by ${a}: ${a * 10 * t} + ${a * u} = ${a * b}. (The ${t} in ${b} is worth ${10 * t}, so it's ${a} × ${10 * t}, not ${a} × ${t}.)`
+    };
+  },
+
+  /* change the order and grouping to make easy pairs */
+  "mw-reorder"() {
+    if (Math.random() < 0.55) {
+      const [x, y] = pick([[4, 25], [25, 4], [2, 50], [50, 2], [5, 20], [20, 5], [2, 5], [5, 2]]);
+      let n; do { n = randInt(13, 99); } while (n % 10 === 0);
+      const answer = int(x * y * n);
+      return {
+        stem: `Work out ${x} × ${n} × ${y} — no calculator, look for an easy pair.`,
+        answer,
+        choices: wrongs(answer, shuffle([int(n * (x + y)), int(x * y + n), int(x * y * n * 10)])),
+        explain: `Multiplying can be done in any order (commutative and associative laws): ${x} × ${y} = ${x * y} first, then ${n} × ${x * y} = ${answer}.`
+      };
+    }
+    const T = pick([100, 100, 50, 60, 80]);
+    let a, c; do { a = randInt(11, T - 11); c = T - a; } while (a % 10 === 0);
+    const b = randInt(13, 89), answer = int(T + b);
+    return {
+      stem: `Work out ${a} + ${b} + ${c} — no calculator, look for an easy pair.`,
+      answer,
+      choices: wrongs(answer, shuffle([int(T + b + 10), int(T + b - 10), int(T + b + 1)])),
+      explain: `Adding can be done in any order: ${a} + ${c} = ${T} first, then ${T} + ${b} = ${answer}.`
+    };
+  },
+
+  /* Operations of equal priority: left to right */
+  "oo-left-right"() {
+    let expr, ans, wrong, steps;
+    for (;;) {
+      const form = randInt(0, 4);
+      if (form === 0) {
+        const a = randInt(15, 40), b = randInt(3, 12), c = randInt(2, 12);
+        [expr, ans, wrong] = [`${a} − ${b} + ${c}`, a - b + c, [a - (b + c), a + b + c, a - b - c]];
+        steps = `+ and − are equal, so left to right: ${a} − ${b} = ${a - b}, then ${a - b} + ${c} = ${a - b + c}.`;
+      } else if (form === 1) {
+        const a = randInt(20, 50), b = randInt(5, 15), c = randInt(2, b - 1);
+        [expr, ans, wrong] = [`${a} − ${b} − ${c}`, a - b - c, [a - (b - c), a - b + c, a + b - c]];
+        steps = `Two subtractions, so left to right: ${a} − ${b} = ${a - b}, then ${a - b} − ${c} = ${a - b - c}. (${a} − ${b - c} would be ${a} − (${b} − ${c}).)`;
+      } else if (form === 2) {
+        const b = randInt(2, 9), k = randInt(2, 9), c = randInt(2, 6), a = b * k;
+        [expr, ans, wrong] = [`${a} ÷ ${b} × ${c}`, k * c, [a / (b * c), a * c, k + c]];
+        steps = `× and ÷ are equal, so left to right: ${a} ÷ ${b} = ${k}, then ${k} × ${c} = ${k * c}. (Doing × first would give ${a} ÷ ${b * c}.)`;
+      } else if (form === 3) {
+        const c = randInt(2, 4), m = randInt(2, 4), b = c * m, k = randInt(2, 6), a = b * c * k;
+        [expr, ans, wrong] = [`${a} ÷ ${b} ÷ ${c}`, a / b / c, [a / m, a / b, a / (b * c) * 2]];
+        steps = `Two divisions, so left to right: ${a} ÷ ${b} = ${a / b}, then ${a / b} ÷ ${c} = ${a / b / c}. (${a} ÷ (${b} ÷ ${c}) would be ${a / m}.)`;
+      } else {
+        const a = randInt(20, 50), b = randInt(3, 15), c = randInt(2, 6), d = randInt(2, 6);
+        [expr, ans, wrong] = [`${a} − ${b} + ${c} × ${d}`, a - b + c * d, [a - (b + c * d), (a - b + c) * d, a - b - c * d]];
+        steps = `Multiply first: ${c} × ${d} = ${c * d}. Then + and − are equal, so left to right: ${a} − ${b} = ${a - b}, then ${a - b} + ${c * d} = ${a - b + c * d}.`;
+      }
+      if (ans >= 0 && Number.isInteger(ans)) break;
+    }
+    const trap = wrong[0];
+    if (Math.random() < 0.3 && Number.isInteger(trap) && trap !== ans) {
+      const truth = Math.random() < 0.5;
+      return { type: "tf", stem: `True or false? ${expr} = ${int(truth ? ans : trap)}`, answer: truth, explain: `${truth ? "True" : "False"}. ${steps}` };
+    }
+    const answer = int(ans);
+    return {
+      stem: `Work out ${expr}`,
+      answer,
+      choices: wrongs(answer, wrong.filter(Number.isInteger).map(int)),
+      explain: steps
+    };
+  },
+
+  /* Fact families for × and ÷ with negative numbers */
+  "pn-family"() {
+    let x, y;
+    do { x = randInt(-12, 12); y = randInt(-12, 12); } while (Math.abs(x) < 2 || Math.abs(y) < 2 || Math.abs(x) === Math.abs(y) || (x > 0 && y > 0));
+    const p = x * y;
+    const fact = `${int(x)} × ${br(y)} = ${int(p)}`;
+    const family = `${fact}, ${int(y)} × ${br(x)} = ${int(p)}, ${int(p)} ÷ ${br(y)} = ${int(x)} and ${int(p)} ÷ ${br(x)} = ${int(y)}`;
+    const sign = (u, v) => ((u < 0) === (v < 0) ? "same signs → positive" : "different signs → negative");
+    const form = randInt(0, 2);
+    if (form === 1) return {
+      type: "mcq",
+      stem: `Which division fact is in the same fact family as ${fact}?`,
+      answer: `${int(p)} ÷ ${br(y)} = ${int(x)}`,
+      choices: shuffle([`${int(p)} ÷ ${br(y)} = ${int(-x)}`, `${int(-p)} ÷ ${br(x)} = ${int(y)}`, `${int(p)} ÷ ${br(-x)} = ${int(y)}`]),
+      explain: `A fact family uses the same three numbers, signs and all: ${family}. Check the sign: ${int(p)} ÷ ${br(y)} has ${sign(p, y)}.`
+    };
+    const byY = Math.random() < 0.5;
+    const [d, q] = byY ? [y, x] : [x, y];
+    const answer = int(q);
+    if (form === 2) return {
+      stem: byY ? `Find the missing number: □ × ${br(y)} = ${int(p)}` : `Find the missing number: ${int(p)} ÷ □ = ${int(y)}`,
+      answer: int(x),
+      choices: wrongs(int(x), shuffle([int(-x), int(y), int(-y)])),
+      explain: byY
+        ? `Use the inverse: □ = ${int(p)} ÷ ${br(y)} = ${int(x)} (${sign(p, y)}). Check: ${fact}.`
+        : `Use the fact family: ${int(p)} ÷ ${br(x)} = ${int(y)}, so □ = ${int(x)}. Check: ${int(p)} ÷ ${br(x)} has ${sign(p, x)}.`
+    };
+    return {
+      stem: `${fact}. Use this fact to work out ${int(p)} ÷ ${br(d)}`,
+      answer,
+      choices: wrongs(answer, shuffle([int(-q), int(d), int(-d)])),
+      explain: `× and ÷ are inverses, so the fact family is ${family}. Sign check: ${int(p)} ÷ ${br(d)} has ${sign(p, d)}: ${answer}.`
+    };
+  }
+};
+
+Object.assign(GENERATORS, TEST1, WRITTEN, ANGLE_GENERATORS, ALGEBRA_GENERATORS);

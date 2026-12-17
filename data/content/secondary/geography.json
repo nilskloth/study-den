@@ -696,8 +696,257 @@
       "source": "From the class workbook (Sept): the world map sheet (continents and oceans, with the Atlantic split into North and South Atlantic) and the notes on county, country and continent."
     },
     {
-      "id": "wonders",
+      "id": "human-physical",
       "number": 2,
+      "added": "2026-12-17",
+      "title": "Human and physical geography",
+      "source": "Builds on the class workbook (16 Sept: physical vs man-made geography). Notes and questions are ours.",
+      "summary": "The two halves of geography — the natural world and the world people make — with examples from the places you've studied.",
+      "images": [],
+      "table": {
+        "title": "Sorting features",
+        "head": [
+          "Physical (made by nature)",
+          "Human (made by people)"
+        ],
+        "rows": [
+          [
+            "Mountains, hills and valleys",
+            "Towns, cities and villages"
+          ],
+          [
+            "Rivers, lakes, waterfalls",
+            "Roads, railways, bridges, ports"
+          ],
+          [
+            "Coasts, beaches, cliffs, coral reefs",
+            "Farms, factories, shops, hotels"
+          ],
+          [
+            "Volcanoes, earthquakes, glaciers, ice sheets",
+            "Reservoirs and dams, research stations"
+          ],
+          [
+            "Weather and climate, plants and animals",
+            "Tourism, jobs, trade, population"
+          ]
+        ]
+      },
+      "facts": [
+        "**Physical geography** is the study of the **natural** world: landscapes, rivers, coasts, weather and climate, rocks, plants and animals — and the processes that shape them.",
+        "**Human geography** is the study of **people**: where they live, the work they do, the towns, roads and buildings they make, and how they use the land.",
+        "A quick test: **would it be there if people had never existed?** Yes → physical. No → human (man-made).",
+        "Some features are **made by people from natural things**: a **reservoir** is a lake made when people build a dam, so it is a **human** feature.",
+        "Most places have **both**: the Great Barrier Reef is physical, but the tourists and boats from Cairns are human. Antarctica's ice sheet is physical; its research stations are human. Easter Island's volcanoes are physical; the moai statues are human.",
+        "Human and physical geography **affect each other**: people cut down forests or build dams; floods, storms and volcanoes damage towns and change how people live.",
+        "In an answer, name the feature, say **physical or human**, and give a reason: “A river is a physical feature **because** it is made by nature.”"
+      ],
+      "keywords": [
+        [
+          "physical geography",
+          "the study of the natural world — land, water, weather, plants and animals"
+        ],
+        [
+          "human geography",
+          "the study of people and what they make and do — settlements, work, transport, land use"
+        ],
+        [
+          "physical feature",
+          "something made by nature, e.g. a mountain, river or beach"
+        ],
+        [
+          "human feature",
+          "something made by people (man-made), e.g. a road, town or port"
+        ],
+        [
+          "land use",
+          "what people use an area of land for — farming, housing, industry, leisure"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-hp-01",
+          "type": "mcq",
+          "stem": "What is physical geography about?",
+          "answer": "the natural world — landscapes, rivers, weather and climate",
+          "choices": [
+            "people and the places they build",
+            "the history of countries",
+            "how to draw a map by hand"
+          ],
+          "explain": "Physical geography studies nature: mountains, rivers, coasts, weather, climate, plants and animals."
+        },
+        {
+          "id": "geo-hp-02",
+          "type": "mcq",
+          "stem": "What is human geography about?",
+          "answer": "people — where they live, the work they do and how they use the land",
+          "choices": [
+            "rocks, rivers and weather only",
+            "how volcanoes erupt",
+            "the planets in space"
+          ],
+          "explain": "Human geography studies people: settlements, jobs, transport, tourism and land use."
+        },
+        {
+          "id": "geo-hp-03",
+          "type": "mcq",
+          "stem": "Which of these is a physical feature?",
+          "answer": "a mountain",
+          "choices": [
+            "a motorway",
+            "a shopping centre",
+            "a railway station"
+          ],
+          "explain": "A mountain is made by nature. The others are built by people, so they are human features."
+        },
+        {
+          "id": "geo-hp-04",
+          "type": "mcq",
+          "stem": "Which of these is a human feature?",
+          "answer": "a port",
+          "choices": [
+            "a glacier",
+            "a waterfall",
+            "a beach"
+          ],
+          "explain": "A port is built by people for ships. Glaciers, waterfalls and beaches are made by nature (physical)."
+        },
+        {
+          "id": "geo-hp-05",
+          "type": "short",
+          "stem": "Is a river a physical or a human feature?",
+          "answer": "physical",
+          "accept": [
+            "physical feature",
+            "a physical feature",
+            "physical geography",
+            "natural"
+          ],
+          "choices": [
+            "human",
+            "both",
+            "neither"
+          ],
+          "explain": "A river is made by nature, so it is a physical feature."
+        },
+        {
+          "id": "geo-hp-06",
+          "type": "short",
+          "stem": "Is a city a physical or a human feature?",
+          "answer": "human",
+          "accept": [
+            "human feature",
+            "a human feature",
+            "human geography",
+            "man-made",
+            "manmade"
+          ],
+          "choices": [
+            "physical",
+            "both",
+            "neither"
+          ],
+          "explain": "A city is built by people, so it is a human (man-made) feature."
+        },
+        {
+          "id": "geo-hp-07",
+          "type": "tf",
+          "stem": "Weather and climate are part of physical geography.",
+          "answer": true,
+          "explain": "Yes — weather and climate are natural, so they belong to physical geography."
+        },
+        {
+          "id": "geo-hp-08",
+          "type": "tf",
+          "stem": "Tourism is part of physical geography.",
+          "answer": false,
+          "explain": "Tourism is something people do, so it is human geography — even when tourists visit a physical feature like a reef."
+        },
+        {
+          "id": "geo-hp-09",
+          "type": "mcq",
+          "stem": "A reservoir is a lake made when people build a dam across a river. What kind of feature is it?",
+          "answer": "human — people made it, even though it holds natural water",
+          "choices": [
+            "physical — all lakes are physical",
+            "physical — it is in the countryside",
+            "neither human nor physical"
+          ],
+          "explain": "Use the test: would it be there without people? A reservoir wouldn't, so it is a human feature."
+        },
+        {
+          "id": "geo-hp-10",
+          "type": "mcq",
+          "stem": "Which pair has one physical and one human feature?",
+          "answer": "a volcano and a hotel",
+          "choices": [
+            "a river and a lake",
+            "a road and a bridge",
+            "a desert and a mountain"
+          ],
+          "explain": "A volcano is natural (physical); a hotel is built by people (human). The other pairs are both physical or both human."
+        },
+        {
+          "id": "geo-hp-11",
+          "type": "mcq",
+          "stem": "The Great Barrier Reef is a physical feature. Which of these is human geography?",
+          "answer": "tourist boats taking visitors out from Cairns",
+          "choices": [
+            "coral polyps building the reef",
+            "the warm water of the Coral Sea",
+            "fish living on the reef"
+          ],
+          "explain": "Tourism is human geography. Coral, sea water and fish are all part of the natural (physical) world."
+        },
+        {
+          "id": "geo-hp-12",
+          "type": "mcq",
+          "stem": "Which of these in Antarctica is a human feature?",
+          "answer": "a research station where scientists live",
+          "choices": [
+            "the ice sheet",
+            "icebergs",
+            "penguin colonies"
+          ],
+          "explain": "Research stations are built by people. Ice sheets, icebergs and penguins are natural."
+        },
+        {
+          "id": "geo-hp-13",
+          "type": "mcq",
+          "stem": "Which of these on Easter Island is a human feature?",
+          "answer": "the moai statues",
+          "choices": [
+            "the volcanoes",
+            "the Pacific Ocean around it",
+            "the rocky coast"
+          ],
+          "explain": "The Rapa Nui people carved the moai, so they are human features. The volcanoes, ocean and coast are physical."
+        },
+        {
+          "id": "geo-hp-14",
+          "type": "mcq",
+          "stem": "How do human and physical geography affect each other?",
+          "answer": "people change nature (e.g. cutting down forests), and nature affects people (e.g. floods damaging towns)",
+          "choices": [
+            "they never affect each other",
+            "only physical geography can change",
+            "only people can change things"
+          ],
+          "explain": "They work both ways: Easter Island's people cut down the trees; storms and floods change how people live."
+        },
+        {
+          "id": "geo-hp-15",
+          "type": "tf",
+          "stem": "Plants and animals are part of physical geography.",
+          "answer": true,
+          "explain": "Yes — living things are part of the natural world, like the coral and fish of the reef or Antarctica's penguins."
+        }
+      ]
+    },
+    {
+      "id": "wonders",
+      "number": 3,
       "title": "The seven natural wonders",
       "summary": "The seven natural wonders of the world — what and where they are — and the difference between physical and human (man-made) geography.",
       "images": [
@@ -1225,7 +1474,7 @@
     },
     {
       "id": "reef",
-      "number": 3,
+      "number": 4,
       "title": "The Great Barrier Reef — why is it disappearing?",
       "summary": "What the reef is, how coral lives, the threats that are killing it, and what is being done to protect it.",
       "images": [],
@@ -1610,13 +1859,68 @@
           "stem": "Coral reefs help to protect the coast from storms.",
           "answer": true,
           "explain": "Reefs break up big waves before they reach the shore, protecting beaches and towns."
+        },
+        {
+          "id": "geo-rf-113",
+          "type": "mcq",
+          "stem": "Why do scientists rank climate change as the biggest threat to the reef?",
+          "answer": "it damages huge areas at once — mass bleaching can hit coral along hundreds of kilometres",
+          "choices": [
+            "it only affects one small beach",
+            "it is the easiest threat to stop",
+            "it is caused by tourists on the reef"
+          ],
+          "explain": "Other threats harm one area at a time. Warming seas bleach coral across large parts of the reef in a single hot summer."
+        },
+        {
+          "id": "geo-rf-114",
+          "type": "mcq",
+          "stem": "Why can't Australia stop climate change on its own?",
+          "answer": "the greenhouse gases come from the whole world, so every country has to cut them",
+          "choices": [
+            "Australia has no laws",
+            "the reef is too far from Australia",
+            "nobody knows what causes it"
+          ],
+          "explain": "Carbon dioxide from every country warms the whole planet — so protecting the reef needs worldwide action."
+        },
+        {
+          "id": "geo-rf-115",
+          "type": "mcq",
+          "stem": "Which threat is local, so Australia can tackle it directly?",
+          "answer": "farm run-off from Queensland",
+          "choices": [
+            "global warming",
+            "ocean acidification",
+            "the world's carbon dioxide emissions"
+          ],
+          "explain": "Run-off comes from farms next to the reef, so Australia can make rules and help farmers cut it. The others are worldwide."
+        },
+        {
+          "id": "geo-rf-116",
+          "type": "tf",
+          "stem": "Tourists and fishing do harm the reef, but scientists rank them as smaller threats than climate change.",
+          "answer": true,
+          "explain": "They damage some areas, and rules help to limit them. Warming seas and bleaching do far more damage."
+        },
+        {
+          "id": "geo-rf-117",
+          "type": "mcq",
+          "stem": "How can farm run-off make crown-of-thorns starfish outbreaks worse?",
+          "answer": "fertiliser feeds the tiny plankton that young starfish eat, so more of them survive",
+          "choices": [
+            "it makes the sea saltier",
+            "farmers put starfish into the rivers",
+            "starfish hide in muddy water from divers"
+          ],
+          "explain": "Threats add together: run-off feeds starfish outbreaks, and starfish eat coral that is already weakened by bleaching."
         }
       ],
       "source": "From the class workbook (22 Sept): “Why is the Great Barrier Reef disappearing?” — where it is (off Cairns), why it matters (jobs, protection from storms) and what damages it (plastic, overfishing, tourists, anchors)."
     },
     {
       "id": "antarctica",
-      "number": 4,
+      "number": 5,
       "title": "Antarctica",
       "source": "From the class workbook (30 Sept): the grid map of Antarctica (Snow Hills, Vinson Massif, the South Pole, Mount Erebus) and its physical and human features.",
       "summary": "The frozen continent around the South Pole: its mountains and volcano, its wildlife, and its physical and human features.",
@@ -1932,7 +2236,7 @@
     },
     {
       "id": "easter-island",
-      "number": 5,
+      "number": 6,
       "title": "Easter Island (Rapa Nui)",
       "source": "From the class workbook (6 Oct): Easter Island sketch with labels (Mount Terevaka, Rano Aroi, Ahu Akapu, Hanga Roa, Mataveri, Vaihu, Hotu'iti Bay, Poike). Map redrawn; facts are ours.",
       "summary": "A remote Pacific island famous for its giant stone statues — and a sketch map with labels, like the one in class.",
@@ -2334,7 +2638,7 @@
     },
     {
       "id": "compass",
-      "number": 6,
+      "number": 7,
       "title": "Compass directions",
       "summary": "The eight points of the compass, opposites, turning, and giving the direction from one place to another on a map.",
       "images": [
@@ -2778,7 +3082,7 @@
     },
     {
       "id": "grid-refs",
-      "number": 7,
+      "number": 8,
       "title": "Grid references and OS maps",
       "summary": "Finding places with letter–number squares, 4-figure and 6-figure grid references, and reading OS map symbols and roads.",
       "images": [
@@ -3157,8 +3461,272 @@
       "source": "From the class homework and workbook: the village plan and 6-figure sheets, letter–number squares (14 Oct, “the riding school is at A10”) and “Using OS maps to study places” (4 Nov: roads such as the A12, churches, woods, a golf course, a hospital, a windmill, a radio mast)."
     },
     {
+      "id": "atlas",
+      "number": 9,
+      "added": "2026-12-17",
+      "title": "Using an atlas",
+      "source": "Notes and questions are ours. Index entries here are examples — page numbers differ from atlas to atlas.",
+      "summary": "Finding places in an atlas: the contents and the index, page and grid square, latitude and longitude, and reading the key and scale.",
+      "images": [],
+      "table": {
+        "title": "Reading an index entry",
+        "head": [
+          "Cairns",
+          "92",
+          "D4",
+          "17°S 146°E"
+        ],
+        "rows": [
+          [
+            "the place",
+            "the page",
+            "the grid square on that page (letter + number)",
+            "latitude and longitude"
+          ]
+        ]
+      },
+      "facts": [
+        "An **atlas** is a book of maps. The **contents** page at the front lists the maps in page order (by continent, country or theme).",
+        "The **index** at the back lists every place name from **A to Z**. Use it to find one place quickly.",
+        "An index entry gives the **page**, the **grid square** on that page (e.g. **D4**: letters along one side, numbers along the other — like the letter–number squares on a map) and often the **latitude and longitude**.",
+        "**Latitude** = how far **north or south** of the **Equator** (0°) a place is, up to **90°** at the poles. **Longitude** = how far **east or west** of the **Prime Meridian** (0°) a place is, up to **180°**.",
+        "The **Prime Meridian** runs from pole to pole through **Greenwich, London**. Give **latitude first**, then longitude: Cairns is about **17°S 146°E** — south of the Equator, east of the Prime Meridian.",
+        "Atlases have different kinds of map: **physical** maps (colours show height — often green for low land, brown for high land), **political** maps (countries, borders and capital cities) and **thematic** maps on one theme (climate, population, …).",
+        "Every atlas map has its own **key** and **scale**. A world map squeezes a huge area onto one page, so it shows **less detail** than a map of the UK. Check the scale before measuring a distance."
+      ],
+      "keywords": [
+        [
+          "atlas",
+          "a book of maps"
+        ],
+        [
+          "contents",
+          "the list of maps at the front of an atlas, in page order"
+        ],
+        [
+          "index",
+          "the A–Z list of places at the back, with page, grid square and often latitude and longitude"
+        ],
+        [
+          "latitude",
+          "how far north or south of the Equator a place is (0°–90°)"
+        ],
+        [
+          "longitude",
+          "how far east or west of the Prime Meridian a place is (0°–180°)"
+        ],
+        [
+          "Prime Meridian",
+          "the line of 0° longitude, through Greenwich in London"
+        ],
+        [
+          "political map",
+          "a map showing countries, borders and capital cities"
+        ],
+        [
+          "physical map",
+          "a map showing the shape and height of the land, rivers and seas"
+        ],
+        [
+          "thematic map",
+          "a map about one theme, e.g. climate or population"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-at-01",
+          "type": "mcq",
+          "stem": "What is an atlas?",
+          "answer": "a book of maps",
+          "choices": [
+            "a book of facts about animals",
+            "a list of grid references",
+            "one Ordnance Survey map"
+          ],
+          "explain": "An atlas is a collection of maps — of the world, continents, countries and themes like climate."
+        },
+        {
+          "id": "geo-at-02",
+          "type": "mcq",
+          "stem": "You want to find one small town quickly in an atlas. Where do you look first?",
+          "answer": "the index at the back",
+          "choices": [
+            "the contents page at the front",
+            "the key on the first map",
+            "the scale bar"
+          ],
+          "explain": "The index lists every place A–Z with its page and grid square. The contents only lists the maps."
+        },
+        {
+          "id": "geo-at-03",
+          "type": "mcq",
+          "stem": "What does the contents page at the front of an atlas list?",
+          "answer": "the maps in the atlas, in page order",
+          "choices": [
+            "every place name, A to Z",
+            "the heights of all the mountains",
+            "the 6-figure grid references"
+          ],
+          "explain": "Contents = the maps, in page order. The A–Z list of places is the index at the back."
+        },
+        {
+          "id": "geo-at-04",
+          "type": "mcq",
+          "stem": "An atlas index says “Cairns 92 D4”. What does “D4” tell you?",
+          "answer": "the grid square on page 92 where Cairns is",
+          "choices": [
+            "the page number",
+            "the height of Cairns",
+            "how many people live in Cairns"
+          ],
+          "explain": "Turn to page 92, then find column D and row 4 — Cairns is in that square."
+        },
+        {
+          "id": "geo-at-05",
+          "type": "short",
+          "stem": "An atlas index says “Cairns 92 D4”. Which page do you turn to?",
+          "answer": "92",
+          "accept": [
+            "page 92"
+          ],
+          "choices": [
+            "4",
+            "94",
+            "29"
+          ],
+          "explain": "The number straight after the name is the page; D4 is the grid square on it."
+        },
+        {
+          "id": "geo-at-06",
+          "type": "short",
+          "stem": "What is the line of 0° longitude called?",
+          "answer": "Prime Meridian",
+          "accept": [
+            "the Prime Meridian",
+            "Greenwich Meridian",
+            "the Greenwich Meridian",
+            "meridian"
+          ],
+          "choices": [
+            "Equator",
+            "Tropic of Cancer",
+            "Arctic Circle"
+          ],
+          "explain": "The Prime Meridian runs from the North Pole to the South Pole through Greenwich. The Equator is 0° latitude."
+        },
+        {
+          "id": "geo-at-07",
+          "type": "short",
+          "stem": "The Prime Meridian passes through which capital city?",
+          "answer": "London",
+          "accept": [
+            "Greenwich",
+            "Greenwich, London",
+            "London (Greenwich)"
+          ],
+          "choices": [
+            "Paris",
+            "Madrid",
+            "Cairo"
+          ],
+          "explain": "It goes through the Royal Observatory at Greenwich, in London."
+        },
+        {
+          "id": "geo-at-08",
+          "type": "mcq",
+          "stem": "What does longitude tell you?",
+          "answer": "how far east or west of the Prime Meridian a place is",
+          "choices": [
+            "how far north or south of the Equator a place is",
+            "how high a place is above sea level",
+            "how many people live there"
+          ],
+          "explain": "Longitude = east or west of the Prime Meridian (0°–180°). Latitude = north or south of the Equator."
+        },
+        {
+          "id": "geo-at-09",
+          "type": "mcq",
+          "stem": "What is the latitude of the North Pole?",
+          "answer": "90°N",
+          "choices": [
+            "0°",
+            "180°E",
+            "45°N"
+          ],
+          "explain": "Latitude goes from 0° at the Equator to 90° at each pole: 90°N is the North Pole, 90°S the South Pole."
+        },
+        {
+          "id": "geo-at-10",
+          "type": "mcq",
+          "stem": "When you give a position by latitude and longitude, which comes first?",
+          "answer": "latitude (north or south)",
+          "choices": [
+            "longitude (east or west)",
+            "the page number",
+            "the grid square"
+          ],
+          "explain": "Latitude first, then longitude — e.g. Cairns, about 17°S 146°E."
+        },
+        {
+          "id": "geo-at-11",
+          "type": "mcq",
+          "stem": "Cairns is at about 17°S 146°E. What does that tell you?",
+          "answer": "it is south of the Equator and east of the Prime Meridian",
+          "choices": [
+            "it is north of the Equator and east of the Prime Meridian",
+            "it is south of the Equator and west of the Prime Meridian",
+            "it is north of the Equator and west of the Prime Meridian"
+          ],
+          "explain": "S = south of the Equator (Southern Hemisphere); E = east of the Prime Meridian (Eastern Hemisphere)."
+        },
+        {
+          "id": "geo-at-12",
+          "type": "mcq",
+          "stem": "On a physical map in an atlas, what do the colours on the land usually show?",
+          "answer": "how high the land is",
+          "choices": [
+            "which country is which",
+            "how many people live there",
+            "the time zones"
+          ],
+          "explain": "Physical maps use colour for height — often green for lowland, then yellow and brown for higher land."
+        },
+        {
+          "id": "geo-at-13",
+          "type": "mcq",
+          "stem": "A map showing countries, their borders and their capital cities is called…",
+          "answer": "a political map",
+          "choices": [
+            "a physical map",
+            "an OS map",
+            "a mental map"
+          ],
+          "explain": "Political maps show countries and borders; physical maps show the land and water; thematic maps show one theme."
+        },
+        {
+          "id": "geo-at-14",
+          "type": "tf",
+          "stem": "In an atlas, the world map shows more detail than a UK map.",
+          "answer": false,
+          "explain": "The world map fits a much bigger area onto one page, so everything is drawn smaller and less detail fits."
+        },
+        {
+          "id": "geo-at-15",
+          "type": "mcq",
+          "stem": "What should you check on an atlas map before working out a distance?",
+          "answer": "its scale — each map in an atlas can have a different scale",
+          "choices": [
+            "the contents page",
+            "the index",
+            "the colour of the sea"
+          ],
+          "explain": "Atlas maps cover areas of very different sizes, so each has its own scale. Measure, then use that map's scale."
+        }
+      ]
+    },
+    {
       "id": "scale",
-      "number": 8,
+      "number": 10,
       "title": "Scale and distance",
       "source": "From the class workbook (Oct): measuring distances on a map (answers in cm and km). Questions are ours.",
       "summary": "Using a map's scale to work out real distances — and back again.",
@@ -3310,7 +3878,7 @@
     },
     {
       "id": "contours",
-      "number": 9,
+      "number": 11,
       "title": "Contour lines and height",
       "source": "From the class workbook (20 Oct): “Using contour lines” — heights, and spotting steep land by lots of orange lines. Diagram and questions are ours.",
       "summary": "How maps show hills and valleys: contour lines, spot heights, steep and gentle slopes.",
@@ -3537,7 +4105,7 @@
     },
     {
       "id": "mental-maps",
-      "number": 10,
+      "number": 12,
       "title": "Mental maps and sense of place",
       "source": "From the class workbook (10 Nov): “Mental mapping & sense of place”.",
       "summary": "Maps from memory, and how places make us feel.",

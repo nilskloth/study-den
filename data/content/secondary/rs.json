@@ -1,8 +1,8 @@
 {
  "subject": "rs",
  "label": "Religious Studies",
- "unit": "Year 7 — Hinduism",
- "source": "For the end of unit assessment on Hinduism (Fri 27 Nov 2026). Built from Finn's RS workbook and notes (Sept–Nov 2026: beliefs about God, karma and rebirth, the deities' symbols, Shruti and Smriti, Holika and Prahlad, the four stages of life, different groups of Hindus) and the Arbor homework. The notes, questions and pictures are ours; Ganesha, Lakshmi and Worship are extra.",
+ "unit": "Year 7 — Hinduism and Judaism",
+ "source": "For the end of unit assessment on Hinduism (Fri 27 Nov 2026). Built from Finn's RS workbook and notes (Sept–Nov 2026: beliefs about God, karma and rebirth, the deities' symbols, Shruti and Smriti, Holika and Prahlad, the four stages of life, different groups of Hindus) and the Arbor homework. The notes, questions and pictures are ours; Ganesha, Lakshmi and Worship are extra. Judaism (Jewish beliefs, added Dec 2026) follows the school's Year 7 RS criteria; there is no class sheet yet, so its notes and questions are ours.",
  "topics": [
   {
    "id": "brahman",
@@ -4208,6 +4208,1789 @@
        "3": "one mark for each point, up to 3"
       },
       "modelAnswer": "The murti helps Hindus focus on God, and they believe the deity is present in it. By making offerings like flowers and sweets at the shrine they show their devotion, and a shrine at home means the family can do puja every day."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j-keywords",
+   "number": 13,
+   "title": "Judaism: key words",
+   "added": "2026-12-17",
+   "source": "Our notes — the school's Year 7 RS criteria list this unit; no class sheet yet. The notes and questions are ours, written in our own words.",
+   "summary": "The words you need for the Judaism unit: the holy books (Tenakh, Torah, Talmud), the place of worship and its teacher, the covenant, the mitzvot, Shabbat, kosher food, the Shema and the Messiah.",
+   "images": [],
+   "table": {
+    "title": "Key words in Judaism",
+    "head": [
+     "Key word",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Torah",
+      "The first five books of the Tenakh — the most holy part, the law God gave to Moses"
+     ],
+     [
+      "Tenakh",
+      "The Jewish Bible: Torah (Law), Nevi'im (Prophets), Ketuvim (Writings)"
+     ],
+     [
+      "Talmud",
+      "The oral law and the rabbis' discussions about it, later written down"
+     ],
+     [
+      "Synagogue",
+      "A Jewish place of worship, study and meeting"
+     ],
+     [
+      "Rabbi",
+      "A Jewish teacher who leads and teaches a community"
+     ],
+     [
+      "Covenant",
+      "A special agreement between God and the Jewish people"
+     ],
+     [
+      "Mitzvot",
+      "Commandments (rules) — 613 of them in the Torah"
+     ],
+     [
+      "Shabbat",
+      "The day of rest, Friday sunset to Saturday nightfall"
+     ],
+     [
+      "Kosher",
+      "Food that is “fit” to eat under Jewish food laws"
+     ],
+     [
+      "Shema",
+      "The prayer that says God is One"
+     ],
+     [
+      "Messiah",
+      "The “anointed one”, a future leader Jews hope for"
+     ]
+    ]
+   },
+   "facts": [
+    "Judaism is about **4,000 years old**. Its followers are **Jews**, and it began with **Abraham**.",
+    "The **Torah** is the most holy part of Jewish scripture: the **first five books** (Genesis, Exodus, Leviticus, Numbers, Deuteronomy). Jews believe God gave it to **Moses**. In the synagogue it is handwritten on a **scroll** (Sefer Torah).",
+    "The **Tenakh** is the whole Jewish Bible. Its name comes from its three parts: **T**orah (Law), **N**evi'im (Prophets) and **K**etuvim (Writings).",
+    "The **Talmud** holds the **oral law** — teachings passed on by word of mouth — and the rabbis' discussions about how to keep the Torah's laws.",
+    "A **synagogue** is a place of **worship, study and meeting**. A **rabbi** is a **teacher**, not a priest — any Jew can lead prayers.",
+    "A **covenant** is an **agreement** between God and the Jewish people: God looks after them, they keep his laws.",
+    "**Mitzvot** (one: mitzvah) are **commandments**. Jews count **613** in the Torah.",
+    "**Shabbat** is the weekly **day of rest**, from **Friday sunset to Saturday nightfall**, remembering that God rested on the seventh day.",
+    "**Kosher** means **“fit”** or proper. Kosher food laws: no pork or shellfish, and **meat and milk are kept apart**. Food that is not kosher is **treyfah**.",
+    "The **Shema** is the most important Jewish prayer: “Hear, O Israel: the Lord is our God, **the Lord is One**.”",
+    "The **Messiah** means the **“anointed one”**: a future leader from the family of **King David** who Jews believe will bring peace to the world."
+   ],
+   "keywords": [
+    [
+     "Torah",
+     "the first five books, the law God gave to Moses"
+    ],
+    [
+     "Tenakh",
+     "the Jewish Bible: Torah, Nevi'im, Ketuvim"
+    ],
+    [
+     "Talmud",
+     "the oral law and the rabbis' discussions"
+    ],
+    [
+     "synagogue",
+     "place of worship, study and meeting"
+    ],
+    [
+     "rabbi",
+     "a Jewish teacher"
+    ],
+    [
+     "covenant",
+     "an agreement between God and his people"
+    ],
+    [
+     "mitzvot",
+     "commandments (613 in the Torah)"
+    ],
+    [
+     "Shabbat",
+     "day of rest, Friday sunset to Saturday nightfall"
+    ],
+    [
+     "kosher",
+     "“fit” to eat"
+    ],
+    [
+     "Shema",
+     "prayer that says God is One"
+    ],
+    [
+     "Messiah",
+     "the “anointed one”, a future leader"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "rs-jk-01",
+     "type": "short",
+     "stem": "What is the name of the first five books of Jewish scripture, which Jews believe God gave to Moses?",
+     "answer": "Torah",
+     "accept": [
+      "the Torah",
+      "Tora",
+      "Sefer Torah"
+     ],
+     "choices": [
+      "Talmud",
+      "Tenakh",
+      "Shema"
+     ],
+     "explain": "The Torah: Genesis, Exodus, Leviticus, Numbers, Deuteronomy."
+    },
+    {
+     "id": "rs-jk-02",
+     "type": "short",
+     "stem": "What is the whole Jewish Bible called (Law, Prophets and Writings)?",
+     "answer": "Tenakh",
+     "accept": [
+      "Tanakh",
+      "Tanach",
+      "Tenach",
+      "Tanak"
+     ],
+     "choices": [
+      "Torah",
+      "Talmud",
+      "Mishnah"
+     ],
+     "explain": "Tenakh = Torah + Nevi'im + Ketuvim (T-N-K)."
+    },
+    {
+     "id": "rs-jk-03",
+     "type": "short",
+     "stem": "Which book holds the oral law and the rabbis' discussions about it?",
+     "answer": "Talmud",
+     "accept": [
+      "the Talmud"
+     ],
+     "choices": [
+      "Torah",
+      "Tenakh",
+      "Shema"
+     ],
+     "explain": "The Talmud: the oral law (Mishnah) and the rabbis' discussions (Gemara)."
+    },
+    {
+     "id": "rs-jk-04",
+     "type": "short",
+     "stem": "What is a Jewish place of worship called?",
+     "answer": "synagogue",
+     "accept": [
+      "shul",
+      "temple"
+     ],
+     "choices": [
+      "mandir",
+      "mosque",
+      "gurdwara"
+     ],
+     "explain": "A synagogue is for worship, study and meeting. (A mandir is Hindu.)"
+    },
+    {
+     "id": "rs-jk-05",
+     "type": "short",
+     "stem": "What is a Jewish teacher who leads a community called?",
+     "answer": "rabbi",
+     "accept": [
+      "rebbe"
+     ],
+     "choices": [
+      "priest",
+      "imam",
+      "guru"
+     ],
+     "explain": "A rabbi is a teacher, not a priest."
+    },
+    {
+     "id": "rs-jk-06",
+     "type": "short",
+     "stem": "What word means a special agreement between God and his people?",
+     "answer": "covenant",
+     "accept": [
+      "brit",
+      "berit"
+     ],
+     "choices": [
+      "commandment",
+      "prophet",
+      "Shabbat"
+     ],
+     "explain": "A covenant: God promises to care for the Jews, and they promise to keep his laws."
+    },
+    {
+     "id": "rs-jk-07",
+     "type": "short",
+     "stem": "What are the commandments (rules) in the Torah called?",
+     "answer": "mitzvot",
+     "accept": [
+      "mitzvah",
+      "mitzvoth",
+      "mitzvos"
+     ],
+     "choices": [
+      "Shema",
+      "kosher",
+      "Talmud"
+     ],
+     "explain": "Mitzvot (one is a mitzvah). There are 613 in the Torah."
+    },
+    {
+     "id": "rs-jk-08",
+     "type": "short",
+     "stem": "What is the Jewish day of rest called?",
+     "answer": "Shabbat",
+     "accept": [
+      "Sabbath",
+      "Shabbos",
+      "the Sabbath"
+     ],
+     "choices": [
+      "Pesach",
+      "Kosher",
+      "Shema"
+     ],
+     "explain": "Shabbat runs from Friday sunset to Saturday nightfall."
+    },
+    {
+     "id": "rs-jk-09",
+     "type": "short",
+     "stem": "What word describes food that Jews are allowed to eat?",
+     "answer": "kosher",
+     "accept": [
+      "kasher"
+     ],
+     "choices": [
+      "treyfah",
+      "halal",
+      "mitzvah"
+     ],
+     "explain": "Kosher means “fit”. Food that is not allowed is treyfah."
+    },
+    {
+     "id": "rs-jk-10",
+     "type": "short",
+     "stem": "Which prayer begins “Hear, O Israel: the Lord is our God, the Lord is One”?",
+     "answer": "Shema",
+     "accept": [
+      "the Shema",
+      "Sh'ma",
+      "Shma"
+     ],
+     "choices": [
+      "Kaddish",
+      "Torah",
+      "Amidah"
+     ],
+     "explain": "The Shema (Deuteronomy 6:4) says there is only one God."
+    },
+    {
+     "id": "rs-jk-11",
+     "type": "short",
+     "stem": "What is the “anointed one”, a future leader Jews hope will bring peace, called?",
+     "answer": "Messiah",
+     "accept": [
+      "the Messiah",
+      "Mashiach",
+      "Moshiach"
+     ],
+     "choices": [
+      "rabbi",
+      "prophet",
+      "patriarch"
+     ],
+     "explain": "Jews believe the Messiah has not come yet; he will come from the family of King David."
+    },
+    {
+     "id": "rs-jk-12",
+     "type": "mcq",
+     "stem": "How many mitzvot do Jews count in the Torah?",
+     "answer": "613",
+     "choices": [
+      "10",
+      "248",
+      "365"
+     ],
+     "explain": "613 — 248 “do” commandments and 365 “do not” ones."
+    },
+    {
+     "id": "rs-jk-13",
+     "type": "mcq",
+     "stem": "When does Shabbat begin and end?",
+     "answer": "Friday sunset to Saturday nightfall",
+     "choices": [
+      "Saturday morning to Sunday morning",
+      "Sunday sunrise to Sunday sunset",
+      "Friday morning to Friday night"
+     ],
+     "explain": "A Jewish day starts at sunset, so Shabbat starts on Friday evening."
+    },
+    {
+     "id": "rs-jk-14",
+     "type": "mcq",
+     "stem": "What does “kosher” mean?",
+     "answer": "fit or proper",
+     "choices": [
+      "holy",
+      "forbidden",
+      "cooked"
+     ],
+     "explain": "Kosher = fit (to eat). Not allowed = treyfah."
+    },
+    {
+     "id": "rs-jk-15",
+     "type": "mcq",
+     "stem": "Which of these is a kosher food rule?",
+     "answer": "meat and milk are kept apart",
+     "choices": [
+      "no vegetables on Shabbat",
+      "only fish may be eaten",
+      "no bread at all"
+     ],
+     "explain": "Meat and milk aren't eaten together; pork and shellfish aren't eaten at all."
+    },
+    {
+     "id": "rs-jk-16",
+     "type": "mcq",
+     "stem": "What are the three parts of the Tenakh?",
+     "answer": "Torah, Nevi'im, Ketuvim",
+     "choices": [
+      "Torah, Talmud, Shema",
+      "Genesis, Exodus, Talmud",
+      "Mishnah, Gemara, Torah"
+     ],
+     "explain": "Law, Prophets, Writings — T, N, K give the name Tenakh."
+    },
+    {
+     "id": "rs-jk-17",
+     "type": "tf",
+     "stem": "A rabbi is a priest who must lead every prayer.",
+     "answer": false,
+     "explain": "A rabbi is a teacher. Any Jew who knows the prayers can lead them."
+    },
+    {
+     "id": "rs-jk-18",
+     "type": "tf",
+     "stem": "In the synagogue the Torah is handwritten on a scroll.",
+     "answer": true,
+     "explain": "The Sefer Torah is written by hand on parchment by a trained scribe."
+    },
+    {
+     "id": "rs-jk-19",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain what the Torah is and why it is important to Jews.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "the first five books of the Tenakh / Genesis to Deuteronomy"
+       },
+       {
+        "point": "Jews believe God gave it to Moses (on Mount Sinai)"
+       },
+       {
+        "point": "it contains the 613 mitzvot / the laws for how to live"
+       },
+       {
+        "point": "it is the most holy part of scripture / read in the synagogue from a handwritten scroll"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "The Torah is the first five books of the Jewish Bible, from Genesis to Deuteronomy. Jews believe God gave it to Moses on Mount Sinai, so it is the most holy part of their scripture. It contains the 613 mitzvot, which tell Jews how to live, and it is read in the synagogue from a handwritten scroll."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j-beliefs",
+   "number": 14,
+   "title": "Judaism: key beliefs",
+   "added": "2026-12-17",
+   "source": "Our notes — the school's Year 7 RS criteria list this unit; no class sheet yet. The notes and questions are ours, written in our own words.",
+   "summary": "Jews believe in one God who created everything, gave the law and judges fairly. God made a covenant with the Jewish people, who show their side by keeping the mitzvot, including the Ten Commandments. Many Jews hope for the Messiah; Judaism focuses on this life more than the next.",
+   "images": [],
+   "table": {
+    "title": "What Jews believe about God",
+    "head": [
+     "God is…",
+     "What it means"
+    ],
+    "rows": [
+     [
+      "One",
+      "There is only one God (the Shema) — God cannot be divided or pictured"
+     ],
+     [
+      "Creator",
+      "God made the universe and everything in it (Genesis)"
+     ],
+     [
+      "Lawgiver",
+      "God gave the Torah and its mitzvot to show people how to live"
+     ],
+     [
+      "Judge",
+      "God judges everyone fairly — and is also merciful and forgiving"
+     ]
+    ]
+   },
+   "facts": [
+    "Judaism is **monotheistic**: Jews believe in **one God**. The **Shema** says it: “the Lord is our God, **the Lord is One**.”",
+    "Jews do not make **pictures or statues of God** — God is beyond anything people can draw, and the Ten Commandments forbid idols.",
+    "God is the **Creator** (made everything — Genesis), the **Lawgiver** (gave the Torah and its mitzvot) and the **Judge** (judges people fairly, but is also **merciful**).",
+    "The **covenant**: God chose the Jewish people and promised to care for them; they promise to **keep his laws**. It began with **Abraham** and was renewed with **Moses** at Mount Sinai.",
+    "Jews keep the covenant by obeying the **613 mitzvot** — 248 “do” and 365 “do not” commandments.",
+    "The **Ten Commandments** were given to Moses on **Mount Sinai** on two stone tablets. The first four are about **God**, the last six about **other people**.",
+    "Many Jews hope for the **Messiah**, a leader from King David's family who will bring **peace** and gather the Jewish people. Jews believe he **has not come yet**. Many Reform Jews hope for a **Messianic age** of peace rather than one person.",
+    "**Life after death:** Judaism focuses on living well **in this life**. Many Jews believe in **Olam Ha-Ba** (“the world to come”); Orthodox Jews believe the dead will be **resurrected**. Views differ, and Jews say no one knows exactly."
+   ],
+   "keywords": [
+    [
+     "monotheism",
+     "belief in one God"
+    ],
+    [
+     "Shema",
+     "prayer that says God is One"
+    ],
+    [
+     "covenant",
+     "agreement between God and the Jewish people"
+    ],
+    [
+     "mitzvot",
+     "the 613 commandments"
+    ],
+    [
+     "Ten Commandments",
+     "ten laws given to Moses on Mount Sinai"
+    ],
+    [
+     "Messiah",
+     "the “anointed one”, a future leader"
+    ],
+    [
+     "Olam Ha-Ba",
+     "“the world to come” — life after death"
+    ],
+    [
+     "resurrection",
+     "rising from the dead"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "rs-jb-01",
+     "type": "short",
+     "stem": "What word means belief in only one God?",
+     "answer": "monotheism",
+     "accept": [
+      "monotheistic",
+      "monotheist"
+     ],
+     "reject": [
+      "polytheism",
+      "polytheistic"
+     ],
+     "choices": [
+      "polytheism",
+      "atheism",
+      "covenant"
+     ],
+     "explain": "Mono = one, theism = belief in God. Judaism is monotheistic."
+    },
+    {
+     "id": "rs-jb-02",
+     "type": "short",
+     "stem": "Which prayer says “the Lord is One”?",
+     "answer": "Shema",
+     "accept": [
+      "the Shema",
+      "Sh'ma",
+      "Shma"
+     ],
+     "choices": [
+      "Torah",
+      "Talmud",
+      "Kaddish"
+     ],
+     "explain": "The Shema is said every morning and evening."
+    },
+    {
+     "id": "rs-jb-03",
+     "type": "short",
+     "stem": "On which mountain did God give Moses the Ten Commandments?",
+     "answer": "Mount Sinai",
+     "accept": [
+      "Sinai",
+      "Mt Sinai",
+      "Mount Horeb",
+      "Horeb"
+     ],
+     "choices": [
+      "Mount Ararat",
+      "Mount Everest",
+      "Mount Moriah"
+     ],
+     "explain": "Mount Sinai, after the Israelites left Egypt."
+    },
+    {
+     "id": "rs-jb-04",
+     "type": "short",
+     "stem": "How many commandments (mitzvot) are in the Torah?",
+     "answer": "613",
+     "accept": [
+      "six hundred and thirteen"
+     ],
+     "choices": [
+      "10",
+      "365",
+      "248"
+     ],
+     "explain": "613: 248 “do” and 365 “do not”."
+    },
+    {
+     "id": "rs-jb-05",
+     "type": "short",
+     "stem": "What do Jews call life after death, meaning “the world to come”?",
+     "answer": "Olam Ha-Ba",
+     "accept": [
+      "Olam Haba",
+      "Olam Ha Ba",
+      "the world to come",
+      "world to come"
+     ],
+     "choices": [
+      "Shabbat",
+      "Moksha",
+      "Samsara"
+     ],
+     "explain": "Olam Ha-Ba = the world to come. (Moksha and samsara are Hindu words.)"
+    },
+    {
+     "id": "rs-jb-06",
+     "type": "mcq",
+     "stem": "Which of these is NOT one of the ways Jews describe God?",
+     "answer": "many gods in one family",
+     "choices": [
+      "Creator",
+      "Lawgiver",
+      "Judge"
+     ],
+     "explain": "Jews believe in one God: Creator, Lawgiver and Judge."
+    },
+    {
+     "id": "rs-jb-07",
+     "type": "mcq",
+     "stem": "What does God as “Lawgiver” mean?",
+     "answer": "God gave the Torah and its laws to show people how to live",
+     "choices": [
+      "God made the universe in six days",
+      "God judges people after death",
+      "God is everywhere"
+     ],
+     "explain": "Lawgiver = God gave the law (Torah, mitzvot, Ten Commandments)."
+    },
+    {
+     "id": "rs-jb-08",
+     "type": "mcq",
+     "stem": "Why don't Jews make pictures or statues of God?",
+     "answer": "God is beyond anything people can make, and idols are forbidden",
+     "choices": [
+      "because God is not real to them",
+      "because statues are too expensive",
+      "because only rabbis may see God"
+     ],
+     "explain": "The Ten Commandments forbid idols; God cannot be pictured."
+    },
+    {
+     "id": "rs-jb-09",
+     "type": "mcq",
+     "stem": "What is the Jewish people's side of the covenant?",
+     "answer": "to keep God's laws (the mitzvot)",
+     "choices": [
+      "to build a temple in every town",
+      "to give up all their money",
+      "to travel to Egypt"
+     ],
+     "explain": "God cares for them; they keep his laws."
+    },
+    {
+     "id": "rs-jb-10",
+     "type": "mcq",
+     "stem": "What do most Jews believe about the Messiah?",
+     "answer": "he has not come yet and will bring peace",
+     "choices": [
+      "he came 2,000 years ago",
+      "he is the same as Moses",
+      "he is a god to be worshipped"
+     ],
+     "explain": "Jews are still waiting for the Messiah, a human leader from King David's family."
+    },
+    {
+     "id": "rs-jb-11",
+     "type": "mcq",
+     "stem": "Which of these is one of the Ten Commandments?",
+     "answer": "Remember the Sabbath day and keep it holy",
+     "choices": [
+      "Pray five times a day",
+      "Eat no meat on Fridays",
+      "Go on pilgrimage once in your life"
+     ],
+     "explain": "The fourth commandment is about Shabbat."
+    },
+    {
+     "id": "rs-jb-12",
+     "type": "mcq",
+     "stem": "The first four of the Ten Commandments are about…",
+     "answer": "God",
+     "choices": [
+      "food",
+      "other people",
+      "festivals"
+     ],
+     "explain": "First four: about God; last six: about how to treat other people."
+    },
+    {
+     "id": "rs-jb-13",
+     "type": "tf",
+     "stem": "Jews believe God is a judge who is fair but also merciful.",
+     "answer": true,
+     "explain": "God judges fairly and forgives those who are truly sorry (Yom Kippur)."
+    },
+    {
+     "id": "rs-jb-14",
+     "type": "tf",
+     "stem": "Judaism teaches a lot about the details of heaven and hell, so Jews spend most time thinking about the afterlife.",
+     "answer": false,
+     "explain": "Judaism focuses on living well in this life; views on the afterlife differ."
+    },
+    {
+     "id": "rs-jb-15",
+     "type": "tf",
+     "stem": "Many Reform Jews hope for a Messianic age of peace rather than one person called the Messiah.",
+     "answer": true,
+     "explain": "Orthodox Jews hope for a personal Messiah; many Reform Jews hope for a time of peace."
+    },
+    {
+     "id": "rs-jb-16",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain three things Jews believe about God.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "God is One / there is only one God (the Shema)"
+       },
+       {
+        "point": "God is the Creator of everything"
+       },
+       {
+        "point": "God is the Lawgiver — gave the Torah / mitzvot / Ten Commandments"
+       },
+       {
+        "point": "God is the Judge — fair and also merciful"
+       },
+       {
+        "point": "God cannot be pictured / no idols"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "Jews believe God is One: the Shema says “the Lord is One”, so there are no other gods. God is the Creator, who made the universe. God is also the Lawgiver, who gave the Torah and the 613 mitzvot, and the Judge, who judges people fairly but is merciful too."
+     }
+    },
+    {
+     "id": "rs-jb-17",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain what the covenant is and how Jews keep it.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "a covenant is an agreement / promise between God and the Jewish people"
+       },
+       {
+        "point": "it began with Abraham (land, many descendants)"
+       },
+       {
+        "point": "it was renewed with Moses at Mount Sinai / the Ten Commandments"
+       },
+       {
+        "point": "God promises to look after the Jews as his chosen people"
+       },
+       {
+        "point": "Jews keep it by obeying the mitzvot / Torah"
+       },
+       {
+        "point": "e.g. keeping Shabbat, eating kosher food, circumcision (brit milah)"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "The covenant is an agreement between God and the Jewish people. It began when God promised Abraham land and many descendants, and was renewed with Moses at Mount Sinai, where God gave the Ten Commandments. God promises to care for the Jews; they keep their side by obeying the mitzvot — for example keeping Shabbat, eating kosher food and circumcising baby boys."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j-stories",
+   "number": 15,
+   "title": "Judaism: stories from the Torah",
+   "added": "2026-12-17",
+   "source": "Our notes — the school's Year 7 RS criteria list this unit; no class sheet yet. The notes and questions are ours, written in our own words.",
+   "summary": "The Torah's stories: Creation in six days and rest on the seventh, Noah and the flood, Abraham ready to sacrifice Isaac, and Moses — the burning bush, the ten plagues, the first Passover, crossing the sea and the Ten Commandments on Mount Sinai.",
+   "images": [],
+   "table": {
+    "title": "The stories in order",
+    "head": [
+     "Story",
+     "What happens",
+     "What it teaches"
+    ],
+    "rows": [
+     [
+      "Creation (Genesis)",
+      "God makes the world in six days and rests on the seventh",
+      "God is Creator; Shabbat is a day of rest"
+     ],
+     [
+      "Noah",
+      "A flood; Noah's family and the animals are saved in the ark; a rainbow",
+      "God's promise (covenant) never to flood the earth again"
+     ],
+     [
+      "Abraham and Isaac",
+      "God tests Abraham by asking him to sacrifice Isaac, then stops him; a ram is offered",
+      "Faith and obedience; God does not want human sacrifice"
+     ],
+     [
+      "The burning bush",
+      "God speaks to Moses from a bush that burns but is not burnt up",
+      "God chooses Moses to free the Israelites"
+     ],
+     [
+      "The plagues and the Exodus",
+      "Ten plagues; the Israelites leave Egypt and cross the sea",
+      "God saves his people — remembered at Pesach"
+     ],
+     [
+      "Mount Sinai",
+      "God gives Moses the Ten Commandments",
+      "The covenant and the law"
+     ]
+    ]
+   },
+   "facts": [
+    "**Creation (Genesis 1):** God created the world in **six days** and **rested on the seventh** — this is why Jews keep **Shabbat**. God made the first humans, **Adam and Eve**, in his image.",
+    "**Noah:** God sent a great **flood**. Noah built an **ark** and saved his family and the animals, two of each kind. Afterwards God promised never to flood the earth again; the sign was a **rainbow**.",
+    "**Abraham and Isaac:** God **tested** Abraham by asking him to sacrifice his son **Isaac**. As Abraham raised the knife, an **angel** stopped him, and he offered a **ram** caught in a bush instead. It shows Abraham's **faith and obedience** — and that God does not want human sacrifice.",
+    "**Moses as a baby:** Pharaoh ordered Hebrew baby boys to be killed. Moses' mother hid him in a **basket on the River Nile**; **Pharaoh's daughter** found him and brought him up.",
+    "**The burning bush:** God spoke to Moses from a **bush that burned but was not burnt up** and told him to free the Israelites from **slavery in Egypt**. God gave his name as **“I am who I am”**.",
+    "**The ten plagues:** Pharaoh would not let the people go, so God sent **ten plagues** — the Nile turned to blood, frogs, lice, flies, sick animals, boils, hail, locusts, darkness, and the **death of the firstborn**.",
+    "**Passover:** the Israelites marked their doors with a **lamb's blood**, so the last plague **passed over** their homes. They left in a hurry, with no time for the bread to rise — so Jews eat **matzah** (unleavened bread) at **Pesach** (Passover) today.",
+    "**The Exodus:** God **parted the Red Sea** (the Sea of Reeds) so the Israelites crossed on dry land. They then spent **40 years** in the wilderness.",
+    "**Mount Sinai:** God gave Moses the **Ten Commandments** on **two stone tablets**, and the rest of the Torah."
+   ],
+   "keywords": [
+    [
+     "Genesis",
+     "the first book of the Torah — Creation, Noah, Abraham"
+    ],
+    [
+     "Exodus",
+     "“going out” — the Israelites leaving Egypt; also the second book"
+    ],
+    [
+     "plague",
+     "a disaster sent by God"
+    ],
+    [
+     "Pesach",
+     "Passover — the festival remembering the Exodus"
+    ],
+    [
+     "matzah",
+     "flat bread made without yeast, eaten at Pesach"
+    ],
+    [
+     "Seder",
+     "the special Passover meal"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "rs-js-01",
+     "type": "short",
+     "stem": "On which day of Creation did God rest?",
+     "answer": "seventh",
+     "accept": [
+      "7th",
+      "7",
+      "the seventh",
+      "seventh day",
+      "the seventh day"
+     ],
+     "choices": [
+      "sixth",
+      "first",
+      "tenth"
+     ],
+     "explain": "God rested on the seventh day — the reason for Shabbat."
+    },
+    {
+     "id": "rs-js-02",
+     "type": "short",
+     "stem": "Who built the ark to survive the flood?",
+     "answer": "Noah",
+     "accept": [
+      "Noach"
+     ],
+     "choices": [
+      "Moses",
+      "Abraham",
+      "Jacob"
+     ],
+     "explain": "Noah saved his family and two of every kind of animal."
+    },
+    {
+     "id": "rs-js-03",
+     "type": "short",
+     "stem": "What was the sign of God's promise to Noah never to flood the earth again?",
+     "answer": "rainbow",
+     "accept": [
+      "a rainbow",
+      "the rainbow"
+     ],
+     "choices": [
+      "dove",
+      "burning bush",
+      "stone tablets"
+     ],
+     "explain": "The rainbow is the sign of God's covenant with Noah."
+    },
+    {
+     "id": "rs-js-04",
+     "type": "short",
+     "stem": "Which son did God ask Abraham to sacrifice?",
+     "answer": "Isaac",
+     "accept": [
+      "Yitzchak",
+      "Yitzhak"
+     ],
+     "choices": [
+      "Jacob",
+      "Moses",
+      "Joseph"
+     ],
+     "explain": "Isaac, the son God had promised to Abraham and Sarah."
+    },
+    {
+     "id": "rs-js-05",
+     "type": "short",
+     "stem": "What did Abraham sacrifice instead of Isaac?",
+     "answer": "ram",
+     "accept": [
+      "a ram",
+      "sheep",
+      "a sheep"
+     ],
+     "choices": [
+      "lamb",
+      "dove",
+      "bull"
+     ],
+     "explain": "A ram caught by its horns in a bush."
+    },
+    {
+     "id": "rs-js-06",
+     "type": "short",
+     "stem": "Who spoke to Moses from the burning bush?",
+     "answer": "God",
+     "accept": [
+      "Hashem",
+      "the Lord",
+      "Lord",
+      "Yahweh"
+     ],
+     "choices": [
+      "Pharaoh",
+      "an angel of Egypt",
+      "Aaron"
+     ],
+     "explain": "God told Moses to free the Israelites from Egypt."
+    },
+    {
+     "id": "rs-js-07",
+     "type": "short",
+     "stem": "How many plagues did God send on Egypt?",
+     "answer": "ten",
+     "accept": [
+      "10"
+     ],
+     "choices": [
+      "seven",
+      "twelve",
+      "forty"
+     ],
+     "explain": "Ten plagues; the last was the death of the firstborn."
+    },
+    {
+     "id": "rs-js-08",
+     "type": "short",
+     "stem": "What is the festival that remembers the Exodus from Egypt called?",
+     "answer": "Pesach",
+     "accept": [
+      "Passover",
+      "Pesah"
+     ],
+     "choices": [
+      "Shabbat",
+      "Hanukkah",
+      "Yom Kippur"
+     ],
+     "explain": "Pesach (Passover): the last plague passed over the Israelites' homes."
+    },
+    {
+     "id": "rs-js-09",
+     "type": "short",
+     "stem": "What flat bread, made without yeast, do Jews eat at Passover?",
+     "answer": "matzah",
+     "accept": [
+      "matzo",
+      "matza",
+      "matzot",
+      "matzoh",
+      "unleavened bread"
+     ],
+     "choices": [
+      "challah",
+      "pitta",
+      "naan"
+     ],
+     "explain": "The Israelites left in a hurry — no time for the bread to rise."
+    },
+    {
+     "id": "rs-js-10",
+     "type": "mcq",
+     "stem": "What was special about the burning bush?",
+     "answer": "it burned but was not burnt up",
+     "choices": [
+      "it gave off no light",
+      "it grew on water",
+      "it spoke in Egyptian"
+     ],
+     "explain": "The fire didn't destroy the bush — a sign that God was there."
+    },
+    {
+     "id": "rs-js-11",
+     "type": "mcq",
+     "stem": "What was the tenth plague?",
+     "answer": "the death of the firstborn",
+     "choices": [
+      "frogs",
+      "darkness",
+      "locusts"
+     ],
+     "explain": "After it, Pharaoh let the Israelites go."
+    },
+    {
+     "id": "rs-js-12",
+     "type": "mcq",
+     "stem": "How did the Israelites keep the last plague away from their homes?",
+     "answer": "they marked their doors with a lamb's blood",
+     "choices": [
+      "they lit candles in every window",
+      "they hid in the desert",
+      "they prayed at the Nile"
+     ],
+     "explain": "The plague “passed over” the marked homes — hence Passover."
+    },
+    {
+     "id": "rs-js-13",
+     "type": "mcq",
+     "stem": "Where was baby Moses hidden?",
+     "answer": "in a basket on the River Nile",
+     "choices": [
+      "in a cave on Mount Sinai",
+      "in the ark",
+      "in Pharaoh's palace kitchen"
+     ],
+     "explain": "Pharaoh's daughter found him and brought him up."
+    },
+    {
+     "id": "rs-js-14",
+     "type": "mcq",
+     "stem": "What does the story of Abraham and Isaac teach Jews?",
+     "answer": "faith and obedience to God",
+     "choices": [
+      "that sacrifice of children is good",
+      "that Egypt is the promised land",
+      "that God needs food"
+     ],
+     "explain": "Abraham trusted God; God stopped him — he does not want human sacrifice."
+    },
+    {
+     "id": "rs-js-15",
+     "type": "tf",
+     "stem": "The Israelites spent 40 years in the wilderness after leaving Egypt.",
+     "answer": true,
+     "explain": "Forty years before they reached the promised land."
+    },
+    {
+     "id": "rs-js-16",
+     "type": "tf",
+     "stem": "Noah took only two animals onto the ark — one male and one female.",
+     "answer": false,
+     "explain": "Two of every kind of animal (a male and a female of each)."
+    },
+    {
+     "id": "rs-js-17",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Retell the story of the Exodus and explain why it is important to Jews today.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "the Israelites were slaves in Egypt"
+       },
+       {
+        "point": "God spoke to Moses (burning bush) / chose Moses to free them"
+       },
+       {
+        "point": "Pharaoh refused, so God sent ten plagues"
+       },
+       {
+        "point": "the last plague (death of the firstborn) passed over homes marked with lamb's blood"
+       },
+       {
+        "point": "they left Egypt / crossed the Red Sea"
+       },
+       {
+        "point": "Jews remember it every year at Pesach / Seder meal / matzah"
+       },
+       {
+        "point": "it shows God keeps his covenant / saves his people / freedom"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "The Israelites were slaves in Egypt. God spoke to Moses from a burning bush and sent him to free them, but Pharaoh refused, so God sent ten plagues. In the last one the firstborn died, but it passed over the Israelites' homes marked with lamb's blood. They left Egypt and crossed the Red Sea. Jews remember it every year at Pesach with the Seder meal and matzah, because it shows that God keeps his promises and saved his people from slavery."
+     }
+    },
+    {
+     "id": "rs-js-18",
+     "type": "explain",
+     "marks": 3,
+     "stem": "What does the story of Abraham and Isaac teach Jews about God and faith?",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Abraham obeyed God even when it was very hard / was ready to sacrifice Isaac"
+       },
+       {
+        "point": "it was a test of Abraham's faith / trust in God"
+       },
+       {
+        "point": "God stopped him / provided a ram — God does not want human sacrifice"
+       },
+       {
+        "point": "Jews should trust and obey God too / God keeps his promises (Isaac was the promised son)"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "God tested Abraham by asking him to sacrifice his son Isaac. Abraham was ready to obey, which shows his great faith and trust in God. But God stopped him and a ram was offered instead, which teaches that God does not want human sacrifice. Jews learn to trust and obey God as Abraham did."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j-fathers",
+   "number": 16,
+   "title": "Judaism: the founding fathers",
+   "added": "2026-12-17",
+   "source": "Our notes — the school's Year 7 RS criteria list this unit; no class sheet yet. The notes and questions are ours, written in our own words.",
+   "summary": "Judaism traces its beginning to the patriarchs: Abraham, who made the first covenant with God, his son Isaac and grandson Jacob (Israel), whose twelve sons became the twelve tribes. Moses later led the people out of Egypt and received the Torah.",
+   "images": [],
+   "table": {
+    "title": "The founding fathers",
+    "head": [
+     "Who",
+     "Remember them for"
+    ],
+    "rows": [
+     [
+      "Abraham",
+      "Left Ur for Canaan; first covenant with God — land, many descendants; circumcision as the sign"
+     ],
+     [
+      "Isaac",
+      "Abraham and Sarah's promised son; nearly sacrificed; the covenant passes to him"
+     ],
+     [
+      "Jacob (Israel)",
+      "Wrestled with a stranger and was renamed Israel; his 12 sons → the 12 tribes"
+     ],
+     [
+      "Moses",
+      "Led the Israelites out of Egypt; received the Torah and Ten Commandments on Mount Sinai"
+     ]
+    ]
+   },
+   "facts": [
+    "The **patriarchs** (founding fathers) are **Abraham, Isaac and Jacob**. Their wives — **Sarah, Rebecca, Rachel and Leah** — are the **matriarchs**.",
+    "**Abraham** lived in **Ur** (in today's Iraq), where people worshipped many gods. He came to believe in **one God**, who told him to leave and go to the land of **Canaan**.",
+    "**God's covenant with Abraham:** God promised him **many descendants** (“as many as the stars”), **a land** (Canaan — the **promised land**) and that he would be their God. The sign of the covenant is **circumcision** — today **brit milah**, for baby boys on the **eighth day**.",
+    "Abraham and **Sarah** were very old when their son **Isaac** was born, as God had promised. The covenant passed to Isaac.",
+    "Isaac's son **Jacob** wrestled all night with a mysterious stranger (often understood as an angel) and was given a new name, **Israel** (“one who struggles with God”). That is why Jews are called the **Children of Israel**.",
+    "Jacob had **twelve sons**, whose families became the **twelve tribes of Israel**. One son, **Joseph**, was sold into Egypt by his brothers — which is how the Israelites came to live in Egypt.",
+    "**Moses** is the greatest **prophet**: he led the Israelites out of slavery (the **Exodus**), received the **Torah** on **Mount Sinai** and renewed the covenant. He died before entering the promised land.",
+    "**Watch the mix-up:** Abraham's covenant is about **land and descendants** (sign: circumcision). Moses' covenant at Sinai is about **the law** (the Torah and Ten Commandments)."
+   ],
+   "keywords": [
+    [
+     "patriarch",
+     "a founding father: Abraham, Isaac, Jacob"
+    ],
+    [
+     "matriarch",
+     "a founding mother: Sarah, Rebecca, Rachel, Leah"
+    ],
+    [
+     "promised land",
+     "Canaan, the land God promised to Abraham"
+    ],
+    [
+     "brit milah",
+     "circumcision of a baby boy, the sign of the covenant"
+    ],
+    [
+     "Israel",
+     "Jacob's new name; also the people and the land"
+    ],
+    [
+     "prophet",
+     "someone who brings God's message"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "rs-jf-01",
+     "type": "short",
+     "stem": "Who was the first patriarch, the man who made the first covenant with God?",
+     "answer": "Abraham",
+     "accept": [
+      "Abram",
+      "Avraham"
+     ],
+     "choices": [
+      "Moses",
+      "Isaac",
+      "Noah"
+     ],
+     "explain": "Abraham is the father of the Jewish people."
+    },
+    {
+     "id": "rs-jf-02",
+     "type": "short",
+     "stem": "What was the name of Abraham's son, born when Abraham and Sarah were very old?",
+     "answer": "Isaac",
+     "accept": [
+      "Yitzchak",
+      "Yitzhak"
+     ],
+     "choices": [
+      "Jacob",
+      "Joseph",
+      "Moses"
+     ],
+     "explain": "Isaac, the promised son."
+    },
+    {
+     "id": "rs-jf-03",
+     "type": "short",
+     "stem": "Which patriarch was renamed Israel?",
+     "answer": "Jacob",
+     "accept": [
+      "Yaakov",
+      "Ya'akov"
+     ],
+     "choices": [
+      "Isaac",
+      "Abraham",
+      "Joseph"
+     ],
+     "explain": "Jacob wrestled with a stranger and was named Israel."
+    },
+    {
+     "id": "rs-jf-04",
+     "type": "short",
+     "stem": "Who was Abraham's wife?",
+     "answer": "Sarah",
+     "accept": [
+      "Sarai"
+     ],
+     "choices": [
+      "Rachel",
+      "Rebecca",
+      "Eve"
+     ],
+     "explain": "Sarah, the first matriarch, mother of Isaac."
+    },
+    {
+     "id": "rs-jf-05",
+     "type": "short",
+     "stem": "What is the sign of the covenant between God and Abraham?",
+     "answer": "circumcision",
+     "accept": [
+      "brit milah",
+      "brit",
+      "bris",
+      "being circumcised"
+     ],
+     "choices": [
+      "a rainbow",
+      "the Ten Commandments",
+      "Shabbat candles"
+     ],
+     "explain": "Circumcision — today brit milah, on the eighth day after a boy is born."
+    },
+    {
+     "id": "rs-jf-06",
+     "type": "short",
+     "stem": "Which land did God promise to Abraham?",
+     "answer": "Canaan",
+     "accept": [
+      "the promised land",
+      "promised land",
+      "Israel",
+      "land of Canaan"
+     ],
+     "choices": [
+      "Egypt",
+      "Ur",
+      "Babylon"
+     ],
+     "explain": "Canaan, the promised land — roughly today's Israel."
+    },
+    {
+     "id": "rs-jf-07",
+     "type": "short",
+     "stem": "Which city did Abraham leave when God called him?",
+     "answer": "Ur",
+     "accept": [
+      "Ur of the Chaldees",
+      "Haran"
+     ],
+     "choices": [
+      "Jerusalem",
+      "Cairo",
+      "Canaan"
+     ],
+     "explain": "Ur, in today's Iraq, where many gods were worshipped."
+    },
+    {
+     "id": "rs-jf-08",
+     "type": "short",
+     "stem": "Who led the Israelites out of Egypt and received the Torah?",
+     "answer": "Moses",
+     "accept": [
+      "Moshe"
+     ],
+     "choices": [
+      "Abraham",
+      "Jacob",
+      "Noah"
+     ],
+     "explain": "Moses, the greatest prophet."
+    },
+    {
+     "id": "rs-jf-09",
+     "type": "mcq",
+     "stem": "Who are the three patriarchs?",
+     "answer": "Abraham, Isaac and Jacob",
+     "choices": [
+      "Moses, Aaron and David",
+      "Adam, Noah and Abraham",
+      "Isaac, Jacob and Joseph"
+     ],
+     "explain": "Grandfather, son, grandson."
+    },
+    {
+     "id": "rs-jf-10",
+     "type": "mcq",
+     "stem": "What did God promise Abraham in the covenant?",
+     "answer": "many descendants and a land",
+     "choices": [
+      "a palace and great riches",
+      "that he would never die",
+      "a crown in Egypt"
+     ],
+     "explain": "Descendants as many as the stars, and the land of Canaan."
+    },
+    {
+     "id": "rs-jf-11",
+     "type": "mcq",
+     "stem": "How many tribes of Israel came from Jacob's sons?",
+     "answer": "twelve",
+     "choices": [
+      "ten",
+      "seven",
+      "three"
+     ],
+     "explain": "Jacob had twelve sons → twelve tribes."
+    },
+    {
+     "id": "rs-jf-12",
+     "type": "mcq",
+     "stem": "What does the name “Israel” mean?",
+     "answer": "one who struggles with God",
+     "choices": [
+      "land of milk and honey",
+      "God is one",
+      "son of Abraham"
+     ],
+     "explain": "Given to Jacob after he wrestled all night."
+    },
+    {
+     "id": "rs-jf-13",
+     "type": "mcq",
+     "stem": "On which day after birth is a Jewish baby boy circumcised (brit milah)?",
+     "answer": "the eighth day",
+     "choices": [
+      "the first day",
+      "the seventh day",
+      "his thirteenth birthday"
+     ],
+     "explain": "The eighth day, as God told Abraham."
+    },
+    {
+     "id": "rs-jf-14",
+     "type": "mcq",
+     "stem": "Which son of Jacob was sold into Egypt by his brothers?",
+     "answer": "Joseph",
+     "choices": [
+      "Isaac",
+      "Moses",
+      "Abraham"
+     ],
+     "explain": "That is how the Israelites came to live in Egypt."
+    },
+    {
+     "id": "rs-jf-15",
+     "type": "tf",
+     "stem": "Moses led the Israelites into the promised land himself.",
+     "answer": false,
+     "explain": "Moses saw the land from a mountain but died before entering it; Joshua led them in."
+    },
+    {
+     "id": "rs-jf-16",
+     "type": "tf",
+     "stem": "Abraham grew up among people who worshipped many gods.",
+     "answer": true,
+     "explain": "In Ur; Abraham came to believe in one God."
+    },
+    {
+     "id": "rs-jf-17",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain why Abraham is important to Jews.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "he is the first patriarch / father of the Jewish people"
+       },
+       {
+        "point": "he believed in one God (when others worshipped many)"
+       },
+       {
+        "point": "God made a covenant with him"
+       },
+       {
+        "point": "God promised him many descendants and a land (Canaan)"
+       },
+       {
+        "point": "circumcision is the sign of the covenant — still done today (brit milah)"
+       },
+       {
+        "point": "he showed great faith / obedience (leaving Ur, Isaac)"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "Abraham is the first patriarch, the father of the Jewish people. He believed in one God when people around him worshipped many. God made a covenant with him, promising many descendants and the land of Canaan, and circumcision became its sign — Jewish baby boys are still circumcised today. Abraham also showed great faith by leaving his home and being ready to obey God with Isaac."
+     }
+    },
+    {
+     "id": "rs-jf-18",
+     "type": "explain",
+     "marks": 3,
+     "stem": "Explain why Moses is important to Jews.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "he led the Israelites out of slavery in Egypt (the Exodus)"
+       },
+       {
+        "point": "God chose him at the burning bush"
+       },
+       {
+        "point": "he received the Torah / Ten Commandments on Mount Sinai"
+       },
+       {
+        "point": "the covenant was renewed through him"
+       },
+       {
+        "point": "Jews remember him at Pesach / he is the greatest prophet"
+       }
+      ],
+      "award": {
+       "3": "one mark for each point, up to 3"
+      },
+      "modelAnswer": "Moses is the greatest prophet. God chose him at the burning bush to lead the Israelites out of slavery in Egypt, which Jews remember at Pesach. On Mount Sinai he received the Torah and the Ten Commandments, renewing the covenant, so the laws Jews live by come through him."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j-types",
+   "number": 17,
+   "title": "Judaism: different groups of Jews",
+   "added": "2026-12-17",
+   "source": "Our notes — the school's Year 7 RS criteria list this unit; no class sheet yet. The notes and questions are ours, written in our own words.",
+   "summary": "Jews share the same core beliefs but practise in different ways. Orthodox Jews keep the Torah's laws as given by God and unchanged; Reform and Liberal (Progressive) Jews believe the laws can be interpreted for today. Hasidic Jews are a very strict group within Orthodox Judaism.",
+   "images": [],
+   "table": {
+    "title": "Orthodox and Reform / Liberal — the main differences",
+    "head": [
+     "",
+     "Orthodox",
+     "Reform and Liberal"
+    ],
+    "rows": [
+     [
+      "The Torah",
+      "Given by God to Moses, word for word — it does not change",
+      "Inspired by God but written by people — interpreted for today"
+     ],
+     [
+      "The mitzvot",
+      "Keep all of them",
+      "Each person chooses which to keep and how"
+     ],
+     [
+      "Shabbat",
+      "No work: no driving, cooking or switching on electricity",
+      "Kept as a special day, but many drive to synagogue or use electricity"
+     ],
+     [
+      "In the synagogue",
+      "Men and women sit apart; services in Hebrew",
+      "Men and women sit together; much of the service in English"
+     ],
+     [
+      "Rabbis",
+      "Men only",
+      "Women can be rabbis"
+     ]
+    ]
+   },
+   "facts": [
+    "All Jews believe in **one God**, the **covenant** and the **Torah**. The groups differ in **how strictly** they keep the laws and **how they understand the Torah**.",
+    "**Orthodox Jews** believe the Torah was **given by God to Moses** exactly and **does not change**. They try to keep **all 613 mitzvot**. Orthodox Jews are the **largest group** in the UK.",
+    "In an Orthodox synagogue **men and women sit separately**, services are mostly in **Hebrew**, and **only men** can be rabbis. On Shabbat they do no work — no **driving**, cooking or **switching on electricity**.",
+    "**Hasidic Jews** are a very strict group **within Orthodox Judaism**, begun in Eastern Europe in the 1700s by the **Baal Shem Tov**. They are known for **joyful worship** (singing and dancing), traditional **dress** (dark suits and hats for men) and a strong **community** around a leader called a **rebbe**.",
+    "**Reform Jews** believe the Torah was **inspired by God but written by people**, so its laws can be **interpreted for modern life**. Each person decides how to keep the mitzvot.",
+    "**Liberal Jews** (in the UK) are **Progressive** like Reform Jews, and often go further in changing traditions.",
+    "In Reform and Liberal synagogues **men and women sit together**, much of the service is in **English**, and **women can be rabbis**.",
+    "**Watch the wording:** don't say one group is “better” or “more Jewish”. Say each group **understands the Torah differently**, and give an example (seating, Shabbat, women rabbis)."
+   ],
+   "keywords": [
+    [
+     "Orthodox",
+     "Jews who keep the Torah as given by God, unchanged"
+    ],
+    [
+     "Hasidic",
+     "a very strict, joyful group within Orthodox Judaism"
+    ],
+    [
+     "Reform",
+     "Progressive Jews who interpret the Torah for today"
+    ],
+    [
+     "Liberal",
+     "Progressive Jews (UK) who often go further than Reform"
+    ],
+    [
+     "Progressive",
+     "Reform and Liberal Jews together"
+    ],
+    [
+     "rebbe",
+     "the leader of a Hasidic community"
+    ]
+   ],
+   "questions": [
+    {
+     "id": "rs-jt-01",
+     "type": "short",
+     "stem": "Which group of Jews believe the Torah was given by God word for word and must not change?",
+     "answer": "Orthodox",
+     "accept": [
+      "Orthodox Jews",
+      "Orthodox Judaism"
+     ],
+     "choices": [
+      "Reform",
+      "Liberal",
+      "Progressive"
+     ],
+     "explain": "Orthodox Jews keep all the mitzvot as given."
+    },
+    {
+     "id": "rs-jt-02",
+     "type": "short",
+     "stem": "Which group of Jews believe the Torah was inspired by God but can be interpreted for modern life (not Liberal)?",
+     "answer": "Reform",
+     "accept": [
+      "Reform Jews",
+      "Reform Judaism"
+     ],
+     "choices": [
+      "Orthodox",
+      "Hasidic",
+      "Haredi"
+     ],
+     "explain": "Reform Jews interpret the laws for today."
+    },
+    {
+     "id": "rs-jt-03",
+     "type": "short",
+     "stem": "Which very strict group within Orthodox Judaism is known for joyful worship and traditional dress?",
+     "answer": "Hasidic",
+     "accept": [
+      "Hasidim",
+      "Chasidic",
+      "Chassidic",
+      "Hassidic",
+      "Chasidim",
+      "Hasid"
+     ],
+     "choices": [
+      "Reform",
+      "Liberal",
+      "Progressive"
+     ],
+     "explain": "Hasidic Jews, begun by the Baal Shem Tov in the 1700s."
+    },
+    {
+     "id": "rs-jt-04",
+     "type": "short",
+     "stem": "What is the leader of a Hasidic community called?",
+     "answer": "rebbe",
+     "accept": [
+      "the rebbe"
+     ],
+     "choices": [
+      "imam",
+      "priest",
+      "patriarch"
+     ],
+     "explain": "A rebbe — a Yiddish form of the word rabbi."
+    },
+    {
+     "id": "rs-jt-05",
+     "type": "short",
+     "stem": "What word covers Reform and Liberal Jews together?",
+     "answer": "Progressive",
+     "accept": [
+      "Progressive Jews",
+      "Progressive Judaism"
+     ],
+     "choices": [
+      "Orthodox",
+      "Hasidic",
+      "Haredi"
+     ],
+     "explain": "Progressive Judaism = Reform and Liberal."
+    },
+    {
+     "id": "rs-jt-06",
+     "type": "mcq",
+     "stem": "In which kind of synagogue do men and women sit separately?",
+     "answer": "Orthodox",
+     "choices": [
+      "Reform",
+      "Liberal",
+      "all synagogues"
+     ],
+     "explain": "Orthodox synagogues seat men and women apart; Reform and Liberal ones together."
+    },
+    {
+     "id": "rs-jt-07",
+     "type": "mcq",
+     "stem": "Which group allows women to become rabbis?",
+     "answer": "Reform and Liberal Jews",
+     "choices": [
+      "Orthodox Jews",
+      "Hasidic Jews",
+      "no Jewish group"
+     ],
+     "explain": "Progressive Judaism has had women rabbis for decades."
+    },
+    {
+     "id": "rs-jt-08",
+     "type": "mcq",
+     "stem": "Why might an Orthodox Jew walk to the synagogue on Shabbat?",
+     "answer": "driving counts as work, which is not allowed on Shabbat",
+     "choices": [
+      "cars are not allowed near synagogues",
+      "walking is a mitzvah every day",
+      "the synagogue has no car park"
+     ],
+     "explain": "Orthodox Jews do no work on Shabbat — driving (lighting a fire in the engine) counts."
+    },
+    {
+     "id": "rs-jt-09",
+     "type": "mcq",
+     "stem": "What do all Jewish groups share?",
+     "answer": "belief in one God, the covenant and the Torah",
+     "choices": [
+      "the same rules about seating",
+      "the same views on women rabbis",
+      "services only in Hebrew"
+     ],
+     "explain": "The beliefs are shared; practice differs."
+    },
+    {
+     "id": "rs-jt-10",
+     "type": "mcq",
+     "stem": "Which is the largest group of Jews in the UK?",
+     "answer": "Orthodox",
+     "choices": [
+      "Reform",
+      "Liberal",
+      "Hasidic"
+     ],
+     "explain": "Most UK Jews who belong to a synagogue belong to an Orthodox one."
+    },
+    {
+     "id": "rs-jt-11",
+     "type": "mcq",
+     "stem": "What does a Reform Jew believe about the mitzvot?",
+     "answer": "each person can choose how to keep them for modern life",
+     "choices": [
+      "all 613 must be kept exactly",
+      "they no longer matter at all",
+      "only rabbis need to keep them"
+     ],
+     "explain": "Reform Jews interpret the laws for today."
+    },
+    {
+     "id": "rs-jt-12",
+     "type": "tf",
+     "stem": "Hasidic Jews are a branch of Reform Judaism.",
+     "answer": false,
+     "explain": "Hasidic Jews are within Orthodox Judaism — very strict."
+    },
+    {
+     "id": "rs-jt-13",
+     "type": "tf",
+     "stem": "In Reform synagogues much of the service is in English as well as Hebrew.",
+     "answer": true,
+     "explain": "Reform and Liberal services use a lot of English."
+    },
+    {
+     "id": "rs-jt-14",
+     "type": "tf",
+     "stem": "Orthodox and Reform Jews believe in different gods.",
+     "answer": false,
+     "explain": "Both believe in the one God; they differ in how they understand and keep the Torah."
+    },
+    {
+     "id": "rs-jt-15",
+     "type": "explain",
+     "marks": 4,
+     "stem": "Explain two differences between Orthodox and Reform Jews.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "Orthodox: Torah given by God word for word, cannot change"
+       },
+       {
+        "point": "Reform: Torah inspired by God but written by people, can be interpreted for today"
+       },
+       {
+        "point": "Orthodox keep all 613 mitzvot / Reform choose how to keep them"
+       },
+       {
+        "point": "Orthodox: men and women sit apart / Reform: sit together"
+       },
+       {
+        "point": "Orthodox: only men rabbis / Reform: women can be rabbis"
+       },
+       {
+        "point": "Orthodox: no driving or electricity on Shabbat / Reform: many drive to synagogue"
+       },
+       {
+        "point": "Orthodox: services in Hebrew / Reform: much in English"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "Orthodox Jews believe the Torah was given by God to Moses word for word, so its laws cannot change and they try to keep all 613 mitzvot. Reform Jews believe the Torah was inspired by God but written by people, so it can be interpreted for modern life. In worship, Orthodox synagogues seat men and women apart and only men can be rabbis, whereas in Reform synagogues men and women sit together and women can be rabbis."
+     },
+     "tip": "Two differences = four marks: say what each group does for each difference, and use “whereas” to join them."
+    },
+    {
+     "id": "rs-jt-16",
+     "type": "explain",
+     "marks": 4,
+     "stem": "“All Jews should keep the Torah's laws in exactly the same way.” Give one reason to agree and one reason to disagree.",
+     "markScheme": {
+      "acceptablePoints": [
+       {
+        "point": "agree: the Torah was given by God, so it should not be changed (Orthodox)"
+       },
+       {
+        "point": "agree: keeping all the mitzvot is keeping the covenant / shows obedience to God"
+       },
+       {
+        "point": "disagree: the Torah was written for a different time, so it can be interpreted for today (Reform/Liberal)"
+       },
+       {
+        "point": "disagree: some laws are hard in modern life (e.g. no electricity on Shabbat) / people can keep the spirit of the law"
+       },
+       {
+        "point": "a fair conclusion / respect for both views"
+       }
+      ],
+      "award": {
+       "4": "one mark for each point, up to 4"
+      },
+      "modelAnswer": "An Orthodox Jew would agree: the Torah was given by God, so its laws should be kept exactly, and keeping all the mitzvot is how Jews keep their side of the covenant. A Reform Jew would disagree: the Torah was written by people inspired by God at a different time, so its laws can be interpreted for modern life — for example using electricity on Shabbat while still keeping it as a special day. Both groups care about the Torah; they understand it differently."
      }
     }
    ]

@@ -2,7 +2,7 @@
   "subject": "maths7",
   "label": "Maths",
   "unit": "Year 7",
-  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Angles from homework HW 7.1 (December 2026). Expanding brackets and factorising for the MathsWatch assignment (December 2026). Notes and questions are ours.",
+  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Angles from homework HW 7.1 (December 2026). Expanding brackets and factorising for the MathsWatch assignment (December 2026). Written methods and related facts from the autumn-term list (December 2026). Notes and questions are ours.",
   "topics": [
     {
       "id": "test1",
@@ -1444,7 +1444,8 @@
         "**Indices before ×**: 2 × 3² = 2 × 9 = **18**, not 6² = 36.",
         "Work one step at a time and write each step on a new line — it's easier to spot a slip.",
         "**Putting in brackets** to make a calculation true: try brackets round different pairs and work each one out until it gives the right answer.",
-        "Negative numbers follow the same order: −3 + 5 × 2 = −3 + 10 = **7**."
+        "Negative numbers follow the same order: −3 + 5 × 2 = −3 + 10 = **7**.",
+        "A good habit for **+ and −**: each − belongs to the number after it. 20 − 6 + 4 is +20, −6, +4 → **18**. Doing the + first (20 − 10 = 10) is the usual slip."
       ],
       "keywords": [
         [
@@ -1707,6 +1708,47 @@
             "21"
           ],
           "explain": "Brackets: 2 + 4 = 6. Then left to right: 36 ÷ 6 = 6, and 6 × 3 = 18."
+        },
+        {
+          "id": "oo-g3",
+          "type": "short",
+          "gen": "oo-left-right"
+        },
+        {
+          "id": "oo-g4",
+          "type": "short",
+          "gen": "oo-left-right"
+        },
+        {
+          "id": "oo-21",
+          "type": "tf",
+          "stem": "40 − 10 + 5 = 25",
+          "answer": false,
+          "explain": "False — + and − are equal, so left to right: 40 − 10 = 30, then 30 + 5 = 35. (25 is what you get doing 10 + 5 first.)"
+        },
+        {
+          "id": "oo-22",
+          "type": "mcq",
+          "stem": "In 60 ÷ 5 × 3, which part do you work out first?",
+          "answer": "60 ÷ 5, because it comes first",
+          "choices": [
+            "5 × 3, because × comes before ÷",
+            "Either — you get the same answer",
+            "60 × 3, because it's the biggest"
+          ],
+          "explain": "÷ and × have equal priority, so go left to right: 60 ÷ 5 = 12, then 12 × 3 = 36. Doing 5 × 3 first would give 60 ÷ 15 = 4."
+        },
+        {
+          "id": "oo-23",
+          "type": "short",
+          "stem": "Work out 100 ÷ 10 ÷ 2",
+          "answer": "5",
+          "choices": [
+            "20",
+            "50",
+            "10"
+          ],
+          "explain": "Two divisions, so left to right: 100 ÷ 10 = 10, then 10 ÷ 2 = 5. (20 is 100 ÷ (10 ÷ 2) — dividing the 10 ÷ 2 first.)"
         }
       ]
     },
@@ -1759,7 +1801,8 @@
         "**× and ÷**: **same signs → positive**, **different signs → negative**. Work out the numbers first, then decide the sign.",
         "**Difference** between two temperatures: count the steps on the number line. From −9 °C to 14 °C: 9 up to 0, then 14 more = **23 degrees**.",
         "**Halfway** between two numbers: add them and halve. Halfway between −8 and 2: (−8 + 2) ÷ 2 = **−3**.",
-        "Money below zero is a negative balance: £25 − £40 = **−£15** (overdrawn)."
+        "Money below zero is a negative balance: £25 − £40 = **−£15** (overdrawn).",
+        "**Fact families work with negatives too.** −6 × 4 = −24 gives 4 × (−6) = −24, −24 ÷ 4 = **−6** and −24 ÷ (−6) = **4**. Use the same three numbers, then check the sign with the rules."
       ],
       "keywords": [
         [
@@ -2057,6 +2100,35 @@
             "−£65"
           ],
           "explain": "25 − 40 = −15, so the balance is −£15 (£15 overdrawn)."
+        },
+        {
+          "id": "pn-g5",
+          "type": "short",
+          "gen": "pn-family"
+        },
+        {
+          "id": "pn-g6",
+          "type": "short",
+          "gen": "pn-family"
+        },
+        {
+          "id": "pn-22",
+          "type": "short",
+          "stem": "−7 × 8 = −56. Use this to work out −56 ÷ (−7)",
+          "answer": "8",
+          "choices": [
+            "−8",
+            "7",
+            "−7"
+          ],
+          "explain": "Same fact family: −7 × 8 = −56, so −56 ÷ (−7) = 8. Same signs → positive."
+        },
+        {
+          "id": "pn-23",
+          "type": "tf",
+          "stem": "If −9 × 3 = −27, then −27 ÷ 3 = 9.",
+          "answer": false,
+          "explain": "False — −27 ÷ 3 = −9 (different signs → negative). The fact family is −9 × 3 = −27, 3 × (−9) = −27, −27 ÷ 3 = −9, −27 ÷ (−9) = 3."
         }
       ]
     },
@@ -2576,6 +2648,206 @@
             "2x"
           ],
           "explain": "4 divides 8 and 12 (the biggest number that does), and both terms have an x: HCF = 4x."
+        }
+      ]
+    },
+    {
+      "id": "mental-written",
+      "number": 7,
+      "added": "2026-12-17",
+      "title": "Written methods and related facts",
+      "summary": "Adding and subtracting in columns (whole numbers and decimals), using one fact to find many others, and the laws that let you swap, regroup or split a calculation.",
+      "source": "On the Year 7 autumn-term maths list (December 2026). These notes and questions are ours, with new numbers every time.",
+      "images": [],
+      "table": {
+        "title": "The laws of arithmetic",
+        "head": [
+          "Law",
+          "What it means",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Commutative",
+            "swap the order — the answer stays the same (+ and × only)",
+            "7 × 5 = 5 × 7;  8 + 3 = 3 + 8"
+          ],
+          [
+            "Associative",
+            "move the brackets — it doesn't matter which pair goes first (+ and × only)",
+            "(2 × 5) × 9 = 2 × (5 × 9)"
+          ],
+          [
+            "Distributive",
+            "the number outside multiplies every part of the bracket",
+            "6 × 47 = 6 × 40 + 6 × 7"
+          ],
+          [
+            "Not for − and ÷",
+            "order and brackets matter",
+            "9 − 4 ≠ 4 − 9;  (24 ÷ 4) ÷ 2 ≠ 24 ÷ (4 ÷ 2)"
+          ]
+        ]
+      },
+      "facts": [
+        "**Column methods**: line the numbers up by place value — ones under ones. With decimals, **line up the decimal points** and fill gaps with zeros: 34.7 + 8.56 → 34.70 + 8.56.",
+        "**Adding**: work from the right. If a column makes 10 or more, write the ones digit and **carry 1** into the next column: 7 + 6 = 13 → write 3, carry 1.",
+        "**Subtracting**: bigger number on top. If the top digit is too small, **exchange** 1 from the column to its left (1 ten = 10 ones). Across zeros, 4,003 − 1,267: the zeros become 9s.",
+        "**Check** a subtraction by adding: answer + the number taken away = the top number. **Estimate** first: 3,457 + 2,876 ≈ 3,500 + 2,900 = 6,400.",
+        "**Related facts**: 23 × 14 = 322, so 2.3 × 14 = **32.2** (one number ÷ 10 → answer ÷ 10), 2.3 × 1.4 = **3.22** (÷ 10 twice), 230 × 1.4 = **322** (× 10 and ÷ 10 cancel out).",
+        "**Dividing with a related fact**: 322 ÷ 14 = 23, so 32.2 ÷ 14 = **2.3** and 322 ÷ 1.4 = **230** — dividing by a smaller number gives a bigger answer.",
+        "**Fact family**: × and ÷ are inverses. 23 × 14 = 322 gives 14 × 23 = 322, 322 ÷ 14 = 23 and 322 ÷ 23 = 14.",
+        "**Commutative and associative** together: multiply (or add) in any order. 4 × 37 × 25 = 37 × 100 = **3,700**; 38 + 47 + 62 = 100 + 47 = **147**.",
+        "**Distributive**: split a number to multiply in your head. 6 × 47 = 6 × 40 + 6 × 7 = 240 + 42 = **282**. 7 × 98 = 7 × 100 − 7 × 2 = 700 − 14 = **686**."
+      ],
+      "keywords": [
+        [
+          "column method",
+          "a written method with the digits lined up in place value columns"
+        ],
+        [
+          "carry",
+          "move a 1 into the next column when a column adds up to 10 or more"
+        ],
+        [
+          "exchange",
+          "swap 1 from the column on the left for 10 in this column (also called borrowing)"
+        ],
+        [
+          "related fact",
+          "a calculation you can work out from one you already know"
+        ],
+        [
+          "inverse",
+          "the operation that undoes another: ÷ undoes ×, − undoes +"
+        ],
+        [
+          "fact family",
+          "the × and ÷ facts made from the same three numbers"
+        ],
+        [
+          "commutative",
+          "the order can be swapped: a + b = b + a, a × b = b × a"
+        ],
+        [
+          "associative",
+          "the grouping can change: (a × b) × c = a × (b × c)"
+        ],
+        [
+          "distributive",
+          "a × (b + c) = a × b + a × c"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "mw-g1",
+          "type": "short",
+          "gen": "mw-col-add"
+        },
+        {
+          "id": "mw-g2",
+          "type": "short",
+          "gen": "mw-col-add"
+        },
+        {
+          "id": "mw-g3",
+          "type": "short",
+          "gen": "mw-col-sub"
+        },
+        {
+          "id": "mw-g4",
+          "type": "short",
+          "gen": "mw-col-sub"
+        },
+        {
+          "id": "mw-g5",
+          "type": "short",
+          "gen": "mw-col-missing"
+        },
+        {
+          "id": "mw-g6",
+          "type": "short",
+          "gen": "mw-related"
+        },
+        {
+          "id": "mw-g7",
+          "type": "short",
+          "gen": "mw-related"
+        },
+        {
+          "id": "mw-g8",
+          "type": "short",
+          "gen": "mw-property"
+        },
+        {
+          "id": "mw-g9",
+          "type": "short",
+          "gen": "mw-property"
+        },
+        {
+          "id": "mw-g10",
+          "type": "short",
+          "gen": "mw-distrib"
+        },
+        {
+          "id": "mw-g11",
+          "type": "short",
+          "gen": "mw-reorder"
+        },
+        {
+          "id": "mw-01",
+          "type": "short",
+          "stem": "Work out 6 − 2.47",
+          "answer": "3.53",
+          "choices": [
+            "4.47",
+            "4.53",
+            "3.47"
+          ],
+          "explain": "Write 6 as 6.00 so the decimal points line up: 6.00 − 2.47. Exchange across the zeros: the 6 becomes 5, the tenths 9 and the hundredths 10. Then 10 − 7 = 3, 9 − 4 = 5, 5 − 2 = 3. Answer: 3.53. Check: 3.53 + 2.47 = 6."
+        },
+        {
+          "id": "mw-02",
+          "type": "mcq",
+          "stem": "Which is the right way to set out 12.5 + 3.75 in columns?",
+          "answer": "Line up the decimal points: 12.50 + 3.75",
+          "choices": [
+            "Line up the last digits, as with whole numbers",
+            "Line up the first digits on the left",
+            "Add 12 + 3, then add 5 + 75 on its own"
+          ],
+          "explain": "Line up the decimal points, so tenths are under tenths: 12.50 + 3.75 = 16.25."
+        },
+        {
+          "id": "mw-03",
+          "type": "short",
+          "stem": "36 × 24 = 864. What is 864 ÷ 36?",
+          "answer": "24",
+          "choices": [
+            "36",
+            "2.4",
+            "240"
+          ],
+          "explain": "× and ÷ are inverses — same fact family: 36 × 24 = 864, so 864 ÷ 36 = 24 and 864 ÷ 24 = 36."
+        },
+        {
+          "id": "mw-04",
+          "type": "tf",
+          "stem": "Subtraction is commutative: 15 − 9 = 9 − 15.",
+          "answer": false,
+          "explain": "False — 15 − 9 = 6 but 9 − 15 = −6. Only + and × are commutative."
+        },
+        {
+          "id": "mw-05",
+          "type": "short",
+          "stem": "47 × 6 = 282. Use this to work out 4.7 × 0.6",
+          "answer": "2.82",
+          "choices": [
+            "28.2",
+            "0.282",
+            "282"
+          ],
+          "explain": "4.7 is 47 ÷ 10 and 0.6 is 6 ÷ 10, so the answer is 282 ÷ 10 ÷ 10 = 2.82. Check: about 5 × 0.6 = 3."
         }
       ]
     }

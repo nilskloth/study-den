@@ -355,6 +355,22 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
 
 ---
 
+## School report criteria (`data/content/secondary/criteria.json`, `views/secondary/criteria.js`, Dec 2026)
+- **Source:** the learning criteria the school publishes for each Year 7 report (autumn, spring, summer; links from Finn's first report,
+  Dec 2026, and the school's "reporting and interim reviews" page). Lines are **our wording** ("I can …"), never the school's name; the
+  school's BBC / National Archives links are kept per term. Finn's grades and the report itself never go on the site or in the repo.
+- **Data:** `{ year, source, subjects: { history|geography|rs|science|maths7|de|fr: { autumn|spring|summer: { units: [{ title, items:
+  [{ id, text, topics?|qs?|sections?|verbs?|href? }] }], links } } } }` — `topics` (revision topic ids) / `qs` (question ids), `sections`
+  and `verbs` for languages (`href` = verb-only lines open the verb page). A line with none of these = "not in Study Den yet".
+- **Child side:** a fold "What your teachers look for · <term>" on each subject page (revision.js and vocab.js `renderSetup`), only for
+  the criteria's year (`forYear`, science's Year 7 view) and children who see the class's material (`seesClassSheets()`). Each line is
+  measured like the booklet's final check (`measureLine`; languages `measureVocab`): green ≥ 80 % · amber · red < 50 · grey not enough
+  answers; Practise runs just that line's questions (languages: chooses its sections and starts). Term by date (`termNow`: Sept–Dec
+  autumn, Jan–14 Apr spring, then summer); coming terms fold out under "Coming up".
+- **Grown-ups → School criteria** (`#/grown-ups/criteria`, `views/criteria-admin.js`): each term's lines with how many questions practise
+  them and what's still to build — the plan for content before each term. When a new unit is built, map its lines in criteria.json.
+- **Check:** `node tools/test-criteria.mjs` (ids, every topic/section/verb exists, https links; `--gaps` lists what's unbuilt).
+
 ## Secondary: maths revision (`views/secondary/revision.js` with `MATHS`, `#/secondary/maths[/learn/<topicId>]`)
 - **Source:** the test reminder on Arbor (7y/Ma1c, test Mon 16 Nov 2026): place value, factors and multiples,
   order of operations, positive and negative numbers. No school sheet yet — notes and questions are ours
@@ -433,6 +449,8 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   prompt in `api/prompts.php`, else self-mark). Pictures from `tools/build-rs-art.mjs` (our own simple drawings, no
   input): `brahma`, `vishnu`, `shiva`, `ganesha`, `lakshmi` — symbols are `.lbl` parts, so each is a "Name the symbols"
   set (`labelTitle`/`labelText` in the config) — and `trimurti` (plain). Brahma/Brahman are a slip apart: keep the `reject`s.
+- **Jewish beliefs (Dec 2026):** topics `j-keywords`, `j-beliefs`, `j-stories`, `j-fathers`, `j-types` (ids `rs-jk-` … `rs-jt-`), built for the
+  school's report criteria; no class material yet, so notes and questions are ours.
 - **Tests:** `node tools/test-science.mjs --bank rs` (same checks as science, plus: no answer or choice elsewhere in the bank
   is marked right as a spelling slip). State `store.vocab.rs`; attempts subject `rs`, modes `rs-practise` / `-test` /
   `-label` / `-explain`; usage area `rs` (`--viz-11`); colour `--c-rs`.
@@ -444,7 +462,8 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   booklet's order: succession crisis, battles of 1066, Hastings (SMART, PEEL), castles, feudal system, Harrying of the North,
   Domesday Book, William and the Church (Lanfranc), the Medieval Church (hierarchy, Purgatory, tithe, monasteries, Doom
   paintings), using sources (7 skills + the booklet's sentence starters), methods of control; "Before 1066" (Romans,
-  Anglo-Saxons, Vikings from the workbook) is `extra: true` (not in the assessment; starts unticked — the trainer skips `extra` topics in the default choice). Notes and questions are ours; the booklet's "Memory master" questions and
+  Anglo-Saxons, Vikings from the workbook) is a normal topic since the report criteria (Dec 2026) list migration before 1066; `interpretations`
+  (Harold's death, views of William) was added for the same criteria. Notes and questions are ours; the booklet's "Memory master" questions and
   "Correct the mistakes" statements are as printed (topic `booklet`, `prep: true` card covering every topic). `midpoint` is a
   Fix my test card (Humber, 185 miles, Fulford winner, Tapestry shows Harold crowned, provenance). Facts were checked against
   English Heritage's 1066 pages and the Seeing the Past article on the Coventry Doom (BBC Bitesize and The National Archives

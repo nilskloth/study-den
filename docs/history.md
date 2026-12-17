@@ -38,6 +38,7 @@ Add a line to the timeline and the decisions list whenever something big ships o
   retention never collapsed into one number.
 - **Releases:** live changes are fine while the user base is small; a staging copy exists for bigger changes; deploy only when the
   parent says so.
+- **School report criteria (17 Dec 2026):** Finn's first Year 7 report linked the school's criteria per subject; all three terms are in `criteria.json` (our wording), shown per subject page with a dot per line, and in Grown-ups → School criteria as the build plan. Autumn gaps filled the same day: RS Judaism (5 topics), maths written methods / related facts / laws, geography human–physical and atlas, history interpretations (and Before 1066 no longer extra). Spring/summer gaps (King John, Tudors, Buddhism, Christianity, Islam, Sikhism, cold/hot environments, weather, maths geometry, French spring/summer) are listed there.
 - **Year 6 SATs (17 Dec 2026):** only Year 6 pupils see it; Year 7 children (Finn too) no longer have Year 6 as a year to pick.
 - **Year 1 and Year 6:** redesign on hold (Dec 2026) — secondary first.
 

@@ -27,6 +27,8 @@ import { newStat, weightedPick, applyResult } from "../../core/adaptive.js";
 import { checkAnswer, speakable, listenable, fillGap, articleSlip, missingArticle, verbPhrase } from "../../core/vocab-match.js";
 import { canSpeak, speak } from "../../core/speech.js";
 import { LANGS, loadBank, loadVerbs, vocabState, isKnown } from "./langs.js";
+import { loadCriteria, termsFor, forYear, criteriaCard, wireCriteria, measureVocab } from "./criteria.js";
+import { seesClassSheets } from "./revision.js";
 
 const TEST_LENGTHS = [10, 20, 30];
 
@@ -52,8 +54,8 @@ export async function renderVocab(el, code, params = []) {
       <p class="muted">${esc(err.message)}</p></div>`;
     return;
   }
-  const verbs = await loadVerbs(code).catch(() => null);
-  const ctx = { el, lang, bank, code, verbs };
+  const [verbs, crit] = await Promise.all([loadVerbs(code).catch(() => null), loadCriteria()]);
+  const ctx = { el, lang, bank, code, verbs, crit };
   if (params[0] === "list" && params[1]) return renderList(ctx, params[1]);
   renderSetup(ctx);
 }
@@ -144,6 +146,7 @@ function renderSetup(ctx) {
   const knownIn = sec => sec.items.filter(i => isKnown(code, i.id)).length;
 
   const started = Object.keys(state.stats || {}).length > 0;
+  const critTerms = ctx.crit && forYear(ctx.crit) && seesClassSheets() ? termsFor(ctx.crit, code) : [];
   el.innerHTML = `<div data-setup>
     <div class="run-bar"><h2>${esc(lang.label)} vocabulary</h2></div>
 
@@ -152,6 +155,9 @@ function renderSetup(ctx) {
       <p class="go-what" data-count></p>
       <p class="go-topics muted" data-go-topics></p>
     </div>
+
+    ${critTerms.length ? criteriaCard(critTerms, { prefs, measure: it => measureVocab(bank, state, it),
+      canPractise: it => (it.sections || []).some(id => valid.has(id)) }) : ""}
 
     <details class="setup-more" data-more${prefs.moreOpen ? " open" : ""}>
       <summary><span>Choose words and how to practise</span><small class="muted" data-more-sum></small></summary>
@@ -337,6 +343,14 @@ function renderSetup(ctx) {
       style: val("style"),
       test: mode.startsWith("test") ? Math.min(Number(mode.split("-")[1]), pool.length) : 0
     });
+  });
+  /* a criteria line: practise just its words (they stay chosen for Continue) */
+  wireCriteria(el, critTerms, prefs, it => {
+    selected = new Set((it.sections || []).filter(id => valid.has(id)));
+    el.querySelectorAll("[data-section]").forEach(b => { b.checked = selected.has(b.dataset.section); });
+    el.querySelector('input[name="mode"][value="practise"]')?.click();
+    refresh();
+    el.querySelector("[data-start]").click();
   });
 
   refresh();

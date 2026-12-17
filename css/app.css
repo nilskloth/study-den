@@ -796,6 +796,25 @@ button.sd-chip.active .count { background: var(--surface); color: var(--ink); }
 
 /* ---------- Past tests fold, "where these notes come from" ---------- */
 .past-tests > summary, .setup-about > summary { cursor: pointer; padding: var(--sp-1) 0; }
+/* "What your teachers look for" (views/secondary/criteria.js): the school's report criteria, one dot per line */
+.crit-card > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; padding: var(--sp-1) 0; }
+.crit-intro { font-size: var(--fs-0); margin: var(--sp-2) 0; }
+.crit-unit { margin: var(--sp-3) 0 var(--sp-1); }
+.crit-list { list-style: none; margin: 0; padding: 0; }
+.crit-line { display: flex; align-items: flex-start; gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); }
+.crit-line:first-child { border-top: 0; }
+.crit-main { flex: 1; min-width: 0; }
+.crit-main p { margin: 0; }
+.crit-main small { display: block; margin-top: 2px; }
+.crit-line .btn, .crit-line button { flex: none; }
+.crit-dot { flex: none; width: 12px; height: 12px; margin-top: 0.35em; border-radius: 50%; border: 2px solid var(--line-soft); background: var(--surface); }
+.crit-green .crit-dot { background: var(--correct); border-color: var(--correct); }
+.crit-amber .crit-dot { background: var(--warn-line); border-color: var(--warn-line); }
+.crit-red .crit-dot { background: var(--wrong); border-color: var(--wrong); }
+.crit-gap .crit-dot { border-style: dashed; }
+.crit-gap .crit-main p { color: var(--ink-muted); }
+.crit-next { margin-top: var(--sp-3); }
+.crit-next > summary { cursor: pointer; font-weight: 600; }
 .past-tests[open] > summary { margin-bottom: var(--sp-3); }
 .past-tests .sci-fix { box-shadow: none; border: 1px solid var(--line-soft); }
 .setup-about { margin-top: var(--sp-5); }
