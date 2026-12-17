@@ -32,7 +32,7 @@ export function termsFor(all, subject, now = termNow()) {
   const s = all?.subjects?.[subject];
   if (!s) return [];
   const i = ORDER.indexOf(now);
-  return ORDER.slice(i).filter(t => s[t]).map(t => ({ id: t, ...s[t] }));
+  return ORDER.filter(t => s[t]).map(t => ({ id: t, when: ORDER.indexOf(t) < i ? "past" : t === now ? "now" : "next", ...s[t] }));
 }
 
 export const forYear = all => !!all && (currentYear() || "Year 7") === (all.year || "Year 7");
@@ -78,51 +78,62 @@ export const measureRevision = (bank, state, item) => {
 const RAG = { green: "going well", amber: "getting there", red: "practise this" };
 const has = item => (item.topics || []).length || (item.qs || []).length || (item.sections || []).length || (item.verbs || []).length || item.href;
 
-/* The card. measure(item) → { total, tried, pct, rag }; practise lines get data-crit="<id>". */
+const WHEN = { past: "Past", now: "Now", next: "Coming up" };
+
+/* The card: a tab per term (Past / Now / Coming up), the current term open. measure(item) → { total, tried, pct, rag };
+   practise lines get data-crit="<id>". Every term is measured — past terms show how much has stuck. */
 export function criteriaCard(terms, { measure, prefs, canPractise = () => true }) {
   if (!terms.length) return "";
-  const [cur, ...next] = terms;
-  const items = cur.units.flatMap(u => u.items);
-  const res = new Map(items.map(it => [it.id, has(it) ? measure(it) : null]));
-  const good = items.filter(it => !it.home && !it.practical && res.get(it.id)?.rag === "green").length;
-  const counted = items.filter(it => !it.home && !it.practical).length;
-  const line = it => {
-    const r = res.get(it.id);
-    const state = it.home || it.practical ? "home" : !r || !r.total && !it.href ? "gap" : r.rag || "none";
-    const what = state === "home" ? (it.practical ? "practical work in lessons — not quizzed here" : "one to talk about at home — not quizzed here")
-      : state === "gap" ? "not in Study Den yet"
-      : state === "none" ? (r.tried ? `${r.tried} of ${r.total} tried — answer a few more to see` : "not tried yet")
-      : `${RAG[state]} · ${r.pct}% right · ${r.tried} of ${r.total} tried`;
-    return `<li class="crit-line crit-${state}">
-      <span class="crit-dot" aria-hidden="true"></span>
-      <div class="crit-main"><p>${esc(it.text)}</p><small class="muted">${esc(what)}</small></div>
-      ${it.href ? `<a class="btn" href="${esc(it.href)}">Open</a>`
-        : state !== "gap" && state !== "home" && canPractise(it) ? `<button type="button" data-crit="${esc(it.id)}">Practise</button>` : ""}
-    </li>`;
-  };
-  const units = (term, fn) => term.units.map(u => `
-      ${term.units.length > 1 || u.title ? `<p class="section-group muted crit-unit">${esc(u.title || "")}</p>` : ""}
-      <ul class="crit-list">${u.items.map(fn).join("")}</ul>`).join("");
-  const links = (cur.links || []).filter(l => /^https:\/\//.test(l.url));
-  return `
-    <details class="card setup-card crit-card" data-crit-card${prefs.critOpen ? " open" : ""}>
-      <summary><span><strong>What your teachers look for</strong> <span class="muted">· ${esc(TERM_NAMES[cur.id])}</span></span>
-        <small class="muted">${good} of ${counted} going well</small></summary>
-      <p class="muted crit-intro">Your school report says how often you show these: rarely, sometimes, most of the time, or almost always.
-        The dots show how your answers here are going.</p>
-      ${units(cur, line)}
+  const sel = terms.find(t => t.when === "now") || terms[0];
+  const panel = term => {
+    const items = term.units.flatMap(u => u.items);
+    const res = new Map(items.map(it => [it.id, has(it) ? measure(it) : null]));
+    const good = items.filter(it => !it.home && !it.practical && res.get(it.id)?.rag === "green").length;
+    const counted = items.filter(it => !it.home && !it.practical).length;
+    const line = it => {
+      const r = res.get(it.id);
+      const state = it.home || it.practical ? "home" : !r || !r.total && !it.href ? "gap" : r.rag || "none";
+      const what = state === "home" ? (it.practical ? "practical work in lessons — not quizzed here" : "one to talk about at home — not quizzed here")
+        : state === "gap" ? "not in Study Den yet"
+        : state === "none" ? (r.tried ? `${r.tried} of ${r.total} tried — answer a few more to see` : "not tried yet")
+        : `${RAG[state]} · ${r.pct}% right · ${r.tried} of ${r.total} tried`;
+      return `<li class="crit-line crit-${state}">
+        <span class="crit-dot" aria-hidden="true"></span>
+        <div class="crit-main"><p>${esc(it.text)}</p><small class="muted">${esc(what)}</small></div>
+        ${it.href ? `<a class="btn" href="${esc(it.href)}">Open</a>`
+          : state !== "gap" && state !== "home" && canPractise(it) ? `<button type="button" data-crit="${esc(it.id)}">Practise</button>` : ""}
+      </li>`;
+    };
+    const links = (term.links || []).filter(l => /^https:\/\//.test(l.url));
+    return `<div class="crit-term" data-crit-term="${term.id}"${term === sel ? "" : " hidden"}>
+      <p class="muted crit-count">${WHEN[term.when]}: ${esc(TERM_NAMES[term.id])} · ${good} of ${counted} going well</p>
+      ${term.units.map(u => `
+        ${term.units.length > 1 || u.title ? `<p class="section-group muted crit-unit">${esc(u.title || "")}</p>` : ""}
+        <ul class="crit-list">${u.items.map(line).join("")}</ul>`).join("")}
       ${links.length ? `<div class="sci-links"><p class="sci-links-head">Watch and read <span class="muted">(from your school's report page)</span></p>
         <ul>${links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></li>`).join("")}</ul></div>` : ""}
-      ${next.map(t => `<details class="crit-next">
-        <summary>Coming up: ${esc(TERM_NAMES[t.id])}</summary>
-        ${units(t, it => `<li class="crit-line crit-${it.home || it.practical ? "home" : has(it) ? "none" : "gap"}"><span class="crit-dot" aria-hidden="true"></span>
-          <div class="crit-main"><p>${esc(it.text)}</p>${it.home || it.practical ? `<small class="muted">${it.practical ? "practical work in lessons" : "one to talk about at home"}</small>` : has(it) ? "" : `<small class="muted">not in Study Den yet</small>`}</div></li>`)}
-      </details>`).join("")}
+    </div>`;
+  };
+  return `
+    <details class="card setup-card crit-card" data-crit-card${prefs.critOpen ? " open" : ""}>
+      <summary><span><strong>What your teachers look for</strong> <span class="muted">· ${esc(WHEN[sel.when])}: ${esc(TERM_NAMES[sel.id])}</span></span></summary>
+      <p class="muted crit-intro">Your school report says how often you show these: rarely, sometimes, most of the time, or almost always.
+        The dots show how your answers here are going.</p>
+      <div class="sd-chips crit-tabs" role="tablist">
+        ${terms.map(t => `<button type="button" role="tab" class="sd-chip${t === sel ? " active" : ""}" aria-selected="${t === sel}" data-crit-tab="${t.id}">
+          ${esc(TERM_NAMES[t.id].replace(/ term$/, ""))} <small>${esc(WHEN[t.when])}</small></button>`).join("")}
+      </div>
+      ${terms.map(panel).join("")}
     </details>`;
 }
 
 export function wireCriteria(el, terms, prefs, onPractise) {
   el.querySelector("[data-crit-card]")?.addEventListener("toggle", e => { prefs.critOpen = e.target.open; saveStore(); });
-  const items = new Map((terms[0]?.units || []).flatMap(u => u.items).map(it => [it.id, it]));
+  const card = el.querySelector("[data-crit-card]");
+  card?.querySelectorAll("[data-crit-tab]").forEach(b => b.addEventListener("click", () => {
+    card.querySelectorAll("[data-crit-tab]").forEach(x => { const on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-selected", on); });
+    card.querySelectorAll("[data-crit-term]").forEach(p => { p.hidden = p.dataset.critTerm !== b.dataset.critTab; });
+  }));
+  const items = new Map(terms.flatMap(t => t.units).flatMap(u => u.items).map(it => [it.id, it]));
   el.querySelectorAll("[data-crit]").forEach(b => b.addEventListener("click", () => onPractise(items.get(b.dataset.crit))));
 }

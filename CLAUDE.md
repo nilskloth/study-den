@@ -369,7 +369,7 @@ Most trainers are "filter bank → render → mark" via the generic `runSet()`.
   the criteria's year (`forYear`, science's Year 7 view) and children who see the class's material (`seesClassSheets()`). Each line is
   measured like the booklet's final check (`measureLine`; languages `measureVocab`): green ≥ 80 % · amber · red < 50 · grey not enough
   answers; Practise runs just that line's questions (languages: chooses its sections and starts). Term by date (`termNow`: Sept–Dec
-  autumn, Jan–14 Apr spring, then summer); coming terms fold out under "Coming up".
+  autumn, Jan–14 Apr spring, then summer); a tab per term (Past / Now / Coming up), the current one open, every term measured and practisable.
 - **Grown-ups → School criteria** (`#/grown-ups/criteria`, `views/criteria-admin.js`): each term's lines with how many questions practise
   them and what's still to build — the plan for content before each term. When a new unit is built, map its lines in criteria.json.
 - **Check:** `node tools/test-criteria.mjs` (ids, every topic/section/verb exists, https links; `--gaps` lists what's unbuilt).
