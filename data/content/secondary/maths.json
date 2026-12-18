@@ -2,7 +2,7 @@
   "subject": "maths7",
   "label": "Maths",
   "unit": "Year 7",
-  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Angles from homework HW 7.1 (December 2026). Expanding brackets and factorising for the MathsWatch assignment (December 2026). Written methods and related facts from the autumn-term list (December 2026). Notes and questions are ours.",
+  "source": "Topics from the test reminder on Arbor (7y/Ma1c, November 2026): place value, factors and multiples, order of operations, positive and negative numbers; Fix my test from Test 1 (16 November). Angles from homework HW 7.1 (December 2026). Expanding brackets and factorising for the MathsWatch assignment (December 2026). Written methods and related facts from the autumn-term list (December 2026). Notes and questions are ours. Spring and summer topics (algebra pictures, geometry, coordinates, transformations, fractions) from the school's published report criteria (December 2026).",
   "topics": [
     {
       "id": "test1",
@@ -2848,6 +2848,2290 @@
             "282"
           ],
           "explain": "4.7 is 47 ÷ 10 and 0.6 is 6 ÷ 10, so the answer is 282 ÷ 10 ÷ 10 = 2.82. Check: about 5 × 0.6 = 3."
+        }
+      ]
+    },
+    {
+      "id": "bar-models",
+      "number": 8,
+      "term": "spring",
+      "title": "Arrays and bar models for expressions",
+      "summary": "Draw an expression as a picture: an array (rows of x and ones) or a bar model, and use it to see why 3(x + 2) is the same as 3x + 6.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Pictures of expressions",
+        "head": [
+          "Picture",
+          "With brackets",
+          "Without brackets"
+        ],
+        "rows": [
+          [
+            "3 rows, each x + 2",
+            "3(x + 2)",
+            "3x + 6"
+          ],
+          [
+            "a bar split into 4 parts, each a + 2",
+            "4(a + 2)",
+            "4a + 8"
+          ],
+          [
+            "5 rows, each n + 1",
+            "5(n + 1)",
+            "5n + 5"
+          ],
+          [
+            "2 rows, each 3y + 4",
+            "2(3y + 4)",
+            "6y + 8"
+          ]
+        ]
+      },
+      "facts": [
+        "An **array** shows an expression as rows. Three rows of **x + 2** (an x bar and two 1-squares in each row) is **3(x + 2)**.",
+        "Count the pieces to write it without brackets: 3 x-bars and 6 ones, so **3(x + 2) = 3x + 6**. This is the **distributive law**: the 3 multiplies **both** parts.",
+        "A **bar model** shows a whole split into parts. A bar of **4a + 8** split into 4 equal parts gives **a + 2** in each part, so **4a + 8 = 4(a + 2)**.",
+        "Going from the picture to the brackets is **factorising**; going from brackets to the separate terms is **expanding**.",
+        "Two expressions are **equivalent** if they are always equal, whatever number the letter stands for. Test one: put x = 10 into both — 3(10 + 2) = 36 and 3 × 10 + 6 = 36.",
+        "The usual slip: **3(x + 2) is not 3x + 2** — the picture has three lots of 2, not one."
+      ],
+      "keywords": [
+        [
+          "array",
+          "rows and columns of equal groups, used to show multiplication"
+        ],
+        [
+          "bar model",
+          "a bar split into parts to show how a whole is made up"
+        ],
+        [
+          "equivalent",
+          "always equal, whatever the letter stands for"
+        ],
+        [
+          "distributive law",
+          "a(b + c) = ab + ac: the number outside multiplies every term inside"
+        ],
+        [
+          "term",
+          "one part of an expression, e.g. 3x or 6"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "bm-g1",
+          "type": "short",
+          "gen": "bm-array"
+        },
+        {
+          "id": "bm-g2",
+          "type": "short",
+          "gen": "bm-array"
+        },
+        {
+          "id": "bm-g3",
+          "type": "short",
+          "gen": "bm-array"
+        },
+        {
+          "id": "bm-g4",
+          "type": "short",
+          "gen": "bm-array-br"
+        },
+        {
+          "id": "bm-g5",
+          "type": "short",
+          "gen": "bm-array-br"
+        },
+        {
+          "id": "bm-g6",
+          "type": "short",
+          "gen": "bm-bar"
+        },
+        {
+          "id": "bm-g7",
+          "type": "short",
+          "gen": "bm-bar"
+        },
+        {
+          "id": "bm-g8",
+          "type": "short",
+          "gen": "bm-part"
+        },
+        {
+          "id": "bm-g9",
+          "type": "short",
+          "gen": "bm-part"
+        },
+        {
+          "id": "bm-g10",
+          "type": "mcq",
+          "gen": "bm-same"
+        },
+        {
+          "id": "bm-g11",
+          "type": "mcq",
+          "gen": "bm-same"
+        },
+        {
+          "id": "bm-g12",
+          "type": "tf",
+          "gen": "bm-tf"
+        },
+        {
+          "id": "bm-g13",
+          "type": "tf",
+          "gen": "bm-tf"
+        },
+        {
+          "id": "bm-01",
+          "type": "mcq",
+          "stem": "A bar model shows 5 equal parts, each labelled y + 3. Which expression is the whole bar?",
+          "answer": "5y + 15",
+          "choices": [
+            "5y + 3",
+            "y + 15",
+            "8y"
+          ],
+          "explain": "5 lots of y + 3 = 5y + 15: five y's and five 3's."
+        },
+        {
+          "id": "bm-02",
+          "type": "tf",
+          "stem": "2(x + 5) and 2x + 10 are equivalent expressions.",
+          "answer": true,
+          "explain": "True — 2 × x = 2x and 2 × 5 = 10. Try x = 1: 2 × 6 = 12 and 2 + 10 = 12."
+        },
+        {
+          "id": "bm-03",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Sam says 4(x + 3) = 4x + 3. Draw or describe an array to show Sam is wrong, and give the right answer.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "an array of 4 rows, each x and 3 ones (or a bar of 4 parts of x + 3)"
+              },
+              {
+                "point": "counts 4 x's and 12 ones"
+              },
+              {
+                "point": "4(x + 3) = 4x + 12"
+              }
+            ],
+            "award": {
+              "1": "a correct picture or the correct answer 4x + 12",
+              "2": "a picture (or clear description) that shows 4 lots of 3, and 4x + 12"
+            },
+            "modelAnswer": "Draw 4 rows, each an x bar and 3 one-squares. There are 4 x's and 4 × 3 = 12 ones, so 4(x + 3) = 4x + 12. Sam only counted the 3 once."
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "number": 9,
+      "term": "spring",
+      "title": "Angles in parallel lines",
+      "summary": "When a straight line crosses two parallel lines it makes corresponding (F), alternate (Z) and co-interior (C) angles — use them to find missing angles.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Angle pairs with parallel lines",
+        "head": [
+          "Pair",
+          "Shape to look for",
+          "Rule"
+        ],
+        "rows": [
+          [
+            "corresponding",
+            "F",
+            "equal"
+          ],
+          [
+            "alternate",
+            "Z",
+            "equal"
+          ],
+          [
+            "co-interior",
+            "C (or U)",
+            "add up to 180°"
+          ],
+          [
+            "vertically opposite",
+            "X",
+            "equal"
+          ]
+        ]
+      },
+      "facts": [
+        "**Parallel** lines are always the same distance apart and never meet. Diagrams mark them with matching **arrows**.",
+        "The line that crosses them is called a **transversal**.",
+        "**Corresponding angles** are in the same position at each crossing (an **F** shape). They are **equal**.",
+        "**Alternate angles** are between the parallel lines, on opposite sides of the transversal (a **Z** shape). They are **equal**.",
+        "**Co-interior angles** are between the parallel lines, on the same side of the transversal (a **C** or U shape). They **add up to 180°**.",
+        "You still need the old rules: angles on a straight line add to **180°**, vertically opposite angles are **equal**, angles around a point add to **360°**.",
+        "In a written answer, **give the reason** with the name: \"x = 64° because alternate angles are equal\".",
+        "If an angle is given as an expression like 3x + 20, write an equation (e.g. 3x + 20 = 110) and solve it."
+      ],
+      "keywords": [
+        [
+          "parallel",
+          "always the same distance apart; never meet"
+        ],
+        [
+          "transversal",
+          "a line that crosses two or more other lines"
+        ],
+        [
+          "corresponding angles",
+          "same position at each crossing (F) — equal"
+        ],
+        [
+          "alternate angles",
+          "between the lines, opposite sides (Z) — equal"
+        ],
+        [
+          "co-interior angles",
+          "between the lines, same side (C) — add to 180°"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "par-g1",
+          "type": "short",
+          "gen": "par-find"
+        },
+        {
+          "id": "par-g2",
+          "type": "short",
+          "gen": "par-find"
+        },
+        {
+          "id": "par-g3",
+          "type": "short",
+          "gen": "par-find"
+        },
+        {
+          "id": "par-g4",
+          "type": "short",
+          "gen": "par-find"
+        },
+        {
+          "id": "par-g5",
+          "type": "short",
+          "gen": "par-find"
+        },
+        {
+          "id": "par-g6",
+          "type": "mcq",
+          "gen": "par-name"
+        },
+        {
+          "id": "par-g7",
+          "type": "mcq",
+          "gen": "par-name"
+        },
+        {
+          "id": "par-g8",
+          "type": "mcq",
+          "gen": "par-name"
+        },
+        {
+          "id": "par-g9",
+          "type": "mcq",
+          "gen": "par-name"
+        },
+        {
+          "id": "par-g10",
+          "type": "short",
+          "gen": "par-eq"
+        },
+        {
+          "id": "par-g11",
+          "type": "short",
+          "gen": "par-eq"
+        },
+        {
+          "id": "par-g12",
+          "type": "short",
+          "gen": "par-eq"
+        },
+        {
+          "id": "par-01",
+          "type": "tf",
+          "stem": "Co-interior angles are equal.",
+          "answer": false,
+          "explain": "False — co-interior angles add up to 180°. Corresponding and alternate angles are the equal ones."
+        },
+        {
+          "id": "par-02",
+          "type": "mcq",
+          "stem": "Which letter shape helps you spot alternate angles?",
+          "answer": "Z",
+          "choices": [
+            "F",
+            "C",
+            "X"
+          ],
+          "explain": "Alternate angles sit in the corners of a Z. F = corresponding, C = co-interior, X = vertically opposite."
+        },
+        {
+          "id": "par-03",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Two parallel lines are crossed by a transversal. One angle is 70°. Explain how you can find the co-interior angle to it, giving reasons.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "co-interior angles add up to 180°"
+              },
+              {
+                "point": "180 − 70 = 110°"
+              },
+              {
+                "point": "names the rule (not just the number)"
+              }
+            ],
+            "award": {
+              "1": "110° or the right rule",
+              "2": "110° with the reason that co-interior angles add to 180°"
+            },
+            "modelAnswer": "Co-interior angles add up to 180°, so the other angle is 180 − 70 = 110°."
+          },
+          "tip": "Always write the reason with its name."
+        }
+      ]
+    },
+    {
+      "id": "polygons",
+      "number": 10,
+      "term": "spring",
+      "title": "Polygons: symmetry, diagonals and parallel sides",
+      "summary": "Sort triangles, quadrilaterals and other polygons by their lines of symmetry, order of rotational symmetry, diagonals and parallel sides.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Quadrilaterals",
+        "head": [
+          "Shape",
+          "Lines of symmetry",
+          "Rotational order",
+          "Pairs of parallel sides"
+        ],
+        "rows": [
+          [
+            "square",
+            "4",
+            "4",
+            "2"
+          ],
+          [
+            "rectangle",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "rhombus",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "parallelogram",
+            "0",
+            "2",
+            "2"
+          ],
+          [
+            "kite",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "trapezium",
+            "0 (isosceles: 1)",
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "facts": [
+        "A **polygon** is a flat shape with straight sides. **Regular** means all sides and all angles are equal.",
+        "A **line of symmetry** is a fold line: both halves match exactly. A regular polygon with n sides has **n lines of symmetry**.",
+        "The **order of rotational symmetry** is how many times a shape looks the same in one full turn. A shape that only fits once has **order 1** (no rotational symmetry) — there is no order 0.",
+        "**Triangles:** equilateral (3 equal sides, 3 lines, order 3), isosceles (2 equal sides, 1 line), scalene (no equal sides, no symmetry), right-angled (one 90° angle).",
+        "**Quadrilaterals:** a square is a special rectangle **and** a special rhombus. A parallelogram has rotational symmetry (order 2) but **no** lines of symmetry.",
+        "A **diagonal** joins two corners that are not next to each other. A polygon with n sides has **n(n − 3) ÷ 2** diagonals: a hexagon has 6 × 3 ÷ 2 = 9.",
+        "Diagonals: a square's are equal and cross at right angles; a rectangle's are equal; a rhombus's and a kite's cross at right angles.",
+        "The interior angles of a polygon with n sides add up to **(n − 2) × 180°**: split it into triangles from one corner."
+      ],
+      "keywords": [
+        [
+          "polygon",
+          "a flat shape with straight sides"
+        ],
+        [
+          "regular",
+          "all sides equal and all angles equal"
+        ],
+        [
+          "line of symmetry",
+          "a mirror line: the two halves match"
+        ],
+        [
+          "rotational symmetry",
+          "looks the same more than once in a full turn"
+        ],
+        [
+          "diagonal",
+          "a line joining two corners that aren't next to each other"
+        ],
+        [
+          "parallel sides",
+          "sides going the same direction that never meet"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "pg-g1",
+          "type": "short",
+          "gen": "pg-lines"
+        },
+        {
+          "id": "pg-g2",
+          "type": "short",
+          "gen": "pg-lines"
+        },
+        {
+          "id": "pg-g3",
+          "type": "short",
+          "gen": "pg-lines"
+        },
+        {
+          "id": "pg-g4",
+          "type": "short",
+          "gen": "pg-rot"
+        },
+        {
+          "id": "pg-g5",
+          "type": "short",
+          "gen": "pg-rot"
+        },
+        {
+          "id": "pg-g6",
+          "type": "short",
+          "gen": "pg-rot"
+        },
+        {
+          "id": "pg-g7",
+          "type": "short",
+          "gen": "pg-par"
+        },
+        {
+          "id": "pg-g8",
+          "type": "short",
+          "gen": "pg-par"
+        },
+        {
+          "id": "pg-g9",
+          "type": "short",
+          "gen": "pg-diag"
+        },
+        {
+          "id": "pg-g10",
+          "type": "short",
+          "gen": "pg-diag"
+        },
+        {
+          "id": "pg-g11",
+          "type": "mcq",
+          "gen": "pg-which"
+        },
+        {
+          "id": "pg-g12",
+          "type": "mcq",
+          "gen": "pg-which"
+        },
+        {
+          "id": "pg-g13",
+          "type": "mcq",
+          "gen": "pg-which"
+        },
+        {
+          "id": "pg-g14",
+          "type": "short",
+          "gen": "pg-sum"
+        },
+        {
+          "id": "pg-01",
+          "type": "tf",
+          "stem": "Every square is also a rectangle.",
+          "answer": true,
+          "explain": "True — a rectangle needs 4 right angles and opposite sides equal; a square has both."
+        },
+        {
+          "id": "pg-02",
+          "type": "tf",
+          "stem": "Every rhombus is a square.",
+          "answer": false,
+          "explain": "False — a rhombus has 4 equal sides but its angles needn't be right angles. A square is a rhombus with right angles."
+        },
+        {
+          "id": "pg-03",
+          "type": "mcq",
+          "stem": "Which triangle has exactly one line of symmetry?",
+          "answer": "isosceles",
+          "choices": [
+            "equilateral",
+            "scalene",
+            "every right-angled triangle"
+          ],
+          "explain": "An isosceles triangle has two equal sides and one line of symmetry down the middle. Equilateral has 3, scalene has none."
+        },
+        {
+          "id": "pg-04",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Explain why a parallelogram has rotational symmetry of order 2 but no lines of symmetry.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "a half turn (180°) about the centre fits it onto itself, so order 2"
+              },
+              {
+                "point": "folding along any line (e.g. a diagonal or through the middles of the sides) doesn't make the halves match"
+              },
+              {
+                "point": "its slanted sides/angles don't mirror"
+              }
+            ],
+            "award": {
+              "1": "one correct reason",
+              "2": "both parts explained"
+            },
+            "modelAnswer": "Turn it half way round its centre and it lands on itself, so it looks the same twice in a turn: order 2. But if you fold it along a diagonal or across the middle, the slanted sides don't line up, so there is no line of symmetry."
+          }
+        }
+      ]
+    },
+    {
+      "id": "constructions",
+      "number": 11,
+      "term": "spring",
+      "title": "Constructing triangles and quadrilaterals",
+      "summary": "Draw accurate triangles and quadrilaterals with a ruler, protractor and compasses: SSS, SAS and ASA triangles, and the steps for each.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Which construction?",
+        "head": [
+          "You know",
+          "Name",
+          "Tools"
+        ],
+        "rows": [
+          [
+            "three sides",
+            "SSS",
+            "ruler + compasses"
+          ],
+          [
+            "two sides and the angle between them",
+            "SAS",
+            "ruler + protractor"
+          ],
+          [
+            "two angles and the side between them",
+            "ASA",
+            "ruler + protractor"
+          ],
+          [
+            "a quadrilateral's sides and angles",
+            "—",
+            "ruler + protractor (and compasses)"
+          ]
+        ]
+      },
+      "facts": [
+        "You can't use real compasses on a screen — so practise the **steps** here, and do the drawings on paper with a sharp pencil.",
+        "**Tools:** a **ruler** for lengths (to the nearest mm), a **protractor** for angles, **compasses** to mark a fixed distance from a point.",
+        "**SSS (three sides):** draw the longest side with a ruler. Set the compasses to the second length and draw an arc from one end; set them to the third length and draw an arc from the other end. Where the arcs cross is the third corner. **Leave the arcs showing.**",
+        "**SAS (two sides and the angle between them):** draw one side, measure the angle at one end with a protractor, draw a line along it and measure the second side on that line. Join up.",
+        "**ASA (two angles and the side between them):** draw the side, measure one angle at each end, and extend the lines until they cross.",
+        "**A triangle only works if** the two shorter sides add up to **more** than the longest: 3, 4 and 9 cm can't make a triangle.",
+        "**Quadrilaterals:** draw one side, measure each angle with the protractor and each side with the ruler, corner by corner. For a rectangle every angle is 90°; for a rhombus every side is the same.",
+        "**Check** your drawing: measure the sides and angles you didn't draw — the angles of a triangle should add to 180°."
+      ],
+      "keywords": [
+        [
+          "construct",
+          "draw accurately with mathematical instruments"
+        ],
+        [
+          "compasses",
+          "an instrument for drawing arcs and circles a fixed distance from a point"
+        ],
+        [
+          "protractor",
+          "an instrument for measuring and drawing angles"
+        ],
+        [
+          "arc",
+          "part of a circle"
+        ],
+        [
+          "included angle",
+          "the angle between two given sides (SAS)"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "con-g1",
+          "type": "mcq",
+          "gen": "con-which"
+        },
+        {
+          "id": "con-g2",
+          "type": "mcq",
+          "gen": "con-which"
+        },
+        {
+          "id": "con-g3",
+          "type": "mcq",
+          "gen": "con-which"
+        },
+        {
+          "id": "con-g4",
+          "type": "mcq",
+          "gen": "con-which"
+        },
+        {
+          "id": "con-g5",
+          "type": "tf",
+          "gen": "con-ineq"
+        },
+        {
+          "id": "con-g6",
+          "type": "tf",
+          "gen": "con-ineq"
+        },
+        {
+          "id": "con-g7",
+          "type": "tf",
+          "gen": "con-ineq"
+        },
+        {
+          "id": "con-g8",
+          "type": "short",
+          "gen": "con-third"
+        },
+        {
+          "id": "con-g9",
+          "type": "short",
+          "gen": "con-third"
+        },
+        {
+          "id": "con-01",
+          "type": "mcq",
+          "stem": "Which instrument do you use to draw a 52° angle?",
+          "answer": "a protractor",
+          "choices": [
+            "compasses",
+            "a ruler only",
+            "a set square"
+          ],
+          "explain": "A protractor measures and draws angles."
+        },
+        {
+          "id": "con-02",
+          "type": "mcq",
+          "stem": "In an SSS construction, what do the compasses do?",
+          "answer": "mark every point at a fixed distance from a corner",
+          "choices": [
+            "measure the angles",
+            "draw the first side",
+            "make the lines straight"
+          ],
+          "explain": "Set to a side length, the compasses draw an arc of all the points that far from a corner; where two arcs cross is the third corner."
+        },
+        {
+          "id": "con-03",
+          "type": "tf",
+          "stem": "In a construction you should rub out the construction arcs at the end.",
+          "answer": false,
+          "explain": "False — leave the arcs showing. They prove you constructed it rather than guessed."
+        },
+        {
+          "id": "con-04",
+          "type": "mcq",
+          "stem": "You draw a 7 cm line for an SSS triangle with sides 7 cm, 5 cm and 6 cm. What next?",
+          "answer": "Set the compasses to 5 cm and draw an arc from one end",
+          "choices": [
+            "Measure a 60° angle at one end",
+            "Draw a 5 cm line straight up",
+            "Guess where the corner goes and join it"
+          ],
+          "explain": "Next come the arcs: 5 cm from one end and 6 cm from the other. They cross at the third corner."
+        },
+        {
+          "id": "con-05",
+          "type": "tf",
+          "stem": "To construct a SAS triangle you need the angle between the two sides you know.",
+          "answer": true,
+          "explain": "True — SAS is side, angle, side: the angle must be the one between the two sides (the included angle)."
+        },
+        {
+          "id": "con-06",
+          "type": "explain",
+          "marks": 3,
+          "stem": "Describe the steps to construct a triangle with sides 8 cm, 6 cm and 5 cm using a ruler and compasses.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "draw the 8 cm side (the base) with a ruler"
+              },
+              {
+                "point": "compasses set to 6 cm, arc from one end"
+              },
+              {
+                "point": "compasses set to 5 cm, arc from the other end"
+              },
+              {
+                "point": "join the point where the arcs cross to both ends"
+              },
+              {
+                "point": "leave the arcs showing"
+              }
+            ],
+            "award": {
+              "1": "draws a base side and uses compasses",
+              "2": "both arcs with the right lengths from different ends",
+              "3": "complete method: base, two arcs, join to where they cross"
+            },
+            "modelAnswer": "Draw an 8 cm line with a ruler. Set the compasses to 6 cm, put the point on one end and draw an arc. Set them to 5 cm, put the point on the other end and draw a second arc. Join the point where the arcs cross to each end of the line. Leave the arcs showing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "circles",
+      "number": 12,
+      "term": "spring",
+      "title": "Parts of a circle",
+      "summary": "Name the parts of a circle — centre, radius, diameter, circumference, chord, arc, sector, segment and tangent — and use radius = half the diameter.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Parts of a circle",
+        "head": [
+          "Part",
+          "What it is"
+        ],
+        "rows": [
+          [
+            "centre",
+            "the middle point"
+          ],
+          [
+            "radius",
+            "centre to edge"
+          ],
+          [
+            "diameter",
+            "edge to edge through the centre (2 radii)"
+          ],
+          [
+            "circumference",
+            "the distance all the way round"
+          ],
+          [
+            "chord",
+            "a straight line from edge to edge"
+          ],
+          [
+            "arc",
+            "part of the circumference"
+          ],
+          [
+            "sector",
+            "a 'pizza slice' between two radii"
+          ],
+          [
+            "segment",
+            "the part cut off by a chord"
+          ],
+          [
+            "tangent",
+            "a line touching the circle at one point"
+          ]
+        ]
+      },
+      "facts": [
+        "Every point on a circle is the same distance from the **centre**. That distance is the **radius** (plural: radii).",
+        "The **diameter** goes from edge to edge **through the centre**: **diameter = 2 × radius**, so **radius = diameter ÷ 2**.",
+        "The **circumference** is the perimeter of a circle — the whole way round.",
+        "A **chord** is any straight line joining two points on the circle. The diameter is the longest chord.",
+        "An **arc** is a curved piece of the circumference.",
+        "A **sector** is bounded by two radii and an arc (a slice of pizza). A **segment** is bounded by a chord and an arc. Remember: **se-C-tor** has the **C**entre in it.",
+        "A **tangent** is a straight line outside the circle that **touches** it at exactly one point."
+      ],
+      "keywords": [
+        [
+          "radius",
+          "centre to the edge"
+        ],
+        [
+          "diameter",
+          "edge to edge through the centre"
+        ],
+        [
+          "circumference",
+          "the distance around a circle"
+        ],
+        [
+          "chord",
+          "a line joining two points on a circle"
+        ],
+        [
+          "sector",
+          "region between two radii and an arc"
+        ],
+        [
+          "segment",
+          "region between a chord and an arc"
+        ],
+        [
+          "tangent",
+          "a line that touches a circle at one point"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "ci-g1",
+          "type": "mcq",
+          "gen": "ci-part"
+        },
+        {
+          "id": "ci-g2",
+          "type": "mcq",
+          "gen": "ci-part"
+        },
+        {
+          "id": "ci-g3",
+          "type": "mcq",
+          "gen": "ci-part"
+        },
+        {
+          "id": "ci-g4",
+          "type": "mcq",
+          "gen": "ci-part"
+        },
+        {
+          "id": "ci-g5",
+          "type": "mcq",
+          "gen": "ci-part"
+        },
+        {
+          "id": "ci-g6",
+          "type": "mcq",
+          "gen": "ci-part"
+        },
+        {
+          "id": "ci-g7",
+          "type": "mcq",
+          "gen": "ci-def"
+        },
+        {
+          "id": "ci-g8",
+          "type": "mcq",
+          "gen": "ci-def"
+        },
+        {
+          "id": "ci-g9",
+          "type": "mcq",
+          "gen": "ci-def"
+        },
+        {
+          "id": "ci-g10",
+          "type": "mcq",
+          "gen": "ci-def"
+        },
+        {
+          "id": "ci-g11",
+          "type": "short",
+          "gen": "ci-rd"
+        },
+        {
+          "id": "ci-g12",
+          "type": "short",
+          "gen": "ci-rd"
+        },
+        {
+          "id": "ci-g13",
+          "type": "short",
+          "gen": "ci-rd"
+        },
+        {
+          "id": "ci-g14",
+          "type": "short",
+          "gen": "ci-rd"
+        },
+        {
+          "id": "ci-01",
+          "type": "tf",
+          "stem": "A diameter is a chord.",
+          "answer": true,
+          "explain": "True — it joins two points on the circle. It's the special chord that goes through the centre (and the longest one)."
+        },
+        {
+          "id": "ci-02",
+          "type": "tf",
+          "stem": "The radius is twice as long as the diameter.",
+          "answer": false,
+          "explain": "False — it's the other way round: the diameter is twice the radius."
+        },
+        {
+          "id": "ci-03",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Explain the difference between a sector and a segment of a circle.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "a sector is between two radii and an arc"
+              },
+              {
+                "point": "a segment is between a chord and an arc"
+              },
+              {
+                "point": "a sector reaches the centre, a segment doesn't (pizza slice vs piece cut off)"
+              }
+            ],
+            "award": {
+              "1": "one of the two described correctly",
+              "2": "both described correctly"
+            },
+            "modelAnswer": "A sector is a slice cut from the centre: two radii and the arc between them, like a slice of pizza. A segment is the piece cut off by a straight chord: the chord and the arc, and it doesn't reach the centre."
+          }
+        }
+      ]
+    },
+    {
+      "id": "congruence",
+      "number": 13,
+      "term": "spring",
+      "title": "Congruent shapes",
+      "summary": "Congruent shapes are exactly the same shape and size — one may be turned or flipped. Similar shapes are the same shape but a different size.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Congruent or similar?",
+        "head": [
+          "Shapes are…",
+          "Same shape?",
+          "Same size?"
+        ],
+        "rows": [
+          [
+            "congruent",
+            "yes",
+            "yes"
+          ],
+          [
+            "similar",
+            "yes",
+            "no — one is an enlargement"
+          ],
+          [
+            "neither",
+            "no",
+            "—"
+          ]
+        ]
+      },
+      "facts": [
+        "Two shapes are **congruent** if they are **exactly the same shape and size**: all matching sides and all matching angles are equal.",
+        "A congruent shape may be **moved, turned (rotated) or flipped (reflected)** — it is still congruent. Tracing paper helps: trace one and see if it fits on the other.",
+        "**Similar** shapes are the same shape but **different sizes**: one is an **enlargement** of the other. Similar is not congruent.",
+        "Translations, rotations and reflections always make a **congruent** image; an enlargement (scale factor not 1) makes a **similar** one.",
+        "Two triangles with the same three sides (in any order) are congruent — that's why an SSS construction always gives the same triangle.",
+        "On squared paper, count squares along each side and compare."
+      ],
+      "keywords": [
+        [
+          "congruent",
+          "exactly the same shape and size"
+        ],
+        [
+          "similar",
+          "the same shape, but one is an enlargement of the other"
+        ],
+        [
+          "corresponding sides",
+          "sides in matching positions on two shapes"
+        ],
+        [
+          "image",
+          "the shape after a transformation"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "cg-g1",
+          "type": "mcq",
+          "gen": "cg-grid"
+        },
+        {
+          "id": "cg-g2",
+          "type": "mcq",
+          "gen": "cg-grid"
+        },
+        {
+          "id": "cg-g3",
+          "type": "mcq",
+          "gen": "cg-grid"
+        },
+        {
+          "id": "cg-g4",
+          "type": "mcq",
+          "gen": "cg-grid"
+        },
+        {
+          "id": "cg-g5",
+          "type": "mcq",
+          "gen": "cg-grid"
+        },
+        {
+          "id": "cg-g6",
+          "type": "mcq",
+          "gen": "cg-grid"
+        },
+        {
+          "id": "cg-g7",
+          "type": "mcq",
+          "gen": "cg-sides"
+        },
+        {
+          "id": "cg-g8",
+          "type": "mcq",
+          "gen": "cg-sides"
+        },
+        {
+          "id": "cg-g9",
+          "type": "mcq",
+          "gen": "cg-sides"
+        },
+        {
+          "id": "cg-01",
+          "type": "tf",
+          "stem": "A shape and its reflection are congruent.",
+          "answer": true,
+          "explain": "True — flipping a shape doesn't change its size or shape."
+        },
+        {
+          "id": "cg-02",
+          "type": "tf",
+          "stem": "Two circles are always congruent.",
+          "answer": false,
+          "explain": "False — they are always similar, but only congruent if their radii are the same."
+        },
+        {
+          "id": "cg-03",
+          "type": "tf",
+          "stem": "Two squares with sides of 4 cm are congruent.",
+          "answer": true,
+          "explain": "True — same shape and same size."
+        },
+        {
+          "id": "cg-04",
+          "type": "mcq",
+          "stem": "Shape B is an enlargement of shape A with scale factor 2. What are A and B?",
+          "answer": "similar, not congruent",
+          "choices": [
+            "congruent",
+            "neither similar nor congruent",
+            "congruent and similar"
+          ],
+          "explain": "An enlargement keeps the shape but changes the size, so they are similar but not congruent."
+        },
+        {
+          "id": "cg-05",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Mia says two rectangles with the same area must be congruent. Is she right? Explain with an example.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "no, she is wrong"
+              },
+              {
+                "point": "an example with the same area but different sides, e.g. 2 × 6 and 3 × 4 (both 12)"
+              },
+              {
+                "point": "congruent needs the same sides/shape, not just the same area"
+              }
+            ],
+            "award": {
+              "1": "says no with a reason",
+              "2": "says no with a correct example"
+            },
+            "modelAnswer": "No. A 2 cm × 6 cm rectangle and a 3 cm × 4 cm rectangle both have an area of 12 cm², but their sides are different, so they are not the same shape and size."
+          }
+        }
+      ]
+    },
+    {
+      "id": "midpoints",
+      "number": 14,
+      "term": "summer",
+      "title": "Coordinates and midpoints",
+      "summary": "Find the midpoint of a line segment from its end points (including negative coordinates), and use a midpoint to find a missing end.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Midpoint",
+        "head": [
+          "Step",
+          "Example A(2, −4), B(8, 6)"
+        ],
+        "rows": [
+          [
+            "add the x's, halve",
+            "(2 + 8) ÷ 2 = 5"
+          ],
+          [
+            "add the y's, halve",
+            "(−4 + 6) ÷ 2 = 1"
+          ],
+          [
+            "write as a coordinate",
+            "(5, 1)"
+          ]
+        ]
+      },
+      "facts": [
+        "A coordinate is **(x, y)**: across first, then up or down. \"Along the corridor, then up the stairs.\"",
+        "The **midpoint** of a line segment is exactly halfway between its ends.",
+        "**Midpoint = (average of the x's, average of the y's)**: add the two x-coordinates and halve; add the two y-coordinates and halve.",
+        "Watch the negatives: the midpoint of (−6, 2) and (4, −8) is ((−6 + 4) ÷ 2, (2 + −8) ÷ 2) = **(−1, −3)**.",
+        "A midpoint can have halves: between (1, 2) and (4, 6) it is **(2.5, 4)**.",
+        "**Finding an end:** if M is the midpoint of AB, the step from A to M is the same as from M to B. A(1, 3), M(4, 5): +3 across, +2 up, so B = **(7, 7)**.",
+        "Type coordinates like (3, -2) — with or without the brackets."
+      ],
+      "keywords": [
+        [
+          "coordinates",
+          "a pair (x, y) giving a position on a grid"
+        ],
+        [
+          "origin",
+          "the point (0, 0) where the axes cross"
+        ],
+        [
+          "line segment",
+          "the part of a line between two end points"
+        ],
+        [
+          "midpoint",
+          "the point exactly halfway along a line segment"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "mid-g1",
+          "type": "short",
+          "gen": "mid-find"
+        },
+        {
+          "id": "mid-g2",
+          "type": "short",
+          "gen": "mid-find"
+        },
+        {
+          "id": "mid-g3",
+          "type": "short",
+          "gen": "mid-find"
+        },
+        {
+          "id": "mid-g4",
+          "type": "short",
+          "gen": "mid-find"
+        },
+        {
+          "id": "mid-g5",
+          "type": "short",
+          "gen": "mid-grid"
+        },
+        {
+          "id": "mid-g6",
+          "type": "short",
+          "gen": "mid-grid"
+        },
+        {
+          "id": "mid-g7",
+          "type": "short",
+          "gen": "mid-grid"
+        },
+        {
+          "id": "mid-g8",
+          "type": "short",
+          "gen": "mid-end"
+        },
+        {
+          "id": "mid-g9",
+          "type": "short",
+          "gen": "mid-end"
+        },
+        {
+          "id": "mid-g10",
+          "type": "short",
+          "gen": "mid-end"
+        },
+        {
+          "id": "mid-01",
+          "type": "short",
+          "stem": "Find the midpoint of (0, 0) and (10, 6).",
+          "answer": "(5, 3)",
+          "accept": [
+            "5, 3"
+          ],
+          "choices": [
+            "(10, 6)",
+            "(3, 5)",
+            "(5, 6)"
+          ],
+          "explain": "Halve each: 10 ÷ 2 = 5 and 6 ÷ 2 = 3, so (5, 3)."
+        },
+        {
+          "id": "mid-02",
+          "type": "tf",
+          "stem": "The midpoint of (−4, 2) and (4, 2) is the point (0, 2).",
+          "answer": true,
+          "explain": "True — (−4 + 4) ÷ 2 = 0 and (2 + 2) ÷ 2 = 2."
+        },
+        {
+          "id": "mid-03",
+          "type": "explain",
+          "marks": 2,
+          "stem": "M(3, 1) is the midpoint of AB, and A is (−1, 4). Explain how to find B, and give B.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "the step from A to M is +4 across and −3 up/down"
+              },
+              {
+                "point": "add the same step to M (or B = 2M − A)"
+              },
+              {
+                "point": "B = (7, −2)"
+              }
+            ],
+            "award": {
+              "1": "a correct method",
+              "2": "a correct method and B = (7, −2)"
+            },
+            "modelAnswer": "From A to M: x goes −1 → 3 (+4) and y goes 4 → 1 (−3). Do the same from M: 3 + 4 = 7 and 1 − 3 = −2, so B is (7, −2)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "xy-lines",
+      "number": 15,
+      "term": "summer",
+      "title": "Horizontal and vertical lines",
+      "summary": "Lines like x = 3 are vertical and lines like y = −2 are horizontal. Name them, plot them and find which points lie on them.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Straight lines parallel to the axes",
+        "head": [
+          "Equation",
+          "Direction",
+          "Every point has…"
+        ],
+        "rows": [
+          [
+            "x = 3",
+            "vertical (parallel to the y-axis)",
+            "x-coordinate 3"
+          ],
+          [
+            "y = −2",
+            "horizontal (parallel to the x-axis)",
+            "y-coordinate −2"
+          ],
+          [
+            "x = 0",
+            "the y-axis",
+            "x-coordinate 0"
+          ],
+          [
+            "y = 0",
+            "the x-axis",
+            "y-coordinate 0"
+          ]
+        ]
+      },
+      "facts": [
+        "**x = a** is a **vertical** line: every point on it has x-coordinate a, e.g. (3, −1), (3, 0), (3, 5) are all on **x = 3**.",
+        "**y = b** is a **horizontal** line: every point on it has y-coordinate b, e.g. (−2, 4), (0, 4), (7, 4) are all on **y = 4**.",
+        "It feels back to front: **x = 3 is vertical** (it goes up through 3 on the x-axis). Check by listing two points.",
+        "The **x-axis** is the line **y = 0**; the **y-axis** is the line **x = 0**.",
+        "x = a and y = b cross at the point **(a, b)**.",
+        "**To plot** x = −2: find −2 on the x-axis and draw a straight line straight up and down through it. Label it."
+      ],
+      "keywords": [
+        [
+          "horizontal",
+          "flat, from side to side (like the horizon)"
+        ],
+        [
+          "vertical",
+          "straight up and down"
+        ],
+        [
+          "equation of a line",
+          "a rule every point on the line follows, e.g. y = 4"
+        ],
+        [
+          "axis (axes)",
+          "the two number lines on a grid: x across, y up"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "ln-g1",
+          "type": "short",
+          "gen": "ln-name"
+        },
+        {
+          "id": "ln-g2",
+          "type": "short",
+          "gen": "ln-name"
+        },
+        {
+          "id": "ln-g3",
+          "type": "short",
+          "gen": "ln-name"
+        },
+        {
+          "id": "ln-g4",
+          "type": "short",
+          "gen": "ln-name"
+        },
+        {
+          "id": "ln-g5",
+          "type": "short",
+          "gen": "ln-through"
+        },
+        {
+          "id": "ln-g6",
+          "type": "short",
+          "gen": "ln-through"
+        },
+        {
+          "id": "ln-g7",
+          "type": "short",
+          "gen": "ln-through"
+        },
+        {
+          "id": "ln-g8",
+          "type": "mcq",
+          "gen": "ln-point"
+        },
+        {
+          "id": "ln-g9",
+          "type": "mcq",
+          "gen": "ln-point"
+        },
+        {
+          "id": "ln-g10",
+          "type": "short",
+          "gen": "ln-cross"
+        },
+        {
+          "id": "ln-g11",
+          "type": "short",
+          "gen": "ln-cross"
+        },
+        {
+          "id": "ln-g12",
+          "type": "tf",
+          "gen": "ln-tf"
+        },
+        {
+          "id": "ln-g13",
+          "type": "tf",
+          "gen": "ln-tf"
+        },
+        {
+          "id": "ln-g14",
+          "type": "tf",
+          "gen": "ln-tf"
+        },
+        {
+          "id": "ln-01",
+          "type": "mcq",
+          "stem": "What is the equation of the x-axis?",
+          "answer": "y = 0",
+          "choices": [
+            "x = 0",
+            "x = y",
+            "y = 1"
+          ],
+          "explain": "Every point on the x-axis has y-coordinate 0, e.g. (5, 0), so it's y = 0."
+        },
+        {
+          "id": "ln-02",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Explain why the line x = 4 is vertical.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "every point on it has x-coordinate 4"
+              },
+              {
+                "point": "gives points such as (4, 0), (4, 3), (4, −2)"
+              },
+              {
+                "point": "these points are straight above/below each other, so the line is vertical"
+              }
+            ],
+            "award": {
+              "1": "says every point has x = 4 (or lists points)",
+              "2": "explains why that makes it vertical"
+            },
+            "modelAnswer": "Every point on the line has x-coordinate 4, like (4, −2), (4, 0) and (4, 3). They all sit straight above and below 4 on the x-axis, so joining them gives a vertical line."
+          }
+        }
+      ]
+    },
+    {
+      "id": "perimeter-area",
+      "number": 16,
+      "term": "summer",
+      "title": "Perimeter and area",
+      "summary": "Perimeter is the distance round a shape (cm); area is the space inside it (cm²). Rectangles, triangles, parallelograms and shapes made of rectangles.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Formulas",
+        "head": [
+          "Shape",
+          "Area",
+          "Unit"
+        ],
+        "rows": [
+          [
+            "rectangle",
+            "length × width",
+            "cm², m²"
+          ],
+          [
+            "triangle",
+            "½ × base × perpendicular height",
+            "cm², m²"
+          ],
+          [
+            "parallelogram",
+            "base × perpendicular height",
+            "cm², m²"
+          ],
+          [
+            "any shape: perimeter",
+            "add all the sides",
+            "cm, m"
+          ]
+        ]
+      },
+      "facts": [
+        "**Perimeter** = the total distance around the outside. It's a **length**, so its unit is **cm, m or mm**.",
+        "**Area** = the space inside, counted in squares. Its unit is **square** units: **cm², m², mm²**. Write the little ² — 24 cm and 24 cm² are different things.",
+        "**Rectangle:** area = length × width. A 6 cm × 4 cm rectangle has area **24 cm²** and perimeter 6 + 4 + 6 + 4 = **20 cm**.",
+        "**Triangle:** area = **½ × base × perpendicular height** — half of the rectangle around it.",
+        "**Parallelogram:** area = **base × perpendicular height** (slide the triangle off one end to make a rectangle).",
+        "The **perpendicular height** meets the base at a **right angle** (often a dashed line). Never use the sloping side.",
+        "**Compound shapes:** split into rectangles, find each area, add. For the perimeter, work out any missing sides first, then add every side.",
+        "Make sure all lengths are in the **same unit** before you multiply."
+      ],
+      "keywords": [
+        [
+          "perimeter",
+          "the total distance around a shape"
+        ],
+        [
+          "area",
+          "the amount of surface a shape covers"
+        ],
+        [
+          "perpendicular height",
+          "the height measured at right angles to the base"
+        ],
+        [
+          "compound shape",
+          "a shape made from simpler shapes"
+        ],
+        [
+          "cm²",
+          "square centimetres: the area of a 1 cm by 1 cm square"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "pa-g1",
+          "type": "short",
+          "gen": "pa-rect"
+        },
+        {
+          "id": "pa-g2",
+          "type": "short",
+          "gen": "pa-rect"
+        },
+        {
+          "id": "pa-g3",
+          "type": "short",
+          "gen": "pa-rect"
+        },
+        {
+          "id": "pa-g4",
+          "type": "short",
+          "gen": "pa-tri"
+        },
+        {
+          "id": "pa-g5",
+          "type": "short",
+          "gen": "pa-tri"
+        },
+        {
+          "id": "pa-g6",
+          "type": "short",
+          "gen": "pa-tri"
+        },
+        {
+          "id": "pa-g7",
+          "type": "short",
+          "gen": "pa-para"
+        },
+        {
+          "id": "pa-g8",
+          "type": "short",
+          "gen": "pa-para"
+        },
+        {
+          "id": "pa-g9",
+          "type": "short",
+          "gen": "pa-compound"
+        },
+        {
+          "id": "pa-g10",
+          "type": "short",
+          "gen": "pa-compound"
+        },
+        {
+          "id": "pa-g11",
+          "type": "short",
+          "gen": "pa-compound"
+        },
+        {
+          "id": "pa-g12",
+          "type": "mcq",
+          "gen": "pa-unit"
+        },
+        {
+          "id": "pa-g13",
+          "type": "mcq",
+          "gen": "pa-unit"
+        },
+        {
+          "id": "pa-g14",
+          "type": "mcq",
+          "gen": "pa-unit"
+        },
+        {
+          "id": "pa-g15",
+          "type": "short",
+          "gen": "pa-missing"
+        },
+        {
+          "id": "pa-g16",
+          "type": "short",
+          "gen": "pa-missing"
+        },
+        {
+          "id": "pa-01",
+          "type": "mcq",
+          "stem": "Which unit would you use for the area of a football pitch?",
+          "answer": "m²",
+          "choices": [
+            "m",
+            "cm",
+            "km"
+          ],
+          "explain": "Area is in square units, and a pitch is measured in metres: m²."
+        },
+        {
+          "id": "pa-02",
+          "type": "tf",
+          "stem": "A 1 cm by 1 cm square has a perimeter of 1 cm.",
+          "answer": false,
+          "explain": "False — its perimeter is 1 + 1 + 1 + 1 = 4 cm. Its area is 1 cm²."
+        },
+        {
+          "id": "pa-03",
+          "type": "explain",
+          "marks": 3,
+          "stem": "A triangle has a base of 10 cm, a sloping side of 7 cm and a perpendicular height of 6 cm. Leo says the area is 70 cm². Explain his mistakes and find the right area.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "he used the sloping side (7 cm) instead of the perpendicular height (6 cm)"
+              },
+              {
+                "point": "he forgot to halve (triangle area = ½ × base × height)"
+              },
+              {
+                "point": "½ × 10 × 6 = 30 cm²"
+              }
+            ],
+            "award": {
+              "1": "one mistake explained or the right area",
+              "2": "both mistakes, or one mistake and 30 cm²",
+              "3": "both mistakes and 30 cm²"
+            },
+            "modelAnswer": "Leo did 10 × 7. He used the sloping side instead of the perpendicular height, and he forgot to halve. Area = ½ × 10 × 6 = 30 cm²."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformations",
+      "number": 17,
+      "term": "summer",
+      "title": "Transformations",
+      "summary": "Reflect, rotate, translate and enlarge shapes on a grid — and describe each transformation fully.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Describe it fully",
+        "head": [
+          "Transformation",
+          "What you must give",
+          "Example"
+        ],
+        "rows": [
+          [
+            "reflection",
+            "the mirror line",
+            "reflection in the line x = 2"
+          ],
+          [
+            "rotation",
+            "centre, angle, direction",
+            "rotation 90° clockwise about (0, 0)"
+          ],
+          [
+            "translation",
+            "the column vector",
+            "translation by (3 over −2): 3 right, 2 down"
+          ],
+          [
+            "enlargement",
+            "scale factor and centre",
+            "enlargement, scale factor 2, centre (1, 1)"
+          ]
+        ]
+      },
+      "facts": [
+        "**Reflection:** every point goes to the same distance on the other side of the **mirror line**. Reflecting in the x-axis changes the sign of y; in the y-axis, the sign of x.",
+        "**Rotation:** turn about a **centre** by an **angle** (90°, 180°) in a **direction** (clockwise or anticlockwise). About the origin, 180° takes (x, y) to (−x, −y). Tracing paper helps.",
+        "**Translation:** slide. A **column vector** has the across movement on top (+ right, − left) and the up/down movement underneath (+ up, − down).",
+        "**Enlargement:** every length is multiplied by the **scale factor**, measured from the **centre of enlargement**. Scale factor 2 from (0, 0) takes (3, 1) to (6, 2).",
+        "Reflections, rotations and translations give a **congruent** image (same shape and size). An enlargement gives a **similar** one.",
+        "\"Describe fully\" questions want **one** transformation with **all** its details — e.g. \"rotation\" alone scores almost nothing without the centre, angle and direction."
+      ],
+      "keywords": [
+        [
+          "object",
+          "the shape before a transformation"
+        ],
+        [
+          "image",
+          "the shape after a transformation"
+        ],
+        [
+          "mirror line",
+          "the line a shape is reflected in"
+        ],
+        [
+          "centre of rotation",
+          "the fixed point a shape turns about"
+        ],
+        [
+          "column vector",
+          "two numbers stacked: across on top, up/down below"
+        ],
+        [
+          "scale factor",
+          "how many times bigger each length becomes"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "tr-g1",
+          "type": "short",
+          "gen": "tr-reflect"
+        },
+        {
+          "id": "tr-g2",
+          "type": "short",
+          "gen": "tr-reflect"
+        },
+        {
+          "id": "tr-g3",
+          "type": "short",
+          "gen": "tr-reflect"
+        },
+        {
+          "id": "tr-g4",
+          "type": "short",
+          "gen": "tr-rotate"
+        },
+        {
+          "id": "tr-g5",
+          "type": "short",
+          "gen": "tr-rotate"
+        },
+        {
+          "id": "tr-g6",
+          "type": "short",
+          "gen": "tr-rotate"
+        },
+        {
+          "id": "tr-g7",
+          "type": "short",
+          "gen": "tr-translate"
+        },
+        {
+          "id": "tr-g8",
+          "type": "short",
+          "gen": "tr-translate"
+        },
+        {
+          "id": "tr-g9",
+          "type": "mcq",
+          "gen": "tr-vector"
+        },
+        {
+          "id": "tr-g10",
+          "type": "short",
+          "gen": "tr-enlarge"
+        },
+        {
+          "id": "tr-g11",
+          "type": "short",
+          "gen": "tr-enlarge"
+        },
+        {
+          "id": "tr-g12",
+          "type": "short",
+          "gen": "tr-sf"
+        },
+        {
+          "id": "tr-g13",
+          "type": "short",
+          "gen": "tr-sf"
+        },
+        {
+          "id": "tr-g14",
+          "type": "mcq",
+          "gen": "tr-which"
+        },
+        {
+          "id": "tr-g15",
+          "type": "mcq",
+          "gen": "tr-which"
+        },
+        {
+          "id": "tr-g16",
+          "type": "mcq",
+          "gen": "tr-which"
+        },
+        {
+          "id": "tr-g17",
+          "type": "mcq",
+          "gen": "tr-info"
+        },
+        {
+          "id": "tr-g18",
+          "type": "mcq",
+          "gen": "tr-info"
+        },
+        {
+          "id": "tr-01",
+          "type": "tf",
+          "stem": "A rotation of 180° clockwise and 180° anticlockwise about the same centre give the same image.",
+          "answer": true,
+          "explain": "True — a half turn ends in the same place either way, so 180° doesn't need a direction."
+        },
+        {
+          "id": "tr-02",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Shape A has a corner at (1, 2). After a transformation the same corner of the image is at (−1, 2), and the image is a mirror image. Describe the transformation fully.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "reflection"
+              },
+              {
+                "point": "in the y-axis (the line x = 0)"
+              }
+            ],
+            "award": {
+              "1": "reflection",
+              "2": "reflection in the y-axis (x = 0)"
+            },
+            "modelAnswer": "It is a reflection in the y-axis (the line x = 0): the x-coordinate changes sign and the y-coordinate stays the same."
+          },
+          "tip": "Name the transformation and give every detail it needs."
+        }
+      ]
+    },
+    {
+      "id": "fdp",
+      "number": 18,
+      "term": "summer",
+      "title": "Fractions, decimals and percentages",
+      "summary": "Find equivalent fractions, simplify, and convert between fractions, decimals and percentages.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Ones to know",
+        "head": [
+          "Fraction",
+          "Decimal",
+          "Percentage"
+        ],
+        "rows": [
+          [
+            "1/2",
+            "0.5",
+            "50%"
+          ],
+          [
+            "1/4",
+            "0.25",
+            "25%"
+          ],
+          [
+            "3/4",
+            "0.75",
+            "75%"
+          ],
+          [
+            "1/5",
+            "0.2",
+            "20%"
+          ],
+          [
+            "1/10",
+            "0.1",
+            "10%"
+          ],
+          [
+            "1/8",
+            "0.125",
+            "12.5%"
+          ],
+          [
+            "1/3",
+            "0.333…",
+            "33⅓%"
+          ]
+        ]
+      },
+      "facts": [
+        "**Equivalent fractions** have the same value: multiply or divide the top (numerator) and bottom (denominator) by the **same** number. 3/4 = 6/8 = 15/20.",
+        "**Simplest form:** divide top and bottom by their **highest common factor**. 18/24 → HCF 6 → **3/4**.",
+        "**Fraction → decimal:** divide the top by the bottom, or make the bottom 10, 100 or 1000: 3/20 = 15/100 = **0.15**.",
+        "**Decimal → fraction:** read the place value: 0.35 = 35/100 = **7/20** (then simplify).",
+        "**Percent** means out of 100. **Percentage → decimal:** ÷ 100 (35% = 0.35). **Decimal → percentage:** × 100 (0.4 = 40%).",
+        "**Fraction → percentage:** make the bottom 100 (3/5 = 60/100 = 60%), or go via the decimal.",
+        "To **compare**, change them all to the same form — percentages are easiest.",
+        "**Typing fractions:** 3/4; a mixed number with a space, 1 1/2. Answers should be in their simplest form."
+      ],
+      "keywords": [
+        [
+          "numerator",
+          "the top number of a fraction"
+        ],
+        [
+          "denominator",
+          "the bottom number of a fraction"
+        ],
+        [
+          "equivalent fractions",
+          "fractions with the same value, e.g. 1/2 and 4/8"
+        ],
+        [
+          "simplest form",
+          "top and bottom have no common factor except 1"
+        ],
+        [
+          "percentage",
+          "a number out of 100"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "fr-g1",
+          "type": "short",
+          "gen": "fr-equiv"
+        },
+        {
+          "id": "fr-g2",
+          "type": "short",
+          "gen": "fr-equiv"
+        },
+        {
+          "id": "fr-g3",
+          "type": "short",
+          "gen": "fr-equiv"
+        },
+        {
+          "id": "fr-g4",
+          "type": "short",
+          "gen": "fr-simplify"
+        },
+        {
+          "id": "fr-g5",
+          "type": "short",
+          "gen": "fr-simplify"
+        },
+        {
+          "id": "fr-g6",
+          "type": "short",
+          "gen": "fr-simplify"
+        },
+        {
+          "id": "fr-g7",
+          "type": "mcq",
+          "gen": "fr-odd"
+        },
+        {
+          "id": "fr-g8",
+          "type": "short",
+          "gen": "fr-f2d"
+        },
+        {
+          "id": "fr-g9",
+          "type": "short",
+          "gen": "fr-f2d"
+        },
+        {
+          "id": "fr-g10",
+          "type": "short",
+          "gen": "fr-f2p"
+        },
+        {
+          "id": "fr-g11",
+          "type": "short",
+          "gen": "fr-f2p"
+        },
+        {
+          "id": "fr-g12",
+          "type": "short",
+          "gen": "fr-p2f"
+        },
+        {
+          "id": "fr-g13",
+          "type": "short",
+          "gen": "fr-p2f"
+        },
+        {
+          "id": "fr-g14",
+          "type": "short",
+          "gen": "fr-d2f"
+        },
+        {
+          "id": "fr-g15",
+          "type": "short",
+          "gen": "fr-d2f"
+        },
+        {
+          "id": "fr-g16",
+          "type": "short",
+          "gen": "fr-p2d"
+        },
+        {
+          "id": "fr-g17",
+          "type": "short",
+          "gen": "fr-p2d"
+        },
+        {
+          "id": "fr-g18",
+          "type": "short",
+          "gen": "fr-d2p"
+        },
+        {
+          "id": "fr-g19",
+          "type": "short",
+          "gen": "fr-d2p"
+        },
+        {
+          "id": "fr-g20",
+          "type": "mcq",
+          "gen": "fr-order"
+        },
+        {
+          "id": "fr-g21",
+          "type": "mcq",
+          "gen": "fr-order"
+        },
+        {
+          "id": "fr-01",
+          "type": "short",
+          "stem": "Write 1/3 as a percentage, to the nearest whole number.",
+          "answer": "33%",
+          "accept": [
+            "33",
+            "33 percent",
+            "33 per cent"
+          ],
+          "choices": [
+            "30%",
+            "13%",
+            "3%"
+          ],
+          "explain": "1 ÷ 3 = 0.333…, which is 33.3…%, so 33% to the nearest whole number."
+        },
+        {
+          "id": "fr-02",
+          "type": "tf",
+          "stem": "0.5 is the same as 5%.",
+          "answer": false,
+          "explain": "False — 0.5 = 50%. 5% is 0.05."
+        },
+        {
+          "id": "fr-03",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Explain how you know 4/5 is bigger than 0.75.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "converts to the same form, e.g. 4/5 = 0.8 (or 80% vs 75%)"
+              },
+              {
+                "point": "0.8 > 0.75 (80% > 75%)"
+              }
+            ],
+            "award": {
+              "1": "converts one correctly",
+              "2": "converts and compares correctly"
+            },
+            "modelAnswer": "4/5 = 8/10 = 0.8, and 0.8 is bigger than 0.75. (As percentages: 80% > 75%.)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fraction-calc",
+      "number": 19,
+      "term": "summer",
+      "title": "Adding, subtracting, multiplying and dividing fractions",
+      "summary": "Add and subtract fractions with a common denominator, multiply tops and bottoms, and divide with keep–change–flip.",
+      "source": "From the school's published Year 7 report criteria (Dec 2026). No class sheet yet — these notes and questions are ours, and most questions get new numbers or a new drawing every time.",
+      "images": [],
+      "table": {
+        "title": "Methods",
+        "head": [
+          "Operation",
+          "Method",
+          "Example"
+        ],
+        "rows": [
+          [
+            "+ or −",
+            "same denominator first, then add/subtract the tops",
+            "1/3 + 1/4 = 4/12 + 3/12 = 7/12"
+          ],
+          [
+            "×",
+            "multiply the tops, multiply the bottoms",
+            "2/3 × 3/5 = 6/15 = 2/5"
+          ],
+          [
+            "÷",
+            "keep, change ÷ to ×, flip the second",
+            "2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6"
+          ],
+          [
+            "mixed numbers",
+            "whole numbers and fractions separately (or make them improper)",
+            "1 1/2 + 2 1/3 = 3 + 5/6 = 3 5/6"
+          ]
+        ]
+      },
+      "facts": [
+        "**Adding or subtracting:** the denominators must be the **same** first. Find a common multiple (the lowest is easiest), change both fractions, then add or subtract the **numerators only**.",
+        "**Never add the bottoms:** 1/2 + 1/3 is not 2/5 (that's less than 1/2!). It's 3/6 + 2/6 = **5/6**.",
+        "**Multiplying:** multiply the tops and multiply the bottoms: 3/4 × 2/5 = 6/20 = **3/10**. You can simplify first by cancelling.",
+        "**A fraction of an amount:** divide by the bottom, multiply by the top: 3/5 of 40 = 40 ÷ 5 × 3 = **24**.",
+        "**Dividing:** **keep** the first fraction, **change** ÷ to ×, **flip** the second: 3/4 ÷ 1/2 = 3/4 × 2/1 = 6/4 = **1 1/2**.",
+        "**Improper fractions** (top bigger than bottom) can be written as **mixed numbers**: 7/4 = 1 3/4. Both are fine as long as they are simplified.",
+        "Always **simplify** your answer at the end."
+      ],
+      "keywords": [
+        [
+          "common denominator",
+          "a shared bottom number, e.g. 12 for thirds and quarters"
+        ],
+        [
+          "improper fraction",
+          "a fraction whose top is bigger than its bottom, e.g. 7/4"
+        ],
+        [
+          "mixed number",
+          "a whole number and a fraction, e.g. 1 3/4"
+        ],
+        [
+          "reciprocal",
+          "a fraction flipped over: the reciprocal of 2/3 is 3/2"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "fc-g1",
+          "type": "short",
+          "gen": "fc-add"
+        },
+        {
+          "id": "fc-g2",
+          "type": "short",
+          "gen": "fc-add"
+        },
+        {
+          "id": "fc-g3",
+          "type": "short",
+          "gen": "fc-add"
+        },
+        {
+          "id": "fc-g4",
+          "type": "short",
+          "gen": "fc-sub"
+        },
+        {
+          "id": "fc-g5",
+          "type": "short",
+          "gen": "fc-sub"
+        },
+        {
+          "id": "fc-g6",
+          "type": "short",
+          "gen": "fc-sub"
+        },
+        {
+          "id": "fc-g7",
+          "type": "short",
+          "gen": "fc-mul"
+        },
+        {
+          "id": "fc-g8",
+          "type": "short",
+          "gen": "fc-mul"
+        },
+        {
+          "id": "fc-g9",
+          "type": "short",
+          "gen": "fc-mul"
+        },
+        {
+          "id": "fc-g10",
+          "type": "short",
+          "gen": "fc-div"
+        },
+        {
+          "id": "fc-g11",
+          "type": "short",
+          "gen": "fc-div"
+        },
+        {
+          "id": "fc-g12",
+          "type": "short",
+          "gen": "fc-div"
+        },
+        {
+          "id": "fc-g13",
+          "type": "short",
+          "gen": "fc-mixed"
+        },
+        {
+          "id": "fc-g14",
+          "type": "short",
+          "gen": "fc-mixed"
+        },
+        {
+          "id": "fc-g15",
+          "type": "short",
+          "gen": "fc-of"
+        },
+        {
+          "id": "fc-g16",
+          "type": "short",
+          "gen": "fc-of"
+        },
+        {
+          "id": "fc-01",
+          "type": "tf",
+          "stem": "1/2 + 1/3 = 2/5",
+          "answer": false,
+          "explain": "False — you can't add the bottoms. 1/2 + 1/3 = 3/6 + 2/6 = 5/6."
+        },
+        {
+          "id": "fc-02",
+          "type": "mcq",
+          "stem": "What is the first step in working out 2/3 ÷ 3/4?",
+          "answer": "Change it to 2/3 × 4/3",
+          "choices": [
+            "Change it to 3/2 × 3/4",
+            "Make the denominators the same and add",
+            "Divide 2 by 3 and 3 by 4"
+          ],
+          "explain": "Keep 2/3, change ÷ to ×, flip 3/4 to 4/3: 2/3 × 4/3 = 8/9."
+        },
+        {
+          "id": "fc-03",
+          "type": "explain",
+          "marks": 2,
+          "stem": "Explain why 1/4 + 1/4 is not 2/8.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "you add the numerators but keep the denominator: 1/4 + 1/4 = 2/4 (= 1/2)"
+              },
+              {
+                "point": "2/8 = 1/4, which is smaller than what you started with / adding can't give a smaller answer"
+              },
+              {
+                "point": "the denominator says the size of the pieces, which doesn't change"
+              }
+            ],
+            "award": {
+              "1": "the right answer 2/4 (or 1/2) or one correct reason",
+              "2": "a clear reason and the right answer"
+            },
+            "modelAnswer": "Quarters are the size of the pieces; two quarters are still quarters, so 1/4 + 1/4 = 2/4 = 1/2. 2/8 is only 1/4 — smaller than one of the pieces you added, which can't be right."
+          }
         }
       ]
     }

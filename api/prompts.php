@@ -136,6 +136,8 @@ function ks3_teacher_prompt(string $level): ?string {
       'Where the scheme asks for evidence or a quotation, a point without one does not earn that mark; a quotation alone without saying what it shows does not earn an explanation mark. Spelling, punctuation and grammar count only when the question is about them or the scheme says so.'],
     'ks3-citizenship' => ['citizenship', 'a question about democracy, Parliament, rights and responsibilities, the law, identity and communities, or money',
       'Where the scheme asks the pupil to give a view, any reasonable view earns the mark when it is backed by a reason; never mark a pupil down for which side they take. A wrong fact (e.g. the House of Lords being elected, the wrong voting age) does not earn the point.'],
+    'ks3-geography' => ['geography', 'a question about places, physical or human processes (glaciers, weather, deserts), how people live in an environment, maps, data or fieldwork',
+      'Where the scheme asks for a process, the steps must be in a sensible order and named correctly (e.g. plucking, condensation); a named place or example earns a mark only where the scheme asks for one. A wrong fact (e.g. rain caused by air sinking) does not earn the point.'],
     'ks3-computing' => ['computing', 'a question about computer systems, binary, algorithms, programming, networks or staying safe online',
       'Accept the pupil\'s own wording and informal notation (e.g. pseudocode, "if…then") when the meaning is clear, but a wrong technical fact (e.g. RAM keeping data when the power is off, a wrong binary value) does not earn the point.'],
   ][$level] ?? null;
@@ -160,7 +162,7 @@ function build_mark_request(array $p): array {
      "ks3-rs": Year 7 Religious Studies (Secondary → RS → Longer answers), same rules;
      "ks3-maths": Year 7 maths (Secondary → Maths → Fix my test → Longer answers), same rules;
      "ks3-history": Year 7 history (Secondary → History → Longer answers), same rules;
-     "ks3-english" / "ks3-citizenship" / "ks3-computing": Year 7 English, citizenship, computing, same rules */
+     "ks3-english" / "ks3-citizenship" / "ks3-computing" / "ks3-geography": Year 7 English, citizenship, computing, geography, same rules */
   $level = $p['level'] ?? '';
   $rs = $level === 'ks3-rs';
   $maths = $level === 'ks3-maths';

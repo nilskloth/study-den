@@ -84,7 +84,7 @@ export const MATHS = {
 export const GEOGRAPHY = {
   code: "geography", label: "Geography", subject: "geography", theme: "geography",
   route: "#/secondary/geography", base: "data/content/secondary/geography",
-  title: "Geography revision", noun: "geography", mode: "geography", paperId: "geography",
+  title: "Geography revision", noun: "geography", mode: "geography", paperId: "geography", aiLevel: "ks3-geography",
   typeHint: "Type your answers — spelling slips are forgiven. Grid references are just the numbers (e.g. 2443); directions can be short (e.g. NE).",
   /* grid references and compass directions first, then words as in science */
   judge: (q, typed) => checkGeog(q, typed) || judgeTyped(q, typed),
@@ -98,7 +98,7 @@ export const RS = {
   title: "RS revision", noun: "RS", mode: "rs", paperId: "rs", aiLevel: "ks3-rs",
   labelTitle: "Name the symbols", labelText: "Fill in every symbol on one god's picture, then check them all.",
   typeHint: "Type your answers — spelling slips are forgiven, but you'll see the proper spelling.",
-  setupText: "Hinduism and Judaism: each topic has key facts and key words; the Hindu gods' pictures show their symbols. Longer answers are marked like the test."
+  setupText: "Hinduism and Judaism, then Buddhism, Christianity, Islam and Sikhism for spring and summer: each topic has key facts and key words; the Hindu gods' pictures show their symbols. Longer answers are marked like the test."
 };
 export const HISTORY = {
   code: "history", label: "History", subject: "history", theme: "history",

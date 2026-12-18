@@ -18,6 +18,11 @@
               "3x + 12" = "12 + 3x"; brackets left or uncollected terms get a tip
      factor   algebra factorised fully: "6(x + 2)", not "2(3x + 6)"
      alg      any expression equal to the answer
+     frac     a fraction, mixed number or whole number, compared by value:
+              "5/4" = "1 1/4" (a mixed number needs the space; "11/4" is
+              eleven quarters). An equal value not in its simplest form
+              ("6/8") or written as a decimal gets one more go with a tip
+              (again); q.answer is always written in its simplest form
    q.accept[] always counts too (compared as text).
    ========================================================= */
 
@@ -88,12 +93,48 @@ function canonExpr(s) {
 /* text: no spaces, "10.00" = "10:00", a final full stop doesn't matter */
 const canonText = s => base(s).replace(/(\d)\.(\d\d)\b/g, "$1:$2").replace(/\.$/, "").replace(/[\s!']/g, "");
 
+/* "3/4", "-1 1/2", "5", "½", "0.75" → { n, d, kind: int|frac|mixed|dec }; null otherwise */
+const VULGAR = { "½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3", "⅕": "1/5", "⅛": "1/8" };
+const gcdInt = (a, b) => (b ? gcdInt(b, a % b) : Math.abs(a));
+export function toFraction(s) {
+  const t = base(s).replace(/[⁄∕÷]/g, "/").replace(/(\d?)\s*([½¼¾⅓⅔⅕⅛])/g, (_, w, v) => (w ? `${w} ` : "") + VULGAR[v]).trim();
+  let m;
+  if ((m = t.match(/^(-?)\s*(\d+)$/))) return { n: (m[1] ? -1 : 1) * Number(m[2]), d: 1, kind: "int" };
+  if ((m = t.match(/^(-?)\s*(\d+)\s*\/\s*(\d+)$/)) && Number(m[3]) > 0) return { n: (m[1] ? -1 : 1) * Number(m[2]), d: Number(m[3]), kind: "frac" };
+  if ((m = t.match(/^(-?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/)) && Number(m[4]) > 0 && Number(m[3]) < Number(m[4])) {
+    const d = Number(m[4]);
+    return { n: (m[1] ? -1 : 1) * (Number(m[2]) * d + Number(m[3])), d, kind: "mixed", part: Number(m[3]) };
+  }
+  if ((m = t.match(/^(-?)\s*(\d*)\.(\d+)$/)) && m[3].length <= 9) {
+    const d = 10 ** m[3].length;
+    return { n: (m[1] ? -1 : 1) * (Number(m[2] || 0) * d + Number(m[3])), d, kind: "dec" };
+  }
+  return null;
+}
+
+function checkFrac(q, typed) {
+  if ((q.accept || []).some(a => canonText(a) === canonText(typed))) return { ok: true };
+  const want = toFraction(q.answer), got = toFraction(typed);
+  if (!want || !got) return { ok: false };
+  if (got.n * want.d === want.n * got.d) {
+    if (got.kind === "dec" && want.kind !== "dec") return { ok: false, again: true, tip: "Right value — now write it as a fraction." };
+    const top = got.kind === "mixed" ? got.part : got.n;
+    if (got.kind !== "int" && got.kind !== "dec" && (gcdInt(top, got.d) > 1 || got.d === 1)) {
+      return { ok: false, again: true, tip: "Right value — but simplify it fully: divide the top and bottom by their highest common factor." };
+    }
+    return { ok: true };
+  }
+  if (want.n !== 0 && got.n * want.d === -want.n * got.d) return { ok: false, tip: "Check the sign — is it positive or negative?" };
+  return { ok: false };
+}
+
 const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 export function checkMaths(q, typed) {
   const given = base(typed);
   if (!given) return { ok: false };
   if (q.match === "expand" || q.match === "factor" || q.match === "alg") return checkAlgebra(q, typed);
+  if (q.match === "frac") return checkFrac(q, typed);
   if ([q.answer, ...(q.accept || [])].some(a => canonText(a) === canonText(given))) return { ok: true };
 
   if (q.match === "set" || q.match === "list") {

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" class="sci-fig " role="img">
+  <style>
+    text { font-family: Andika, 'Comic Sans MS', system-ui, sans-serif; font-size: 13px; fill: #17181a; }
+    .cap { font-size: 12px; fill: #5c5f63; }
+    .sea-name { font-style: italic; fill: #2c5c80; }
+    .lbl .leader { stroke: #3d4248; stroke-width: 1.3; fill: none; }
+    .lbl .dot { fill: #3d4248; }
+    .lbl .name { font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,0.85); stroke-width: 3px; }
+    .lbl .letter { display: none; }
+    .lbl .letter circle { fill: #17181a; }
+    .lbl .letter text { fill: #fff; font-weight: 700; font-size: 12px; }
+    .quiz .lbl .name { display: none; }
+    .quiz .lbl .letter { display: block; }
+    .lbl.ask .leader { stroke: #c0392b; stroke-width: 2.5; }
+    .lbl.ask .dot { fill: #c0392b; r: 6; }
+    .lbl.ask .letter circle { fill: #c0392b; }
+  </style>
+<rect x="0" y="0" width="560" height="440" fill="#f4f8fb"/>
+  <ellipse cx="190" cy="150" rx="28" ry="20" transform="rotate(-15 190 150)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="160.56" y="154" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">984</text><ellipse cx="190" cy="150" rx="52" ry="38" transform="rotate(-15 190 150)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="137.04" y="154" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">988</text><ellipse cx="190" cy="150" rx="78" ry="58" transform="rotate(-15 190 150)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="111.56" y="154" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">992</text><ellipse cx="190" cy="150" rx="106" ry="80" transform="rotate(-15 190 150)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="84.12" y="154" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">996</text><ellipse cx="190" cy="150" rx="136" ry="104" transform="rotate(-15 190 150)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="54.72" y="154" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">1000</text>
+  <ellipse cx="465" cy="345" rx="34" ry="24" transform="rotate(10 465 345)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="429.34000000000003" y="349" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">1028</text><ellipse cx="465" cy="345" rx="64" ry="46" transform="rotate(10 465 345)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="399.64" y="349" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">1024</text><ellipse cx="465" cy="345" rx="94" ry="68" transform="rotate(10 465 345)" fill="none" stroke="#55697a" stroke-width="1.3"/><text class="cap" x="369.94" y="349" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">1020</text>
+  <text x="190" y="158" text-anchor="middle" font-size="26" font-weight="700" style="fill:#c0392b">L</text>
+  <text x="465" y="353" text-anchor="middle" font-size="26" font-weight="700" style="fill:#1d6fb8">H</text>
+  <path d="M196,156L222,186L244,206" fill="none" stroke="#8e44ad" stroke-width="3" stroke-linejoin="round"/><path d="M199.3,159.8L212.2,157.9L208.4,170.4Z" fill="#8e44ad"/><path d="M225.7,189.4A7,7 0 0,1 236.1,198.8Z" fill="#8e44ad"/>
+  <path d="M244,206L292,214L340,236L372,270" fill="none" stroke="#c0392b" stroke-width="3" stroke-linejoin="round"/><path d="M248.9,206.8A7,7 0 0,1 262.7,209.1Z" fill="#c0392b"/><path d="M274.6,211.1A7,7 0 0,1 288.4,213.4Z" fill="#c0392b"/><path d="M296.5,216.1A7,7 0 0,1 309.3,221.9Z" fill="#c0392b"/><path d="M320.2,226.9A7,7 0 0,1 332.9,232.7Z" fill="#c0392b"/><path d="M343.4,239.6A7,7 0 0,1 353,249.8Z" fill="#c0392b"/><path d="M361.2,258.6A7,7 0 0,1 370.8,268.8Z" fill="#c0392b"/>
+  <path d="M244,206L236,252L214,300L182,342L150,372" fill="none" stroke="#1d6fb8" stroke-width="3" stroke-linejoin="round"/><path d="M243.1,210.9L252.8,219.7L240.7,224.7Z" fill="#1d6fb8"/><path d="M238.7,236.5L248.3,245.3L236.3,250.3Z" fill="#1d6fb8"/><path d="M233.9,256.5L241,267.5L228.1,269.3Z" fill="#1d6fb8"/><path d="M223.1,280.2L230.2,291.1L217.3,292.9Z" fill="#1d6fb8"/><path d="M211,304L215.5,316.2L202.5,315.1Z" fill="#1d6fb8"/><path d="M195.2,324.7L199.7,336.9L186.7,335.8Z" fill="#1d6fb8"/><path d="M178.4,345.4L180.8,358.2L168.1,355Z" fill="#1d6fb8"/>
+  <text class="cap" x="550" y="20" text-anchor="end">Pressure in millibars (mb)</text>
+  
+  <g class="lbl" data-part="low">
+    <line class="leader" x1="110" y1="40" x2="190" y2="138"/>
+    <circle class="dot" cx="190" cy="138" r="3.5"/>
+    <text class="name" x="110" y="34.5" text-anchor="middle">Low pressure</text>
+    <g class="letter"><circle cx="110" cy="30" r="10"/><text x="110" y="34.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="high">
+    <line class="leader" x1="470" y1="220" x2="465" y2="333"/>
+    <circle class="dot" cx="465" cy="333" r="3.5"/>
+    <text class="name" x="470" y="214.5" text-anchor="middle">High pressure</text>
+    <g class="letter"><circle cx="470" cy="210" r="10"/><text x="470" y="214.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="isobar">
+    <line class="leader" x1="355.4" y1="60" x2="205.6" y2="68"/>
+    <circle class="dot" cx="205.6" cy="68" r="3.5"/>
+    <text class="name" x="380" y="64.5" text-anchor="middle">Isobar</text>
+    <g class="letter"><circle cx="380" cy="60" r="10"/><text x="380" y="64.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="occluded-front">
+    <line class="leader" x1="80" y1="240" x2="222" y2="186"/>
+    <circle class="dot" cx="222" cy="186" r="3.5"/>
+    <text class="name" x="80" y="254.5" text-anchor="middle">Occluded front</text>
+    <g class="letter"><circle cx="80" cy="250" r="10"/><text x="80" y="254.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="warm-front">
+    <line class="leader" x1="440" y1="170" x2="340" y2="236"/>
+    <circle class="dot" cx="340" cy="236" r="3.5"/>
+    <text class="name" x="440" y="164.5" text-anchor="middle">Warm front</text>
+    <g class="letter"><circle cx="440" cy="160" r="10"/><text x="440" y="164.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="cold-front">
+    <line class="leader" x1="70" y1="370" x2="182" y2="342"/>
+    <circle class="dot" cx="182" cy="342" r="3.5"/>
+    <text class="name" x="70" y="384.5" text-anchor="middle">Cold front</text>
+    <g class="letter"><circle cx="70" cy="380" r="10"/><text x="70" y="384.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="warm-sector">
+    <line class="leader" x1="330" y1="400" x2="276" y2="268"/>
+    <circle class="dot" cx="276" cy="268" r="3.5"/>
+    <text class="name" x="330" y="414.5" text-anchor="middle">Warm sector</text>
+    <g class="letter"><circle cx="330" cy="410" r="10"/><text x="330" y="414.5" text-anchor="middle"></text></g>
+  </g>
+</svg>

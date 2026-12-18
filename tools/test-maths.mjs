@@ -90,12 +90,28 @@ const cases = [
   [Q("20 − (8 − 2) = 14", { match: "expr" }), "20-(8-2)", true],
   [Q("3"), "±3", false], [Q("10"), "+-10", false], [Q("10"), "+/- 10", false],
   [Q("10:00 am", { accept: ["10am", "10:00"] }), "10.00", true], [Q("10:00 am", { accept: ["10am"] }), "10 AM", true],
-  [Q("0.06", { accept: ["6 hundredths"] }), "6 Hundredths", true]
+  [Q("0.06", { accept: ["6 hundredths"] }), "6 Hundredths", true],
+  /* fractions (match "frac"): any equal value in its simplest form */
+  [Q("3/4", { match: "frac" }), "3/4", true], [Q("3/4", { match: "frac" }), "3 / 4", true], [Q("3/4", { match: "frac" }), "¾", true],
+  [Q("3/4", { match: "frac" }), "6/8", false], [Q("3/4", { match: "frac" }), "0.75", false], [Q("3/4", { match: "frac" }), "4/3", false],
+  [Q("1 1/4", { match: "frac" }), "5/4", true], [Q("1 1/4", { match: "frac" }), "1 1/4", true], [Q("1 1/4", { match: "frac" }), "1¼", true],
+  [Q("1 1/4", { match: "frac" }), "11/4", false], [Q("1 1/4", { match: "frac" }), "1 2/8", false], [Q("1 1/4", { match: "frac" }), "10/8", false],
+  [Q("2", { match: "frac" }), "2", true], [Q("2", { match: "frac" }), "4/2", false], [Q("2", { match: "frac" }), "2/1", false],
+  [Q("−1/2", { match: "frac" }), "-1/2", true], [Q("−1/2", { match: "frac" }), "1/2", false], [Q("3/4", { match: "frac" }), "three quarters", false],
+  /* coordinates, percentages and areas are compared as text, with their accept forms */
+  [Q("(3, −2)", { accept: ["3, −2"] }), "(3,-2)", true], [Q("(3, −2)", { accept: ["3, −2"] }), "3, -2", true], [Q("(3, −2)", { accept: ["3, −2"] }), "(-2, 3)", false],
+  [Q("x = −3"), "x=-3", true], [Q("x = −3"), "X = -3", true], [Q("x = −3"), "y = -3", false],
+  [Q("35%", { accept: ["35"] }), "35 %", true], [Q("35%", { accept: ["35"] }), "35", true], [Q("35%", { accept: ["35"] }), "0.35", false],
+  [Q("24 cm²", { accept: ["24", "24 cm2", "24 cm^2"] }), "24cm²", true], [Q("24 cm²", { accept: ["24", "24 cm2", "24 cm^2"] }), "24 cm^2", true],
+  [Q("24 cm²", { accept: ["24", "24 cm2", "24 cm^2"] }), "24 cm", false]
 ];
 cases.forEach(([q, typed, want]) => ok(checkMaths(q, typed).ok === want, `checkMaths("${q.answer}", "${typed}") should be ${want}`));
 ok(/sign/.test(checkMaths(Q("−7"), "7").tip || ""), "sign tip");
 ok(/prime/.test(checkMaths(Q("2² × 3²", { match: "product" }), "4 × 9").tip || ""), "not-prime tip");
 ok(/zero/.test(checkMaths(Q("8.0", { exact: true }), "8").tip || ""), "decimal place tip");
+ok(checkMaths(Q("3/4", { match: "frac" }), "6/8").again && /simplify/.test(checkMaths(Q("3/4", { match: "frac" }), "6/8").tip), "simplify tip + another go");
+ok(checkMaths(Q("3/4", { match: "frac" }), "0.75").again && /fraction/.test(checkMaths(Q("3/4", { match: "frac" }), "0.75").tip), "write-as-a-fraction tip");
+ok(!checkMaths(Q("3/4", { match: "frac" }), "4/5").again, "a wrong value gets no second go");
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

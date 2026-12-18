@@ -140,31 +140,53 @@
       "items": [
        {
         "id": "hi-b1",
-        "text": "I can explain what made a good king in the Middle Ages."
+        "text": "I can explain what made a good king in the Middle Ages.",
+        "topics": [
+         "king-john"
+        ]
        },
        {
         "id": "hi-b2",
-        "text": "I can use events from John's reign as evidence to judge him as a king."
+        "text": "I can use events from John's reign as evidence to judge him as a king.",
+        "topics": [
+         "king-john"
+        ]
        },
        {
         "id": "hi-b3",
-        "text": "I can explain what kind of sources tell us about King John, and how reliable they are."
+        "text": "I can explain what kind of sources tell us about King John, and how reliable they are.",
+        "topics": [
+         "john-sources"
+        ]
        },
        {
         "id": "hi-b4",
-        "text": "I can explain the different views of King John — and give my own."
+        "text": "I can explain the different views of King John — and give my own.",
+        "topics": [
+         "john-sources"
+        ]
        },
        {
         "id": "hi-b5",
-        "text": "I know the basics of the Reformation and the Renaissance and how they might change England."
+        "text": "I know the basics of the Reformation and the Renaissance and how they might change England.",
+        "topics": [
+         "reformation"
+        ]
        },
        {
         "id": "hi-b6",
-        "text": "I can explain the changes Henry VIII and Elizabeth I made, and why they mattered."
+        "text": "I can explain the changes Henry VIII and Elizabeth I made, and why they mattered.",
+        "topics": [
+         "henry8",
+         "elizabeth"
+        ]
        },
        {
         "id": "hi-b7",
-        "text": "I can compare how much Henry's and Elizabeth's changes mattered, thinking about the times and about gender."
+        "text": "I can compare how much Henry's and Elizabeth's changes mattered, thinking about the times and about gender.",
+        "topics": [
+         "elizabeth"
+        ]
        },
        {
         "id": "hi-b8",
@@ -176,7 +198,10 @@
        },
        {
         "id": "hi-b9",
-        "text": "I can judge a monarch of my choice, using John, Henry and Elizabeth as examples."
+        "text": "I can judge a monarch of my choice, using John, Henry and Elizabeth as examples.",
+        "topics": [
+         "elizabeth"
+        ]
        }
       ]
      },
@@ -185,11 +210,18 @@
       "items": [
        {
         "id": "hi-b10",
-        "text": "Was King John good, bad or unlucky?"
+        "text": "Was King John good, bad or unlucky?",
+        "topics": [
+         "king-john",
+         "john-sources"
+        ]
        },
        {
         "id": "hi-b11",
-        "text": "Was it harder to be a female ruler in Tudor times?"
+        "text": "Was it harder to be a female ruler in Tudor times?",
+        "topics": [
+         "elizabeth"
+        ]
        }
       ]
      }
@@ -232,23 +264,45 @@
       "items": [
        {
         "id": "hi-c1",
-        "text": "I can explain why the Black Death and the Industrial Revolution happened — sorting, ranking and linking causes."
+        "text": "I can explain why the Black Death and the Industrial Revolution happened — sorting, ranking and linking causes.",
+        "topics": [
+         "black-death-causes",
+         "industrial-causes",
+         "history-skills"
+        ]
        },
        {
         "id": "hi-c2",
-        "text": "I can pick the right facts about medieval England, Tang China, the Industrial Revolution and the Black Death for my writing."
+        "text": "I can pick the right facts about medieval England, Tang China, the Industrial Revolution and the Black Death for my writing.",
+        "topics": [
+         "history-skills",
+         "black-death-causes",
+         "tang-china",
+         "industrial-causes"
+        ]
        },
        {
         "id": "hi-c3",
-        "text": "I can back up my explanations with detail and evidence."
+        "text": "I can back up my explanations with detail and evidence.",
+        "topics": [
+         "history-skills",
+         "black-death-effects",
+         "industrial-society"
+        ]
        },
        {
         "id": "hi-c4",
-        "text": "I can compare change in Tang China and medieval England, and link changes across times and places."
+        "text": "I can compare change in Tang China and medieval England, and link changes across times and places.",
+        "topics": [
+         "tang-china"
+        ]
        },
        {
         "id": "hi-c5",
-        "text": "I can judge how significant the Black Death was, using criteria I choose."
+        "text": "I can judge how significant the Black Death was, using criteria I choose.",
+        "topics": [
+         "black-death-effects"
+        ]
        },
        {
         "id": "hi-c6",
@@ -266,7 +320,10 @@
        },
        {
         "id": "hi-c8",
-        "text": "I can write a story about the past using real historical detail."
+        "text": "I can write a story about the past using real historical detail.",
+        "topics": [
+         "history-skills"
+        ]
        }
       ]
      },
@@ -275,11 +332,18 @@
       "items": [
        {
         "id": "hi-c9",
-        "text": "How alike were medieval England and Tang China?"
+        "text": "How alike were medieval England and Tang China?",
+        "topics": [
+         "tang-china"
+        ]
        },
        {
         "id": "hi-c10",
-        "text": "How much did the Black Death and the Industrial Revolution change society?"
+        "text": "How much did the Black Death and the Industrial Revolution change society?",
+        "topics": [
+         "black-death-effects",
+         "industrial-society"
+        ]
        }
       ]
      }
@@ -400,31 +464,47 @@
         "id": "ge-b1",
         "text": "I can describe the main features of glacial and desert places.",
         "topics": [
-         "antarctica"
+         "antarctica",
+         "corries",
+         "deserts"
         ]
        },
        {
         "id": "ge-b2",
-        "text": "I can explain how a corrie forms, and one kind of glacial erosion."
+        "text": "I can explain how a corrie forms, and one kind of glacial erosion.",
+        "topics": [
+         "corries"
+        ]
        },
        {
         "id": "ge-b3",
-        "text": "I can say what tundra and taiga are and find them on a map."
+        "text": "I can say what tundra and taiga are and find them on a map.",
+        "topics": [
+         "tundra-taiga"
+        ]
        },
        {
         "id": "ge-b4",
-        "text": "I can explain how the Inuit survive in the Arctic."
+        "text": "I can explain how the Inuit survive in the Arctic.",
+        "topics": [
+         "inuit"
+        ]
        },
        {
         "id": "ge-b5",
         "text": "I can give two ways plants and animals are adapted to cold and to hot places.",
         "topics": [
-         "antarctica"
+         "antarctica",
+         "tundra-taiga",
+         "deserts"
         ]
        },
        {
         "id": "ge-b6",
-        "text": "I can write about what happened to the Ice Man, using geography."
+        "text": "I can write about what happened to the Ice Man, using geography.",
+        "topics": [
+         "ice-man"
+        ]
        },
        {
         "id": "ge-b7",
@@ -435,11 +515,17 @@
        },
        {
         "id": "ge-b8",
-        "text": "I can explain how people survive in hot deserts."
+        "text": "I can explain how people survive in hot deserts.",
+        "topics": [
+         "deserts"
+        ]
        },
        {
         "id": "ge-b9",
-        "text": "I can explain what causes desertification and how to slow it down."
+        "text": "I can explain what causes desertification and how to slow it down.",
+        "topics": [
+         "desertification"
+        ]
        }
       ]
      }
@@ -470,31 +556,53 @@
       "items": [
        {
         "id": "ge-c1",
-        "text": "I can tell weather and climate apart."
+        "text": "I can tell weather and climate apart.",
+        "topics": [
+         "weather-climate"
+        ]
        },
        {
         "id": "ge-c2",
-        "text": "I can name weather instruments and describe how weather is measured."
+        "text": "I can name weather instruments and describe how weather is measured.",
+        "topics": [
+         "weather-climate"
+        ]
        },
        {
         "id": "ge-c3",
-        "text": "I can read a weather (synoptic) chart using its key."
+        "text": "I can read a weather (synoptic) chart using its key.",
+        "topics": [
+         "synoptic"
+        ]
        },
        {
         "id": "ge-c4",
-        "text": "I can explain how clouds and rain form."
+        "text": "I can explain how clouds and rain form.",
+        "topics": [
+         "rain"
+        ]
        },
        {
         "id": "ge-c5",
-        "text": "I can use mean, median and mode on weather data."
+        "text": "I can use mean, median and mode on weather data.",
+        "topics": [
+         "weather-data"
+        ]
        },
        {
         "id": "ge-c6",
-        "text": "I can collect fieldwork data, draw graphs and answer an enquiry question with it."
+        "text": "I can collect fieldwork data, draw graphs and answer an enquiry question with it.",
+        "topics": [
+         "fieldwork",
+         "weather-data"
+        ]
        },
        {
         "id": "ge-c7",
-        "text": "I can describe the weather as a depression passes over."
+        "text": "I can describe the weather as a depression passes over.",
+        "topics": [
+         "depressions"
+        ]
        }
       ]
      }
@@ -639,23 +747,38 @@
       "items": [
        {
         "id": "rs-b1",
-        "text": "I can explain the key words of the Buddhist beliefs topic."
+        "text": "I can explain the key words of the Buddhist beliefs topic.",
+        "topics": [
+         "b-keywords"
+        ]
        },
        {
         "id": "rs-b2",
-        "text": "I can explain why key events in the Buddha's life matter to Buddhists."
+        "text": "I can explain why key events in the Buddha's life matter to Buddhists.",
+        "topics": [
+         "b-life"
+        ]
        },
        {
         "id": "rs-b3",
-        "text": "I understand how different kinds of Buddhists differ."
+        "text": "I understand how different kinds of Buddhists differ.",
+        "topics": [
+         "b-types"
+        ]
        },
        {
         "id": "rs-b4",
-        "text": "I can explain what Buddhists basically believe."
+        "text": "I can explain what Buddhists basically believe.",
+        "topics": [
+         "b-beliefs"
+        ]
        },
        {
         "id": "rs-b5",
-        "text": "I can retell stories from the Buddhist holy books."
+        "text": "I can retell stories from the Buddhist holy books.",
+        "topics": [
+         "b-stories"
+        ]
        }
       ]
      },
@@ -664,27 +787,45 @@
       "items": [
        {
         "id": "rs-b6",
-        "text": "I can explain the key words of the Christian beliefs topic."
+        "text": "I can explain the key words of the Christian beliefs topic.",
+        "topics": [
+         "c-keywords"
+        ]
        },
        {
         "id": "rs-b7",
-        "text": "I can describe the Trinity."
+        "text": "I can describe the Trinity.",
+        "topics": [
+         "c-trinity"
+        ]
        },
        {
         "id": "rs-b8",
-        "text": "I can explain why key events in Jesus's life matter to Christians."
+        "text": "I can explain why key events in Jesus's life matter to Christians.",
+        "topics": [
+         "c-jesus"
+        ]
        },
        {
         "id": "rs-b9",
-        "text": "I can describe the two greatest commandments."
+        "text": "I can describe the two greatest commandments.",
+        "topics": [
+         "c-commandments"
+        ]
        },
        {
         "id": "rs-b10",
-        "text": "I can describe what Christians believe about life after death."
+        "text": "I can describe what Christians believe about life after death.",
+        "topics": [
+         "c-afterlife"
+        ]
        },
        {
         "id": "rs-b11",
-        "text": "I understand how different groups of Christians differ."
+        "text": "I understand how different groups of Christians differ.",
+        "topics": [
+         "c-denominations"
+        ]
        }
       ]
      }
@@ -707,23 +848,38 @@
       "items": [
        {
         "id": "rs-c1",
-        "text": "I can explain the key words of the Muslim beliefs topic."
+        "text": "I can explain the key words of the Muslim beliefs topic.",
+        "topics": [
+         "i-keywords"
+        ]
        },
        {
         "id": "rs-c2",
-        "text": "I can describe Tawhid, Risalah and Akhirah."
+        "text": "I can describe Tawhid, Risalah and Akhirah.",
+        "topics": [
+         "i-tawhid"
+        ]
        },
        {
         "id": "rs-c3",
-        "text": "I can explain why key events in the Prophet Muhammad's life matter to Muslims."
+        "text": "I can explain why key events in the Prophet Muhammad's life matter to Muslims.",
+        "topics": [
+         "i-muhammad"
+        ]
        },
        {
         "id": "rs-c4",
-        "text": "I understand how different groups of Muslims differ."
+        "text": "I understand how different groups of Muslims differ.",
+        "topics": [
+         "i-groups"
+        ]
        },
        {
         "id": "rs-c5",
-        "text": "I can retell stories from the Qur'an."
+        "text": "I can retell stories from the Qur'an.",
+        "topics": [
+         "i-stories"
+        ]
        }
       ]
      },
@@ -732,19 +888,31 @@
       "items": [
        {
         "id": "rs-c6",
-        "text": "I can explain the key words of the Sikh beliefs topic."
+        "text": "I can explain the key words of the Sikh beliefs topic.",
+        "topics": [
+         "s-keywords"
+        ]
        },
        {
         "id": "rs-c7",
-        "text": "I can describe the key beliefs of Sikhism."
+        "text": "I can describe the key beliefs of Sikhism.",
+        "topics": [
+         "s-beliefs"
+        ]
        },
        {
         "id": "rs-c8",
-        "text": "I can explain why Guru Nanak's life and the ten Gurus matter to Sikhs."
+        "text": "I can explain why Guru Nanak's life and the ten Gurus matter to Sikhs.",
+        "topics": [
+         "s-gurus"
+        ]
        },
        {
         "id": "rs-c9",
-        "text": "I can retell stories from the Guru Granth Sahib."
+        "text": "I can retell stories from the Guru Granth Sahib.",
+        "topics": [
+         "s-stories"
+        ]
        }
       ]
      }
@@ -1387,7 +1555,10 @@
        },
        {
         "id": "ma-b3",
-        "text": "I can show expressions with arrays and bar models."
+        "text": "I can show expressions with arrays and bar models.",
+        "topics": [
+         "bar-models"
+        ]
        },
        {
         "id": "ma-b4",
@@ -1406,23 +1577,38 @@
        },
        {
         "id": "ma-b6",
-        "text": "I can use corresponding, alternate and co-interior angles."
+        "text": "I can use corresponding, alternate and co-interior angles.",
+        "topics": [
+         "parallel"
+        ]
        },
        {
         "id": "ma-b7",
-        "text": "I can sort polygons by symmetry, diagonals and parallel sides."
+        "text": "I can sort polygons by symmetry, diagonals and parallel sides.",
+        "topics": [
+         "polygons"
+        ]
        },
        {
         "id": "ma-b8",
-        "text": "I can construct triangles and quadrilaterals with ruler, protractor and compasses."
+        "text": "I can construct triangles and quadrilaterals with ruler, protractor and compasses.",
+        "topics": [
+         "constructions"
+        ]
        },
        {
         "id": "ma-b9",
-        "text": "I can name the parts of a circle."
+        "text": "I can name the parts of a circle.",
+        "topics": [
+         "circles"
+        ]
        },
        {
         "id": "ma-b10",
-        "text": "I can recognise congruent shapes."
+        "text": "I can recognise congruent shapes.",
+        "topics": [
+         "congruence"
+        ]
        }
       ]
      }
@@ -1445,31 +1631,52 @@
       "items": [
        {
         "id": "ma-c1",
-        "text": "I can find the midpoint of a line and use it to find other points."
+        "text": "I can find the midpoint of a line and use it to find other points.",
+        "topics": [
+         "midpoints"
+        ]
        },
        {
         "id": "ma-c2",
-        "text": "I can recognise and plot horizontal and vertical lines."
+        "text": "I can recognise and plot horizontal and vertical lines.",
+        "topics": [
+         "xy-lines"
+        ]
        },
        {
         "id": "ma-c3",
-        "text": "I can find perimeter and area with the right units."
+        "text": "I can find perimeter and area with the right units.",
+        "topics": [
+         "perimeter-area"
+        ]
        },
        {
         "id": "ma-c4",
-        "text": "I can do and describe reflections, rotations, translations and enlargements."
+        "text": "I can do and describe reflections, rotations, translations and enlargements.",
+        "topics": [
+         "transformations"
+        ]
        },
        {
         "id": "ma-c5",
-        "text": "I can find equivalent fractions."
+        "text": "I can find equivalent fractions.",
+        "topics": [
+         "fdp"
+        ]
        },
        {
         "id": "ma-c6",
-        "text": "I can convert between fractions, decimals and percentages."
+        "text": "I can convert between fractions, decimals and percentages.",
+        "topics": [
+         "fdp"
+        ]
        },
        {
         "id": "ma-c7",
-        "text": "I can add, subtract, multiply and divide fractions."
+        "text": "I can add, subtract, multiply and divide fractions.",
+        "topics": [
+         "fraction-calc"
+        ]
        }
       ]
      }

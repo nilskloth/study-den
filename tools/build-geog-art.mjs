@@ -384,6 +384,235 @@ files["grid6"] = (() => {
   return svg(ox + sq + 190, oy + sq + 44, b);
 })();
 
+/* ================= Spring term: cold and hot environments ================= */
+
+/* The Arctic from above the North Pole: where the tundra and the taiga are.
+   SIMPLIFIED: the two belts are drawn by latitude (tundra north of the Arctic
+   Circle, taiga 52°N–66.5°N, only in Canada, Alaska, Russia and
+   Scandinavia/Finland); the real edges wiggle (the treeline is further
+   south round Hudson Bay, further north in Siberia). Greenland is ice. */
+files["arctic"] = (() => {
+  const AW = 620, AH = 640, cx = AW / 2, cy = 312, k = 6.6;
+  const pp = (lon, lat) => {
+    const r = (90 - lat) * k, a = lon * Math.PI / 180;
+    return [cx + r * Math.sin(a), cy + r * Math.cos(a)];
+  };
+  const ringP = coords => { let d = "", last = ""; coords.forEach(([lon, lat]) => { const [x, y] = pp(lon, lat), pt = `${Math.round(x)},${Math.round(y)}`; if (pt !== last) d += (d ? "L" : "M") + pt; last = pt; }); return d + "Z"; };
+  const polyD = g => (g.type === "Polygon" ? [g.coordinates] : g.coordinates)
+    .filter(poly => poly[0].some(([, lat]) => lat > 42))
+    .map(poly => poly.map(ringP).join("")).join("");
+  let landD = "", ice = "", iceland = "", forestD = "";
+  /* the taiga belt only in the countries it crosses (not the UK, Ireland or the rest of Europe) */
+  const FOREST = new Set(["CAN", "USA", "RUS", "NOR", "SWE", "FIN"]);
+  for (const f of geo.features) {
+    const a = f.properties.ADM0_A3;
+    if (f.properties.CONTINENT === "Antarctica") continue;
+    const d = polyD(f.geometry);
+    if (!d) continue;
+    if (a === "GRL") ice += d; else if (a === "ISL") iceland += d; else landD += d;
+    if (FOREST.has(a)) forestD += d;
+  }
+  const R = lat => r1((90 - lat) * k);
+  const ringPath = (outer, inner) => `M${cx - R(outer)},${cy}a${R(outer)},${R(outer)} 0 1,0 ${2 * R(outer)},0a${R(outer)},${R(outer)} 0 1,0 ${-2 * R(outer)},0Z` +
+    (inner ? `M${cx - R(inner)},${cy}a${R(inner)},${R(inner)} 0 1,0 ${2 * R(inner)},0a${R(inner)},${R(inner)} 0 1,0 ${-2 * R(inner)},0Z` : "");
+  const TUNDRA = "#d9dca6", TAIGA = "#6f9e68", OTHER = "#ece4d2";
+  const circles = [45, 60, 75].map(lat => `<circle cx="${cx}" cy="${cy}" r="${R(lat)}" fill="none" stroke="#9db7cc" stroke-width="0.8" stroke-dasharray="4 4"/>`).join("");
+  const [ax, ay] = pp(0, 0);
+  const PTS = [
+    ["tundra", "Tundra", [-98, 69], [-60, 60]],
+    ["taiga", "Taiga", [100, 60], [118, 49]],
+    ["arctic-circle", "Arctic Circle", [-40, 66.56], [-22, 56]],
+    ["canada", "Canada", [-112, 57], [-128, 48]],
+    ["alaska", "Alaska", [-152, 64], [-172, 55]],
+    ["russia", "Russia", [140, 66], [160, 53]],
+    ["scandinavia", "Scandinavia", [16, 64], [36, 52]],
+    ["north-pole", "North Pole", [0, 90], [55, 83]]
+  ];
+  const key = (y, fill, text) => `<rect x="16" y="${y - 11}" width="18" height="14" fill="${fill}" stroke="${COAST}" stroke-width="0.6"/><text x="40" y="${y}">${text}</text>`;
+  const body = `<defs>
+    <path id="arc-land" d="${landD}"/>
+    <clipPath id="arc-globe"><circle cx="${cx}" cy="${cy}" r="${R(45)}"/></clipPath>
+    <clipPath id="arc-tundra"><path clip-rule="evenodd" d="${ringPath(66.56, 88)}"/></clipPath>
+    <clipPath id="arc-taiga"><path clip-rule="evenodd" d="${ringPath(52, 66.56)}"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="${AW}" height="${AH}" fill="#fff"/>
+  <g clip-path="url(#arc-globe)">
+    <circle cx="${cx}" cy="${cy}" r="${R(45)}" fill="${SEA}"/>
+    <use href="#arc-land" fill="${OTHER}"/>
+    <path d="${forestD}" fill="${TAIGA}" clip-path="url(#arc-taiga)"/>
+    <use href="#arc-land" fill="${TUNDRA}" clip-path="url(#arc-tundra)"/>
+    <use href="#arc-land" fill="none" stroke="${COAST}" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="${iceland}" fill="${TUNDRA}" stroke="${COAST}" stroke-width="0.6"/>
+    <path d="${ice}" fill="#f5f7f9" stroke="${COAST}" stroke-width="0.6" stroke-linejoin="round"/>
+    ${circles}
+    <circle cx="${cx}" cy="${cy}" r="${R(66.56)}" fill="none" stroke="#2c5c80" stroke-width="1.4" stroke-dasharray="7 4"/>
+  </g>
+  <circle cx="${cx}" cy="${cy}" r="${R(45)}" fill="none" stroke="${COAST}" stroke-width="1"/>
+  <text class="cap" x="${r1(ax)}" y="${AH - 6}" text-anchor="middle">0° (towards the UK)</text>
+  <text class="sea-name" x="${cx + 30}" y="${cy - 34}" text-anchor="middle">Arctic Ocean</text>
+  <text class="cap" x="${cx + R(60) * 0.71 + 6}" y="${cy + R(60) * 0.71 + 4}">60°N</text>
+  ${key(22, TUNDRA, "Tundra")}${key(42, TAIGA, "Taiga (coniferous forest)")}${key(62, "#f5f7f9", "Ice sheet")}
+  <text class="cap" x="${AW - 12}" y="22" text-anchor="end">Simplified: the real edges</text>
+  <text class="cap" x="${AW - 12}" y="38" text-anchor="end">of the belts wiggle.</text>
+  ${PTS.map(([pt, n, dd, tt]) => label(pt, n, pp(...dd), pp(...tt))).join("")}`;
+  return svg(AW, AH, body);
+})();
+
+/* A corrie: during the ice age (top) and today (bottom). */
+files["corrie"] = (() => {
+  const ROCK = "#b9a68f", ROCK_LINE = "#7a6a58", ICE = "#dcefff", ICE_LINE = "#7fa9c9";
+  const prof = dy => `M0,${270 + dy}L0,${40 + dy}L40,${30 + dy}L70,${50 + dy}L95,${110 + dy}L110,${170 + dy}Q140,${235 + dy} 220,${232 + dy}Q270,${228 + dy} 300,${195 + dy}L320,${190 + dy}L370,${210 + dy}L520,${250 + dy}L520,${270 + dy}Z`;
+  const ice = `M98,118Q190,128 260,150Q310,165 390,214L370,210L320,190L300,195Q270,228 220,232Q140,235 110,170Z`;
+  const cracks = `<g stroke="${ROCK_LINE}" stroke-width="1.4" fill="none"><path d="M58,44l6,8l-3,6"/><path d="M76,64l5,7l-2,6"/><path d="M84,84l6,5"/></g>`;
+  const blocks = `<g fill="${ROCK_LINE}"><path d="M114,160l7,-3l3,6l-6,3Z"/><path d="M125,178l6,-2l2,5l-6,2Z"/><path d="M180,224l5,-2l2,4l-5,2Z"/><path d="M240,224l5,-1l1,4l-5,1Z"/></g>`;
+  const arc = `<path d="M150,150 Q165,212 225,212 Q270,210 285,178" fill="none" stroke="#2c5c80" stroke-width="2.5" marker-end="url(#co-arr)"/>`;
+  const panelTitle = (y, t) => `<text x="510" y="${y}" text-anchor="end" font-weight="700" style="fill:#2c5c80">${t}</text>`;
+  const scree = `<g fill="${ROCK_LINE}"><circle cx="112" cy="${180 + 280}" r="3"/><circle cx="120" cy="${190 + 280}" r="2.5"/><circle cx="106" cy="${172 + 280}" r="2.5"/><circle cx="127" cy="${197 + 280}" r="2"/></g>`;
+  const tarn = `M118,${198 + 280}Q150,${234 + 280} 220,${231 + 280}Q262,${228 + 280} 284,${203 + 280}Z`;
+  const body = `<defs><marker id="co-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10Z" fill="#2c5c80"/></marker></defs>
+  <rect x="0" y="0" width="520" height="560" fill="#f4f8fb"/>
+  ${panelTitle(22, "During the ice age")}
+  <path d="${prof(0)}" fill="${ROCK}" stroke="${ROCK_LINE}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="${ice}" fill="${ICE}" stroke="${ICE_LINE}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M100,118Q150,122 190,130" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  ${cracks}${blocks}${arc}
+  <line x1="0" y1="282" x2="520" y2="282" stroke="#c7d3dc" stroke-width="1.5"/>
+  ${panelTitle(304, "Today, after the ice has melted")}
+  <path d="${prof(280)}" fill="${ROCK}" stroke="${ROCK_LINE}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="${tarn}" fill="#7fb6dd" stroke="#2c5c80" stroke-width="1.2"/>
+  ${scree}
+  ${label("freeze-thaw", "Freeze-thaw weathering", [66, 52], [190, 36])}
+  ${label("backwall", "Backwall", [96, 112], [210, 80])}
+  ${label("glacier", "Glacier ice", [330, 182], [430, 130])}
+  ${label("rotational-slip", "Rotational slip", [196, 211], [300, 250])}
+  ${label("plucking", "Plucking", [112, 164], [52, 205])}
+  ${label("abrasion", "Abrasion", [222, 232], [150, 262])}
+  ${label("lip", "Lip", [318, 190], [440, 196])}
+  ${label("tarn", "Tarn", [200, 222 + 280], [330, 540])}
+  ${label("corrie", "Corrie", [160, 150 + 280], [260, 360])}`;
+  return svg(520, 560, body);
+})();
+
+/* ================= Summer term: weather ================= */
+
+/* Symbols along a front: semicircles (warm), triangles (cold) or both
+   (occluded), on the side the front is moving towards (dir). */
+function frontPath(pts, kind, dir, colour) {
+  const d = "M" + pts.map(([x, y]) => `${x},${y}`).join("L");
+  let marks = "", n = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    let nx = -uy, ny = ux;
+    if (nx * dir[0] + ny * dir[1] < 0) { nx = -nx; ny = -ny; }
+    for (let s = 12; s < len - 8; s += 26) {
+      const mx = x1 + ux * s, my = y1 + uy * s;
+      const semi = kind === "warm" || (kind === "occluded" && n % 2 === 1);
+      if (semi) {
+        const ax = mx - ux * 7, ay = my - uy * 7, bx = mx + ux * 7, by = my + uy * 7;
+        const sweep = (nx * uy - ny * ux) > 0 ? 1 : 0;   // sweep 1 bulges towards (uy, -ux)
+        marks += `<path d="M${r1(ax)},${r1(ay)}A7,7 0 0,${sweep} ${r1(bx)},${r1(by)}Z" fill="${colour}"/>`;
+      } else {
+        marks += `<path d="M${r1(mx - ux * 7)},${r1(my - uy * 7)}L${r1(mx + nx * 11)},${r1(my + ny * 11)}L${r1(mx + ux * 7)},${r1(my + uy * 7)}Z" fill="${colour}"/>`;
+      }
+      n++;
+    }
+  }
+  return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="3" stroke-linejoin="round"/>${marks}`;
+}
+
+/* A simple synoptic chart: a depression with its fronts, and a high. */
+files["synoptic"] = (() => {
+  const W2 = 560, H2 = 440, L = [190, 150], Hi = [465, 345];
+  const ell = (c, rx, ry, rot = -15) => `<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${c[0]} ${c[1]})" fill="none" stroke="#55697a" stroke-width="1.3"/>`;
+  const lows = [[28, 20], [52, 38], [78, 58], [106, 80], [136, 104]];
+  const lowVals = [984, 988, 992, 996, 1000];
+  const highs = [[34, 24], [64, 46], [94, 68]];
+  const highVals = [1028, 1024, 1020];
+  const val = (c, rx, v) => `<text class="cap" x="${c[0] - rx - 2}" y="${c[1] + 4}" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px">${v}</text>`;
+  /* a point on a rotated ellipse (angles in degrees) */
+  const onEll = (c, rx, ry, rot, t) => { const a = t * Math.PI / 180, r = rot * Math.PI / 180, x = rx * Math.cos(a), y = ry * Math.sin(a); return [c[0] + x * Math.cos(r) - y * Math.sin(r), c[1] + x * Math.sin(r) + y * Math.cos(r)]; };
+  const occ = [[196, 156], [222, 186], [244, 206]];
+  const warm = [[244, 206], [292, 214], [340, 236], [372, 270]];
+  const cold = [[244, 206], [236, 252], [214, 300], [182, 342], [150, 372]];
+  const body = `<rect x="0" y="0" width="${W2}" height="${H2}" fill="#f4f8fb"/>
+  ${lows.map(([rx, ry], i) => ell(L, rx, ry) + val(L, rx * 0.98, lowVals[i])).join("")}
+  ${highs.map(([rx, ry], i) => ell(Hi, rx, ry, 10) + val(Hi, rx * 0.99, highVals[i])).join("")}
+  <text x="${L[0]}" y="${L[1] + 8}" text-anchor="middle" font-size="26" font-weight="700" style="fill:#c0392b">L</text>
+  <text x="${Hi[0]}" y="${Hi[1] + 8}" text-anchor="middle" font-size="26" font-weight="700" style="fill:#1d6fb8">H</text>
+  ${frontPath(occ, "occluded", [1, -0.4], "#8e44ad")}
+  ${frontPath(warm, "warm", [1, -1], "#c0392b")}
+  ${frontPath(cold, "cold", [1, 0.4], "#1d6fb8")}
+  <text class="cap" x="${W2 - 10}" y="20" text-anchor="end">Pressure in millibars (mb)</text>
+  ${label("low", "Low pressure", [L[0], L[1] - 12], [110, 30])}
+  ${label("high", "High pressure", [Hi[0], Hi[1] - 12], [470, 210])}
+  ${label("isobar", "Isobar", onEll(L, 106, 80, -15, -70), [380, 60])}
+  ${label("occluded-front", "Occluded front", occ[1], [80, 250])}
+  ${label("warm-front", "Warm front", warm[2], [440, 160])}
+  ${label("cold-front", "Cold front", cold[3], [70, 380])}
+  ${label("warm-sector", "Warm sector", [276, 268], [330, 410])}`;
+  return svg(W2, H2, body);
+})();
+
+/* A depression from the side: the cold front behind, the warm front ahead,
+   the warm sector between. It moves from west (left) to east (right). */
+files["depression"] = (() => {
+  const W2 = 660, H2 = 330, G = 270;
+  const cloud = (x, y, s = 1, fill = "#b8c2cc") => `<g transform="translate(${x},${y}) scale(${s})" fill="${fill}"><circle cx="0" cy="0" r="14"/><circle cx="16" cy="-6" r="16"/><circle cx="34" cy="0" r="13"/><rect x="0" y="0" width="34" height="13"/></g>`;
+  const rain = (x1, x2, top, heavy) => { let s = ""; for (let x = x1; x <= x2; x += heavy ? 7 : 12) s += `<line x1="${x}" y1="${top}" x2="${x - 4}" y2="${G}" stroke="#4a7fb0" stroke-width="${heavy ? 1.8 : 1.1}"/>`; return s; };
+  const body = `<defs><marker id="dp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10Z" fill="#17181a"/></marker></defs>
+  <rect x="0" y="0" width="${W2}" height="${H2}" fill="#eaf3fa"/>
+  <path d="M0,${G}L0,60L140,60L205,${G}Z" fill="#cfe2f3"/>
+  <path d="M205,${G}L140,60L640,60L640,95L430,${G}Z" fill="#fbe3d4"/>
+  <path d="M430,${G}L640,95L${W2},95L${W2},${G}Z" fill="#cfe2f3"/>
+  <text x="40" y="200" font-weight="700" style="fill:#1d6fb8">Cold air</text>
+  <text x="300" y="120" font-weight="700" style="fill:#c0392b">Warm air</text>
+  <text x="560" y="230" font-weight="700" style="fill:#1d6fb8">Cold air</text>
+  ${rain(468, 560, 150, false)}
+  ${rain(172, 222, 120, true)}
+  <path d="M150,130 Q160,60 190,52 L250,48 L240,58 Q215,70 225,130 Z" fill="#8f9aa6"/>
+  ${cloud(165, 125, 1.5, "#8f9aa6")}
+  <path d="M440,150 Q520,120 640,80 L640,108 Q540,150 450,168 Z" fill="#9aa6b2"/>
+  <path d="M520,90 q40,-14 90,-30 M540,78 q30,-10 70,-24" stroke="#9aa6b2" stroke-width="2" fill="none"/>
+  <line x1="205" y1="${G}" x2="140" y2="60" stroke="#1d6fb8" stroke-width="3"/>
+  <line x1="430" y1="${G}" x2="640" y2="95" stroke="#c0392b" stroke-width="3"/>
+  <rect x="0" y="${G}" width="${W2}" height="${H2 - G}" fill="#a7c58f"/>
+  <line x1="250" y1="${G + 36}" x2="420" y2="${G + 36}" stroke="#17181a" stroke-width="2" marker-end="url(#dp-arr)"/>
+  <text x="335" y="${G + 28}" text-anchor="middle" class="cap">moving this way (west → east)</text>
+  ${label("cold-front", "Cold front", [182, 210], [80, 100])}
+  ${label("warm-front", "Warm front", [470, 232], [560, 280])}
+  ${label("warm-sector", "Warm sector", [320, G], [330, 230])}
+  ${label("cumulonimbus", "Cumulonimbus", [200, 80], [300, 40])}
+  ${label("nimbostratus", "Nimbostratus", [500, 140], [430, 100])}
+  ${label("cirrus", "Cirrus", [600, 62], [600, 24])}`;
+  return svg(W2, H2 + 10, body);
+})();
+
+/* Relief rainfall: moist air from the sea is forced up over the hills. */
+files["relief-rain"] = (() => {
+  const W2 = 640, H2 = 320, G = 270;
+  const hill = `M150,${G}L230,200L300,110L330,95L360,120L430,210L520,${G}Z`;
+  let drops = ""; for (let x = 236; x <= 300; x += 9) drops += `<line x1="${x}" y1="${108 + (300 - x) * 0.2}" x2="${x - 5}" y2="${G - (x - 150) * 0.75 + 20}" stroke="#4a7fb0" stroke-width="1.4"/>`;
+  const evap = [40, 80, 120].map(x => `<path d="M${x},${G - 6} q-6,-12 0,-24 q6,-12 0,-24" fill="none" stroke="#4a7fb0" stroke-width="1.6" marker-end="url(#rr-arr)"/>`).join("");
+  const body = `<defs><marker id="rr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10Z" fill="#2c5c80"/></marker></defs>
+  <rect x="0" y="0" width="${W2}" height="${H2}" fill="#eaf3fa"/>
+  <rect x="0" y="${G}" width="160" height="${H2 - G}" fill="#7fb6dd"/>
+  <rect x="150" y="${G}" width="${W2 - 150}" height="${H2 - G}" fill="#a7c58f"/>
+  <path d="${hill}" fill="#9c8a6e" stroke="#6b5c46" stroke-width="1.5"/>
+  ${evap}
+  <path d="M20,220 C120,215 190,190 250,120 C280,85 340,60 390,80 C440,100 470,160 560,200" fill="none" stroke="#2c5c80" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#rr-arr)"/>
+  <g fill="#8f9aa6"><circle cx="250" cy="80" r="20"/><circle cx="275" cy="66" r="24"/><circle cx="305" cy="72" r="20"/><circle cx="228" cy="94" r="16"/><rect x="228" y="80" width="80" height="22"/></g>
+  ${drops}
+  <text x="20" y="${G + 34}" class="cap">Sea</text>
+  <text x="500" y="128" class="cap" text-anchor="middle">air sinks and warms</text>
+  ${label("prevailing-wind", "Prevailing wind", [130, 209], [175, 244])}
+  ${label("evaporation", "Evaporation", [40, 240], [60, 160])}
+  ${label("condensation", "Condensation", [275, 58], [210, 24])}
+  ${label("relief-rain", "Relief rain", [262, 200], [360, 250])}
+  ${label("rain-shadow", "Rain shadow", [560, G], [560, 230])}`;
+  return svg(W2, H2, body);
+})();
+
 for (const [name, text] of Object.entries(files)) {
   writeFileSync(join(OUT, `${name}.svg`), text);
   console.log(`${name}.svg  ${(text.length / 1024).toFixed(1)} KB`);

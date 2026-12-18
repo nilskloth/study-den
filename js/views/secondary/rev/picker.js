@@ -27,7 +27,7 @@ export function topicPicker(bank, S, selected, masteredIn, state, order, shown =
     <div class="section-row">
       <label class="section-pick">
         <input type="checkbox" data-topic="${t.id}" data-in="${groups}" ${selected.has(t.id) ? "checked" : ""}>
-        <span>${t.sheet || t.idea ? esc(t.title) : `<strong>${t.number}.</strong> ${esc(t.title)}`}</span>
+        <span>${t.sheet || t.idea ? esc(t.title) : `<strong>${t.number}.</strong> ${esc(t.title)}`}${t.term ? ` <span class="term-tag">${t.term === "spring" ? "Spring term" : t.term === "summer" ? "Summer term" : "Autumn term"}</span>` : ""}</span>
       </label>
       <span class="muted section-meta" data-meta="${t.id}">${masteredIn(t)}/${t.questions.length} mastered</span>
       <a class="section-look" href="${S.route}/learn/${t.id}">Read the notes</a>

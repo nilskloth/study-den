@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" class="sci-fig " role="img">
+  <style>
+    text { font-family: Andika, 'Comic Sans MS', system-ui, sans-serif; font-size: 13px; fill: #17181a; }
+    .cap { font-size: 12px; fill: #5c5f63; }
+    .sea-name { font-style: italic; fill: #2c5c80; }
+    .lbl .leader { stroke: #3d4248; stroke-width: 1.3; fill: none; }
+    .lbl .dot { fill: #3d4248; }
+    .lbl .name { font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,0.85); stroke-width: 3px; }
+    .lbl .letter { display: none; }
+    .lbl .letter circle { fill: #17181a; }
+    .lbl .letter text { fill: #fff; font-weight: 700; font-size: 12px; }
+    .quiz .lbl .name { display: none; }
+    .quiz .lbl .letter { display: block; }
+    .lbl.ask .leader { stroke: #c0392b; stroke-width: 2.5; }
+    .lbl.ask .dot { fill: #c0392b; r: 6; }
+    .lbl.ask .letter circle { fill: #c0392b; }
+  </style>
+<defs><marker id="co-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10Z" fill="#2c5c80"/></marker></defs>
+  <rect x="0" y="0" width="520" height="560" fill="#f4f8fb"/>
+  <text x="510" y="22" text-anchor="end" font-weight="700" style="fill:#2c5c80">During the ice age</text>
+  <path d="M0,270L0,40L40,30L70,50L95,110L110,170Q140,235 220,232Q270,228 300,195L320,190L370,210L520,250L520,270Z" fill="#b9a68f" stroke="#7a6a58" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M98,118Q190,128 260,150Q310,165 390,214L370,210L320,190L300,195Q270,228 220,232Q140,235 110,170Z" fill="#dcefff" stroke="#7fa9c9" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M100,118Q150,122 190,130" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#7a6a58" stroke-width="1.4" fill="none"><path d="M58,44l6,8l-3,6"/><path d="M76,64l5,7l-2,6"/><path d="M84,84l6,5"/></g><g fill="#7a6a58"><path d="M114,160l7,-3l3,6l-6,3Z"/><path d="M125,178l6,-2l2,5l-6,2Z"/><path d="M180,224l5,-2l2,4l-5,2Z"/><path d="M240,224l5,-1l1,4l-5,1Z"/></g><path d="M150,150 Q165,212 225,212 Q270,210 285,178" fill="none" stroke="#2c5c80" stroke-width="2.5" marker-end="url(#co-arr)"/>
+  <line x1="0" y1="282" x2="520" y2="282" stroke="#c7d3dc" stroke-width="1.5"/>
+  <text x="510" y="304" text-anchor="end" font-weight="700" style="fill:#2c5c80">Today, after the ice has melted</text>
+  <path d="M0,550L0,320L40,310L70,330L95,390L110,450Q140,515 220,512Q270,508 300,475L320,470L370,490L520,530L520,550Z" fill="#b9a68f" stroke="#7a6a58" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M118,478Q150,514 220,511Q262,508 284,483Z" fill="#7fb6dd" stroke="#2c5c80" stroke-width="1.2"/>
+  <g fill="#7a6a58"><circle cx="112" cy="460" r="3"/><circle cx="120" cy="470" r="2.5"/><circle cx="106" cy="452" r="2.5"/><circle cx="127" cy="477" r="2"/></g>
+  
+  <g class="lbl" data-part="freeze-thaw">
+    <line class="leader" x1="190" y1="46" x2="66" y2="52"/>
+    <circle class="dot" cx="66" cy="52" r="3.5"/>
+    <text class="name" x="190" y="40.5" text-anchor="middle">Freeze-thaw weathering</text>
+    <g class="letter"><circle cx="190" cy="36" r="10"/><text x="190" y="40.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="backwall">
+    <line class="leader" x1="178.2" y1="80" x2="96" y2="112"/>
+    <circle class="dot" cx="96" cy="112" r="3.5"/>
+    <text class="name" x="210" y="84.5" text-anchor="middle">Backwall</text>
+    <g class="letter"><circle cx="210" cy="80" r="10"/><text x="210" y="84.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="glacier">
+    <line class="leader" x1="430" y1="140" x2="330" y2="182"/>
+    <circle class="dot" cx="330" cy="182" r="3.5"/>
+    <text class="name" x="430" y="134.5" text-anchor="middle">Glacier ice</text>
+    <g class="letter"><circle cx="430" cy="130" r="10"/><text x="430" y="134.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="rotational-slip">
+    <line class="leader" x1="300" y1="240" x2="196" y2="211"/>
+    <circle class="dot" cx="196" cy="211" r="3.5"/>
+    <text class="name" x="300" y="254.5" text-anchor="middle">Rotational slip</text>
+    <g class="letter"><circle cx="300" cy="250" r="10"/><text x="300" y="254.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="plucking">
+    <line class="leader" x1="52" y1="195" x2="112" y2="164"/>
+    <circle class="dot" cx="112" cy="164" r="3.5"/>
+    <text class="name" x="52" y="209.5" text-anchor="middle">Plucking</text>
+    <g class="letter"><circle cx="52" cy="205" r="10"/><text x="52" y="209.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="abrasion">
+    <line class="leader" x1="150" y1="252" x2="222" y2="232"/>
+    <circle class="dot" cx="222" cy="232" r="3.5"/>
+    <text class="name" x="150" y="266.5" text-anchor="middle">Abrasion</text>
+    <g class="letter"><circle cx="150" cy="262" r="10"/><text x="150" y="266.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="lip">
+    <line class="leader" x1="426.2" y1="196" x2="318" y2="190"/>
+    <circle class="dot" cx="318" cy="190" r="3.5"/>
+    <text class="name" x="440" y="200.5" text-anchor="middle">Lip</text>
+    <g class="letter"><circle cx="440" cy="196" r="10"/><text x="440" y="200.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="tarn">
+    <line class="leader" x1="312.6" y1="540" x2="200" y2="502"/>
+    <circle class="dot" cx="200" cy="502" r="3.5"/>
+    <text class="name" x="330" y="544.5" text-anchor="middle">Tarn</text>
+    <g class="letter"><circle cx="330" cy="540" r="10"/><text x="330" y="544.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="corrie">
+    <line class="leader" x1="260" y1="370" x2="160" y2="430"/>
+    <circle class="dot" cx="160" cy="430" r="3.5"/>
+    <text class="name" x="260" y="364.5" text-anchor="middle">Corrie</text>
+    <g class="letter"><circle cx="260" cy="360" r="10"/><text x="260" y="364.5" text-anchor="middle"></text></g>
+  </g>
+</svg>

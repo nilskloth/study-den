@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" class="sci-fig " role="img">
+  <style>
+    text { font-family: Andika, 'Comic Sans MS', system-ui, sans-serif; font-size: 13px; fill: #17181a; }
+    .cap { font-size: 12px; fill: #5c5f63; }
+    .sea-name { font-style: italic; fill: #2c5c80; }
+    .lbl .leader { stroke: #3d4248; stroke-width: 1.3; fill: none; }
+    .lbl .dot { fill: #3d4248; }
+    .lbl .name { font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,0.85); stroke-width: 3px; }
+    .lbl .letter { display: none; }
+    .lbl .letter circle { fill: #17181a; }
+    .lbl .letter text { fill: #fff; font-weight: 700; font-size: 12px; }
+    .quiz .lbl .name { display: none; }
+    .quiz .lbl .letter { display: block; }
+    .lbl.ask .leader { stroke: #c0392b; stroke-width: 2.5; }
+    .lbl.ask .dot { fill: #c0392b; r: 6; }
+    .lbl.ask .letter circle { fill: #c0392b; }
+  </style>
+<defs><marker id="dp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10Z" fill="#17181a"/></marker></defs>
+  <rect x="0" y="0" width="660" height="330" fill="#eaf3fa"/>
+  <path d="M0,270L0,60L140,60L205,270Z" fill="#cfe2f3"/>
+  <path d="M205,270L140,60L640,60L640,95L430,270Z" fill="#fbe3d4"/>
+  <path d="M430,270L640,95L660,95L660,270Z" fill="#cfe2f3"/>
+  <text x="40" y="200" font-weight="700" style="fill:#1d6fb8">Cold air</text>
+  <text x="300" y="120" font-weight="700" style="fill:#c0392b">Warm air</text>
+  <text x="560" y="230" font-weight="700" style="fill:#1d6fb8">Cold air</text>
+  <line x1="468" y1="150" x2="464" y2="270" stroke="#4a7fb0" stroke-width="1.1"/><line x1="480" y1="150" x2="476" y2="270" stroke="#4a7fb0" stroke-width="1.1"/><line x1="492" y1="150" x2="488" y2="270" stroke="#4a7fb0" stroke-width="1.1"/><line x1="504" y1="150" x2="500" y2="270" stroke="#4a7fb0" stroke-width="1.1"/><line x1="516" y1="150" x2="512" y2="270" stroke="#4a7fb0" stroke-width="1.1"/><line x1="528" y1="150" x2="524" y2="270" stroke="#4a7fb0" stroke-width="1.1"/><line x1="540" y1="150" x2="536" y2="270" stroke="#4a7fb0" stroke-width="1.1"/><line x1="552" y1="150" x2="548" y2="270" stroke="#4a7fb0" stroke-width="1.1"/>
+  <line x1="172" y1="120" x2="168" y2="270" stroke="#4a7fb0" stroke-width="1.8"/><line x1="179" y1="120" x2="175" y2="270" stroke="#4a7fb0" stroke-width="1.8"/><line x1="186" y1="120" x2="182" y2="270" stroke="#4a7fb0" stroke-width="1.8"/><line x1="193" y1="120" x2="189" y2="270" stroke="#4a7fb0" stroke-width="1.8"/><line x1="200" y1="120" x2="196" y2="270" stroke="#4a7fb0" stroke-width="1.8"/><line x1="207" y1="120" x2="203" y2="270" stroke="#4a7fb0" stroke-width="1.8"/><line x1="214" y1="120" x2="210" y2="270" stroke="#4a7fb0" stroke-width="1.8"/><line x1="221" y1="120" x2="217" y2="270" stroke="#4a7fb0" stroke-width="1.8"/>
+  <path d="M150,130 Q160,60 190,52 L250,48 L240,58 Q215,70 225,130 Z" fill="#8f9aa6"/>
+  <g transform="translate(165,125) scale(1.5)" fill="#8f9aa6"><circle cx="0" cy="0" r="14"/><circle cx="16" cy="-6" r="16"/><circle cx="34" cy="0" r="13"/><rect x="0" y="0" width="34" height="13"/></g>
+  <path d="M440,150 Q520,120 640,80 L640,108 Q540,150 450,168 Z" fill="#9aa6b2"/>
+  <path d="M520,90 q40,-14 90,-30 M540,78 q30,-10 70,-24" stroke="#9aa6b2" stroke-width="2" fill="none"/>
+  <line x1="205" y1="270" x2="140" y2="60" stroke="#1d6fb8" stroke-width="3"/>
+  <line x1="430" y1="270" x2="640" y2="95" stroke="#c0392b" stroke-width="3"/>
+  <rect x="0" y="270" width="660" height="60" fill="#a7c58f"/>
+  <line x1="250" y1="306" x2="420" y2="306" stroke="#17181a" stroke-width="2" marker-end="url(#dp-arr)"/>
+  <text x="335" y="298" text-anchor="middle" class="cap">moving this way (west → east)</text>
+  
+  <g class="lbl" data-part="cold-front">
+    <line class="leader" x1="80" y1="110" x2="182" y2="210"/>
+    <circle class="dot" cx="182" cy="210" r="3.5"/>
+    <text class="name" x="80" y="104.5" text-anchor="middle">Cold front</text>
+    <g class="letter"><circle cx="80" cy="100" r="10"/><text x="80" y="104.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="warm-front">
+    <line class="leader" x1="560" y1="270" x2="470" y2="232"/>
+    <circle class="dot" cx="470" cy="232" r="3.5"/>
+    <text class="name" x="560" y="284.5" text-anchor="middle">Warm front</text>
+    <g class="letter"><circle cx="560" cy="280" r="10"/><text x="560" y="284.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="warm-sector">
+    <line class="leader" x1="330" y1="240" x2="320" y2="270"/>
+    <circle class="dot" cx="320" cy="270" r="3.5"/>
+    <text class="name" x="330" y="234.5" text-anchor="middle">Warm sector</text>
+    <g class="letter"><circle cx="330" cy="230" r="10"/><text x="330" y="234.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="cumulonimbus">
+    <line class="leader" x1="300" y1="50" x2="200" y2="80"/>
+    <circle class="dot" cx="200" cy="80" r="3.5"/>
+    <text class="name" x="300" y="44.5" text-anchor="middle">Cumulonimbus</text>
+    <g class="letter"><circle cx="300" cy="40" r="10"/><text x="300" y="44.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="nimbostratus">
+    <line class="leader" x1="430" y1="110" x2="500" y2="140"/>
+    <circle class="dot" cx="500" cy="140" r="3.5"/>
+    <text class="name" x="430" y="104.5" text-anchor="middle">Nimbostratus</text>
+    <g class="letter"><circle cx="430" cy="100" r="10"/><text x="430" y="104.5" text-anchor="middle"></text></g>
+  </g>
+  
+  <g class="lbl" data-part="cirrus">
+    <line class="leader" x1="600" y1="34" x2="600" y2="62"/>
+    <circle class="dot" cx="600" cy="62" r="3.5"/>
+    <text class="name" x="600" y="28.5" text-anchor="middle">Cirrus</text>
+    <g class="letter"><circle cx="600" cy="24" r="10"/><text x="600" y="28.5" text-anchor="middle"></text></g>
+  </g>
+</svg>

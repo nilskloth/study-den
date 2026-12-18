@@ -4187,6 +4187,3920 @@
           "explain": "Labels and a key (symbols for houses, stations, school …) make it readable."
         }
       ]
+    },
+    {
+      "id": "corries",
+      "number": 13,
+      "term": "spring",
+      "title": "Glaciers and corries",
+      "source": "Notes and questions are ours, written for the spring-term unit “Cold and hot environments”. There are no class sheets for it yet — when they come, they will be added here.",
+      "summary": "How snow becomes glacier ice, how glaciers wear away the land (plucking, abrasion, freeze-thaw) and how a corrie forms, step by step.",
+      "images": [
+        {
+          "file": "corrie",
+          "title": "A corrie",
+          "caption": "A corrie during the ice age (top) and today (bottom). The ice turns as it moves (rotational slip), plucking rock from the backwall and scraping the floor (abrasion). When it melts, a tarn can fill the hollow behind the lip."
+        }
+      ],
+      "table": {
+        "title": "How a corrie forms",
+        "head": [
+          "Step",
+          "What happens"
+        ],
+        "rows": [
+          [
+            "1. Snow collects",
+            "Snow gathers in a hollow on a shady mountainside (in the UK, often facing north or north-east, where it melts least)."
+          ],
+          [
+            "2. Snow → firn → ice",
+            "Each year more snow falls on top. Its weight squashes the snow below into firn (grainy, half-way snow), then into solid glacier ice."
+          ],
+          [
+            "3. Freeze-thaw",
+            "Water in cracks in the rock above freezes, expands and breaks bits of rock off, making the backwall steeper."
+          ],
+          [
+            "4. Plucking",
+            "Meltwater freezes onto the rock at the back. As the ice moves, it pulls (plucks) chunks of rock away."
+          ],
+          [
+            "5. Rotational slip + abrasion",
+            "Gravity makes the ice slide and turn in a circular movement. Rocks frozen into its base scrape the floor like sandpaper, deepening the hollow."
+          ],
+          [
+            "6. The lip",
+            "At the front the ice is thinner and erodes less, so a ridge of rock — the lip — is left."
+          ],
+          [
+            "7. After the ice",
+            "When the ice melts it leaves an armchair-shaped hollow: a steep backwall, a deep floor and a lip. Rainwater can fill it to make a small lake, a tarn."
+          ]
+        ]
+      },
+      "facts": [
+        "A **glacier** is a huge, slow-moving mass of ice. It forms where more snow falls in winter than melts in summer.",
+        "Snow turns to ice in stages: **snow → firn → glacier ice**. The weight of new snow squeezes out the air.",
+        "**Glacial erosion** means the ice wearing away the land. The two main ways are **plucking** and **abrasion**.",
+        "**Plucking:** meltwater freezes onto the rock; as the glacier moves it pulls loose pieces of rock away, leaving a jagged surface.",
+        "**Abrasion:** rocks stuck in the bottom of the glacier scrape the rock below **like sandpaper**, making it smooth and deeper (and leaving scratches called striations).",
+        "**Freeze-thaw weathering:** water gets into cracks, freezes and **expands** (by about 9%), widening the crack; after many freezes and thaws the rock breaks off. It happens when the temperature goes above and below 0 °C again and again.",
+        "**Rotational slip:** the ice in a corrie moves in a curved, circular way, which deepens the hollow at the back.",
+        "A **corrie** (also called a **cirque**, or a **cwm** in Wales) is an **armchair-shaped hollow** with a steep **backwall** and a **lip** at the front. A lake in it is a **tarn** — e.g. Red Tarn below Helvellyn in the Lake District, and Llyn Idwal in Cwm Idwal, Snowdonia.",
+        "Two corries back to back leave a sharp ridge called an **arête** (e.g. Striding Edge); three or more make a **pyramidal peak** (e.g. the Matterhorn)."
+      ],
+      "keywords": [
+        [
+          "glacier",
+          "a huge, slow-moving mass of ice"
+        ],
+        [
+          "firn",
+          "grainy snow half-way to becoming ice"
+        ],
+        [
+          "plucking",
+          "ice freezes onto rock and pulls pieces away as it moves"
+        ],
+        [
+          "abrasion",
+          "rocks in the base of the ice scrape the ground like sandpaper"
+        ],
+        [
+          "freeze-thaw weathering",
+          "water in cracks freezes, expands and breaks the rock apart"
+        ],
+        [
+          "rotational slip",
+          "the curved, turning movement of the ice in a corrie"
+        ],
+        [
+          "corrie (cirque, cwm)",
+          "an armchair-shaped hollow carved by a glacier"
+        ],
+        [
+          "backwall",
+          "the steep back of a corrie"
+        ],
+        [
+          "lip",
+          "the ridge of rock at the front of a corrie"
+        ],
+        [
+          "tarn",
+          "a small lake in a corrie"
+        ],
+        [
+          "arête",
+          "a knife-edge ridge between two corries"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-gc-01",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie. Which process is happening at {L}, where water in cracks freezes and splits the rock?",
+          "answer": "freeze-thaw weathering",
+          "accept": [
+            "freeze-thaw",
+            "freeze thaw",
+            "freeze thaw weathering",
+            "frost shattering",
+            "frost weathering"
+          ],
+          "choices": [
+            "abrasion",
+            "plucking",
+            "rotational slip"
+          ],
+          "explain": "Water in the cracks freezes, expands and breaks bits of rock off the top of the backwall. Over and over again, that is freeze-thaw weathering.",
+          "image": "corrie",
+          "part": "freeze-thaw"
+        },
+        {
+          "id": "geo-gc-02",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie. What is the steep slope labelled {L} called?",
+          "answer": "backwall",
+          "accept": [
+            "back wall",
+            "the backwall"
+          ],
+          "choices": [
+            "lip",
+            "tarn",
+            "arête"
+          ],
+          "explain": "The backwall is the steep rock face at the back of the corrie, made steeper by plucking and freeze-thaw.",
+          "image": "corrie",
+          "part": "backwall"
+        },
+        {
+          "id": "geo-gc-03",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie. At {L} ice freezes onto the rock and pulls pieces away. What is this called?",
+          "answer": "plucking",
+          "accept": [
+            "pluck"
+          ],
+          "choices": [
+            "abrasion",
+            "freeze-thaw",
+            "deposition"
+          ],
+          "explain": "Meltwater freezes onto the rock; as the glacier moves it plucks loose chunks out of the backwall.",
+          "image": "corrie",
+          "part": "plucking"
+        },
+        {
+          "id": "geo-gc-04",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie. At {L} rocks in the base of the ice scrape the floor. What is this called?",
+          "answer": "abrasion",
+          "accept": [],
+          "choices": [
+            "plucking",
+            "freeze-thaw",
+            "rotational slip"
+          ],
+          "explain": "Abrasion: rocks frozen into the bottom of the ice rub the floor like sandpaper, deepening the hollow.",
+          "image": "corrie",
+          "part": "abrasion"
+        },
+        {
+          "id": "geo-gc-05",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie. What is the curved movement of the ice labelled {L} called?",
+          "answer": "rotational slip",
+          "accept": [
+            "rotation",
+            "rotational movement",
+            "rotational sliding"
+          ],
+          "choices": [
+            "plucking",
+            "abrasion",
+            "freeze-thaw"
+          ],
+          "explain": "The ice slides and turns in a circular way — rotational slip — which digs the hollow deeper at the back.",
+          "image": "corrie",
+          "part": "rotational-slip"
+        },
+        {
+          "id": "geo-gc-06",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie. What is the ridge of rock at the front, labelled {L}?",
+          "answer": "lip",
+          "accept": [
+            "the lip",
+            "rock lip"
+          ],
+          "choices": [
+            "backwall",
+            "tarn",
+            "arête"
+          ],
+          "explain": "At the front the ice is thinner and erodes less, so a raised lip of rock is left.",
+          "image": "corrie",
+          "part": "lip"
+        },
+        {
+          "id": "geo-gc-07",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie today. What is the small lake labelled {L} called?",
+          "answer": "tarn",
+          "accept": [
+            "corrie lake",
+            "corrie loch"
+          ],
+          "choices": [
+            "lip",
+            "backwall",
+            "glacier"
+          ],
+          "explain": "When the ice melts, water collects behind the lip in the hollow — a small lake called a tarn.",
+          "image": "corrie",
+          "part": "tarn"
+        },
+        {
+          "id": "geo-gc-08",
+          "type": "short",
+          "stem": "Look at the diagram. What is the armchair-shaped hollow labelled {L} called?",
+          "answer": "corrie",
+          "accept": [
+            "cirque",
+            "cwm",
+            "a corrie"
+          ],
+          "choices": [
+            "arête",
+            "tarn",
+            "pyramidal peak"
+          ],
+          "explain": "A corrie (cirque, or cwm in Wales) is the armchair-shaped hollow a glacier leaves in a mountainside.",
+          "image": "corrie",
+          "part": "corrie"
+        },
+        {
+          "id": "geo-gc-09",
+          "type": "short",
+          "stem": "Look at the diagram of the corrie. What fills the hollow at {L} during the ice age?",
+          "answer": "glacier ice",
+          "accept": [
+            "ice",
+            "glacier",
+            "a glacier"
+          ],
+          "choices": [
+            "meltwater",
+            "scree",
+            "snow"
+          ],
+          "explain": "During the ice age the hollow is filled by glacier ice, which slowly moves and erodes the rock.",
+          "image": "corrie",
+          "part": "glacier"
+        },
+        {
+          "id": "geo-gc-10",
+          "type": "mcq",
+          "stem": "Put the stages in order: how does snow become glacier ice?",
+          "answer": "snow → firn → glacier ice",
+          "choices": [
+            "firn → snow → glacier ice",
+            "glacier ice → firn → snow",
+            "snow → glacier ice → firn"
+          ],
+          "explain": "New snow on top squashes the snow below into grainy firn, then into solid glacier ice."
+        },
+        {
+          "id": "geo-gc-11",
+          "type": "mcq",
+          "stem": "Why does a corrie often form on a north- or north-east-facing slope in the UK?",
+          "answer": "it is shady, so snow lasts longer and builds up",
+          "choices": [
+            "it gets the most sunshine",
+            "the wind blows the snow away there",
+            "the rock is always softer there"
+          ],
+          "explain": "In the Northern Hemisphere north-facing slopes get the least sun, so snow survives the summer and builds up into ice."
+        },
+        {
+          "id": "geo-gc-12",
+          "type": "tf",
+          "stem": "In freeze-thaw weathering, water expands when it freezes and widens the crack.",
+          "answer": true,
+          "explain": "Water expands by about 9% when it turns to ice, pushing the crack apart. Repeated freezing and thawing breaks the rock."
+        },
+        {
+          "id": "geo-gc-13",
+          "type": "tf",
+          "stem": "Abrasion makes the rock jagged; plucking makes it smooth.",
+          "answer": false,
+          "explain": "It's the other way round: abrasion smooths and scratches the rock like sandpaper; plucking pulls chunks out and leaves it jagged."
+        },
+        {
+          "id": "geo-gc-14",
+          "type": "mcq",
+          "stem": "Two corries form back to back on a mountain. What sharp ridge is left between them?",
+          "answer": "an arête",
+          "choices": [
+            "a tarn",
+            "a lip",
+            "a drumlin"
+          ],
+          "explain": "The backwalls of two corries cut back towards each other and leave a knife-edge ridge: an arête, like Striding Edge."
+        },
+        {
+          "id": "geo-gc-15",
+          "type": "mcq",
+          "stem": "Why is there a lip at the front of a corrie?",
+          "answer": "the ice is thinner there, so it erodes less",
+          "choices": [
+            "rocks are dropped there by rivers",
+            "it is made of ice that never melted",
+            "the wind piles up sand there"
+          ],
+          "explain": "Rotational slip digs hardest at the back; at the front the ice is thinner and slower, so a ridge of rock is left."
+        },
+        {
+          "id": "geo-gc-16",
+          "type": "explain",
+          "marks": 6,
+          "stem": "Explain how a corrie forms.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "snow collects in a (shady, north-facing) hollow and builds up"
+              },
+              {
+                "point": "the snow is compressed into firn and then glacier ice"
+              },
+              {
+                "point": "freeze-thaw weathering breaks rock off the backwall / makes it steeper"
+              },
+              {
+                "point": "plucking: ice freezes onto rock and pulls pieces away as it moves"
+              },
+              {
+                "point": "abrasion: rocks in the base of the ice scrape and deepen the floor"
+              },
+              {
+                "point": "rotational slip: the ice moves in a circular way, deepening the hollow"
+              },
+              {
+                "point": "less erosion at the front leaves a lip"
+              },
+              {
+                "point": "when the ice melts an armchair-shaped hollow is left; it may fill with water to form a tarn"
+              }
+            ],
+            "award": {
+              "6": "one mark for each point, up to 6 — the processes must be explained, not just named"
+            },
+            "modelAnswer": "Snow collects in a hollow on a shady, north-facing mountainside, where it doesn't melt in summer. Year after year it is squashed into firn and then glacier ice. Freeze-thaw weathering breaks rock off above, and as the ice moves it plucks rock from the backwall, making it steep. The ice moves in a circular way (rotational slip), and rocks frozen into its base scrape the floor by abrasion, deepening the hollow. At the front the ice is thinner, so it erodes less and leaves a lip. When the ice melts, an armchair-shaped hollow is left, and rainwater may collect behind the lip to make a tarn."
+          },
+          "tip": "Go in order (snow → ice → erosion → after the ice) and explain each process — don't just list the words."
+        },
+        {
+          "id": "geo-gc-17",
+          "type": "explain",
+          "marks": 3,
+          "stem": "Choose one process of glacial erosion and explain how it works.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "names a process: plucking or abrasion"
+              },
+              {
+                "point": "plucking: meltwater freezes onto / into cracks in the rock"
+              },
+              {
+                "point": "plucking: as the glacier moves, it pulls loose rock away, leaving a jagged surface"
+              },
+              {
+                "point": "abrasion: rocks / debris frozen into the base of the glacier"
+              },
+              {
+                "point": "abrasion: scrape / rub the rock below like sandpaper, smoothing it and leaving scratches (striations)"
+              }
+            ],
+            "award": {
+              "3": "1 for naming the process, up to 2 for explaining how it works"
+            },
+            "modelAnswer": "Plucking. Meltwater under the glacier freezes onto the rock and into its cracks. As the glacier moves downhill, it pulls the loose pieces of rock away with it, leaving a jagged surface such as a corrie backwall."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tundra-taiga",
+      "number": 14,
+      "term": "spring",
+      "title": "Tundra and taiga",
+      "source": "Notes and questions are ours, written for the spring-term unit “Cold and hot environments”. There are no class sheets for it yet — when they come, they will be added here. The map is simplified: the belts are drawn by latitude, and their real edges wiggle.",
+      "summary": "Two cold environments of the far north: the treeless tundra and the coniferous forest of the taiga — their climate, plants and animals, and where they are.",
+      "images": [
+        {
+          "file": "arctic",
+          "title": "Tundra and taiga",
+          "caption": "The Arctic seen from above the North Pole (simplified). The tundra (pale) lies mostly north of the Arctic Circle; the taiga (dark green) is the belt of coniferous forest south of it, across Canada, Alaska, Scandinavia and Russia."
+        }
+      ],
+      "table": {
+        "title": "Tundra and taiga compared",
+        "head": [
+          "",
+          "Tundra",
+          "Taiga (boreal forest)"
+        ],
+        "rows": [
+          [
+            "Where",
+            "Far north, mostly north of the Arctic Circle (about 60°–75°N): northern Canada, Alaska, Russia (Siberia), the far north of Scandinavia, Iceland and Greenland's coasts",
+            "A wide belt south of the tundra (about 50°–70°N): Canada, Alaska, Scandinavia and Finland, Russia"
+          ],
+          [
+            "Winter",
+            "Very long, dark and very cold (often below −30 °C)",
+            "Long and very cold (can be below −30 °C)"
+          ],
+          [
+            "Summer",
+            "Short and cool (the warmest month is under 10 °C)",
+            "Short but warmer (can reach 20 °C or more)"
+          ],
+          [
+            "Rain/snow",
+            "Very little — under 250 mm a year (a 'cold desert')",
+            "More — about 300–900 mm a year, much of it snow"
+          ],
+          [
+            "Ground",
+            "Permafrost: frozen all year; only the top layer thaws in summer, making bogs",
+            "Thin, acid soil; permafrost in the coldest parts"
+          ],
+          [
+            "Plants",
+            "No trees: mosses, lichens, grasses, small shrubs, low to the ground",
+            "Coniferous trees: pine, spruce, fir, larch"
+          ],
+          [
+            "Animals",
+            "Caribou (reindeer), Arctic fox, Arctic hare, musk ox, lemmings, snowy owl",
+            "Moose (elk), brown bear, wolf, lynx, squirrels"
+          ]
+        ]
+      },
+      "facts": [
+        "**Tundra** is a cold, flat, **treeless** land in the far north, mostly **north of the Arctic Circle** (66.5°N). It is too cold, windy and dry for trees.",
+        "Tundra has **permafrost**: ground that stays frozen all year (for at least two years in a row). In summer only the top **active layer** thaws — water can't drain away, so the land turns boggy.",
+        "Tundra plants grow **low and close together** (out of the wind, near the warmer ground) and flower quickly in the short summer. Many animals have thick fur or white winter coats, and some migrate south (caribou) or hibernate.",
+        "**Taiga** (also called **boreal forest**) is the huge belt of **coniferous forest** south of the tundra, roughly **50°–70°N**. It is the **largest land biome** on Earth.",
+        "Conifers suit the taiga: **needle leaves** with a waxy coat lose little water and let snow slide off; the **cone shape** sheds snow so branches don't break; they are **evergreen**, so they can start making food as soon as it is warm enough.",
+        "Both are found in **Canada, Alaska (USA), Russia and Scandinavia**. There is almost no land at these latitudes in the Southern Hemisphere, so there is almost no tundra or taiga there.",
+        "**Threats:** climate change is thawing the permafrost (buildings sink, and the thaw releases greenhouse gases), and the taiga is logged for timber and paper and dug for oil, gas and minerals."
+      ],
+      "keywords": [
+        [
+          "tundra",
+          "cold, treeless land in the far north with permafrost"
+        ],
+        [
+          "taiga (boreal forest)",
+          "the belt of coniferous forest south of the tundra"
+        ],
+        [
+          "permafrost",
+          "ground that stays frozen all year round"
+        ],
+        [
+          "active layer",
+          "the top layer of soil that thaws in summer"
+        ],
+        [
+          "coniferous",
+          "trees with needles and cones, mostly evergreen"
+        ],
+        [
+          "Arctic Circle",
+          "the line of latitude at about 66.5°N"
+        ],
+        [
+          "biome",
+          "a large area with its own climate, plants and animals"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-tt-01",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. Which environment is shaded at {L}?",
+          "answer": "tundra",
+          "accept": [
+            "the tundra"
+          ],
+          "choices": [
+            "taiga",
+            "desert",
+            "savanna"
+          ],
+          "explain": "The pale belt mostly north of the Arctic Circle is the tundra: too cold and dry for trees.",
+          "image": "arctic",
+          "part": "tundra"
+        },
+        {
+          "id": "geo-tt-02",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. Which environment is shaded at {L}?",
+          "answer": "taiga",
+          "accept": [
+            "boreal forest",
+            "the taiga",
+            "coniferous forest"
+          ],
+          "choices": [
+            "tundra",
+            "rainforest",
+            "desert"
+          ],
+          "explain": "The dark-green belt south of the tundra is the taiga — the great coniferous forest of the north.",
+          "image": "arctic",
+          "part": "taiga"
+        },
+        {
+          "id": "geo-tt-03",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. What is the dashed line labelled {L}?",
+          "answer": "Arctic Circle",
+          "accept": [
+            "the Arctic Circle",
+            "66.5 n",
+            "66.5 degrees north"
+          ],
+          "choices": [
+            "Equator",
+            "Tropic of Cancer",
+            "Prime Meridian"
+          ],
+          "explain": "The Arctic Circle is the line of latitude at about 66.5°N. Most of the tundra lies north of it.",
+          "image": "arctic",
+          "part": "arctic-circle"
+        },
+        {
+          "id": "geo-tt-04",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. Which country is labelled {L}?",
+          "answer": "Canada",
+          "accept": [],
+          "choices": [
+            "Russia",
+            "Norway",
+            "Iceland"
+          ],
+          "explain": "Canada has huge areas of both taiga and tundra — the far north is tundra, the wide middle is forest.",
+          "image": "arctic",
+          "part": "canada"
+        },
+        {
+          "id": "geo-tt-05",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. Which country is labelled {L}?",
+          "answer": "Russia",
+          "accept": [],
+          "choices": [
+            "Canada",
+            "Finland",
+            "China"
+          ],
+          "explain": "Russia (Siberia) has the biggest stretch of taiga in the world, with tundra along its Arctic coast.",
+          "image": "arctic",
+          "part": "russia"
+        },
+        {
+          "id": "geo-tt-06",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. Which place is labelled {L}?",
+          "answer": "Alaska",
+          "accept": [
+            "Alaska (USA)"
+          ],
+          "choices": [
+            "Greenland",
+            "Iceland",
+            "Siberia"
+          ],
+          "explain": "Alaska is the part of the USA in the far north-west of North America, with tundra and taiga.",
+          "image": "arctic",
+          "part": "alaska"
+        },
+        {
+          "id": "geo-tt-07",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. Which region is labelled {L}?",
+          "answer": "Scandinavia",
+          "accept": [
+            "Norway and Sweden",
+            "Scandinavia and Finland",
+            "Nordic countries"
+          ],
+          "choices": [
+            "Siberia",
+            "Greenland",
+            "the Alps"
+          ],
+          "explain": "Scandinavia (Norway and Sweden, with Finland next door) is covered in taiga, with tundra in the far north.",
+          "image": "arctic",
+          "part": "scandinavia"
+        },
+        {
+          "id": "geo-tt-08",
+          "type": "short",
+          "stem": "Look at the map of the Arctic. What is at the centre, labelled {L}?",
+          "answer": "North Pole",
+          "accept": [
+            "the North Pole",
+            "90 n"
+          ],
+          "choices": [
+            "South Pole",
+            "Arctic Circle",
+            "Greenland"
+          ],
+          "explain": "The map is drawn from above the North Pole (90°N), so the Arctic Ocean is in the middle.",
+          "image": "arctic",
+          "part": "north-pole"
+        },
+        {
+          "id": "geo-tt-09",
+          "type": "short",
+          "stem": "What is the name for ground that stays frozen all year round?",
+          "answer": "permafrost",
+          "accept": [
+            "perma frost"
+          ],
+          "choices": [
+            "active layer",
+            "tundra",
+            "glacier"
+          ],
+          "explain": "Permafrost stays frozen all year; only the thin active layer on top thaws in summer."
+        },
+        {
+          "id": "geo-tt-10",
+          "type": "mcq",
+          "stem": "Why are there no trees in the tundra?",
+          "answer": "it is too cold, windy and dry, with frozen ground for roots",
+          "choices": [
+            "the soil is too hot",
+            "the animals eat them all",
+            "it rains too much"
+          ],
+          "explain": "Short, cool summers, strong winds, little rain and permafrost below mean tree roots can't grow deep — only low plants survive."
+        },
+        {
+          "id": "geo-tt-11",
+          "type": "mcq",
+          "stem": "Which plants grow in the tundra?",
+          "answer": "mosses, lichens, grasses and small shrubs",
+          "choices": [
+            "tall pine and spruce trees",
+            "cacti and palm trees",
+            "tropical vines and orchids"
+          ],
+          "explain": "Tundra plants are small and low to the ground, out of the wind, and grow fast in the short summer."
+        },
+        {
+          "id": "geo-tt-12",
+          "type": "mcq",
+          "stem": "What kind of forest is the taiga?",
+          "answer": "coniferous (pine, spruce, fir, larch)",
+          "choices": [
+            "tropical rainforest",
+            "deciduous oak and beech",
+            "mangrove swamp"
+          ],
+          "explain": "The taiga is boreal coniferous forest: trees with needles and cones."
+        },
+        {
+          "id": "geo-tt-13",
+          "type": "mcq",
+          "stem": "How do needle leaves help a conifer survive in the taiga?",
+          "answer": "they lose little water and let snow slide off",
+          "choices": [
+            "they catch more rain in summer",
+            "they help the tree float",
+            "they stop animals living in it"
+          ],
+          "explain": "Thin, waxy needles lose little water when the ground is frozen, and snow slides off them instead of breaking branches."
+        },
+        {
+          "id": "geo-tt-14",
+          "type": "mcq",
+          "stem": "Roughly where is the taiga?",
+          "answer": "a belt about 50°–70°N, south of the tundra",
+          "choices": [
+            "along the Equator",
+            "around the Tropic of Capricorn",
+            "all over Antarctica"
+          ],
+          "explain": "The taiga stretches across the far north between about 50° and 70°N — Canada, Alaska, Scandinavia, Russia."
+        },
+        {
+          "id": "geo-tt-15",
+          "type": "tf",
+          "stem": "There are large areas of tundra and taiga in the Southern Hemisphere too.",
+          "answer": false,
+          "explain": "There's very little land at those latitudes in the south — so tundra and taiga are almost all in the Northern Hemisphere."
+        },
+        {
+          "id": "geo-tt-16",
+          "type": "tf",
+          "stem": "The tundra gets so little rain and snow that it is sometimes called a cold desert.",
+          "answer": true,
+          "explain": "Most tundra gets under 250 mm of precipitation a year — about as little as a hot desert."
+        },
+        {
+          "id": "geo-tt-17",
+          "type": "mcq",
+          "stem": "Why does the tundra turn boggy in summer?",
+          "answer": "the top layer thaws but water can't drain through the permafrost below",
+          "choices": [
+            "it rains every day in summer",
+            "the sea floods it at high tide",
+            "glaciers melt onto it from the mountains"
+          ],
+          "explain": "Only the active layer thaws. The frozen ground underneath stops the water draining, so pools and bogs form."
+        },
+        {
+          "id": "geo-tt-18",
+          "type": "explain",
+          "marks": 4,
+          "stem": "Describe two differences between the tundra and the taiga.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "tundra has no trees; taiga is coniferous forest"
+              },
+              {
+                "point": "tundra is further north (north of the Arctic Circle); taiga is further south (about 50°–70°N)"
+              },
+              {
+                "point": "tundra summers are shorter and colder (warmest month under 10 °C); taiga summers are warmer"
+              },
+              {
+                "point": "tundra gets less precipitation (under 250 mm)"
+              },
+              {
+                "point": "tundra has permafrost everywhere / boggy in summer"
+              },
+              {
+                "point": "different animals, e.g. caribou and Arctic fox in tundra; moose, bears, wolves in taiga"
+              }
+            ],
+            "award": {
+              "4": "2 marks for each difference that compares both places (1 if only one place is described)"
+            },
+            "modelAnswer": "The tundra has no trees, only mosses, lichens and small shrubs, while the taiga is a forest of coniferous trees like pine and spruce. The tundra is also further north, mostly north of the Arctic Circle, so its summers are shorter and colder (under 10 °C) than in the taiga."
+          },
+          "tip": "Use a comparing word such as “whereas” or “but” — say what each place is like."
+        }
+      ]
+    },
+    {
+      "id": "inuit",
+      "number": 15,
+      "term": "spring",
+      "title": "The Inuit: living in the Arctic",
+      "source": "Notes and questions are ours, written for the spring-term unit “Cold and hot environments”. There are no class sheets for it yet — when they come, they will be added here.",
+      "summary": "How the Inuit have lived in one of the coldest places on Earth — hunting, travelling, building and dressing for the cold — and how life has changed.",
+      "images": [],
+      "table": {
+        "title": "Traditional and modern Inuit life",
+        "head": [
+          "",
+          "Traditional",
+          "Today"
+        ],
+        "rows": [
+          [
+            "Food",
+            "Hunting seals (at breathing holes in the sea ice), whales, walrus, caribou; fishing",
+            "Shop food (flown in, very expensive) plus hunting, which is still important"
+          ],
+          [
+            "Homes",
+            "Igloos (snow houses) as shelters while travelling and hunting in winter; tents of skins in summer; some homes of stone, turf and whalebone",
+            "Wooden houses on stilts or piles above the permafrost, with thick insulation and triple glazing"
+          ],
+          [
+            "Travel",
+            "Dog sleds over the ice; kayaks (one-person boats) and larger umiaks",
+            "Snowmobiles, motorboats, quad bikes, small planes between towns"
+          ],
+          [
+            "Clothes",
+            "Layers of caribou and seal skin: a parka (hooded jacket) with fur round the face, waterproof sealskin boots",
+            "Modern clothes, often with traditional parkas and boots for the cold"
+          ]
+        ]
+      },
+      "facts": [
+        "The **Inuit** are an Indigenous people of the Arctic, living in **northern Canada** (including **Nunavut**), **Alaska** and **Greenland**. They have lived there for about a thousand years — their ancestors for longer.",
+        "Few plants grow, so food came mostly from **hunting**: **seals** (waiting at breathing holes in the ice), whales, walrus, caribou and fish. Nothing was wasted — meat to eat, fat (blubber) for lamps and heat, skins for clothes and tents, bones for tools.",
+        "An **igloo** is a dome of snow blocks. Snow traps air, so it **insulates**: with a lamp and body heat it can be tens of degrees warmer inside than out. Igloos were mostly **shelters for winter hunting trips and travel**.",
+        "**Kayak** (*qajaq*) is an Inuit word: a light, one-person hunting boat made of skin over a frame. The words **anorak** and **parka** came into English from Arctic peoples too.",
+        "**Modern homes** stand on **stilts or piles**: the heat of the house would otherwise **thaw the permafrost**, and the ground — and the house — would sink and crack. Pipes often run above the ground for the same reason.",
+        "**Change and challenges:** snowmobiles, rifles and shops have made life easier, but **shop food is very expensive** (flown in), some traditional skills are being lost, and **climate change** is thinning the sea ice, making hunting trips more dangerous.",
+        "**Nunavut** (“our land”) became a territory of Canada in **1999**, run mainly by Inuit; its capital is **Iqaluit**."
+      ],
+      "keywords": [
+        [
+          "Inuit",
+          "an Indigenous people of the Arctic (Canada, Alaska, Greenland)"
+        ],
+        [
+          "igloo",
+          "a dome-shaped shelter built from blocks of snow"
+        ],
+        [
+          "kayak",
+          "a light one-person boat for hunting"
+        ],
+        [
+          "parka",
+          "a warm hooded jacket, traditionally of caribou or seal skin"
+        ],
+        [
+          "blubber",
+          "the thick layer of fat under a seal's or whale's skin"
+        ],
+        [
+          "Nunavut",
+          "the Inuit territory of northern Canada (since 1999)"
+        ],
+        [
+          "adapt",
+          "to change your way of life to suit the place you live"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-in-01",
+          "type": "mcq",
+          "stem": "Where do the Inuit live?",
+          "answer": "the Arctic: northern Canada, Alaska and Greenland",
+          "choices": [
+            "Antarctica",
+            "the Sahara Desert",
+            "the Amazon rainforest"
+          ],
+          "explain": "The Inuit live in the Arctic — Canada (Nunavut), Alaska and Greenland. Nobody lived in Antarctica before scientists."
+        },
+        {
+          "id": "geo-in-02",
+          "type": "mcq",
+          "stem": "Which animal was most important for traditional Inuit hunting?",
+          "answer": "the seal",
+          "choices": [
+            "the camel",
+            "the penguin",
+            "the kangaroo"
+          ],
+          "explain": "Seals gave meat, blubber for lamps and heat, and skins for clothes, boots and kayaks. (Penguins live in the south, not the Arctic.)"
+        },
+        {
+          "id": "geo-in-03",
+          "type": "short",
+          "stem": "What is the name of the dome-shaped shelter made from blocks of snow?",
+          "answer": "igloo",
+          "accept": [
+            "igloos",
+            "iglu",
+            "snow house"
+          ],
+          "choices": [
+            "tepee",
+            "yurt",
+            "kayak"
+          ],
+          "explain": "An igloo is a snow-block dome. Snow traps air and insulates, so it is much warmer inside than out."
+        },
+        {
+          "id": "geo-in-04",
+          "type": "mcq",
+          "stem": "How can an igloo made of snow keep people warm?",
+          "answer": "snow traps air, which insulates and keeps the heat in",
+          "choices": [
+            "snow gives off heat as it melts",
+            "the snow blocks reflect sunlight inside",
+            "the cold kills germs so you feel warmer"
+          ],
+          "explain": "Snow is full of trapped air, a good insulator. A small lamp and body heat warm the inside a lot."
+        },
+        {
+          "id": "geo-in-05",
+          "type": "mcq",
+          "stem": "What were igloos mostly used for?",
+          "answer": "shelters on winter hunting trips and journeys",
+          "choices": [
+            "storing food all summer",
+            "keeping dogs in",
+            "religious ceremonies"
+          ],
+          "explain": "Many Inuit used igloos as quick shelters while travelling and hunting in winter; in summer they used skin tents."
+        },
+        {
+          "id": "geo-in-06",
+          "type": "short",
+          "stem": "What is the Inuit name for a light, one-person boat used for hunting?",
+          "answer": "kayak",
+          "accept": [
+            "qajaq",
+            "kayaks"
+          ],
+          "choices": [
+            "canoe",
+            "umiak",
+            "sled"
+          ],
+          "explain": "Kayak comes from the Inuit qajaq — a skin-covered boat for hunting seals and whales."
+        },
+        {
+          "id": "geo-in-07",
+          "type": "mcq",
+          "stem": "What were traditional Inuit clothes made from?",
+          "answer": "animal skins and fur, such as caribou and seal",
+          "choices": [
+            "cotton and silk",
+            "woven grass",
+            "wool from sheep"
+          ],
+          "explain": "Caribou fur traps air for warmth; sealskin is waterproof — perfect for boots."
+        },
+        {
+          "id": "geo-in-08",
+          "type": "mcq",
+          "stem": "Why are modern houses in the Arctic built on stilts?",
+          "answer": "so the heat of the house doesn't melt the permafrost and make it sink",
+          "choices": [
+            "to stay above floods from the sea",
+            "to keep polar bears out",
+            "so snow can be stored underneath"
+          ],
+          "explain": "If a warm house sat on the frozen ground, the permafrost would thaw and the building would sink and crack."
+        },
+        {
+          "id": "geo-in-09",
+          "type": "mcq",
+          "stem": "What do most Inuit use instead of dog sleds today?",
+          "answer": "snowmobiles",
+          "choices": [
+            "camels",
+            "bicycles",
+            "trains"
+          ],
+          "explain": "Snowmobiles are faster, but they need fuel, which is expensive in the Arctic."
+        },
+        {
+          "id": "geo-in-10",
+          "type": "mcq",
+          "stem": "Why is food in Arctic shops so expensive?",
+          "answer": "it has to be flown or shipped in from far away",
+          "choices": [
+            "the Inuit are not allowed to hunt",
+            "nothing can be frozen there",
+            "shops are only open in summer"
+          ],
+          "explain": "Almost nothing can be grown, so most shop food comes by plane — which costs a lot."
+        },
+        {
+          "id": "geo-in-11",
+          "type": "mcq",
+          "stem": "How is climate change making life harder for Inuit hunters?",
+          "answer": "the sea ice is thinner and melts earlier, so hunting is riskier",
+          "choices": [
+            "it is getting colder every year",
+            "there are more seals than ever",
+            "the permafrost is getting thicker"
+          ],
+          "explain": "Thinner, less predictable sea ice makes travel and seal hunting dangerous, and thawing permafrost damages buildings."
+        },
+        {
+          "id": "geo-in-12",
+          "type": "short",
+          "stem": "Which Inuit territory of Canada was created in 1999?",
+          "answer": "Nunavut",
+          "accept": [],
+          "choices": [
+            "Alaska",
+            "Greenland",
+            "Yukon"
+          ],
+          "explain": "Nunavut (“our land”) became a Canadian territory in 1999; its capital is Iqaluit."
+        },
+        {
+          "id": "geo-in-13",
+          "type": "tf",
+          "stem": "Traditional Inuit used every part of a hunted animal: meat, blubber, skin and bones.",
+          "answer": true,
+          "explain": "Meat to eat, blubber for lamps and heat, skins for clothes, tents and kayaks, bones for tools — nothing wasted."
+        },
+        {
+          "id": "geo-in-14",
+          "type": "tf",
+          "stem": "The Inuit traditionally grew most of their food in fields.",
+          "answer": false,
+          "explain": "Almost nothing grows in the Arctic, so traditional food came from hunting and fishing."
+        },
+        {
+          "id": "geo-in-15",
+          "type": "mcq",
+          "stem": "Which of these is a challenge of modern life for the Inuit?",
+          "answer": "losing traditional skills and eating more processed shop food",
+          "choices": [
+            "too much rainforest to clear",
+            "sandstorms damaging houses",
+            "rivers drying up in the heat"
+          ],
+          "explain": "Easier modern life has a cost: fewer people learn traditional skills, and shop food is often less healthy and very expensive."
+        },
+        {
+          "id": "geo-in-16",
+          "type": "explain",
+          "marks": 6,
+          "stem": "Explain how the Inuit have adapted to survive in the Arctic. Use traditional and modern examples.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "hunting seals / whales / caribou for food, because few plants grow"
+              },
+              {
+                "point": "using all of the animal: blubber for fuel/lamps, skins for clothes and tents, bones for tools"
+              },
+              {
+                "point": "clothes of caribou fur / sealskin in layers keep in heat and keep out water"
+              },
+              {
+                "point": "igloos: snow traps air and insulates — shelters for hunting trips"
+              },
+              {
+                "point": "travel by dog sled and kayak"
+              },
+              {
+                "point": "modern houses on stilts so the permafrost doesn't thaw / insulated, triple glazing"
+              },
+              {
+                "point": "snowmobiles, motorboats, planes for travel; shops and imported food"
+              },
+              {
+                "point": "challenges: expensive food, loss of traditions, thinning sea ice from climate change"
+              }
+            ],
+            "award": {
+              "6": "one mark for each explained point, up to 6; at least one traditional and one modern example for full marks"
+            },
+            "modelAnswer": "Traditionally the Inuit hunted seals, whales and caribou because almost no plants grow in the Arctic. They used every part: the meat to eat, blubber to burn in lamps, and skins to make warm, waterproof clothes. On hunting trips they built igloos, because snow traps air and insulates. They travelled by dog sled and by kayak. Today many live in wooden houses built on stilts, so the heat of the house doesn't thaw the permafrost and make it sink, and they use snowmobiles and motorboats. But modern life brings challenges: shop food is very expensive because it is flown in, and climate change is making the sea ice thinner and hunting more dangerous."
+          },
+          "tip": "Say why each thing helps them survive the cold — not just what it is."
+        }
+      ]
+    },
+    {
+      "id": "ice-man",
+      "number": 16,
+      "term": "spring",
+      "title": "The Ice Man (Ötzi)",
+      "source": "Notes and questions are ours, written for the spring-term unit “Cold and hot environments”. There are no class sheets for it yet — when they come, they will be added here. Facts about Ötzi come from published research; some details (how and why he died) are still argued about, and the notes say so.",
+      "summary": "The 5,300-year-old man found in the ice of the Alps in 1991 — what was found, how the ice kept him, and what the geography of the place tells us about what happened to him.",
+      "images": [],
+      "table": {
+        "title": "Ötzi: the clues",
+        "head": [
+          "Clue",
+          "What it tells us"
+        ],
+        "rows": [
+          [
+            "Found at about 3,200 m in a rocky hollow, on a pass in the Ötztal Alps",
+            "He was crossing high mountains. The hollow sheltered his body, so the glacier moved over it instead of dragging and crushing it."
+          ],
+          [
+            "Covered by snow and ice for over 5,000 years",
+            "Cold and ice preserved him like a freezer: a natural mummy, with skin, organs and clothes."
+          ],
+          [
+            "Found in September 1991, when the ice had melted back",
+            "A warm summer melted the glacier enough to uncover him — glaciers in the Alps are shrinking."
+          ],
+          [
+            "Pollen in his gut from trees that flower in spring",
+            "He probably died in spring or early summer, having climbed up from a valley below."
+          ],
+          [
+            "An arrowhead in his left shoulder; a head wound",
+            "He was probably shot from behind and died soon after. (Why, and by whom, nobody knows.)"
+          ],
+          [
+            "Copper axe, bow and arrows, flint knife, birch-bark containers, fur hat, grass-stuffed shoes",
+            "He was ready for a cold mountain journey — and the copper axe shows he lived in the Copper Age."
+          ]
+        ]
+      },
+      "facts": [
+        "**Ötzi** (named after the **Ötztal Alps**), also called the **Ice Man**, was found on **19 September 1991** by two hikers, sticking out of melting ice at about **3,200 m** above sea level.",
+        "He lay on the **border between Austria and Italy**. It was measured afterwards and turned out to be just inside **Italy**; he is now kept in a cold room in a museum in **Bolzano**, Italy.",
+        "He lived about **5,300 years ago** (around 3300 BC), in the **Copper Age** — older than Stonehenge's big stones and the Egyptian pyramids. He was about **45** years old.",
+        "He was **preserved by the ice**: he lay in a **rocky gully** that sheltered him, was quickly covered by snow and ice, and stayed frozen. The glacier moved over the top of the hollow instead of carrying him away and crushing him.",
+        "He was found because the **ice melted** in a warm summer. Alpine glaciers are shrinking as the climate warms, and more finds are coming out of the ice.",
+        "An **X-ray in 2001** found a **flint arrowhead in his left shoulder**. Most scientists think he was **shot from behind** and died there; exactly what happened is still argued about.",
+        "**Using geography to explain:** high altitude = cold, snow and ice (preservation); the mountain pass = a route between valleys (why he was there); the hollow = shelter from the moving glacier; climate change = why the ice melted and he was found."
+      ],
+      "keywords": [
+        [
+          "Ötzi / the Ice Man",
+          "a natural mummy of a man who died about 5,300 years ago in the Alps"
+        ],
+        [
+          "Ötztal Alps",
+          "the mountains on the Austria–Italy border where Ötzi was found"
+        ],
+        [
+          "altitude",
+          "height above sea level"
+        ],
+        [
+          "preserved",
+          "kept from rotting"
+        ],
+        [
+          "mummy",
+          "a body that has been preserved"
+        ],
+        [
+          "pass",
+          "a low route through mountains between two valleys"
+        ],
+        [
+          "Copper Age",
+          "the time when people first made tools of copper (Ötzi's axe)"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-im-01",
+          "type": "mcq",
+          "stem": "Where was Ötzi, the Ice Man, found?",
+          "answer": "in the Ötztal Alps, on the border between Austria and Italy",
+          "choices": [
+            "in the Himalayas in Nepal",
+            "on a glacier in Iceland",
+            "in the Scottish Highlands"
+          ],
+          "explain": "He was found high in the Ötztal Alps, right on the Austria–Italy border (just on the Italian side)."
+        },
+        {
+          "id": "geo-im-02",
+          "type": "short",
+          "stem": "In which year was Ötzi found?",
+          "answer": "1991",
+          "accept": [],
+          "choices": [
+            "1981",
+            "1999",
+            "2001"
+          ],
+          "explain": "Two hikers found him on 19 September 1991, when the ice had melted back."
+        },
+        {
+          "id": "geo-im-03",
+          "type": "mcq",
+          "stem": "About how long ago did Ötzi live?",
+          "answer": "about 5,300 years ago",
+          "choices": [
+            "about 530 years ago",
+            "about 53,000 years ago",
+            "about 1,000 years ago"
+          ],
+          "explain": "He lived around 3300 BC — about 5,300 years ago, in the Copper Age."
+        },
+        {
+          "id": "geo-im-04",
+          "type": "mcq",
+          "stem": "What kept Ötzi's body from rotting for thousands of years?",
+          "answer": "it was frozen in snow and ice",
+          "choices": [
+            "it was buried in hot sand",
+            "it was wrapped in cloth by his family",
+            "it sank into a peat bog"
+          ],
+          "explain": "The cold stopped the body rotting: he was frozen under the ice, a natural mummy."
+        },
+        {
+          "id": "geo-im-05",
+          "type": "mcq",
+          "stem": "Why wasn't Ötzi's body crushed or carried away by the moving glacier?",
+          "answer": "he lay in a rocky hollow, so the ice moved over the top of him",
+          "choices": [
+            "glaciers never move",
+            "he was inside a stone house",
+            "the glacier was made of soft snow"
+          ],
+          "explain": "The gully sheltered him: the glacier slid over the hollow instead of grinding him along with it."
+        },
+        {
+          "id": "geo-im-06",
+          "type": "mcq",
+          "stem": "Why was Ötzi found in 1991 after so long?",
+          "answer": "a warm summer melted the ice that covered him",
+          "choices": [
+            "an earthquake broke open the rock",
+            "people dug a tunnel through the mountain",
+            "the glacier was blown up"
+          ],
+          "explain": "The ice melted back in a warm summer and uncovered him. Alpine glaciers are shrinking as the climate warms."
+        },
+        {
+          "id": "geo-im-07",
+          "type": "short",
+          "stem": "About how high above sea level was Ötzi found? (in metres)",
+          "answer": "3,200 m",
+          "accept": [
+            "3200",
+            "3200 m",
+            "3200m",
+            "3200 metres",
+            "about 3200 m",
+            "3210 m",
+            "3210"
+          ],
+          "choices": [
+            "320 m",
+            "1,000 m",
+            "8,848 m"
+          ],
+          "explain": "He was found at about 3,200 m (3,210 m) — high in the Alps, where it is cold enough for ice all year.",
+          "reject": [
+            "320 m"
+          ]
+        },
+        {
+          "id": "geo-im-08",
+          "type": "mcq",
+          "stem": "What did an X-ray in 2001 find in Ötzi's shoulder?",
+          "answer": "a flint arrowhead",
+          "choices": [
+            "a bullet",
+            "a broken sword",
+            "a bee sting"
+          ],
+          "explain": "A stone arrowhead in his left shoulder: most scientists think he was shot from behind."
+        },
+        {
+          "id": "geo-im-09",
+          "type": "mcq",
+          "stem": "Pollen from spring-flowering trees was found in his gut. What does this suggest?",
+          "answer": "he died in spring or early summer, after coming up from a valley",
+          "choices": [
+            "he died in the middle of winter",
+            "he lived his whole life on the glacier",
+            "he was a farmer from Africa"
+          ],
+          "explain": "Those trees grow in the valleys below and flower in spring — so he had recently climbed up from there."
+        },
+        {
+          "id": "geo-im-10",
+          "type": "mcq",
+          "stem": "Ötzi had a copper axe. What does it tell us about when he lived?",
+          "answer": "he lived in the Copper Age",
+          "choices": [
+            "he lived in the Iron Age",
+            "he lived in Roman times",
+            "he lived in the Middle Ages"
+          ],
+          "explain": "Copper tools came before bronze and iron. His axe dates him to the Copper Age."
+        },
+        {
+          "id": "geo-im-11",
+          "type": "tf",
+          "stem": "Ötzi was found in a warm, low valley.",
+          "answer": false,
+          "explain": "He was found high in the mountains, at about 3,200 m, where it is cold enough for ice all year."
+        },
+        {
+          "id": "geo-im-12",
+          "type": "tf",
+          "stem": "Everyone agrees exactly how and why Ötzi died.",
+          "answer": false,
+          "explain": "The arrowhead shows he was probably shot, but who shot him and why is still argued about."
+        },
+        {
+          "id": "geo-im-13",
+          "type": "mcq",
+          "stem": "Why might Ötzi have been high up in the mountains?",
+          "answer": "he was crossing a pass between two valleys",
+          "choices": [
+            "he lived on the glacier",
+            "he was skiing for fun",
+            "he was looking for the sea"
+          ],
+          "explain": "The place he died is on a route over the mountains — a pass — between valleys on each side."
+        },
+        {
+          "id": "geo-im-14",
+          "type": "tf",
+          "stem": "Ötzi is now kept in a cold room in a museum in Italy.",
+          "answer": true,
+          "explain": "He is in the South Tyrol Museum of Archaeology in Bolzano, Italy, kept at glacier-like temperatures."
+        },
+        {
+          "id": "geo-im-15",
+          "type": "explain",
+          "marks": 6,
+          "stem": "Use geography to explain what happened to Ötzi.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "he was high in the Alps (about 3,200 m) / on a mountain pass between valleys"
+              },
+              {
+                "point": "high altitude means cold temperatures / snow and ice all year"
+              },
+              {
+                "point": "he probably died there (shot by an arrow) and was soon covered by snow"
+              },
+              {
+                "point": "the snow turned to glacier ice and froze / preserved his body (natural mummy)"
+              },
+              {
+                "point": "he lay in a rocky hollow, so the glacier moved over him and didn't crush or carry him away"
+              },
+              {
+                "point": "about 5,300 years later the ice melted in a warm summer (1991) and uncovered him"
+              },
+              {
+                "point": "the glaciers are shrinking because of climate change / rising temperatures"
+              },
+              {
+                "point": "pollen shows he came up from a valley in spring"
+              }
+            ],
+            "award": {
+              "6": "one mark for each geographical point linked to what happened, up to 6"
+            },
+            "modelAnswer": "Ötzi was crossing a high pass in the Ötztal Alps, about 3,200 m above sea level, probably in spring after climbing up from a valley. At that altitude it is cold enough for snow and ice all year. He was shot by an arrow and died in a rocky hollow. Snow quickly covered him and turned to glacier ice, which froze his body and preserved it as a natural mummy. Because he was in a hollow, the glacier slid over the top instead of crushing him or carrying him away. More than 5,000 years later, in 1991, a warm summer melted the ice back and two hikers found him. Alpine glaciers are shrinking because the climate is warming."
+          },
+          "tip": "Link each event to the place: height and cold, the hollow, the moving ice, and the melting ice."
+        }
+      ]
+    },
+    {
+      "id": "deserts",
+      "number": 17,
+      "term": "spring",
+      "title": "Living in hot deserts",
+      "source": "Notes and questions are ours, written for the spring-term unit “Cold and hot environments”. There are no class sheets for it yet — when they come, they will be added here.",
+      "summary": "What hot deserts are like and where they are, how plants and animals cope, and how people such as the Tuareg and the Bedouin survive.",
+      "images": [],
+      "table": {
+        "title": "Surviving the heat",
+        "head": [
+          "Problem",
+          "How people cope"
+        ],
+        "rows": [
+          [
+            "Very little water",
+            "Settle at oases; dig wells; collect rain in tanks; old underground channels (foggaras / qanats) bring water from far away"
+          ],
+          [
+            "Little grass for animals",
+            "Nomadic herding: move with camels, goats and sheep from one grazing place and well to the next"
+          ],
+          [
+            "Burning sun and sand",
+            "Loose, long, light-coloured robes and head cloths (the Tuareg men's veil, the tagelmust) keep off sun and sand and keep sweat in"
+          ],
+          [
+            "Hot days, cold nights",
+            "Thick mud-brick walls (cool by day, warm by night), small windows, flat roofs, narrow shady streets; nomads use tents that are quick to move"
+          ],
+          [
+            "Few crops",
+            "Grow date palms and vegetables at oases; trade and, today, tourism, mining and oil"
+          ]
+        ]
+      },
+      "facts": [
+        "A **desert** is a place that gets **less than 250 mm of rain a year**. Hot deserts lie roughly **15°–30° north and south of the Equator**, near the **Tropics**.",
+        "Examples: the **Sahara** (North Africa — the biggest hot desert), the **Arabian**, the **Kalahari** and **Namib** (southern Africa), the **Atacama** (South America), the deserts of **Australia** and the **Mojave** (USA).",
+        "Days can be over **40 °C**, but nights can be close to freezing: with **no clouds**, the heat escapes into space at night.",
+        "**Plants:** cacti store water in thick stems and have **spines instead of leaves** (less water lost); many plants have **very long roots** to reach water deep down, or **wide shallow roots** to catch rain fast; **waxy skin**; seeds wait years for rain.",
+        "**Animals:** the **camel** stores **fat** (not water) in its hump, has wide feet for sand, long eyelashes and nostrils it can close; the **fennec fox** loses heat through its big ears; many animals come out only at **night** (nocturnal).",
+        "An **oasis** is a green place where **water from underground** reaches the surface. People grow **date palms** and crops there, and travellers stop for water.",
+        "**Nomads** move with their animals to find grazing and water. The **Tuareg** live in the Sahara; the **Bedouin** in the Arabian and Sinai deserts (black tents of goat hair). Many now live in towns, but some still herd."
+      ],
+      "keywords": [
+        [
+          "desert",
+          "a place with less than 250 mm of rain a year"
+        ],
+        [
+          "oasis",
+          "a green spot in a desert where underground water reaches the surface"
+        ],
+        [
+          "nomad",
+          "a person who moves from place to place with their animals"
+        ],
+        [
+          "Tuareg",
+          "nomadic herders of the Sahara"
+        ],
+        [
+          "Bedouin",
+          "nomadic herders of the Arabian and Sinai deserts"
+        ],
+        [
+          "adaptation",
+          "a feature that helps a living thing survive where it lives"
+        ],
+        [
+          "nocturnal",
+          "active at night"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-hd-01",
+          "type": "mcq",
+          "stem": "What makes a place a desert?",
+          "answer": "it gets less than 250 mm of rain a year",
+          "choices": [
+            "it is always over 40 °C",
+            "it is covered in sand dunes",
+            "it has no people living there"
+          ],
+          "explain": "Deserts are about dryness, not heat: under 250 mm a year. (Antarctica is a cold desert.)"
+        },
+        {
+          "id": "geo-hd-02",
+          "type": "short",
+          "stem": "What is the largest hot desert in the world?",
+          "answer": "Sahara",
+          "accept": [
+            "the Sahara",
+            "Sahara Desert",
+            "the Sahara Desert"
+          ],
+          "choices": [
+            "Kalahari",
+            "Gobi",
+            "Atacama"
+          ],
+          "explain": "The Sahara covers most of North Africa. (The biggest desert of all is Antarctica, a cold desert.)"
+        },
+        {
+          "id": "geo-hd-03",
+          "type": "mcq",
+          "stem": "Roughly where are most hot deserts?",
+          "answer": "about 15°–30° north and south of the Equator, near the Tropics",
+          "choices": [
+            "on the Equator",
+            "inside the Arctic Circle",
+            "along the Prime Meridian"
+          ],
+          "explain": "Hot deserts lie near the Tropics of Cancer and Capricorn, where dry, sinking air brings few clouds."
+        },
+        {
+          "id": "geo-hd-04",
+          "type": "mcq",
+          "stem": "Why are desert nights so cold?",
+          "answer": "there are no clouds to keep the day's heat in",
+          "choices": [
+            "the sun is further away at night",
+            "the wind blows snow in",
+            "the sand gives off cold air"
+          ],
+          "explain": "Clear skies let the heat escape into space after sunset, so the temperature can drop close to freezing."
+        },
+        {
+          "id": "geo-hd-05",
+          "type": "short",
+          "stem": "What is the name for a green place in a desert where underground water reaches the surface?",
+          "answer": "oasis",
+          "accept": [
+            "an oasis",
+            "oases"
+          ],
+          "choices": [
+            "wadi",
+            "dune",
+            "nomad"
+          ],
+          "explain": "At an oasis water from underground comes up, so date palms and crops can grow and travellers can stop."
+        },
+        {
+          "id": "geo-hd-06",
+          "type": "mcq",
+          "stem": "What does a camel store in its hump?",
+          "answer": "fat",
+          "choices": [
+            "water",
+            "food it hasn't eaten yet",
+            "air"
+          ],
+          "explain": "The hump is fat — energy for when food is scarce. Camels can still go a long time without drinking."
+        },
+        {
+          "id": "geo-hd-07",
+          "type": "mcq",
+          "stem": "How do a cactus's spines help it survive?",
+          "answer": "they lose much less water than leaves and keep animals off",
+          "choices": [
+            "they catch flies to eat",
+            "they make the plant grow faster",
+            "they keep the plant warm at night"
+          ],
+          "explain": "Spines are leaves with tiny surfaces, so little water escapes; they also protect the stored water from animals."
+        },
+        {
+          "id": "geo-hd-08",
+          "type": "mcq",
+          "stem": "Why do some desert plants have very long roots?",
+          "answer": "to reach water deep underground",
+          "choices": [
+            "to hold sand dunes still",
+            "to stop camels pulling them up",
+            "to soak up sunlight"
+          ],
+          "explain": "Long tap roots reach water far below the surface; other plants spread wide, shallow roots to catch rain quickly."
+        },
+        {
+          "id": "geo-hd-09",
+          "type": "mcq",
+          "stem": "What is a nomad?",
+          "answer": "someone who moves from place to place with their animals",
+          "choices": [
+            "someone who lives in one big city",
+            "a desert plant",
+            "a kind of tent"
+          ],
+          "explain": "Nomads move their herds between grazing places and wells, because no one place has enough for the whole year."
+        },
+        {
+          "id": "geo-hd-10",
+          "type": "mcq",
+          "stem": "Which people are nomadic herders of the Sahara?",
+          "answer": "the Tuareg",
+          "choices": [
+            "the Inuit",
+            "the Maasai of the Arctic",
+            "the Vikings"
+          ],
+          "explain": "The Tuareg live in the Sahara (Niger, Mali, Algeria, Libya); the Bedouin live in the Arabian and Sinai deserts."
+        },
+        {
+          "id": "geo-hd-11",
+          "type": "mcq",
+          "stem": "Why do desert people often wear loose, long, light-coloured robes?",
+          "answer": "they keep off the sun and sand and let air move to cool you",
+          "choices": [
+            "they are cheaper than shorts",
+            "dark colours are not allowed",
+            "they keep you warm in the day"
+          ],
+          "explain": "Light colours reflect sunlight, long robes protect the skin, and loose cloth lets air flow and keeps sweat from drying too fast."
+        },
+        {
+          "id": "geo-hd-12",
+          "type": "mcq",
+          "stem": "Why do traditional desert houses have thick mud walls and small windows?",
+          "answer": "they stay cool in the day and warm at night",
+          "choices": [
+            "mud is the only thing that doesn't burn",
+            "to stop floods getting in",
+            "so the house can be moved"
+          ],
+          "explain": "Thick walls slowly soak up heat by day and give it back at night; small windows let in little sun."
+        },
+        {
+          "id": "geo-hd-13",
+          "type": "tf",
+          "stem": "Many desert animals are nocturnal: they come out at night when it is cooler.",
+          "answer": true,
+          "explain": "Resting in burrows or shade by day and coming out at night saves water and avoids the heat."
+        },
+        {
+          "id": "geo-hd-14",
+          "type": "tf",
+          "stem": "All deserts are hot.",
+          "answer": false,
+          "explain": "A desert is a dry place. Antarctica and the tundra are cold deserts."
+        },
+        {
+          "id": "geo-hd-15",
+          "type": "mcq",
+          "stem": "How does a fennec fox's large ears help it?",
+          "answer": "they give off heat, keeping it cool",
+          "choices": [
+            "they store water",
+            "they keep sand out of its eyes",
+            "they help it swim"
+          ],
+          "explain": "Big ears have many blood vessels close to the surface, so heat escapes — and they help it hear prey underground."
+        },
+        {
+          "id": "geo-hd-16",
+          "type": "explain",
+          "marks": 4,
+          "stem": "Explain two ways people have adapted to living in hot deserts.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "living at / near oases, wells, or using underground channels to get water"
+              },
+              {
+                "point": "nomadic herding: moving animals to find grazing and water"
+              },
+              {
+                "point": "loose, long, light-coloured clothing / head cloths against sun, sand and losing water"
+              },
+              {
+                "point": "thick-walled mud houses, small windows, narrow shady streets to keep cool"
+              },
+              {
+                "point": "keeping camels / goats that cope with heat and little water"
+              },
+              {
+                "point": "growing date palms or crops at oases; trade, tourism"
+              }
+            ],
+            "award": {
+              "4": "2 marks for each way: 1 for the way, 1 for explaining how it helps them survive"
+            },
+            "modelAnswer": "Many desert people, like the Tuareg, are nomads: they move with their camels and goats from one well and grazing place to another, because no one place has enough water and grass all year. They wear long, loose, light-coloured robes and head cloths, which reflect the sun, protect them from blowing sand and stop them losing too much water through sweat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "desertification",
+      "number": 18,
+      "term": "spring",
+      "title": "Desertification",
+      "source": "Notes and questions are ours, written for the spring-term unit “Cold and hot environments”. There are no class sheets for it yet — when they come, they will be added here. Figures for the Great Green Wall are the project's own aims; progress so far is well behind them.",
+      "summary": "Why dry land on the edges of deserts is turning into desert, using the Sahel as the example — and the ways people are slowing it down.",
+      "images": [],
+      "table": {
+        "title": "Causes and solutions",
+        "head": [
+          "Cause",
+          "What happens",
+          "A way to slow it"
+        ],
+        "rows": [
+          [
+            "Overgrazing",
+            "Too many animals eat the plants and trample the soil",
+            "Fewer animals; move herds round (rotational grazing)"
+          ],
+          [
+            "Over-cultivation",
+            "Crops grown year after year use up the goodness in the soil",
+            "Rest fields (fallow); mix crops; add manure"
+          ],
+          [
+            "Deforestation",
+            "Trees cut for firewood and farmland; roots no longer hold the soil",
+            "Plant trees (the Great Green Wall); let tree stumps regrow; efficient stoves or solar cookers"
+          ],
+          [
+            "Population growth",
+            "More people need more food, firewood and water",
+            "Better farming methods to grow more on the same land"
+          ],
+          [
+            "Climate change and drought",
+            "Less, and less reliable, rain; hotter, so more evaporation",
+            "Catch the rain that falls: stone lines ('magic stones') and zaï pits"
+          ]
+        ]
+      },
+      "facts": [
+        "**Desertification** is when land in **dry areas** slowly turns into **desert**: the plants die, the soil loses its goodness and is **blown or washed away** (**soil erosion**).",
+        "The best-known example is the **Sahel**, the dry strip of land along the **southern edge of the Sahara** (Senegal, Mali, Niger, Chad, Sudan…).",
+        "**Human causes:** **overgrazing**, **over-cultivation**, **deforestation** (cutting trees for **firewood**), and **population growth** that puts more pressure on the land.",
+        "**Natural/climate causes:** **drought** (long spells with no rain) and **climate change** making rain less reliable and temperatures higher.",
+        "Once the plants have gone, there are no roots to hold the soil and no leaves to shade it, so it dries out and blows away — and less grows next year. It is a **vicious circle**.",
+        "The **Great Green Wall**, led by the **African Union** since **2007**, aims to restore a belt of land about **8,000 km** long across the Sahel by planting trees and restoring farmland. Progress is **slower than planned**, but parts have worked.",
+        "**Magic stones** (stone lines or **bunds**) are lines of stones laid along the slope of a field. They **slow rainwater** so it soaks into the soil and **trap soil** that would wash away — used in Burkina Faso. **Zaï pits** are small holes filled with manure where seeds are planted, collecting water.",
+        "**Sustainable farming** — fewer animals, resting fields, planting trees among crops, drought-resistant crops — helps people keep using the land without destroying it."
+      ],
+      "keywords": [
+        [
+          "desertification",
+          "dry land slowly turning into desert"
+        ],
+        [
+          "Sahel",
+          "the dry strip south of the Sahara where desertification is a big problem"
+        ],
+        [
+          "overgrazing",
+          "too many animals eating the plants and trampling the soil"
+        ],
+        [
+          "over-cultivation",
+          "growing crops so often that the soil wears out"
+        ],
+        [
+          "deforestation",
+          "cutting down trees"
+        ],
+        [
+          "soil erosion",
+          "soil being blown or washed away"
+        ],
+        [
+          "drought",
+          "a long spell with little or no rain"
+        ],
+        [
+          "Great Green Wall",
+          "the African project to restore a belt of land across the Sahel"
+        ],
+        [
+          "magic stones (bunds)",
+          "lines of stones that slow rainwater and trap soil"
+        ],
+        [
+          "sustainable",
+          "meeting our needs without harming the future"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-df-01",
+          "type": "mcq",
+          "stem": "What is desertification?",
+          "answer": "dry land slowly turning into desert",
+          "choices": [
+            "a desert becoming a rainforest",
+            "sand dunes moving into the sea",
+            "the building of new towns in deserts"
+          ],
+          "explain": "Desertification is land on the edge of deserts losing its plants and soil and becoming desert-like."
+        },
+        {
+          "id": "geo-df-02",
+          "type": "short",
+          "stem": "What is the name of the dry strip of land along the southern edge of the Sahara?",
+          "answer": "Sahel",
+          "accept": [
+            "the Sahel"
+          ],
+          "choices": [
+            "Sahara",
+            "Savanna",
+            "Atacama"
+          ],
+          "explain": "The Sahel runs across Africa just south of the Sahara — one of the places most hit by desertification.",
+          "reject": [
+            "Sahara"
+          ]
+        },
+        {
+          "id": "geo-df-03",
+          "type": "short",
+          "stem": "What is it called when too many animals eat the plants and trample the soil?",
+          "answer": "overgrazing",
+          "accept": [
+            "over grazing",
+            "over-grazing"
+          ],
+          "choices": [
+            "over-cultivation",
+            "deforestation",
+            "irrigation"
+          ],
+          "explain": "Overgrazing strips the land of plants, so the soil is left bare and can blow away."
+        },
+        {
+          "id": "geo-df-04",
+          "type": "mcq",
+          "stem": "What is over-cultivation?",
+          "answer": "growing crops on the same land so often that the soil wears out",
+          "choices": [
+            "planting too many trees",
+            "keeping too many goats",
+            "building too many wells"
+          ],
+          "explain": "Without a rest, the soil loses its nutrients; crops fail and the bare soil erodes."
+        },
+        {
+          "id": "geo-df-05",
+          "type": "mcq",
+          "stem": "Why do people in the Sahel often cut down trees?",
+          "answer": "for firewood to cook with, and to clear land for farming",
+          "choices": [
+            "to build ships",
+            "to stop the trees using up oxygen",
+            "to make space for ski slopes"
+          ],
+          "explain": "Most families cook on wood fires. As population grows, more trees are cut — and roots no longer hold the soil."
+        },
+        {
+          "id": "geo-df-06",
+          "type": "mcq",
+          "stem": "Why does removing plants lead to soil erosion?",
+          "answer": "no roots hold the soil, so wind and rain carry it away",
+          "choices": [
+            "plants make the soil heavier",
+            "the soil turns into sand straight away",
+            "animals eat the soil"
+          ],
+          "explain": "Roots bind soil together and leaves shade it. Bare, dry soil is easily blown or washed away."
+        },
+        {
+          "id": "geo-df-07",
+          "type": "mcq",
+          "stem": "Which of these is a natural (not human) cause of desertification?",
+          "answer": "drought",
+          "choices": [
+            "overgrazing",
+            "deforestation",
+            "over-cultivation"
+          ],
+          "explain": "Drought — a long spell with little rain — is natural, though climate change can make droughts worse."
+        },
+        {
+          "id": "geo-df-08",
+          "type": "mcq",
+          "stem": "What is the Great Green Wall?",
+          "answer": "a project to plant trees and restore land in a belt across the Sahel",
+          "choices": [
+            "a wall built to stop sand dunes",
+            "a hedge round a farm in England",
+            "a line of solar panels in the Sahara"
+          ],
+          "explain": "Led by the African Union since 2007, it aims to restore a belt about 8,000 km long across Africa — though it is behind schedule."
+        },
+        {
+          "id": "geo-df-09",
+          "type": "mcq",
+          "stem": "How do “magic stones” (stone lines) help farmers?",
+          "answer": "they slow rainwater so it soaks in, and trap soil",
+          "choices": [
+            "they keep goats out of fields",
+            "they make the soil warmer",
+            "they bring water up from underground"
+          ],
+          "explain": "Lines of stones along the slope stop the rain running off; water soaks in and soil collects behind them, so crops grow better."
+        },
+        {
+          "id": "geo-df-10",
+          "type": "mcq",
+          "stem": "How can solar cookers or better stoves help slow desertification?",
+          "answer": "people need less firewood, so fewer trees are cut",
+          "choices": [
+            "they make it rain more",
+            "they kill the locusts",
+            "they heat the soil so seeds grow"
+          ],
+          "explain": "Cooking with the sun or a stove that uses less wood saves trees, which protect the soil."
+        },
+        {
+          "id": "geo-df-11",
+          "type": "mcq",
+          "stem": "How does population growth add to desertification?",
+          "answer": "more people need more food, firewood and water from the same land",
+          "choices": [
+            "more people means more rain",
+            "people trample the sand flat",
+            "towns reflect the sun's heat"
+          ],
+          "explain": "More mouths to feed means more animals, more fields and more firewood — more pressure on fragile land."
+        },
+        {
+          "id": "geo-df-12",
+          "type": "tf",
+          "stem": "Desertification is caused only by people.",
+          "answer": false,
+          "explain": "People cause much of it (overgrazing, over-cultivation, deforestation), but drought and climate change play a part too."
+        },
+        {
+          "id": "geo-df-13",
+          "type": "tf",
+          "stem": "Planting trees can help stop soil being blown away.",
+          "answer": true,
+          "explain": "Tree roots hold the soil, and trees act as windbreaks and give shade, so the land stays more fertile."
+        },
+        {
+          "id": "geo-df-14",
+          "type": "mcq",
+          "stem": "Why is desertification called a vicious circle?",
+          "answer": "fewer plants means poorer soil, which means even fewer plants",
+          "choices": [
+            "it only happens in circular areas",
+            "the desert spins round",
+            "it happens every year at the same time"
+          ],
+          "explain": "Each step makes the next worse: bare soil erodes, so less grows, so more soil is bare."
+        },
+        {
+          "id": "geo-df-15",
+          "type": "explain",
+          "marks": 6,
+          "stem": "Explain what causes desertification and how it can be slowed down.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "overgrazing: too many animals eat plants / trample soil"
+              },
+              {
+                "point": "over-cultivation: soil worn out by too many crops"
+              },
+              {
+                "point": "deforestation: trees cut for firewood / farmland, roots no longer hold soil"
+              },
+              {
+                "point": "population growth puts more pressure on the land"
+              },
+              {
+                "point": "drought / climate change: less and less reliable rain"
+              },
+              {
+                "point": "without plants the soil dries and is eroded by wind and rain"
+              },
+              {
+                "point": "solution: tree planting, e.g. the Great Green Wall"
+              },
+              {
+                "point": "solution: magic stones / bunds / zaï pits to catch water and trap soil"
+              },
+              {
+                "point": "solution: sustainable farming — fewer animals, resting fields, efficient stoves"
+              }
+            ],
+            "award": {
+              "6": "up to 4 marks for explained causes and up to 4 for explained solutions, 6 in all; full marks need both"
+            },
+            "modelAnswer": "Desertification happens when dry land on the edge of a desert, like the Sahel, loses its plants and soil. People cause much of it: too many animals overgraze the plants, fields are farmed every year until the soil wears out, and trees are cut down for firewood. A growing population makes this worse. Droughts and climate change mean less, less reliable rain. Without plants, nothing holds the soil, so wind and rain carry it away. It can be slowed by planting trees, as in the Great Green Wall, which hold the soil and give shade. Farmers can lay lines of magic stones so rain soaks in and soil is trapped, keep fewer animals and rest their fields, and use stoves that need less wood."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weather-climate",
+      "number": 19,
+      "term": "summer",
+      "title": "Weather, climate and measuring the weather",
+      "source": "Notes and questions are ours, written for the summer-term unit “Our island: weather and fieldwork”. There are no class sheets for it yet — when they come, they will be added here.",
+      "summary": "The difference between weather and climate, and the instruments used to measure temperature, rain, air pressure, wind and sunshine.",
+      "images": [],
+      "table": {
+        "title": "Weather instruments",
+        "head": [
+          "What is measured",
+          "Instrument",
+          "Unit / how"
+        ],
+        "rows": [
+          [
+            "Temperature",
+            "Thermometer (a max–min thermometer records the highest and lowest)",
+            "Degrees Celsius (°C), in the shade"
+          ],
+          [
+            "Rainfall (precipitation)",
+            "Rain gauge — a funnel into a measuring cylinder, sunk into open ground",
+            "Millimetres (mm)"
+          ],
+          [
+            "Air pressure",
+            "Barometer",
+            "Millibars (mb) — about 1,013 mb is average"
+          ],
+          [
+            "Wind speed",
+            "Anemometer (spinning cups)",
+            "km/h, mph or knots"
+          ],
+          [
+            "Wind direction",
+            "Wind vane",
+            "The compass direction the wind blows FROM"
+          ],
+          [
+            "Sunshine",
+            "Sunshine recorder (a glass ball burns a line on a card)",
+            "Hours of sunshine"
+          ],
+          [
+            "Cloud cover",
+            "By eye",
+            "Oktas: eighths of the sky covered (0–8)"
+          ],
+          [
+            "Clouds from above",
+            "Weather satellite",
+            "Pictures of clouds and storms from space"
+          ]
+        ]
+      },
+      "facts": [
+        "**Weather** is the state of the air (atmosphere) **at a certain place and time** — today's rain, tomorrow's sunshine. It changes from hour to hour and day to day.",
+        "**Climate** is the **average weather** of a place measured over a **long time — usually 30 years**. “The UK has mild, wet winters” is about climate.",
+        "The UK has a **temperate maritime** climate: **mild** (not very hot or very cold) and **wet**, because it is surrounded by sea and the winds mostly come from the **Atlantic** in the **south-west**.",
+        "Thermometers are kept in a **Stevenson screen**: a **white** wooden box (reflects sunlight) with **slatted sides** (air flows through), on legs so the thermometers are about **1.25 m** above the ground, so the reading is the air's temperature in the shade.",
+        "A **rain gauge** goes in an **open space**, away from trees and buildings that would block or drip rain, and is sunk into the ground so it doesn't blow over.",
+        "A **wind vane** points to where the wind is **coming from**. A **westerly** wind blows **from** the west. The UK's most common (prevailing) wind is **south-westerly**.",
+        "**Air pressure** is measured with a **barometer** in **millibars (mb)**. **Falling** pressure usually means wet, windy weather is coming; **rising** pressure means it is settling down."
+      ],
+      "keywords": [
+        [
+          "weather",
+          "the state of the atmosphere at a place and time (day to day)"
+        ],
+        [
+          "climate",
+          "the average weather of a place over about 30 years"
+        ],
+        [
+          "thermometer",
+          "measures temperature (°C)"
+        ],
+        [
+          "rain gauge",
+          "measures rainfall (mm)"
+        ],
+        [
+          "barometer",
+          "measures air pressure (millibars)"
+        ],
+        [
+          "anemometer",
+          "measures wind speed"
+        ],
+        [
+          "wind vane",
+          "shows wind direction"
+        ],
+        [
+          "Stevenson screen",
+          "a white, slatted box that holds thermometers in the shade"
+        ],
+        [
+          "precipitation",
+          "water falling from the sky: rain, snow, sleet, hail"
+        ],
+        [
+          "prevailing wind",
+          "the most common wind direction (UK: south-west)"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-wc-01",
+          "type": "mcq",
+          "stem": "What is the difference between weather and climate?",
+          "answer": "weather is day to day; climate is the average over about 30 years",
+          "choices": [
+            "weather is the average; climate is day to day",
+            "weather is temperature; climate is rain",
+            "there is no difference"
+          ],
+          "explain": "Weather = now (today, this week). Climate = the long-term average pattern."
+        },
+        {
+          "id": "geo-wc-02",
+          "type": "mcq",
+          "stem": "“It's raining in Manchester this afternoon.” Is that weather or climate?",
+          "answer": "weather",
+          "choices": [
+            "climate",
+            "both",
+            "neither"
+          ],
+          "explain": "It's about one place at one time — that is weather."
+        },
+        {
+          "id": "geo-wc-03",
+          "type": "mcq",
+          "stem": "“Spain has hot, dry summers.” Is that weather or climate?",
+          "answer": "climate",
+          "choices": [
+            "weather",
+            "both",
+            "neither"
+          ],
+          "explain": "It describes the usual pattern over many years — that is climate."
+        },
+        {
+          "id": "geo-wc-04",
+          "type": "short",
+          "stem": "Which instrument measures air pressure?",
+          "answer": "barometer",
+          "accept": [
+            "a barometer"
+          ],
+          "choices": [
+            "anemometer",
+            "thermometer",
+            "rain gauge"
+          ],
+          "explain": "A barometer measures air pressure, in millibars (mb).",
+          "reject": [
+            "thermometer"
+          ]
+        },
+        {
+          "id": "geo-wc-05",
+          "type": "short",
+          "stem": "Which instrument measures wind speed?",
+          "answer": "anemometer",
+          "accept": [
+            "an anemometer"
+          ],
+          "choices": [
+            "barometer",
+            "wind vane",
+            "rain gauge"
+          ],
+          "explain": "An anemometer has cups that spin in the wind; the faster they spin, the stronger the wind."
+        },
+        {
+          "id": "geo-wc-06",
+          "type": "short",
+          "stem": "Which instrument measures rainfall?",
+          "answer": "rain gauge",
+          "accept": [
+            "a rain gauge",
+            "raingauge",
+            "rain gage"
+          ],
+          "choices": [
+            "barometer",
+            "anemometer",
+            "thermometer"
+          ],
+          "explain": "Rain runs down a funnel into a measuring cylinder; the depth is read in millimetres."
+        },
+        {
+          "id": "geo-wc-07",
+          "type": "short",
+          "stem": "Which instrument shows which direction the wind is blowing from?",
+          "answer": "wind vane",
+          "accept": [
+            "weather vane",
+            "a wind vane",
+            "windvane",
+            "weathervane",
+            "a weather vane"
+          ],
+          "choices": [
+            "anemometer",
+            "barometer",
+            "compass"
+          ],
+          "explain": "A wind vane turns to point into the wind — at the direction it comes from."
+        },
+        {
+          "id": "geo-wc-08",
+          "type": "short",
+          "stem": "What unit is air pressure measured in?",
+          "answer": "millibars",
+          "accept": [
+            "millibar",
+            "mb",
+            "hectopascals",
+            "hpa"
+          ],
+          "choices": [
+            "millimetres",
+            "degrees Celsius",
+            "knots"
+          ],
+          "explain": "Air pressure is measured in millibars (mb) — the same size as hectopascals. Around 1,013 mb is average.",
+          "reject": [
+            "millimetres"
+          ]
+        },
+        {
+          "id": "geo-wc-09",
+          "type": "short",
+          "stem": "What unit is rainfall measured in?",
+          "answer": "millimetres",
+          "accept": [
+            "mm",
+            "millimeters",
+            "millimetre"
+          ],
+          "choices": [
+            "millibars",
+            "centimetres",
+            "litres"
+          ],
+          "explain": "Rainfall is the depth of water collected, in millimetres (mm).",
+          "reject": [
+            "millibars"
+          ]
+        },
+        {
+          "id": "geo-wc-10",
+          "type": "mcq",
+          "stem": "Why is a Stevenson screen painted white?",
+          "answer": "to reflect sunlight, so the thermometer measures the air in the shade",
+          "choices": [
+            "so birds don't land on it",
+            "so it can be seen in fog",
+            "white paint is cheapest"
+          ],
+          "explain": "White reflects the sun's heat; slatted sides let air flow through. The reading is the true air temperature."
+        },
+        {
+          "id": "geo-wc-11",
+          "type": "mcq",
+          "stem": "Where is the best place to put a rain gauge?",
+          "answer": "in an open space, away from trees and buildings",
+          "choices": [
+            "under a tree for shelter",
+            "on a windy roof",
+            "next to a wall"
+          ],
+          "explain": "Trees and walls block rain or drip extra onto the gauge; open ground gives a fair reading."
+        },
+        {
+          "id": "geo-wc-12",
+          "type": "mcq",
+          "stem": "A wind vane points west. Which wind is blowing?",
+          "answer": "a westerly wind, coming from the west",
+          "choices": [
+            "an easterly wind, coming from the east",
+            "a westerly wind, going towards the west",
+            "a northerly wind"
+          ],
+          "explain": "Winds are named by where they come FROM. The vane points into the wind."
+        },
+        {
+          "id": "geo-wc-13",
+          "type": "mcq",
+          "stem": "What kind of climate does the UK have?",
+          "answer": "temperate maritime: mild and wet",
+          "choices": [
+            "hot desert: hot and dry",
+            "polar: freezing all year",
+            "tropical: hot and wet all year"
+          ],
+          "explain": "The sea around the UK keeps winters mild and summers cool, and Atlantic winds bring plenty of rain."
+        },
+        {
+          "id": "geo-wc-14",
+          "type": "mcq",
+          "stem": "The barometer reading is falling quickly. What weather is likely?",
+          "answer": "wet and windy weather is on the way",
+          "choices": [
+            "clear, sunny, settled weather",
+            "a heatwave",
+            "nothing will change"
+          ],
+          "explain": "Falling pressure usually means a low (depression) is coming — clouds, rain and wind."
+        },
+        {
+          "id": "geo-wc-15",
+          "type": "short",
+          "stem": "How many years of weather records are usually averaged to give a place's climate?",
+          "answer": "30",
+          "accept": [
+            "30 years",
+            "thirty",
+            "thirty years"
+          ],
+          "choices": [
+            "3",
+            "10",
+            "100"
+          ],
+          "explain": "Climate is normally worked out from about 30 years of records."
+        },
+        {
+          "id": "geo-wc-16",
+          "type": "tf",
+          "stem": "Cloud cover is measured in oktas: how many eighths of the sky are covered.",
+          "answer": true,
+          "explain": "0 oktas = clear sky, 8 oktas = completely covered."
+        },
+        {
+          "id": "geo-wc-17",
+          "type": "explain",
+          "marks": 3,
+          "stem": "Describe how you would measure rainfall at school for a week, so that your results are fair.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "use a rain gauge (funnel and measuring cylinder)"
+              },
+              {
+                "point": "put it in an open space, away from trees / buildings"
+              },
+              {
+                "point": "sink it into the ground / keep it level so it doesn't blow over or splash"
+              },
+              {
+                "point": "read it at the same time every day"
+              },
+              {
+                "point": "read the level in mm at eye level and empty it after each reading"
+              },
+              {
+                "point": "record results in a table"
+              }
+            ],
+            "award": {
+              "3": "one mark for each point, up to 3"
+            },
+            "modelAnswer": "I would use a rain gauge and put it in an open part of the field, away from trees and buildings, sunk into the ground so it doesn't blow over. I would read the depth in millimetres at the same time every day, then empty it and write the result in a table."
+          }
+        }
+      ]
+    },
+    {
+      "id": "synoptic",
+      "number": 20,
+      "term": "summer",
+      "title": "Reading a weather chart",
+      "source": "Notes and questions are ours, written for the summer-term unit “Our island: weather and fieldwork”. There are no class sheets for it yet — when they come, they will be added here.",
+      "summary": "Synoptic charts: isobars, high and low pressure, the symbols for warm, cold and occluded fronts, and what they tell you about wind and weather.",
+      "images": [
+        {
+          "file": "synoptic",
+          "title": "A weather (synoptic) chart",
+          "caption": "A simple synoptic chart: a low (depression) with its fronts, and a high (anticyclone). The numbers are pressures in millibars; isobars join places with the same pressure."
+        }
+      ],
+      "table": {
+        "title": "Highs and lows",
+        "head": [
+          "",
+          "Low pressure (depression)",
+          "High pressure (anticyclone)"
+        ],
+        "rows": [
+          [
+            "Air",
+            "Rising",
+            "Sinking"
+          ],
+          [
+            "Isobars",
+            "Close together; numbers get smaller towards the middle",
+            "Far apart; numbers get bigger towards the middle"
+          ],
+          [
+            "Wind",
+            "Strong; blows anticlockwise round it (UK)",
+            "Light; blows clockwise round it (UK)"
+          ],
+          [
+            "Weather",
+            "Cloudy, wet and windy; fronts bring rain",
+            "Dry and settled: sunny and hot in summer; cold, frosty or foggy in winter"
+          ]
+        ]
+      },
+      "facts": [
+        "A **synoptic chart** is a weather map that shows **air pressure** and **fronts** at one time. The Met Office uses them to forecast the weather.",
+        "**Isobars** are lines joining places with the **same air pressure**. They are usually drawn every **4 millibars** (… 996, 1000, 1004 …).",
+        "**Close isobars = strong winds.** Isobars far apart = light winds.",
+        "A **low** (depression) has the **lowest number in the middle** and brings **cloud, rain and wind**. A **high** (anticyclone) has the **highest number in the middle** and brings **dry, settled** weather.",
+        "A **front** is where **warm air meets cold air**. **Warm front:** a **red** line with **semicircles**. **Cold front:** a **blue** line with **triangles**. **Occluded front:** a **purple** line with **both**, where the cold front has caught up with the warm front.",
+        "The symbols point the way the front is **moving**. In the UK most fronts move from **west to east**, off the Atlantic.",
+        "The **warm sector** is the area of **warm air between** the warm front and the cold front."
+      ],
+      "keywords": [
+        [
+          "synoptic chart",
+          "a weather map showing pressure and fronts"
+        ],
+        [
+          "isobar",
+          "a line joining places with the same air pressure"
+        ],
+        [
+          "millibar (mb)",
+          "the unit of air pressure"
+        ],
+        [
+          "depression (low)",
+          "an area of low pressure: wet and windy"
+        ],
+        [
+          "anticyclone (high)",
+          "an area of high pressure: dry and settled"
+        ],
+        [
+          "front",
+          "the boundary where warm and cold air meet"
+        ],
+        [
+          "warm front",
+          "red line with semicircles: warm air arriving"
+        ],
+        [
+          "cold front",
+          "blue line with triangles: cold air arriving"
+        ],
+        [
+          "occluded front",
+          "purple line with both symbols: the cold front has caught the warm front"
+        ],
+        [
+          "warm sector",
+          "the warm air between a warm front and a cold front"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-sy-01",
+          "type": "short",
+          "stem": "Look at the weather chart. What does the area labelled {L} show?",
+          "answer": "low pressure",
+          "accept": [
+            "low",
+            "a low",
+            "depression",
+            "a depression",
+            "low pressure area",
+            "area of low pressure"
+          ],
+          "choices": [
+            "high pressure",
+            "warm front",
+            "warm sector"
+          ],
+          "explain": "The pressure is lowest in the middle (984 mb) and rises outwards: a low, or depression.",
+          "image": "synoptic",
+          "part": "low",
+          "reject": [
+            "high pressure"
+          ]
+        },
+        {
+          "id": "geo-sy-02",
+          "type": "short",
+          "stem": "Look at the weather chart. What does the area labelled {L} show?",
+          "answer": "high pressure",
+          "accept": [
+            "high",
+            "a high",
+            "anticyclone",
+            "an anticyclone",
+            "high pressure area",
+            "area of high pressure"
+          ],
+          "choices": [
+            "low pressure",
+            "cold front",
+            "isobar"
+          ],
+          "explain": "The pressure is highest in the middle (1028 mb+): a high, or anticyclone.",
+          "image": "synoptic",
+          "part": "high",
+          "reject": [
+            "low pressure"
+          ]
+        },
+        {
+          "id": "geo-sy-03",
+          "type": "short",
+          "stem": "Look at the weather chart. What is the line labelled {L}, with semicircles?",
+          "answer": "warm front",
+          "accept": [
+            "a warm front"
+          ],
+          "choices": [
+            "cold front",
+            "occluded front",
+            "isobar"
+          ],
+          "explain": "Semicircles (drawn red) = a warm front: warm air is arriving behind it.",
+          "image": "synoptic",
+          "part": "warm-front",
+          "reject": [
+            "cold front"
+          ]
+        },
+        {
+          "id": "geo-sy-04",
+          "type": "short",
+          "stem": "Look at the weather chart. What is the line labelled {L}, with triangles?",
+          "answer": "cold front",
+          "accept": [
+            "a cold front"
+          ],
+          "choices": [
+            "warm front",
+            "occluded front",
+            "isobar"
+          ],
+          "explain": "Triangles (drawn blue) = a cold front: cold air is pushing in behind it.",
+          "image": "synoptic",
+          "part": "cold-front",
+          "reject": [
+            "warm front"
+          ]
+        },
+        {
+          "id": "geo-sy-05",
+          "type": "short",
+          "stem": "Look at the weather chart. What is the line labelled {L}, with triangles and semicircles together?",
+          "answer": "occluded front",
+          "accept": [
+            "an occluded front",
+            "occlusion"
+          ],
+          "choices": [
+            "warm front",
+            "cold front",
+            "isobar"
+          ],
+          "explain": "Both symbols (drawn purple) = an occluded front, where the cold front has caught up with the warm front.",
+          "image": "synoptic",
+          "part": "occluded-front"
+        },
+        {
+          "id": "geo-sy-06",
+          "type": "short",
+          "stem": "Look at the weather chart. What is the line labelled {L}?",
+          "answer": "isobar",
+          "accept": [
+            "an isobar",
+            "isobars"
+          ],
+          "choices": [
+            "front",
+            "contour line",
+            "equator"
+          ],
+          "explain": "An isobar joins places with the same air pressure.",
+          "image": "synoptic",
+          "part": "isobar",
+          "reject": [
+            "isohel"
+          ]
+        },
+        {
+          "id": "geo-sy-07",
+          "type": "short",
+          "stem": "Look at the weather chart. What is the area labelled {L}, between the two fronts?",
+          "answer": "warm sector",
+          "accept": [
+            "the warm sector"
+          ],
+          "choices": [
+            "cold sector",
+            "high pressure",
+            "eye"
+          ],
+          "explain": "The warm sector is the warm air between the warm front and the cold front.",
+          "image": "synoptic",
+          "part": "warm-sector"
+        },
+        {
+          "id": "geo-sy-08",
+          "type": "short",
+          "stem": "What is the name for a line on a weather chart joining places with the same air pressure?",
+          "answer": "isobar",
+          "accept": [
+            "an isobar",
+            "isobars"
+          ],
+          "choices": [
+            "contour line",
+            "isotherm",
+            "front"
+          ],
+          "explain": "Isobars join places of equal pressure, just as contour lines join places of equal height."
+        },
+        {
+          "id": "geo-sy-09",
+          "type": "mcq",
+          "stem": "On a weather chart the isobars are very close together. What does that tell you?",
+          "answer": "the wind is strong",
+          "choices": [
+            "there is no wind",
+            "it is very hot",
+            "it will be foggy"
+          ],
+          "explain": "Close isobars mean the pressure changes quickly over a short distance, so the wind blows hard."
+        },
+        {
+          "id": "geo-sy-10",
+          "type": "mcq",
+          "stem": "What weather does an anticyclone (high) usually bring?",
+          "answer": "dry, settled weather with light winds",
+          "choices": [
+            "heavy rain and gales",
+            "thunderstorms every day",
+            "snow all year"
+          ],
+          "explain": "Sinking air in a high stops clouds forming: sunny in summer, clear and frosty or foggy in winter."
+        },
+        {
+          "id": "geo-sy-11",
+          "type": "mcq",
+          "stem": "What weather does a depression (low) usually bring?",
+          "answer": "cloud, rain and strong winds",
+          "choices": [
+            "clear skies and frost",
+            "long sunny heatwaves",
+            "calm, dry weather"
+          ],
+          "explain": "Rising air in a low cools and forms clouds; its fronts bring rain and the close isobars bring wind."
+        },
+        {
+          "id": "geo-sy-12",
+          "type": "mcq",
+          "stem": "On a chart, which way do the semicircles or triangles on a front point?",
+          "answer": "the way the front is moving",
+          "choices": [
+            "always north",
+            "towards the high",
+            "where the front came from"
+          ],
+          "explain": "The symbols sit on the side the front is moving towards."
+        },
+        {
+          "id": "geo-sy-13",
+          "type": "tf",
+          "stem": "On a synoptic chart, a cold front is drawn as a blue line with triangles.",
+          "answer": true,
+          "explain": "Cold front: blue with triangles. Warm front: red with semicircles. Occluded: purple with both."
+        },
+        {
+          "id": "geo-sy-14",
+          "type": "tf",
+          "stem": "In a low, the pressure numbers get bigger towards the middle.",
+          "answer": false,
+          "explain": "In a low the lowest pressure is in the middle; in a high the highest is in the middle."
+        },
+        {
+          "id": "geo-sy-15",
+          "type": "mcq",
+          "stem": "Isobars are usually drawn every…",
+          "answer": "4 millibars",
+          "choices": [
+            "1 millibar",
+            "10 millimetres",
+            "100 millibars"
+          ],
+          "explain": "Charts usually show an isobar every 4 mb: 996, 1000, 1004 …"
+        },
+        {
+          "id": "geo-sy-16",
+          "type": "mcq",
+          "stem": "In the UK, which way round a low does the wind blow?",
+          "answer": "anticlockwise",
+          "choices": [
+            "clockwise",
+            "straight across it",
+            "it doesn't blow at all"
+          ],
+          "explain": "In the Northern Hemisphere wind blows anticlockwise round a low and clockwise round a high."
+        },
+        {
+          "id": "geo-sy-17",
+          "type": "explain",
+          "marks": 3,
+          "stem": "A weather chart shows a low to the west of the UK with close isobars, and a cold front about to cross the country. Describe the weather you would forecast.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "strong winds / gales because the isobars are close together"
+              },
+              {
+                "point": "low pressure: cloudy and wet"
+              },
+              {
+                "point": "the cold front brings heavy rain / showers, maybe thunder"
+              },
+              {
+                "point": "colder after the front passes / wind changes direction"
+              },
+              {
+                "point": "clearing / brighter with scattered showers afterwards"
+              }
+            ],
+            "award": {
+              "3": "one mark for each point, up to 3, linked to what is on the chart"
+            },
+            "modelAnswer": "Because the isobars are close together, it will be very windy. The low will bring cloud and rain, and as the cold front crosses there will be heavy showers, maybe thunder. After it passes it will turn colder and brighter with a few showers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "depressions",
+      "number": 21,
+      "term": "summer",
+      "title": "When a depression passes",
+      "source": "Notes and questions are ours, written for the summer-term unit “Our island: weather and fieldwork”. There are no class sheets for it yet — when they come, they will be added here.",
+      "summary": "How the weather changes, step by step, as a depression with a warm front, warm sector and cold front passes over the UK.",
+      "images": [
+        {
+          "file": "depression",
+          "title": "A depression from the side",
+          "caption": "A depression seen from the side, moving from west to east. Warm air rises gently over cold air at the warm front (layer cloud, steady rain) and is pushed up steeply at the cold front (cumulonimbus, heavy showers)."
+        }
+      ],
+      "table": {
+        "title": "Weather as a depression passes (a place in the UK)",
+        "head": [
+          "Stage",
+          "Clouds",
+          "Rain",
+          "Temperature",
+          "Pressure and wind"
+        ],
+        "rows": [
+          [
+            "1. Ahead of the warm front",
+            "High, wispy cirrus, then thicker, lower cloud",
+            "None, then light rain begins",
+            "Cold",
+            "Pressure falling; wind picking up"
+          ],
+          [
+            "2. Warm front passes",
+            "Low, thick nimbostratus",
+            "Steady, long-lasting rain",
+            "Rising",
+            "Pressure falling; wind changes direction"
+          ],
+          [
+            "3. Warm sector",
+            "Cloud thins; some brighter spells",
+            "Drizzle or a break in the rain",
+            "Mild / warm",
+            "Pressure steady"
+          ],
+          [
+            "4. Cold front passes",
+            "Tall, towering cumulonimbus",
+            "Heavy showers, maybe thunder and hail",
+            "Drops quickly",
+            "Pressure starts to rise; gusty wind changes direction"
+          ],
+          [
+            "5. Behind the cold front",
+            "Cloud breaks up; sunny spells",
+            "A few showers, then clearer",
+            "Cool / cold",
+            "Pressure rising; wind easing"
+          ]
+        ]
+      },
+      "facts": [
+        "A **depression** is an area of **low pressure**. Depressions form over the **Atlantic**, where **warm air from the south meets cold air from the north**, and are blown **west to east** across the UK.",
+        "At a **front**, warm air **rises** over cold air. Rising air cools, its water vapour condenses into clouds, and it rains.",
+        "**Warm front:** the warm air rises **gently** over the cold air, so the cloud is spread out and layered (**nimbostratus**) and the rain is **steady and long-lasting**. High **cirrus** cloud is the first sign a warm front is coming.",
+        "**Warm sector:** between the fronts it is **milder**, often cloudy with drizzle or a break in the rain.",
+        "**Cold front:** cold air pushes **steeply** under the warm air and forces it up fast, making tall **cumulonimbus** clouds: **heavy showers**, sometimes **thunder and hail**, a **sudden drop in temperature** and a **change in wind direction** (often from south-west to north-west).",
+        "**Afterwards:** pressure rises, the sky clears and it is cooler, with sunny spells and showers.",
+        "**Pressure falls** as a depression arrives and **rises** as it leaves."
+      ],
+      "keywords": [
+        [
+          "depression",
+          "an area of low pressure bringing cloud, rain and wind"
+        ],
+        [
+          "warm front",
+          "where warm air rises gently over cold air: steady rain"
+        ],
+        [
+          "cold front",
+          "where cold air pushes under warm air: heavy showers"
+        ],
+        [
+          "warm sector",
+          "the mild air between the two fronts"
+        ],
+        [
+          "cirrus",
+          "high, wispy cloud — often the first sign of a warm front"
+        ],
+        [
+          "nimbostratus",
+          "thick, low, grey layer cloud that brings steady rain"
+        ],
+        [
+          "cumulonimbus",
+          "a huge, towering storm cloud: heavy rain, thunder, hail"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-dp-01",
+          "type": "short",
+          "stem": "Look at the diagram of the depression. What is the gently sloping front labelled {L}?",
+          "answer": "warm front",
+          "accept": [
+            "the warm front"
+          ],
+          "choices": [
+            "cold front",
+            "occluded front",
+            "warm sector"
+          ],
+          "explain": "At the warm front the warm air slides gently up over the cold air ahead of it.",
+          "image": "depression",
+          "part": "warm-front",
+          "reject": [
+            "cold front"
+          ]
+        },
+        {
+          "id": "geo-dp-02",
+          "type": "short",
+          "stem": "Look at the diagram of the depression. What is the steep front labelled {L}?",
+          "answer": "cold front",
+          "accept": [
+            "the cold front"
+          ],
+          "choices": [
+            "warm front",
+            "occluded front",
+            "warm sector"
+          ],
+          "explain": "At the cold front the cold air pushes steeply under the warm air and forces it up fast.",
+          "image": "depression",
+          "part": "cold-front",
+          "reject": [
+            "warm front"
+          ]
+        },
+        {
+          "id": "geo-dp-03",
+          "type": "short",
+          "stem": "Look at the diagram of the depression. What is the area labelled {L}, between the fronts?",
+          "answer": "warm sector",
+          "accept": [
+            "the warm sector"
+          ],
+          "choices": [
+            "cold front",
+            "rain shadow",
+            "high pressure"
+          ],
+          "explain": "The warm sector is the warm air between the warm front and the cold front.",
+          "image": "depression",
+          "part": "warm-sector"
+        },
+        {
+          "id": "geo-dp-04",
+          "type": "short",
+          "stem": "Look at the diagram of the depression. What is the tall storm cloud labelled {L}?",
+          "answer": "cumulonimbus",
+          "accept": [
+            "cumulonimbus cloud",
+            "cumulo nimbus",
+            "thunder cloud",
+            "thundercloud",
+            "storm cloud"
+          ],
+          "choices": [
+            "cirrus",
+            "nimbostratus",
+            "stratus"
+          ],
+          "explain": "Cumulonimbus are towering storm clouds formed where air is forced up fast at the cold front.",
+          "image": "depression",
+          "part": "cumulonimbus",
+          "reject": [
+            "nimbostratus"
+          ]
+        },
+        {
+          "id": "geo-dp-05",
+          "type": "short",
+          "stem": "Look at the diagram of the depression. What is the thick layer of rain cloud labelled {L}?",
+          "answer": "nimbostratus",
+          "accept": [
+            "nimbostratus cloud",
+            "nimbo stratus",
+            "layer cloud",
+            "rain cloud"
+          ],
+          "choices": [
+            "cumulonimbus",
+            "cirrus",
+            "cumulus"
+          ],
+          "explain": "Nimbostratus is a thick grey layer of cloud along the warm front; it gives steady, long-lasting rain.",
+          "image": "depression",
+          "part": "nimbostratus",
+          "reject": [
+            "cumulonimbus"
+          ]
+        },
+        {
+          "id": "geo-dp-06",
+          "type": "short",
+          "stem": "Look at the diagram of the depression. What is the high, wispy cloud labelled {L}?",
+          "answer": "cirrus",
+          "accept": [
+            "cirrus cloud",
+            "cirrus clouds"
+          ],
+          "choices": [
+            "cumulonimbus",
+            "nimbostratus",
+            "fog"
+          ],
+          "explain": "Cirrus are high, thin, wispy clouds of ice crystals — often the first sign that a warm front is coming.",
+          "image": "depression",
+          "part": "cirrus"
+        },
+        {
+          "id": "geo-dp-07",
+          "type": "mcq",
+          "stem": "What kind of rain does a warm front bring?",
+          "answer": "steady, long-lasting rain",
+          "choices": [
+            "short, heavy showers with thunder",
+            "no rain at all",
+            "hail every time"
+          ],
+          "explain": "Warm air rises gently over a wide area, so layered cloud gives steady rain for hours."
+        },
+        {
+          "id": "geo-dp-08",
+          "type": "mcq",
+          "stem": "What kind of rain does a cold front bring?",
+          "answer": "short, heavy showers, sometimes with thunder",
+          "choices": [
+            "light drizzle for days",
+            "no rain at all",
+            "only snow"
+          ],
+          "explain": "The warm air is forced up fast, building tall cumulonimbus: heavy downpours, sometimes thunder and hail."
+        },
+        {
+          "id": "geo-dp-09",
+          "type": "mcq",
+          "stem": "What happens to the temperature when a cold front passes?",
+          "answer": "it drops",
+          "choices": [
+            "it rises sharply",
+            "it stays exactly the same",
+            "it goes up then straight back"
+          ],
+          "explain": "Behind the cold front comes colder air, so the temperature falls quickly."
+        },
+        {
+          "id": "geo-dp-10",
+          "type": "mcq",
+          "stem": "What is the weather usually like in the warm sector?",
+          "answer": "milder, cloudy, with drizzle or a break in the rain",
+          "choices": [
+            "freezing, with heavy snow",
+            "violent thunderstorms",
+            "the coldest part of the depression"
+          ],
+          "explain": "Between the fronts the air is warm and moist: mild, often grey, with a break in the heavy rain."
+        },
+        {
+          "id": "geo-dp-11",
+          "type": "mcq",
+          "stem": "What happens to air pressure as a depression arrives?",
+          "answer": "it falls",
+          "choices": [
+            "it rises",
+            "it stays the same",
+            "it goes up and down every hour"
+          ],
+          "explain": "As the low comes closer the pressure falls; once it has passed, the pressure rises again."
+        },
+        {
+          "id": "geo-dp-12",
+          "type": "mcq",
+          "stem": "What is often the first sign that a warm front is on its way?",
+          "answer": "high, wispy cirrus cloud",
+          "choices": [
+            "a thunderstorm",
+            "a rainbow at midday",
+            "a sudden frost"
+          ],
+          "explain": "Cirrus high in the sky shows the warm air already climbing over the cold air, hundreds of kilometres ahead of the front."
+        },
+        {
+          "id": "geo-dp-13",
+          "type": "mcq",
+          "stem": "In which direction do most depressions cross the UK?",
+          "answer": "west to east",
+          "choices": [
+            "east to west",
+            "north to south",
+            "they stay still"
+          ],
+          "explain": "Depressions form over the Atlantic and are carried east by the prevailing westerly winds."
+        },
+        {
+          "id": "geo-dp-14",
+          "type": "tf",
+          "stem": "After a cold front passes, the sky often clears, with sunny spells and a few showers.",
+          "answer": true,
+          "explain": "Behind the cold front the air is cooler and clearer: brighter weather with scattered showers."
+        },
+        {
+          "id": "geo-dp-15",
+          "type": "tf",
+          "stem": "At a front, cold air rises over warm air.",
+          "answer": false,
+          "explain": "It is the warm air that rises — it is lighter. Rising air cools, which makes clouds and rain."
+        },
+        {
+          "id": "geo-dp-16",
+          "type": "explain",
+          "marks": 6,
+          "stem": "Describe how the weather changes as a depression passes over the UK.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "pressure falls as it approaches"
+              },
+              {
+                "point": "high cirrus cloud first, then thicker, lower cloud"
+              },
+              {
+                "point": "warm front: steady / long-lasting rain, temperature rises"
+              },
+              {
+                "point": "warm sector: milder, rain eases / drizzle"
+              },
+              {
+                "point": "cold front: cumulonimbus, heavy showers, maybe thunder or hail"
+              },
+              {
+                "point": "cold front: temperature drops, wind changes direction / gusty"
+              },
+              {
+                "point": "afterwards: pressure rises, skies clear, cooler with sunny spells and showers"
+              }
+            ],
+            "award": {
+              "6": "one mark for each point in the right order, up to 6"
+            },
+            "modelAnswer": "As the depression gets closer the pressure falls and high, wispy cirrus cloud appears, then the cloud thickens and lowers. When the warm front arrives there is steady rain for several hours and it gets warmer. In the warm sector it is mild and the rain eases to drizzle. Then the cold front arrives with tall cumulonimbus clouds, heavy showers and perhaps thunder; the temperature drops and the wind changes direction. Afterwards the pressure rises, the sky clears and it is cooler, with sunny spells and a few showers."
+          },
+          "tip": "Go in order: before → warm front → warm sector → cold front → after. Mention cloud, rain, temperature and wind."
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "number": 22,
+      "term": "summer",
+      "title": "How clouds and rain form",
+      "source": "Notes and questions are ours, written for the summer-term unit “Our island: weather and fieldwork”. There are no class sheets for it yet — when they come, they will be added here.",
+      "summary": "Why rising air makes clouds and rain, and the three types of rainfall: relief, frontal and convectional.",
+      "images": [
+        {
+          "file": "relief-rain",
+          "title": "Relief rainfall",
+          "caption": "Relief rainfall: moist air from the sea is forced up over the hills, cools and condenses into cloud and rain. On the far side the air sinks and warms: a drier rain shadow."
+        }
+      ],
+      "table": {
+        "title": "The three types of rainfall",
+        "head": [
+          "Type",
+          "What makes the air rise",
+          "Where / when in the UK"
+        ],
+        "rows": [
+          [
+            "Relief (orographic)",
+            "Hills and mountains force the air up",
+            "The hilly west: Lake District, Snowdonia, Scottish Highlands"
+          ],
+          [
+            "Frontal",
+            "Warm air rises over cold air at a front",
+            "All over, with depressions from the Atlantic — most UK rain"
+          ],
+          [
+            "Convectional",
+            "The sun heats the ground; hot air rises in strong currents",
+            "Hot summer afternoons: sudden heavy showers and thunderstorms (every day in the tropics)"
+          ]
+        ]
+      },
+      "facts": [
+        "The sun heats the sea, lakes and plants, and water **evaporates**: it turns into an invisible gas, **water vapour**, in the air.",
+        "When air **rises**, it **expands and cools**. Cool air can hold less water vapour.",
+        "When the air cools to its **dew point**, the water vapour **condenses** — it turns back into tiny water droplets on specks of dust or salt. Billions of droplets make a **cloud**.",
+        "The droplets bump together and grow. When they are **too heavy** to stay up, they fall as **precipitation**: rain, snow, sleet or hail.",
+        "So **all rain needs rising air** — and there are three ways to make air rise: **relief**, **frontal** and **convectional**.",
+        "**Relief rain:** moist air from the sea is forced up over hills. The **windward** side gets the rain; on the **leeward** side the air sinks and warms, so it is drier — a **rain shadow**.",
+        "That is why the **west of the UK is wetter** than the east: the **prevailing south-westerly winds** bring moist Atlantic air, and the mountains are mostly in the west. Places in the Lake District get over 3,000 mm of rain a year; parts of eastern England about 600 mm."
+      ],
+      "keywords": [
+        [
+          "evaporation",
+          "liquid water turning into water vapour"
+        ],
+        [
+          "water vapour",
+          "water as an invisible gas in the air"
+        ],
+        [
+          "condensation",
+          "water vapour cooling and turning back into droplets"
+        ],
+        [
+          "dew point",
+          "the temperature at which water vapour starts to condense"
+        ],
+        [
+          "precipitation",
+          "water falling from clouds: rain, snow, sleet, hail"
+        ],
+        [
+          "relief rainfall",
+          "rain caused by air forced up over hills"
+        ],
+        [
+          "frontal rainfall",
+          "rain caused by warm air rising over cold air at a front"
+        ],
+        [
+          "convectional rainfall",
+          "rain caused by the sun heating the ground so hot air rises"
+        ],
+        [
+          "rain shadow",
+          "the drier area on the sheltered side of hills"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-rn-01",
+          "type": "short",
+          "stem": "Look at the diagram of relief rainfall. What process is labelled {L}, where water from the sea goes into the air?",
+          "answer": "evaporation",
+          "accept": [
+            "evaporating",
+            "evaporates"
+          ],
+          "choices": [
+            "condensation",
+            "precipitation",
+            "transpiration"
+          ],
+          "explain": "The sun heats the sea and water evaporates, turning into water vapour in the air.",
+          "image": "relief-rain",
+          "part": "evaporation"
+        },
+        {
+          "id": "geo-rn-02",
+          "type": "short",
+          "stem": "Look at the diagram of relief rainfall. What process is labelled {L}, where the rising air cools and forms cloud?",
+          "answer": "condensation",
+          "accept": [
+            "condensing",
+            "condenses"
+          ],
+          "choices": [
+            "evaporation",
+            "precipitation",
+            "infiltration"
+          ],
+          "explain": "As the air rises it cools; the water vapour condenses into droplets, making a cloud.",
+          "image": "relief-rain",
+          "part": "condensation"
+        },
+        {
+          "id": "geo-rn-03",
+          "type": "short",
+          "stem": "Look at the diagram. What type of rain is falling at {L}, on the side of the hill facing the wind?",
+          "answer": "relief rain",
+          "accept": [
+            "relief rainfall",
+            "relief",
+            "orographic rainfall",
+            "orographic rain",
+            "orographic"
+          ],
+          "choices": [
+            "convectional rain",
+            "frontal rain",
+            "acid rain"
+          ],
+          "explain": "The hill forces the air up, so it cools, condenses and rains: relief (orographic) rain.",
+          "image": "relief-rain",
+          "part": "relief-rain"
+        },
+        {
+          "id": "geo-rn-04",
+          "type": "short",
+          "stem": "Look at the diagram of relief rainfall. What is the drier area labelled {L}, on the far side of the hill?",
+          "answer": "rain shadow",
+          "accept": [
+            "a rain shadow",
+            "the rain shadow",
+            "rainshadow"
+          ],
+          "choices": [
+            "windward side",
+            "watershed",
+            "flood plain"
+          ],
+          "explain": "On the sheltered (leeward) side the air sinks and warms, so clouds evaporate and little rain falls.",
+          "image": "relief-rain",
+          "part": "rain-shadow"
+        },
+        {
+          "id": "geo-rn-05",
+          "type": "short",
+          "stem": "Look at the diagram of relief rainfall. What is the arrow labelled {L}, the most common wind?",
+          "answer": "prevailing wind",
+          "accept": [
+            "the prevailing wind",
+            "prevailing winds"
+          ],
+          "choices": [
+            "rain shadow",
+            "evaporation",
+            "sea breeze"
+          ],
+          "explain": "The prevailing wind is the most common wind direction — in the UK, from the south-west, off the Atlantic.",
+          "image": "relief-rain",
+          "part": "prevailing-wind"
+        },
+        {
+          "id": "geo-rn-06",
+          "type": "mcq",
+          "stem": "What happens to air as it rises?",
+          "answer": "it expands and cools",
+          "choices": [
+            "it shrinks and warms",
+            "it turns into rain straight away",
+            "it stays the same temperature"
+          ],
+          "explain": "Higher up there is less pressure, so rising air expands and cools — and cool air can hold less water vapour."
+        },
+        {
+          "id": "geo-rn-07",
+          "type": "short",
+          "stem": "What is the name for water vapour cooling and turning back into tiny droplets?",
+          "answer": "condensation",
+          "accept": [
+            "condensing"
+          ],
+          "choices": [
+            "evaporation",
+            "precipitation",
+            "transpiration"
+          ],
+          "explain": "Condensation makes the droplets that form clouds (and the mist on a cold window)."
+        },
+        {
+          "id": "geo-rn-08",
+          "type": "short",
+          "stem": "What is the temperature called at which water vapour starts to condense?",
+          "answer": "dew point",
+          "accept": [
+            "the dew point",
+            "dewpoint"
+          ],
+          "choices": [
+            "boiling point",
+            "melting point",
+            "freezing point"
+          ],
+          "explain": "At the dew point the air is saturated, so any more cooling makes the vapour condense into droplets."
+        },
+        {
+          "id": "geo-rn-09",
+          "type": "mcq",
+          "stem": "Which type of rainfall happens when warm air rises over cold air at a front?",
+          "answer": "frontal rainfall",
+          "choices": [
+            "relief rainfall",
+            "convectional rainfall",
+            "acid rain"
+          ],
+          "explain": "At a front the lighter warm air rises over the cold air, cools and condenses: frontal rain — most UK rain."
+        },
+        {
+          "id": "geo-rn-10",
+          "type": "mcq",
+          "stem": "Which type of rainfall often brings thunderstorms on hot summer afternoons?",
+          "answer": "convectional rainfall",
+          "choices": [
+            "relief rainfall",
+            "frontal rainfall",
+            "drizzle"
+          ],
+          "explain": "The sun heats the ground, hot air rises fast, and tall cumulonimbus clouds build — heavy showers and thunder."
+        },
+        {
+          "id": "geo-rn-11",
+          "type": "mcq",
+          "stem": "Why is the west of the UK wetter than the east?",
+          "answer": "the prevailing winds bring moist air off the Atlantic and the mountains are in the west",
+          "choices": [
+            "the west is closer to the North Pole",
+            "the east has more trees",
+            "it is hotter in the west"
+          ],
+          "explain": "South-westerly winds bring moist Atlantic air; it meets the western hills first, giving relief rain. The east is in a rain shadow."
+        },
+        {
+          "id": "geo-rn-12",
+          "type": "mcq",
+          "stem": "Why does the leeward side of a mountain get little rain?",
+          "answer": "the air sinks and warms, so clouds evaporate",
+          "choices": [
+            "the mountain blocks the sun",
+            "it is always below freezing there",
+            "the wind blows the rain back"
+          ],
+          "explain": "Having dropped its rain on the windward side, the air sinks, warms and dries out: a rain shadow."
+        },
+        {
+          "id": "geo-rn-13",
+          "type": "mcq",
+          "stem": "What is all rain caused by?",
+          "answer": "air rising, cooling and condensing",
+          "choices": [
+            "the sea getting colder",
+            "the moon's pull",
+            "air sinking and warming"
+          ],
+          "explain": "Every type of rainfall — relief, frontal, convectional — needs air to rise and cool until it condenses."
+        },
+        {
+          "id": "geo-rn-14",
+          "type": "tf",
+          "stem": "Water vapour is a gas you cannot see.",
+          "answer": true,
+          "explain": "Water vapour is invisible. Clouds, mist and steam are made of tiny liquid droplets, which you can see."
+        },
+        {
+          "id": "geo-rn-15",
+          "type": "tf",
+          "stem": "Cold air can hold more water vapour than warm air.",
+          "answer": false,
+          "explain": "Warm air can hold more. That's why cooling air makes the vapour condense into droplets."
+        },
+        {
+          "id": "geo-rn-16",
+          "type": "explain",
+          "marks": 4,
+          "stem": "Explain how relief rainfall forms.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "moist air from the sea / blown by the prevailing wind meets hills or mountains"
+              },
+              {
+                "point": "the air is forced to rise over the hills"
+              },
+              {
+                "point": "rising air cools"
+              },
+              {
+                "point": "it cools to dew point and the water vapour condenses into clouds"
+              },
+              {
+                "point": "droplets grow and fall as rain on the windward side"
+              },
+              {
+                "point": "on the leeward side the air sinks and warms: a drier rain shadow"
+              }
+            ],
+            "award": {
+              "4": "one mark for each point in a clear order, up to 4"
+            },
+            "modelAnswer": "Moist air from the Atlantic is blown towards the land by the prevailing south-westerly wind. When it reaches mountains it is forced to rise. As it rises it cools, and when it reaches dew point the water vapour condenses into clouds. The droplets grow and fall as rain on the windward side. On the other side the air sinks and warms, so it is much drier — a rain shadow."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weather-data",
+      "number": 23,
+      "term": "summer",
+      "title": "Weather data: mean, median, mode and range",
+      "source": "Notes and questions are ours, written for the summer-term unit “Our island: weather and fieldwork”. There are no class sheets for it yet — when they come, they will be added here. The number questions make a new week of readings every time.",
+      "summary": "Using averages on weather readings: how to find the mean, median, mode and range, and which one to use.",
+      "images": [],
+      "table": {
+        "title": "Averages and spread — example week of temperatures (°C): 12, 15, 11, 15, 18, 13, 14",
+        "head": [
+          "",
+          "How",
+          "Answer"
+        ],
+        "rows": [
+          [
+            "Mean",
+            "Add them all up and divide by how many: 98 ÷ 7",
+            "14 °C"
+          ],
+          [
+            "Median",
+            "Put them in order (11, 12, 13, 14, 15, 15, 18) and take the middle one",
+            "14 °C"
+          ],
+          [
+            "Mode",
+            "The value that comes up most often",
+            "15 °C"
+          ],
+          [
+            "Range",
+            "Highest − lowest: 18 − 11",
+            "7 °C"
+          ]
+        ]
+      },
+      "facts": [
+        "The **mean** is what most people call “the average”: **add up all the values, then divide by how many there are**.",
+        "The **median** is the **middle value** when the values are put **in order**. With an even number of values, it is **halfway between the middle two**.",
+        "The **mode** is the value that comes up **most often**. There can be more than one mode — or none.",
+        "The **range** = **highest − lowest**. It shows how **spread out** the data is, not the average.",
+        "An **outlier** (one very high or low reading, e.g. one day of 40 mm of rain in a dry week) pulls the **mean** a lot but hardly moves the **median** — so the median can give a fairer picture.",
+        "Always give the **unit** (°C, mm) with your answer, and check that the mean lies between the lowest and highest values."
+      ],
+      "keywords": [
+        [
+          "mean",
+          "add up the values and divide by how many there are"
+        ],
+        [
+          "median",
+          "the middle value when they are in order"
+        ],
+        [
+          "mode",
+          "the most common value"
+        ],
+        [
+          "range",
+          "highest value minus lowest value"
+        ],
+        [
+          "outlier",
+          "a value much higher or lower than the rest"
+        ],
+        [
+          "data",
+          "facts and numbers collected to answer a question"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-wd-01",
+          "type": "short",
+          "gen": "wx-mean"
+        },
+        {
+          "id": "geo-wd-02",
+          "type": "short",
+          "gen": "wx-median"
+        },
+        {
+          "id": "geo-wd-03",
+          "type": "short",
+          "gen": "wx-mode"
+        },
+        {
+          "id": "geo-wd-04",
+          "type": "short",
+          "gen": "wx-range"
+        },
+        {
+          "id": "geo-wd-05",
+          "type": "short",
+          "gen": "wx-mean"
+        },
+        {
+          "id": "geo-wd-06",
+          "type": "short",
+          "gen": "wx-median"
+        },
+        {
+          "id": "geo-wd-07",
+          "type": "mcq",
+          "stem": "How do you work out the mean?",
+          "answer": "add up all the values and divide by how many there are",
+          "choices": [
+            "find the middle value",
+            "find the value that comes up most",
+            "take the lowest from the highest"
+          ],
+          "explain": "Mean = total ÷ number of values. The middle value is the median; the most common is the mode."
+        },
+        {
+          "id": "geo-wd-08",
+          "type": "mcq",
+          "stem": "What is the median?",
+          "answer": "the middle value when the data is in order",
+          "choices": [
+            "the most common value",
+            "the total divided by how many",
+            "the highest minus the lowest"
+          ],
+          "explain": "Order the values first, then take the middle one."
+        },
+        {
+          "id": "geo-wd-09",
+          "type": "mcq",
+          "stem": "What is the mode?",
+          "answer": "the value that appears most often",
+          "choices": [
+            "the middle value",
+            "the biggest value",
+            "the difference between the highest and lowest"
+          ],
+          "explain": "Mode = most often. (“MOde = MOst.”)"
+        },
+        {
+          "id": "geo-wd-10",
+          "type": "mcq",
+          "stem": "What does the range tell you about a set of readings?",
+          "answer": "how spread out they are",
+          "choices": [
+            "their average",
+            "the most common reading",
+            "the middle reading"
+          ],
+          "explain": "Range = highest − lowest. A big range means the weather changed a lot."
+        },
+        {
+          "id": "geo-wd-11",
+          "type": "short",
+          "stem": "Rainfall for 4 days (mm): 2, 4, 6, 8. What is the median?",
+          "answer": "5 mm",
+          "accept": [
+            "5",
+            "5mm",
+            "5 millimetres"
+          ],
+          "choices": [
+            "4 mm",
+            "6 mm",
+            "20 mm"
+          ],
+          "explain": "With an even number of values, the median is halfway between the middle two: 4 and 6 → 5 mm.",
+          "reject": [
+            "millimetres"
+          ]
+        },
+        {
+          "id": "geo-wd-12",
+          "type": "mcq",
+          "stem": "Rainfall for a week (mm): 0, 0, 1, 0, 2, 1, 38. Which average gives the fairest picture of a normal day?",
+          "answer": "the median (1 mm)",
+          "choices": [
+            "the mean (6 mm)",
+            "the range (38 mm)",
+            "the highest value (38 mm)"
+          ],
+          "explain": "The one very wet day (38 mm) pulls the mean up to 6 mm, but most days had 0–2 mm. The median, 1 mm, isn't affected by the outlier."
+        },
+        {
+          "id": "geo-wd-13",
+          "type": "tf",
+          "stem": "The mean of a set of temperatures can never be higher than the highest temperature.",
+          "answer": true,
+          "explain": "The mean always lies between the lowest and highest values — a quick way to check your answer."
+        },
+        {
+          "id": "geo-wd-14",
+          "type": "tf",
+          "stem": "To find the median, you don't need to put the values in order.",
+          "answer": false,
+          "explain": "You must put the values in order first; the median is the middle one of the ordered list."
+        }
+      ]
+    },
+    {
+      "id": "fieldwork",
+      "number": 24,
+      "term": "summer",
+      "title": "Fieldwork: asking and answering a question",
+      "source": "Notes and questions are ours, written for the summer-term unit “Our island: weather and fieldwork”. There are no class sheets for it yet — when they come, they will be added here. The microclimate enquiry is our own example.",
+      "summary": "How a geography enquiry works: question, hypothesis, collecting primary data, sampling, choosing a graph, then a conclusion and an evaluation.",
+      "images": [],
+      "table": {
+        "title": "The enquiry steps (example: the school's microclimate)",
+        "head": [
+          "Step",
+          "Example"
+        ],
+        "rows": [
+          [
+            "1. Enquiry question",
+            "How and why does the temperature change around the school grounds?"
+          ],
+          [
+            "2. Hypothesis",
+            "It will be warmer on the south side of the building than on the north side."
+          ],
+          [
+            "3. Plan and risk assessment",
+            "Choose 8 sites; same thermometer; read at the same time; stay away from the car park"
+          ],
+          [
+            "4. Collect data",
+            "Primary: temperature, wind speed and cloud at each site. Secondary: the Met Office's figures for the day"
+          ],
+          [
+            "5. Present it",
+            "A bar chart of temperature at each site; the values on a map of the school"
+          ],
+          [
+            "6. Analyse and conclude",
+            "The south side was 3 °C warmer on average, so the hypothesis is accepted — it is sunnier and sheltered"
+          ],
+          [
+            "7. Evaluate",
+            "Only one day of readings, in one season; next time take readings on several days"
+          ]
+        ]
+      },
+      "facts": [
+        "An **enquiry question** is what you want to find out — e.g. “How and why does the temperature change around the school grounds?”",
+        "A **hypothesis** is a **statement you can test**, which your results will show to be right or wrong — e.g. “It will be warmer on the south side of the building.”",
+        "**Primary data** is data **you collect yourself** (measurements, counts, questionnaires, photos, field sketches). **Secondary data** was **collected by someone else** (Met Office records, census, maps, websites).",
+        "**Quantitative** data is **numbers** (temperatures, counts). **Qualitative** data is **words, pictures and opinions**.",
+        "**Sampling** means measuring only some places or people: **random** (picked by chance), **systematic** (at regular intervals, e.g. every 10 m) or **stratified** (in proportion to groups).",
+        "**Choosing a graph:** **bar chart** for separate categories; **line graph** for change over time; **pie chart** for parts of a whole; **scatter graph** to see if two sets of numbers are linked; a **climate graph** shows rainfall as bars and temperature as a line.",
+        "A **conclusion** answers the question using evidence (numbers from your results) and says whether the hypothesis is **accepted or rejected**. An **evaluation** says what went wrong or could be better (only one day? equipment? accuracy?) and how to improve it."
+      ],
+      "keywords": [
+        [
+          "enquiry question",
+          "the question your fieldwork sets out to answer"
+        ],
+        [
+          "hypothesis",
+          "a statement that can be tested to see if it is true"
+        ],
+        [
+          "primary data",
+          "data you collect yourself"
+        ],
+        [
+          "secondary data",
+          "data collected by someone else"
+        ],
+        [
+          "quantitative data",
+          "data in numbers"
+        ],
+        [
+          "qualitative data",
+          "data in words, pictures or opinions"
+        ],
+        [
+          "sampling",
+          "collecting data from some places or people, not all"
+        ],
+        [
+          "microclimate",
+          "the climate of a small area, e.g. a school playground"
+        ],
+        [
+          "conclusion",
+          "the answer to the enquiry question, using evidence"
+        ],
+        [
+          "evaluation",
+          "judging how good the enquiry was and how to improve it"
+        ]
+      ],
+      "questions": [
+        {
+          "id": "geo-fw-01",
+          "type": "mcq",
+          "stem": "Which of these is a hypothesis?",
+          "answer": "The playground will be warmer than the field.",
+          "choices": [
+            "How does the temperature change around school?",
+            "Use a thermometer at 8 sites.",
+            "The bar chart shows the results."
+          ],
+          "explain": "A hypothesis is a statement you can test. The question form is the enquiry question; the others are the method and presentation."
+        },
+        {
+          "id": "geo-fw-02",
+          "type": "mcq",
+          "stem": "What is primary data?",
+          "answer": "data you collect yourself",
+          "choices": [
+            "data collected by someone else",
+            "data from a textbook",
+            "the most important data"
+          ],
+          "explain": "Primary data comes from your own measurements, counts, surveys and photos."
+        },
+        {
+          "id": "geo-fw-03",
+          "type": "mcq",
+          "stem": "Which of these is secondary data?",
+          "answer": "rainfall records from the Met Office website",
+          "choices": [
+            "temperatures you measured in the playground",
+            "your own photos of the river",
+            "a questionnaire you gave out"
+          ],
+          "explain": "The Met Office collected that data, not you — so for you it's secondary."
+        },
+        {
+          "id": "geo-fw-04",
+          "type": "mcq",
+          "stem": "You measure wind speed every 10 metres along a line. What kind of sampling is this?",
+          "answer": "systematic",
+          "choices": [
+            "random",
+            "stratified",
+            "opportunity"
+          ],
+          "explain": "Systematic sampling takes readings at regular intervals."
+        },
+        {
+          "id": "geo-fw-05",
+          "type": "mcq",
+          "stem": "Which graph is best for showing how the temperature changed through one day?",
+          "answer": "a line graph",
+          "choices": [
+            "a pie chart",
+            "a bar chart of each site",
+            "a scatter graph"
+          ],
+          "explain": "A line graph shows change over time — the line joins readings taken one after another."
+        },
+        {
+          "id": "geo-fw-06",
+          "type": "mcq",
+          "stem": "Which graph is best for showing what fraction of days were sunny, cloudy or rainy?",
+          "answer": "a pie chart",
+          "choices": [
+            "a line graph",
+            "a scatter graph",
+            "a climate graph"
+          ],
+          "explain": "A pie chart shows the parts of a whole — here, the share of each kind of day."
+        },
+        {
+          "id": "geo-fw-07",
+          "type": "mcq",
+          "stem": "Which graph would show whether wind speed and temperature are linked?",
+          "answer": "a scatter graph",
+          "choices": [
+            "a pie chart",
+            "a bar chart",
+            "a pictogram"
+          ],
+          "explain": "A scatter graph plots two sets of numbers against each other, to see if there is a link (a correlation)."
+        },
+        {
+          "id": "geo-fw-08",
+          "type": "mcq",
+          "stem": "Which graph is best for comparing the temperature at 8 different sites?",
+          "answer": "a bar chart",
+          "choices": [
+            "a line graph",
+            "a pie chart",
+            "a scatter graph"
+          ],
+          "explain": "The sites are separate categories, so a bar chart compares them clearly."
+        },
+        {
+          "id": "geo-fw-09",
+          "type": "mcq",
+          "stem": "What does a conclusion do?",
+          "answer": "answers the enquiry question using evidence from the results",
+          "choices": [
+            "lists all the equipment",
+            "says what went wrong",
+            "repeats the hypothesis"
+          ],
+          "explain": "A conclusion uses your data to answer the question and says whether the hypothesis was right."
+        },
+        {
+          "id": "geo-fw-10",
+          "type": "mcq",
+          "stem": "What does an evaluation do?",
+          "answer": "judges how good the method and results were and how to improve them",
+          "choices": [
+            "copies the results table",
+            "states the hypothesis",
+            "draws the graph"
+          ],
+          "explain": "An evaluation looks at problems (one day only? faulty equipment?) and suggests improvements."
+        },
+        {
+          "id": "geo-fw-11",
+          "type": "mcq",
+          "stem": "Which of these is qualitative data?",
+          "answer": "people's opinions about how safe a street feels",
+          "choices": [
+            "the number of cars passing in 10 minutes",
+            "the temperature in °C",
+            "rainfall in mm"
+          ],
+          "explain": "Qualitative = words, opinions and pictures. Counts and measurements are quantitative."
+        },
+        {
+          "id": "geo-fw-12",
+          "type": "mcq",
+          "stem": "Why should all the temperatures be taken at about the same time?",
+          "answer": "so the results are fair — the time of day changes the temperature",
+          "choices": [
+            "so you can go home early",
+            "because thermometers only work at noon",
+            "so nobody sees you"
+          ],
+          "explain": "Temperature changes through the day, so readings taken hours apart can't be compared fairly."
+        },
+        {
+          "id": "geo-fw-13",
+          "type": "tf",
+          "stem": "Taking readings on several different days makes your results more reliable.",
+          "answer": true,
+          "explain": "One day might be unusual. Repeating on more days shows whether the pattern is real."
+        },
+        {
+          "id": "geo-fw-14",
+          "type": "tf",
+          "stem": "A hypothesis is always proved right by the results.",
+          "answer": false,
+          "explain": "Results may support (accept) or go against (reject) a hypothesis. Rejecting one is still a useful result."
+        },
+        {
+          "id": "geo-fw-15",
+          "type": "short",
+          "stem": "What is the name for the climate of a small area, such as a school playground?",
+          "answer": "microclimate",
+          "accept": [
+            "a microclimate",
+            "micro climate",
+            "micro-climate"
+          ],
+          "choices": [
+            "macroclimate",
+            "biome",
+            "weather"
+          ],
+          "explain": "A microclimate is the climate of a small area, changed by buildings, shade, surfaces and shelter."
+        },
+        {
+          "id": "geo-fw-16",
+          "type": "explain",
+          "marks": 4,
+          "stem": "You want to find out whether it is warmer on the south side of the school than on the north side. Describe how you would plan and carry out this enquiry.",
+          "markScheme": {
+            "acceptablePoints": [
+              {
+                "point": "write a hypothesis, e.g. the south side will be warmer"
+              },
+              {
+                "point": "choose several sites on each side / a sampling method"
+              },
+              {
+                "point": "use the same thermometer / equipment at every site"
+              },
+              {
+                "point": "take readings at the same time / the same height / in the shade"
+              },
+              {
+                "point": "repeat on several days / take more than one reading at each site"
+              },
+              {
+                "point": "record in a table; also note wind, cloud or shelter"
+              },
+              {
+                "point": "present on a bar chart or map, then compare means to accept or reject the hypothesis"
+              },
+              {
+                "point": "risk assessment / stay safe, e.g. away from car parks"
+              }
+            ],
+            "award": {
+              "4": "one mark for each point, up to 4"
+            },
+            "modelAnswer": "My hypothesis is that the south side will be warmer. I would choose four sites on each side of the building and use the same thermometer at each one, held at the same height for one minute. I would take all the readings at about the same time, on three different days, and record them in a table, noting the cloud and wind. Then I would draw a bar chart, work out the mean for each side and see whether the results accept or reject my hypothesis."
+          }
+        }
+      ]
     }
   ]
 }

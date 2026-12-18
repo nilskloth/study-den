@@ -50,6 +50,14 @@ for (const t of bank.topics) {
     ok(!ids.has(q.id), `duplicate id ${q.id}`);
     ids.add(q.id);
     if (q.gen) { ok(GEO_GENERATORS[q.gen], `${q.id}: unknown generator ${q.gen}`); continue; }
+    /* longer answers (AI- or self-marked): marks 1–6 and a full mark scheme, as in test-science */
+    if (q.type === "explain") {
+      const pts = q.markScheme?.acceptablePoints || [];
+      ok(q.stem && q.marks >= 1 && q.marks <= 6, `${q.id}: explain needs a stem and marks 1–6`);
+      ok(pts.length >= q.marks && pts.every(p => p.point), `${q.id}: needs at least ${q.marks} acceptable points`);
+      ok(q.markScheme?.award && q.markScheme?.modelAnswer, `${q.id}: needs award and modelAnswer`);
+      continue;
+    }
     if (/\b(map|diagram) of\b|labelled \{L\}/i.test(q.stem)) ok(q.image, `${q.id}: refers to a map but has no image`);
     if (q.image) {
       ok(q.part ? svgOf(q.image)?.includes(`data-part="${q.part}"`) : svgOf(q.image), `${q.id}: ${q.image}.svg missing or has no part "${q.part}"`);

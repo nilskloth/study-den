@@ -1399,6 +1399,824 @@ topics.push(topic("bf", {
   T("“House”, “bread” and “water” are Old English words.", true, "They come from the Anglo-Saxons.")
 ]));
 
+/* ==================================================================
+   Spring and summer terms (Dec 2026): built ahead from the school's
+   published Year 7 report criteria — no class material yet, so the
+   notes and questions are ours. Each topic carries `term`; no `added`
+   (they are for coming terms, so they mustn't be ticked by themselves).
+   ================================================================== */
+const OURS = "Built ahead for the spring-term criteria (King John, Henry VIII and Elizabeth I); no class material yet, so the notes and questions are ours.";
+const OURS_SUMMER = "Built ahead for the summer-term criteria (the Black Death, Tang China and the Industrial Revolution); no class material yet, so the notes and questions are ours.";
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("jn", {
+  id: "king-john", number: 14, term: "spring",
+  title: "King John: a good medieval king?",
+  source: OURS,
+  summary: "What did people expect from a medieval king? King John (1199–1216) lost Normandy, quarrelled with the Pope, taxed the barons hard and was forced to agree to Magna Carta in 1215.",
+  images: [],
+  table: {
+    title: "John's reign: the events historians use as evidence",
+    head: ["When", "What happened", "What it suggests"],
+    rows: [
+      ["1199", "John becomes king after his brother Richard I dies", "he inherits huge debts from Richard's crusade and ransom"],
+      ["1203", "his nephew and rival Arthur of Brittany disappears in John's prison", "many believed John had him killed"],
+      ["1204", "John loses Normandy to King Philip II of France", "a failure as a warrior; nicknamed “Softsword”"],
+      ["1208–1214", "the Pope puts England under an Interdict; John is excommunicated (1209)", "a bad relationship with the Church"],
+      ["1200s–1214", "heavy taxes, including scutage, to win back his French lands", "the barons are angry"],
+      ["1214", "John's allies lose the Battle of Bouvines", "his plan to win back Normandy fails"],
+      ["1215", "the barons rebel; John agrees to Magna Carta at Runnymede (15 June)", "the king must obey the law"],
+      ["1215–1216", "the Pope cancels Magna Carta; the First Barons' War; Prince Louis of France invades", "civil war"],
+      ["October 1216", "John loses baggage crossing the Wash (the legend says his treasure); dies at Newark", "his son Henry III, aged 9, becomes king"]
+    ]
+  },
+  facts: [
+    "A **good medieval king** was expected to be a **strong warrior** who defended his lands, keep the **barons loyal** (fair with land and rewards), stay on good terms with the **Church**, give **fair justice**, manage **money** without overtaxing, and leave an **heir**.",
+    "**John** was the youngest son of Henry II. He became king in **1199** after his brother **Richard I (the Lionheart)** died. Richard's crusade and his **ransom** had cost England a fortune.",
+    "In **1204** John lost **Normandy** (and soon Anjou) to **King Philip II of France**. Barons with lands in Normandy lost them too. Some called John **“Softsword”**.",
+    "John and **Pope Innocent III** quarrelled over who should be **Archbishop of Canterbury** (the Pope chose **Stephen Langton**). In **1208** the Pope put England under an **Interdict**: churches were closed, and there were no church weddings or burials in holy ground (baptism and last rites were still allowed). In **1209** John was **excommunicated**. He gave in in **1213**.",
+    "To pay for wars to win back his French lands, John raised taxes again and again — especially **scutage** (“shield money”, paid by barons instead of fighting), which he raised far more often than earlier kings. He also charged huge fees and fines.",
+    "In **1215** many barons **rebelled** and took London. On **15 June 1215**, at **Runnymede** by the Thames, John agreed to **Magna Carta** (“the Great Charter”).",
+    "Magna Carta said, among other things: the **Church** should be free; no **free man** could be imprisoned or punished **without a fair trial** by the law of the land; justice must not be **sold** or delayed; certain taxes needed the **agreement** of the barons; and **25 barons** could check that the king kept his word.",
+    "Within weeks the **Pope cancelled** Magna Carta and the **First Barons' War** began. The barons invited **Prince Louis of France** to be king, and he landed in 1216.",
+    "In **October 1216** John's baggage train was lost crossing the tidal sands of **the Wash** — the **legend** says his crown jewels and treasure were lost; historians argue about how much really was. John died of **dysentery** at **Newark** a few days later and was buried in **Worcester Cathedral**. His son **Henry III** was 9.",
+    "Magna Carta was **reissued** in 1216, 1217 and 1225, and became a symbol that **the king is not above the law**. Only a few of its clauses are still law today."
+  ],
+  keywords: [
+    ["baron", "a powerful lord who held land from the king"],
+    ["Interdict", "a punishment from the Pope that stopped most church services in a whole country"],
+    ["excommunicate", "to throw someone out of the Church"],
+    ["scutage", "“shield money”: a tax barons paid instead of fighting for the king"],
+    ["Magna Carta", "“the Great Charter” of 1215: a list of rights the king agreed to"],
+    ["charter", "a written document giving rights"],
+    ["rebellion", "fighting against the ruler"]
+  ]
+}, () => [
+  M("Which of these was a medieval king most expected to be?", "a strong warrior who defended his lands", ["a good painter", "an elected leader", "a merchant"], "Kings were expected to lead armies and protect their lands — losing land looked like weakness."),
+  M("Why did a good medieval king need to keep the barons loyal?", "they held land from him and provided knights and money — and could rebel", ["they chose the Pope", "they wrote the laws alone", "they were his only family"], "The barons were the king's knights and money; an angry baron could rebel."),
+  S("In what year did John become king?", "1199", ["1066", "1215", "1216"], "John became king in 1199 after his brother Richard I died.", { accept: ["1199 AD"] }),
+  M("Which brother did John follow as king?", "Richard I (the Lionheart)", ["Henry VIII", "William I", "Harold II"], "Richard the Lionheart died in 1199. His crusade and ransom left big debts."),
+  S("In 1204 John lost which part of France to King Philip II?", "Normandy", ["Scotland", "Wales", "Brittany"], "Normandy — the Norman kings' homeland, lost in 1204.", { accept: ["the duchy of Normandy"] }),
+  M("What was the Interdict of 1208?", "the Pope stopping most church services in England", ["a new tax on the barons", "a peace treaty with France", "a castle-building plan"], "Churches were shut; there were no church weddings or burials in holy ground."),
+  M("Why did John and Pope Innocent III quarrel?", "over who should be Archbishop of Canterbury", ["over the Battle of Hastings", "over the Domesday Book", "over the crusades only"], "The Pope chose Stephen Langton; John refused to accept him."),
+  S("What word means being thrown out of the Church, as happened to John in 1209?", "excommunicated", ["crowned", "knighted", "pardoned"], "Excommunicated — a terrible punishment for a Christian king.", { accept: ["excommunication", "excommunicate"] }),
+  S("What was the tax called that barons paid instead of fighting?", "scutage", ["tithe", "geld", "poll tax"], "Scutage, or “shield money”. John raised it far more often than earlier kings.", { accept: ["shield money", "scutage tax"] }),
+  S("In what year did John agree to Magna Carta?", "1215", ["1204", "1216", "1066"], "15 June 1215, at Runnymede.", { accept: ["1215 AD"] }),
+  M("Where did John agree to Magna Carta?", "Runnymede, by the River Thames", ["Hastings", "York", "Canterbury Cathedral"], "A meadow by the Thames, between Windsor and Staines."),
+  M("Which of these did Magna Carta say?", "no free man could be imprisoned without a fair trial by the law of the land", ["everyone could vote", "the king must give up the crown", "slavery was banned"], "That idea — the king must follow the law too — is why Magna Carta is remembered."),
+  T("Magna Carta ended the quarrel between John and the barons for good.", false, "False — the Pope cancelled it within weeks and the First Barons' War began."),
+  M("Who did the rebel barons invite to be king in 1216?", "Prince Louis of France", ["Philip II of Spain", "Stephen Langton", "Arthur of Brittany"], "Louis landed in 1216; the war only ended after John's death."),
+  T("The legend says John lost his treasure crossing the Wash in 1216.", true, "True — his baggage was lost on the tidal sands. How much treasure really went is argued about."),
+  E("What made a good king in the Middle Ages? Explain two qualities.", 4,
+    ["a strong warrior / defends and wins land",
+      "keeps the barons loyal (fair with land, rewards and punishments)",
+      "good relations with the Church / is religious",
+      "gives fair justice / keeps law and order",
+      "manages money well without overtaxing",
+      "has an heir so the throne passes safely"],
+    { "2": "one quality explained", "4": "two qualities explained, with why they mattered" },
+    "A good medieval king had to be a strong warrior, because his barons expected him to defend his lands and win battles — losing land made him look weak. He also needed good relations with the Church, because people believed kings were chosen by God, and a quarrel with the Pope could close every church in the country."),
+  E("Use two events from John's reign as evidence to judge him as a king.", 4,
+    ["loss of Normandy (1204) — a failure as a warrior",
+      "quarrel with the Pope / Interdict (1208) / excommunication (1209)",
+      "heavy taxes / scutage angered the barons",
+      "barons' rebellion and Magna Carta (1215) — he lost the barons' trust",
+      "the First Barons' War / Louis invades / death in 1216 with the country in civil war",
+      "links each event to a quality of a good king (warrior, Church, money, barons)"],
+    { "2": "one event used as evidence", "4": "two events used, each linked to what a good king should do" },
+    "Losing Normandy to Philip II in 1204 is evidence that John was a poor warrior, and a medieval king was expected to defend his lands. His quarrel with Pope Innocent III led to the Interdict of 1208, when churches across England closed, and to his excommunication — so he also failed to keep good relations with the Church.",
+    "Name the event, give the date, then say which part of being a good king it shows.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("js", {
+  id: "john-sources", number: 15, term: "spring",
+  title: "King John: sources and interpretations",
+  source: OURS + " The chroniclers and historians named are real; the short quotations are old enough to be out of copyright or are only paraphrased.",
+  summary: "Most of what was written about John came from monks who disliked him. Government records tell a different story. So was King John good, bad or unlucky?",
+  images: [],
+  table: {
+    title: "Three views of King John",
+    head: ["View", "Who held it", "Evidence they use"],
+    rows: [
+      ["Bad", "monk chroniclers (Roger of Wendover, Matthew Paris); many Victorian historians", "lost Normandy, quarrel with the Church, cruel to enemies, broke promises, Arthur's disappearance"],
+      ["Unlucky", "many modern historians", "huge debts from Richard I, prices rising fast, a strong and rich King Philip II of France"],
+      ["Hard-working ruler", "historians who studied government records (e.g. W. L. Warren, 1961)", "travelled the country judging cases, kept careful records, ran the money system well"]
+    ]
+  },
+  facts: [
+    "**Chroniclers** were usually **monks** who wrote down events year by year. The best-known writers about John, **Roger of Wendover** and **Matthew Paris**, were monks at **St Albans Abbey**.",
+    "They wrote **after John died** (Roger in the 1220s–30s; Matthew Paris later), and the **Church** had suffered under John during the **Interdict** — so they had reasons to dislike him. **Matthew Paris** wrote that Hell itself was made fouler by John's presence.",
+    "Some chroniclers added **gossip and stories** to make a point, and later writers copied them. That doesn't make every story untrue, but it means we must check the **provenance**: **who** wrote it, **when**, and **why**.",
+    "**Government records** survive from John's reign: the **pipe rolls** (the Exchequer's yearly accounts of money owed and paid) and the **Chancery rolls** (copies of the king's letters and charters, kept regularly from his reign on). They were written to **run the country**, not to judge John, so historians see them as **more reliable** for facts — but they don't show what people **thought** of him.",
+    "The records show John **travelled constantly**, heard **law cases** himself and took a close interest in **money** — a **hard-working administrator**. They also show the huge **fines** he demanded from barons.",
+    "**Victorian historians** (1800s), such as **William Stubbs** and **J. R. Green**, mostly followed the chroniclers and called John one of England's **worst kings**.",
+    "From the **1900s**, historians who studied the records (for example **W. L. Warren**, 1961) argued he was a **capable but unlucky** king: he inherited **debts** from Richard I, faced **fast-rising prices**, and fought a **stronger and richer** Philip II.",
+    "Most historians still agree John had serious faults: he was **distrusted**, often **cruel** to enemies, and many believed he had his nephew **Arthur** killed in 1203. So the debate is about **how much** was his fault.",
+    "**Big question — was King John good, bad or unlucky?** A strong answer uses **events as evidence**, judges the **sources**, explains **different interpretations**, and ends with **your own judgement** (“Overall, I think … because …”)."
+  ],
+  keywords: [
+    ["chronicler", "a writer (often a monk) who recorded events year by year"],
+    ["pipe rolls", "the Exchequer's yearly records of royal money"],
+    ["provenance", "who made a source, when and why"],
+    ["reliable", "able to be trusted as evidence"],
+    ["interpretation", "someone's view or explanation of the past"],
+    ["administrator", "someone who runs things — government, money and law"]
+  ]
+}, () => [
+  M("Who wrote most of the medieval chronicles about King John?", "monks", ["the barons", "John himself", "French kings"], "Monks could read and write — and the Church had suffered under John."),
+  S("Name one monk chronicler who wrote about King John.", "Matthew Paris", ["William of Poitiers", "Stephen Langton", "Orderic Vitalis"], "Matthew Paris and Roger of Wendover, both monks at St Albans Abbey.", { accept: ["Paris", "Roger of Wendover", "Wendover", "Roger"] }),
+  M("Why might monk chroniclers have disliked John?", "the Church suffered during the Interdict and his quarrel with the Pope", ["John banned writing", "they were French", "John made them barons"], "Churches were shut and Church money was taken — monks had reasons to be hostile."),
+  T("Roger of Wendover and Matthew Paris wrote after John had died.", true, "True — so they were not eyewitnesses to much of what they described."),
+  M("What are the pipe rolls?", "the Exchequer's yearly records of money owed to and paid to the king", ["a chronicle written by monks", "Magna Carta's clauses", "songs about Robin Hood"], "Written to run the country, so they are useful for facts about money."),
+  M("Why do historians often trust government records more than chronicles for facts?", "they were written to run the country, not to judge the king", ["they were written by John's enemies", "they include lots of gossip", "they were written centuries later"], "Purpose matters — records had no reason to make John look bad or good."),
+  M("What can't government records tell us very well?", "what people thought and felt about John", ["how much tax was paid", "which letters the king sent", "who owed the king money"], "Records list facts and money, not opinions."),
+  S("Which word means who made a source, when and why?", "provenance", ["interpretation", "chronology", "inference"], "Provenance — always check it before trusting a source.", { accept: ["the provenance"] }),
+  M("How did most Victorian historians see King John?", "as one of England's worst kings", ["as England's greatest king", "as a saint", "as unlucky but hard-working"], "They mostly followed the monk chroniclers."),
+  M("Which evidence supports the view that John was unlucky?", "he inherited big debts from Richard I and prices were rising fast", ["he lost Normandy in 1204", "he quarrelled with the Pope", "many believed he had Arthur killed"], "These problems weren't John's fault — though he still had to deal with them."),
+  M("Which evidence supports the view that John was a hard-working administrator?", "records show he travelled the country hearing law cases and checking money", ["he lost the crown jewels in the Wash", "he was excommunicated", "the barons rebelled"], "The records show a king who worked hard at government."),
+  T("Modern historians all agree John was a good king.", false, "False — many think he was capable but unlucky; most still say he was distrusted and could be cruel."),
+  M("Why do interpretations of John change over time?", "historians find and use different evidence, such as the government records", ["John's body was found", "Magna Carta was rewritten", "the chronicles were lost"], "Studying the records from the 1900s on gave a fuller picture."),
+  E("How reliable are the chronicles of Roger of Wendover and Matthew Paris as evidence about King John?", 4,
+    ["they were monks — the Church suffered under John (Interdict), so they may be biased",
+      "they wrote after John died / not eyewitnesses",
+      "they included gossip and stories, copied by later writers",
+      "but they are useful for what some people thought of John / some events can be checked against records",
+      "compared with government records (pipe rolls), which were written to run the country",
+      "a judgement about how far they can be trusted"],
+    { "2": "one reason about reliability explained", "4": "provenance explained with a balanced judgement" },
+    "They are not fully reliable. Roger of Wendover and Matthew Paris were monks at St Albans, and the Church had suffered under John during the Interdict, so they had reasons to make him look bad. They also wrote after he died and included gossip that later writers copied. However, they are still useful, because they show how many people saw John, and some of their facts can be checked against government records like the pipe rolls."),
+  E("Was King John good, bad or unlucky? Explain your answer.", 6,
+    ["bad: lost Normandy (1204) — failed as a warrior",
+      "bad: quarrel with the Pope / Interdict / excommunication",
+      "bad: heavy taxes and fines, barons rebelled, broke Magna Carta, civil war",
+      "bad: distrusted / cruel — Arthur's disappearance",
+      "unlucky: Richard I's debts, rising prices, a strong Philip II",
+      "good: hard-working administrator — heard law cases, kept records",
+      "interpretations / sources: monk chroniclers and Victorians vs modern historians using records",
+      "a clear overall judgement backed with reasons"],
+    { "2": "one side explained", "4": "two views explained with events as evidence", "6": "several views explained, sources or interpretations used, and a supported judgement" },
+    "John was partly bad. He lost Normandy to Philip II in 1204, his quarrel with Pope Innocent III led to the Interdict of 1208, and his heavy taxes like scutage made the barons rebel, so by 1216 England was in civil war. However, he was also unlucky: he inherited huge debts from Richard I's crusade and ransom, prices were rising fast, and Philip II was richer and stronger. Government records like the pipe rolls show he worked hard hearing law cases and running the country's money, which is why modern historians are kinder than the monk chroniclers and Victorians. Overall, I think he was unlucky, but his own mistakes — breaking promises and losing the barons' trust — turned bad luck into disaster.",
+    "Use events as evidence for each view, say why the sources disagree, and finish with “Overall, I think … because …”.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("rf", {
+  id: "reformation", number: 16, term: "spring",
+  title: "The Renaissance and the Reformation",
+  source: OURS,
+  summary: "Around 1400–1600 new ideas spread across Europe: the Renaissance rediscovered Greek and Roman learning, the printing press spread books fast, and in 1517 Martin Luther challenged the Catholic Church.",
+  images: [],
+  table: {
+    title: "New ideas that could change England",
+    head: ["Change", "When", "What it meant"],
+    rows: [
+      ["The Renaissance", "from about 1400, starting in Italy", "a “rebirth” of Greek and Roman learning; new art, science and questions"],
+      ["Humanism", "1400s–1500s", "go back to the original texts (including the Bible in Greek and Hebrew); education matters"],
+      ["The printing press", "Gutenberg, about 1440; Caxton in England, 1476", "books became cheaper and quicker to make, so ideas spread fast"],
+      ["The Reformation", "from 1517 (Martin Luther)", "challenges to the Catholic Church; new Protestant Churches"]
+    ]
+  },
+  facts: [
+    "**Renaissance** means **“rebirth”**: from about **1400**, starting in **Italy** (especially Florence), scholars and artists rediscovered the learning of **ancient Greece and Rome**. Artists such as **Leonardo da Vinci** and **Michelangelo** worked in this time.",
+    "**Humanists** like **Erasmus** wanted people to read the **original texts** — including the Bible in Greek and Hebrew — and to question what they'd been told.",
+    "**Johannes Gutenberg** built a **printing press** with movable metal type in Germany around **1440**. **William Caxton** set up the first printing press in **England** in **1476**, at Westminster. Books became **cheaper** and ideas spread **much faster** than when monks copied by hand.",
+    "In **1517** a German monk, **Martin Luther**, wrote his **95 Theses** criticising the Church — especially the sale of **indulgences** (paying to shorten time in **Purgatory**).",
+    "Luther said people were saved by **faith**, not by paying the Church, and that the **Bible** should be in people's **own language**. The Pope **excommunicated** him (1521). His followers became known as **Protestants**.",
+    "This split in Western Christianity is called the **Reformation**. Thanks to printing, Luther's ideas reached England within a few years; **William Tyndale's** English New Testament (1526) was printed abroad and smuggled in.",
+    "At first **Henry VIII** attacked Luther, and the Pope gave him the title **“Defender of the Faith”** (1521). Later, Henry broke with Rome for his own reasons.",
+    "**How could they change England?** People could read the Bible for themselves, question the priests, and the Church's power and wealth could be challenged — ideas that helped make Henry's break with Rome possible."
+  ],
+  keywords: [
+    ["Renaissance", "the “rebirth” of Greek and Roman learning, art and ideas, from about 1400"],
+    ["humanism", "studying the original ancient texts and valuing education and human ability"],
+    ["Reformation", "the 1500s split from the Catholic Church that created Protestant Churches"],
+    ["Protestant", "a Christian who protested against the Catholic Church and broke away from it"],
+    ["indulgence", "a paper sold by the Church that was said to shorten time in Purgatory"],
+    ["printing press", "a machine to print many copies of a book quickly"]
+  ]
+}, () => [
+  S("What does the word Renaissance mean?", "rebirth", ["reform", "revolution", "return"], "A rebirth of ancient Greek and Roman learning.", { accept: ["re-birth", "rebirth of learning"] }),
+  M("In which country did the Renaissance begin?", "Italy", ["England", "Spain", "Scotland"], "In cities like Florence, from about 1400."),
+  M("What did humanists want people to do?", "read the original ancient texts and question what they'd been told", ["stop learning to read", "only listen to priests", "burn old books"], "Going back to the original sources — even the Bible in Greek and Hebrew."),
+  S("Who built a printing press with movable type around 1440?", "Gutenberg", ["Caxton", "Luther", "Erasmus"], "Johannes Gutenberg, in Germany.", { accept: ["Johannes Gutenberg", "Johann Gutenberg"] }),
+  S("Who set up the first printing press in England in 1476?", "Caxton", ["Gutenberg", "Tyndale", "Cromwell"], "William Caxton, at Westminster.", { accept: ["William Caxton"] }),
+  M("Why did the printing press matter so much?", "books became cheaper and ideas spread much faster", ["it made books more expensive", "only kings could use it", "it stopped people reading the Bible"], "Before, books were copied by hand — slow and costly."),
+  S("Who wrote the 95 Theses in 1517?", "Martin Luther", ["Henry VIII", "Thomas Cromwell", "William Caxton"], "A German monk who criticised the Church.", { accept: ["Luther"] }),
+  S("In what year did Luther write his 95 Theses?", "1517", ["1534", "1066", "1476"], "1517 — the usual start of the Reformation.", { accept: ["1517 AD"] }),
+  M("What were indulgences?", "papers sold by the Church that were said to shorten time in Purgatory", ["books of prayers", "taxes paid to the king", "new church buildings"], "Luther thought selling forgiveness was wrong."),
+  M("What did Luther say people were saved by?", "faith in God", ["paying the Church", "going on crusade", "obeying the king"], "Faith, not money — a direct challenge to the Church."),
+  S("What were Luther's followers and those who broke from the Catholic Church called?", "Protestants", ["Catholics", "Puritans", "Normans"], "Protestants — they protested against the Church.", { accept: ["Protestant"] }),
+  T("Henry VIII was given the title “Defender of the Faith” by the Pope for attacking Luther's ideas.", true, "True — in 1521. English monarchs still use the title."),
+  M("How could printing help the Reformation spread to England?", "Luther's ideas and English Bibles could be printed and smuggled in quickly", ["it banned books from Germany", "printed books were only in Latin", "the Pope controlled every press"], "Tyndale's English New Testament (1526) was printed abroad and smuggled in."),
+  E("How could the Renaissance and the Reformation change England? Explain two ways.", 4,
+    ["printing (Caxton 1476) — books and ideas spread faster / more people could read",
+      "people could read the Bible in English and question the priests",
+      "the Catholic Church's power and wealth could be challenged (Luther, indulgences)",
+      "Protestant ideas spread to England — division between Catholics and Protestants",
+      "Renaissance learning / humanism: questioning old ideas, new education",
+      "helped make Henry VIII's break with Rome possible"],
+    { "2": "one way explained", "4": "two ways explained with detail" },
+    "First, the printing press meant books could be made quickly and cheaply, so Luther's ideas and English Bibles like Tyndale's New Testament could spread into England. Second, once people could read the Bible for themselves, they could question the priests and the Pope, so the Catholic Church's power and wealth could be challenged — which helped Henry VIII break with Rome."),
+  E("Why did Martin Luther challenge the Catholic Church in 1517? Explain two reasons.", 4,
+    ["the sale of indulgences — paying to shorten time in Purgatory / forgiveness for money",
+      "he believed people were saved by faith, not by paying the Church or good works",
+      "the Bible should be read in people's own language, not only Latin",
+      "the Church / Pope was too rich and powerful, or priests were corrupt",
+      "names the 95 Theses (1517)"],
+    { "2": "one reason explained", "4": "two reasons explained with detail" },
+    "In 1517 Luther wrote his 95 Theses mainly against the sale of indulgences, because he thought it was wrong for the Church to take money for forgiveness and less time in Purgatory. He also believed people were saved by their faith in God, not by paying the Church, and that everyone should be able to read the Bible in their own language rather than only hearing it in Latin from priests.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("h8", {
+  id: "henry8", number: 17, term: "spring",
+  title: "Henry VIII and the break with Rome",
+  source: OURS,
+  summary: "Henry VIII (1509–1547) wanted a son and a new wife. When the Pope said no, Henry broke with Rome, made himself Head of the Church of England and closed the monasteries.",
+  images: [],
+  table: {
+    title: "Henry's six wives (the old rhyme: divorced, beheaded, died, divorced, beheaded, survived)",
+    head: ["Wife", "What happened", "Children"],
+    rows: [
+      ["Catherine of Aragon", "marriage annulled, 1533", "Mary (Mary I)"],
+      ["Anne Boleyn", "executed, 1536", "Elizabeth (Elizabeth I)"],
+      ["Jane Seymour", "died after giving birth, 1537", "Edward (Edward VI)"],
+      ["Anne of Cleves", "marriage annulled, 1540", "none"],
+      ["Catherine Howard", "executed, 1542", "none"],
+      ["Catherine Parr", "outlived Henry", "none"]
+    ]
+  },
+  facts: [
+    "**Henry VIII** was king from **1509 to 1547**. He married **Catherine of Aragon**; they had a daughter, **Mary**, but no surviving son. Henry believed he needed a **male heir** to keep England safe.",
+    "From about **1527** Henry asked **Pope Clement VII** to **annul** (cancel) the marriage. The Pope refused — partly because Catherine's nephew, the powerful **Emperor Charles V**, controlled Rome.",
+    "Henry married **Anne Boleyn** in **1533**. His new **Archbishop of Canterbury, Thomas Cranmer**, declared the first marriage invalid. Their daughter **Elizabeth** was born that year.",
+    "The **Act of Supremacy (1534)** made Henry **Supreme Head of the Church of England** instead of the Pope. This is the **break with Rome**. People who refused to accept it, like **Sir Thomas More**, could be executed.",
+    "With his minister **Thomas Cromwell**, Henry **dissolved (closed) the monasteries** (**1536–1540**) — over 800 religious houses. Their **land and wealth** went to the Crown and much was sold to nobles and gentry.",
+    "Many northerners rebelled in the **Pilgrimage of Grace (1536)**, partly to defend the monasteries. Henry crushed it and executed its leaders.",
+    "Henry **wasn't fully Protestant**: he kept most Catholic beliefs and services (e.g. the **Six Articles**, 1539), but an **English Bible** was put in every church (the **Great Bible**, 1539).",
+    "**Why it mattered:** the **monarch**, not the Pope, now led the Church in England; the Crown became **richer**; the monasteries' care for the poor and sick and their schooling were lost; and the door was opened to **Protestant** change under his son **Edward VI** — and the religious conflict that followed.",
+    "Henry had **six wives**. Only **three children** survived him and each ruled in turn: **Edward VI**, **Mary I** and **Elizabeth I**."
+  ],
+  keywords: [
+    ["annulment", "a ruling that a marriage was never valid"],
+    ["break with Rome", "Henry VIII ending the Pope's power over the Church in England"],
+    ["Act of Supremacy", "the 1534 law making Henry Supreme Head of the Church of England"],
+    ["dissolution", "closing down (the monasteries, 1536–1540)"],
+    ["heir", "the person who will rule next"],
+    ["Church of England", "the Church in England led by the monarch, not the Pope"]
+  ]
+}, () => [
+  M("When did Henry VIII reign?", "1509–1547", ["1199–1216", "1558–1603", "1066–1087"], "Henry ruled for 38 years."),
+  M("Why did Henry want to end his marriage to Catherine of Aragon?", "he wanted a son to be his heir", ["she was French", "she was a Protestant", "the barons told him to"], "They had a daughter, Mary, but no surviving son."),
+  M("Why did Pope Clement VII refuse Henry's annulment?", "Catherine's nephew, Emperor Charles V, controlled Rome", ["the Pope wanted to marry Catherine", "Henry was a Protestant", "Henry had no money"], "The Pope couldn't afford to upset Charles V."),
+  S("Who was Henry's second wife and Elizabeth I's mother?", "Anne Boleyn", ["Jane Seymour", "Catherine Parr", "Anne of Cleves"], "Married 1533, executed 1536.", { accept: ["Boleyn"], reject: ["Anne of Cleves"] }),
+  S("Which archbishop declared Henry's first marriage invalid in 1533?", "Cranmer", ["Lanfranc", "Langton", "Wolsey"], "Thomas Cranmer, Archbishop of Canterbury.", { accept: ["Thomas Cranmer", "Archbishop Cranmer"] }),
+  S("In what year was the Act of Supremacy passed?", "1534", ["1517", "1559", "1588"], "1534 — Henry became Supreme Head of the Church of England.", { accept: ["1534 AD"] }),
+  M("What did the Act of Supremacy (1534) do?", "made Henry Supreme Head of the Church of England instead of the Pope", ["made England Catholic again", "closed all churches", "let the Pope choose the king"], "This is the break with Rome."),
+  M("What was the dissolution of the monasteries?", "closing the monasteries and taking their land and wealth (1536–1540)", ["building new monasteries", "making monks into knights", "a new tax on churches"], "Over 800 religious houses were closed."),
+  S("Which minister organised the dissolution of the monasteries?", "Thomas Cromwell", ["Thomas More", "Thomas Cranmer", "Oliver Cromwell"], "Thomas Cromwell (not Oliver Cromwell, who lived a century later).", { accept: ["Cromwell"], reject: ["Oliver Cromwell"] }),
+  M("Why did Henry close the monasteries? Pick the best answer.", "to take their wealth and remove support for the Pope", ["because monks had all left", "to build castles on the land", "because the Pope asked him to"], "They were rich, and loyal to Rome — closing them did both jobs."),
+  M("What was the Pilgrimage of Grace (1536)?", "a northern rebellion partly to defend the monasteries", ["a trip to Rome by Henry", "a new church service", "Henry's wedding to Jane Seymour"], "Henry crushed it and executed the leaders."),
+  T("Henry VIII became a full Protestant and banned all Catholic services.", false, "False — he kept most Catholic beliefs; he just replaced the Pope as head of the Church."),
+  T("Henry's three children who survived him all became monarchs.", true, "True — Edward VI, Mary I and Elizabeth I."),
+  M("Which wife gave Henry his son, Edward?", "Jane Seymour", ["Catherine Howard", "Anne Boleyn", "Catherine Parr"], "She died soon after Edward's birth in 1537."),
+  E("Why did Henry VIII break with Rome? Explain two reasons.", 4,
+    ["he wanted a male heir / Catherine had no surviving son",
+      "the Pope refused the annulment (Charles V controlled Rome)",
+      "he wanted to marry Anne Boleyn",
+      "money: the Church's wealth (monasteries) could go to the Crown",
+      "power: he didn't want to share power with the Pope",
+      "new ideas: Reformation / Protestant advisers (Cranmer, Cromwell, Anne)"],
+    { "2": "one reason explained", "4": "two reasons explained with detail" },
+    "First, Henry wanted a son to rule after him, but Catherine of Aragon had only a daughter, Mary. When Pope Clement VII refused to annul the marriage, because Catherine's nephew Charles V controlled Rome, Henry decided to take control of the Church himself so Cranmer could end the marriage. Second, money and power mattered: as Supreme Head after the Act of Supremacy in 1534, Henry could take the monasteries' huge wealth and no longer share power with the Pope."),
+  E("Why did Henry VIII's changes to the Church matter? Explain how significant they were.", 4,
+    ["the monarch, not the Pope, now led the Church in England (lasts today)",
+      "the Crown became richer from the monasteries' land",
+      "monasteries' help for the poor and sick and their schools were lost",
+      "opened the way to Protestant change (English Bible, Edward VI) and religious conflict for over a century",
+      "people who refused were executed (More) / rebellion (Pilgrimage of Grace)"],
+    { "2": "one effect explained", "4": "two or more effects explained, with how long they lasted" },
+    "Henry's changes were very significant. The monarch replaced the Pope as head of the Church, and English monarchs still lead the Church of England today. Closing over 800 monasteries made the Crown much richer but ended much of their care for the poor and sick. The changes also opened the door to Protestant reforms under Edward VI, which led to over a century of religious conflict.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("el", {
+  id: "elizabeth", number: 18, term: "spring",
+  title: "Elizabeth I and judging a monarch",
+  source: OURS + " Elizabeth's Tilbury speech (1588) is quoted from the traditional version, long out of copyright.",
+  summary: "Elizabeth I (1558–1603) settled religion, defeated the Spanish Armada and never married. How do her changes compare with Henry's — and was it harder to rule as a woman?",
+  images: [],
+  table: {
+    title: "Henry VIII and Elizabeth I compared",
+    head: ["", "Henry VIII (1509–1547)", "Elizabeth I (1558–1603)"],
+    rows: [
+      ["Religion", "broke with Rome (1534); Supreme Head; stayed mostly Catholic in belief", "religious settlement (1559): Protestant Church, Supreme Governor, a “middle way”"],
+      ["Wealth", "took the monasteries' wealth, then spent heavily on wars", "careful with money; avoided costly wars for years"],
+      ["Threats", "Pilgrimage of Grace (1536)", "Catholic plots, Mary Queen of Scots, the Spanish Armada (1588)"],
+      ["Marriage and heirs", "six wives in his search for a son", "never married; no heir — James VI of Scotland followed her"],
+      ["Gender", "a man: expected to rule and lead armies", "many thought a woman could not rule without a husband"]
+    ]
+  },
+  facts: [
+    "**Elizabeth I**, daughter of Henry VIII and Anne Boleyn, became queen in **1558** after her Catholic half-sister **Mary I**, and ruled until **1603**.",
+    "**The religious settlement (1559):** the **Act of Supremacy** made Elizabeth **Supreme Governor** of the Church of England, and the **Act of Uniformity** made every church use the **Book of Common Prayer** in English. It was a Protestant Church that kept some Catholic look and feel — a **“middle way”** to keep the peace.",
+    "**Mary, Queen of Scots**, Elizabeth's Catholic cousin, fled to England in **1568**. Catholics plotted to put her on the throne, so Elizabeth kept her **prisoner for 19 years**. After the **Babington Plot** she was **executed in 1587**.",
+    "**The Spanish Armada (1588):** **Philip II of Spain** sent about 130 ships to invade England. English **fireships** scattered them at **Calais**, they were beaten at **Gravelines**, and **storms** wrecked many as they sailed home round Scotland and Ireland.",
+    "At **Tilbury** in 1588 Elizabeth told her troops: “I know I have the body of a weak and feeble woman; but I have the heart and stomach of a king.”",
+    "**The Golden Age:** her reign is remembered for **Shakespeare** and the new **theatres**, **exploration** (Francis **Drake** sailed round the world, 1577–1580) and national pride — though there was also **poverty**, harsh punishment of Catholics, and the first English **slave-trading** voyages (John Hawkins, 1560s).",
+    "Elizabeth **never married** (“the Virgin Queen”). Parliament begged her to marry and have an heir; she may have feared a husband would take power. When she died in **1603**, **James VI of Scotland** became **James I** of England.",
+    "**Was it harder for a female ruler?** Many people then believed women were weaker and should obey men; the Scottish preacher **John Knox** wrote against women rulers in 1558. Marriage could hand power to a husband (Mary I's marriage to Philip II of Spain was unpopular). Elizabeth used **portraits, speeches and progresses** (royal tours) to show her strength.",
+    "**Judging a monarch:** pick **criteria** (e.g. keeping the country safe, peace at home, religion, money, how long the changes lasted), weigh **evidence** for each, think about the **times** they lived in (and, for Henry and Elizabeth, **gender**), then reach a **judgement**."
+  ],
+  keywords: [
+    ["religious settlement", "Elizabeth's 1559 laws deciding how the Church of England would work"],
+    ["Supreme Governor", "Elizabeth's title as leader of the Church of England"],
+    ["Armada", "a fleet of warships — the Spanish Armada attacked in 1588"],
+    ["Golden Age", "a time remembered for success, wealth and culture"],
+    ["criteria", "the tests you use to make a judgement"],
+    ["significance", "how important something was — how much it changed, for how many, for how long"]
+  ]
+}, () => [
+  M("When did Elizabeth I reign?", "1558–1603", ["1509–1547", "1199–1216", "1603–1625"], "45 years."),
+  M("Who was Elizabeth's mother?", "Anne Boleyn", ["Catherine of Aragon", "Jane Seymour", "Mary, Queen of Scots"], "Anne Boleyn, Henry VIII's second wife."),
+  S("In what year was Elizabeth's religious settlement?", "1559", ["1534", "1588", "1517"], "1559 — the Acts of Supremacy and Uniformity.", { accept: ["1559 AD"] }),
+  M("What was Elizabeth's religious settlement often called?", "a “middle way” — a Protestant Church that kept some Catholic look and feel", ["a return to the Pope", "a ban on all religion", "a Catholic crusade"], "She wanted most people to be able to accept it."),
+  S("What was Elizabeth's title as leader of the Church of England?", "Supreme Governor", ["Supreme Head", "Pope", "Archbishop"], "Supreme Governor — gentler than Henry's “Supreme Head”.", { accept: ["the Supreme Governor", "Supreme Governor of the Church of England"], reject: ["Supreme Head"] }),
+  S("In what year did the Spanish Armada sail against England?", "1588", ["1558", "1603", "1066"], "1588.", { accept: ["1588 AD"] }),
+  M("Who sent the Spanish Armada?", "Philip II of Spain", ["Philip II of France", "Charles V", "Pope Clement VII"], "Philip II — once married to Elizabeth's sister Mary I."),
+  M("Which helped England defeat the Armada?", "fireships at Calais, the battle of Gravelines and storms", ["a Scottish army", "the Pope's help", "a new castle at Dover"], "Storms wrecked many ships on the long way home."),
+  M("Why was Mary, Queen of Scots, a threat to Elizabeth?", "Catholics plotted to make her queen instead", ["she led the Armada", "she was Henry VIII's wife", "she was a Protestant preacher"], "She was kept prisoner 19 years and executed in 1587."),
+  T("Elizabeth I never married and had no children.", true, "True — James VI of Scotland followed her as James I."),
+  M("Which of these is part of the Elizabethan “Golden Age”?", "Shakespeare's plays and Drake's voyage round the world", ["the Black Death", "Magna Carta", "the Battle of Hastings"], "Theatre, exploration and national pride — though not everyone shared in it."),
+  M("Why did many people at the time think a woman would struggle to rule?", "they believed women were weaker and should obey men", ["women weren't allowed to read", "the Pope chose all rulers", "only queens paid taxes"], "John Knox wrote against women rulers in 1558."),
+  M("Why might marrying have been risky for Elizabeth?", "a husband might take power — or drag England into his own wars", ["she wasn't allowed to marry", "marriage was illegal for queens", "she would lose her crown at once"], "Mary I's marriage to Philip II of Spain was unpopular for this reason."),
+  T("When you judge a monarch, it helps to choose criteria first, such as safety, peace, religion and money.", true, "Criteria turn an opinion into a judgement you can back up."),
+  E("Whose changes were more significant: Henry VIII's or Elizabeth I's? Think about the times they lived in.", 6,
+    ["Henry: break with Rome / Act of Supremacy 1534 — the monarch leads the Church (still today)",
+      "Henry: dissolution of the monasteries — wealth to the Crown, care for the poor lost",
+      "Elizabeth: religious settlement 1559 — a lasting Protestant Church of England / ended the swings between Catholic and Protestant",
+      "Elizabeth: defeated the Armada (1588) — kept England independent and Protestant",
+      "the times: Henry started change in a Catholic country; Elizabeth inherited division and threats from abroad",
+      "gender: Elizabeth did this as a woman when many doubted women could rule",
+      "criteria used (how many affected, how deeply, how long) and a supported judgement"],
+    { "2": "one ruler's changes explained", "4": "both explained with detail", "6": "both compared using criteria and the times (including gender), with a supported judgement" },
+    "Henry's changes were the start of everything: the Act of Supremacy in 1534 made the monarch, not the Pope, head of the Church, and closing the monasteries changed who owned land across England. But they left the country divided, and religion swung between Protestant and Catholic under Edward and Mary. Elizabeth's settlement of 1559 created a Church of England that has lasted, and defeating the Armada in 1588 kept England independent and Protestant. She did this as a woman, when many people believed women couldn't rule, and with Catholic plots around Mary Queen of Scots. Overall, I think Henry's changes were bigger, but Elizabeth's were more lasting, because she made them stick in harder times.",
+    "Pick criteria (how many people, how deeply, how long it lasted) and use them for both rulers."),
+  E("Was it harder to be a female ruler in Tudor times? Explain your answer.", 6,
+    ["many believed women were weaker / should obey men (John Knox, 1558)",
+      "pressure to marry and have an heir; a husband might take power (Mary I and Philip II)",
+      "a ruler was expected to lead armies — Elizabeth couldn't fight in battle",
+      "but: Elizabeth used speeches (Tilbury), portraits and progresses to show strength",
+      "Elizabeth ruled 45 years, beat the Armada, settled religion — successful",
+      "but male rulers had problems too: Henry's search for a son, rebellions",
+      "a clear judgement backed with evidence"],
+    { "2": "one way it was harder explained", "4": "both sides explained", "6": "both sides explained with Tudor evidence and a supported judgement" },
+    "In some ways it was harder. Many people believed women were weaker and should obey men, and John Knox wrote against women rulers in 1558. Elizabeth was under constant pressure to marry and have an heir, but a husband might take power, as people feared when Mary I married Philip II of Spain. A ruler was also expected to lead armies. However, Elizabeth turned this around: at Tilbury in 1588 she said she had “the heart and stomach of a king”, and she ruled for 45 years, beat the Armada and settled religion. Men had problems too — Henry VIII's search for a son caused the break with Rome. Overall, I think it was harder, because Elizabeth had to prove herself in ways a king never did, but she showed a woman could rule successfully."),
+  E("Choose one monarch (John, Henry VIII or Elizabeth I). Using criteria, judge how good a ruler they were.", 6,
+    ["chooses clear criteria (e.g. keeping the country safe, peace at home, Church/religion, money, lasting changes)",
+      "evidence for the chosen monarch on criterion 1 (e.g. John lost Normandy; Elizabeth beat the Armada)",
+      "evidence on criterion 2 (e.g. John's Interdict; Henry's break with Rome; Elizabeth's settlement)",
+      "evidence on criterion 3 (e.g. barons' rebellion / Pilgrimage of Grace / Catholic plots)",
+      "considers the times they lived in / luck / gender",
+      "compares with one of the other monarchs",
+      "a clear overall judgement"],
+    { "2": "one criterion with evidence", "4": "two or three criteria with evidence", "6": "criteria used consistently with evidence, the times considered, and a supported judgement" },
+    "I will judge Elizabeth I by three criteria: keeping England safe, keeping peace at home and dealing with religion. On safety, she was successful: the Spanish Armada was defeated in 1588. On peace at home, she faced Catholic plots around Mary Queen of Scots, but she stopped them, executing Mary in 1587. On religion, her settlement of 1559 created a Church of England most people could accept. Compared with John, who lost Normandy and faced a barons' rebellion, she kept far more control. She did this as a woman when many doubted women could rule. Overall, I think she was a very good ruler, although she left no heir.",
+    "Say your criteria first, then use them one by one, with dates and events.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("bd", {
+  id: "black-death-causes", number: 19, term: "summer",
+  title: "The Black Death: what caused it?",
+  source: OURS_SUMMER + " How the plague spread and how many died are still argued about by historians and scientists — the notes say where.",
+  summary: "In 1348 a terrible plague reached England. Today we know it was caused by bacteria; people at the time blamed God, bad air and the planets.",
+  images: [],
+  table: {
+    title: "Causes: what we know now and what people believed then",
+    head: ["What we know now", "What medieval people believed"],
+    rows: [
+      ["a bacterium (Yersinia pestis) caused the plague", "God was punishing people for their sins"],
+      ["it travelled along trade routes, by land and sea", "miasma: bad air from rotting things and dirty places"],
+      ["fleas carried it — from rats, and perhaps between people (debated)", "the planets lined up in a bad way (a conjunction in 1345)"],
+      ["the pneumonic form spread by coughing", "an imbalance of the four humours in the body"],
+      ["crowded, dirty towns helped it spread", "outsiders were to blame — in parts of Europe, Jewish communities were attacked"]
+    ]
+  },
+  facts: [
+    "The **Black Death** was a **plague** that spread from **Central Asia** across Europe in the **1340s**. It reached **England** in **1348**, probably at a port in **Dorset** (Melcombe, now part of Weymouth), and London by the autumn.",
+    "It travelled along **trade routes** — overland on the **Silk Road** and by **ship** across the Black Sea and the Mediterranean. Ships reached **Sicily** in **1347**.",
+    "Scientists have found the bacterium ***Yersinia pestis*** in the teeth of Black Death victims, so we know it was **plague**.",
+    "**Bubonic plague** caused painful swellings called **buboes** (in the armpits and groin), fever and black patches. **Pneumonic plague** attacked the lungs and spread by **coughing**; it killed almost everyone who caught it.",
+    "**How did it spread so fast?** The old explanation is **fleas from black rats**. Some recent studies suggest **human fleas and body lice** passed it from **person to person** too. Historians and scientists **still debate** how much each mattered.",
+    "**Medieval beliefs about the cause:** **God's punishment** for sin; **miasma** (bad, smelly air); the **planets** (doctors in Paris blamed a line-up of Saturn, Jupiter and Mars in 1345); an imbalance of the **four humours**. In parts of Europe people blamed **Jewish communities**, and many were murdered.",
+    "**Remedies** followed the beliefs: **praying** and going to church, **flagellants** whipping themselves to show sorrow for sin, carrying **sweet-smelling posies** against bad air, **bleeding** patients to balance the humours, and fleeing towns.",
+    "**Sorting causes:** some causes are about how the **disease itself** worked (bacteria, fleas, coughing); others about **people's world** (trade, crowded towns, poor hygiene, no knowledge of germs). Linking them makes a stronger answer: “Trade routes **led to** the plague reaching Europe **because** ships carried infected rats, fleas and people.”"
+  ],
+  keywords: [
+    ["plague", "a deadly infectious disease; the Black Death was bubonic and pneumonic plague"],
+    ["bubo", "a painful swelling (in the armpit or groin) caused by bubonic plague"],
+    ["miasma", "the old idea that disease came from bad, smelly air"],
+    ["four humours", "the old idea that the body has four liquids that must be in balance"],
+    ["flagellant", "a person who whipped themselves to show sorrow for sin"],
+    ["epidemic", "a disease spreading quickly through many people"]
+  ]
+}, () => [
+  S("In what year did the Black Death reach England?", "1348", ["1381", "1066", "1666"], "1348, probably at a port in Dorset.", { accept: ["1348 AD"] }),
+  M("Where did the Black Death come from?", "Central Asia, spreading west along trade routes", ["Scotland", "America", "it started in London"], "It moved along the Silk Road and by ship."),
+  M("How did the plague travel to Europe?", "along trade routes, by land and on ships", ["on the wind from France", "in letters", "it began in every town at once"], "Traders, ships, rats, fleas and people carried it."),
+  S("What were the painful swellings caused by bubonic plague called?", "buboes", ["humours", "posies", "sores"], "Buboes — which is where “bubonic” comes from.", { accept: ["bubo", "boils"] }),
+  M("What causes plague, as we know today?", "a bacterium (Yersinia pestis)", ["bad air", "the planets", "eating too much"], "It has been found in the teeth of Black Death victims."),
+  M("How did pneumonic plague spread?", "by coughing and breathing, person to person", ["only by flea bites", "by eating fish", "through the soil"], "It attacked the lungs."),
+  T("Historians and scientists all agree the plague was spread only by fleas from black rats.", false, "False — some recent studies suggest human fleas and lice spread it person to person too. It's still debated."),
+  S("What was the medieval idea that disease came from bad, smelly air?", "miasma", ["humours", "astrology", "germs"], "Miasma — people carried sweet-smelling posies against it.", { accept: ["bad air", "miasmas"] }),
+  M("Many medieval people believed the Black Death was…", "God's punishment for people's sins", ["caused by bacteria", "spread by rats only", "a punishment from the king"], "So many prayed, went to church, or joined the flagellants."),
+  M("What did doctors in Paris blame in 1348?", "a line-up of the planets Saturn, Jupiter and Mars", ["the king of France", "dirty water", "the Silk Road"], "Astrology was part of medieval medicine."),
+  M("What were flagellants?", "people who whipped themselves to show God they were sorry for sin", ["doctors who bled patients", "sellers of posies", "rat catchers"], "They believed this might stop God's punishment."),
+  M("Why did people carry posies of sweet-smelling flowers?", "to protect themselves against bad air (miasma)", ["to give to the sick", "to pay the doctor", "to keep rats away"], "The remedy followed the belief."),
+  T("In parts of Europe, Jewish communities were wrongly blamed for the plague and attacked.", true, "True — many were murdered. (Jewish people had been expelled from England in 1290.)"),
+  M("Which is a cause linked to the medieval world rather than the disease itself?", "crowded, dirty towns and no knowledge of germs", ["the bacterium Yersinia pestis", "buboes", "coughing"], "Sorting causes into types helps you explain them."),
+  E("Explain why the Black Death spread so quickly in 1348–49.", 4,
+    ["trade routes (Silk Road, ships) carried it from Asia to Europe and England",
+      "fleas on rats / possibly human fleas and lice — debated",
+      "pneumonic plague spread by coughing, person to person",
+      "crowded, dirty towns with rubbish and no sewers",
+      "no one knew about germs — remedies (posies, bleeding, prayer) didn't work",
+      "people fleeing towns carried it to new places",
+      "links causes: “this led to … because …”"],
+    { "2": "one cause explained", "4": "two or more causes explained and linked" },
+    "The plague spread quickly first because of trade: ships and traders on routes like the Silk Road carried infected rats, fleas and people from Asia to Europe, which led to it reaching England in 1348. Once it arrived, crowded, dirty towns helped it spread, because fleas — on rats and possibly on people — moved easily, and the pneumonic form passed by coughing. Nobody knew about germs, so remedies like posies and bleeding couldn't stop it, and people fleeing carried it further."),
+  E("Medieval people had different ideas about what caused the Black Death. Explain two of them.", 4,
+    ["God's punishment for sin — so they prayed / flagellants",
+      "miasma (bad air) — posies, cleaning streets, fleeing",
+      "the planets (conjunction of 1345) — astrology",
+      "the four humours out of balance — bleeding",
+      "blaming outsiders / Jewish communities in Europe",
+      "explains why they believed it (the Church's teaching, no knowledge of germs)"],
+    { "2": "one belief explained", "4": "two beliefs explained with what people did about them" },
+    "Many people believed the Black Death was God's punishment for their sins, because the Church taught that God controlled everything; so they prayed, went to church, and some became flagellants who whipped themselves. Others blamed miasma, bad air from rotting rubbish, so they carried sweet-smelling posies or fled the towns. Without any knowledge of germs, these ideas made sense to them.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("be", {
+  id: "black-death-effects", number: 20, term: "summer",
+  title: "The Black Death: effects and significance",
+  source: OURS_SUMMER + " Death-toll figures are estimates; historians give different numbers.",
+  summary: "Somewhere between a third and a half of the people of England may have died. With fewer workers, peasants asked for more — and in 1381 they rose up in the Peasants' Revolt.",
+  images: [],
+  table: {
+    title: "Judging significance: some criteria you can use",
+    head: ["Criterion", "Question to ask", "The Black Death"],
+    rows: [
+      ["How many", "How many people did it affect?", "perhaps a third to a half of England died (estimates vary)"],
+      ["How deeply", "How much did it change their lives?", "families and villages wiped out; work, wages and beliefs shaken"],
+      ["How long", "How long did the changes last?", "plague returned for 300 years; feudal ties weakened for good"],
+      ["Still relevant", "Does it matter today?", "we still study it when new diseases spread (e.g. COVID-19)"]
+    ]
+  },
+  facts: [
+    "**How many died?** Historians **estimate** that between **a third and a half** of the people of England and Europe died — perhaps **25 million** or more in Europe. Records are patchy, so the numbers are **debated**.",
+    "Whole families and some **villages** were wiped out. The plague **came back** many times (1361 and later), until the **Great Plague of London** in **1665**.",
+    "With so many dead there was a **labour shortage**: fewer people to farm the land. Peasants could ask for **higher wages** or leave their manor for a better lord.",
+    "The government tried to stop this: the **Ordinance of Labourers (1349)** and the **Statute of Labourers (1351)** said wages must stay at the old, pre-plague level. Many peasants were angry.",
+    "**The Peasants' Revolt (1381):** a new **poll tax** (a tax on every person) was the trigger. Led by **Wat Tyler** and the preacher **John Ball**, rebels from Kent and Essex marched on **London**. The young king **Richard II** (aged 14) met them; Tyler was **killed** at Smithfield and the revolt was crushed.",
+    "**Long-term effects:** although the revolt failed, over the next century **serfdom** (villeins tied to the manor) slowly faded and many peasants became **paid workers** or **rented** land. The old **feudal system** was **weakened**.",
+    "Some people **questioned the Church**, since priests died too and prayer didn't stop the plague; others became **more religious**.",
+    "**Significance** means **how important** something was. Pick **criteria** (how many affected, how deeply, how long, still relevant today) and use **evidence** for each — then make a **judgement**."
+  ],
+  keywords: [
+    ["labour shortage", "not enough workers"],
+    ["Statute of Labourers", "the 1351 law that tried to keep wages at the old level"],
+    ["poll tax", "a tax charged on every person"],
+    ["serf / villein", "a peasant tied to the lord's land who had to work for him"],
+    ["revolt", "a rebellion against those in power"],
+    ["significance", "how important an event was"]
+  ]
+}, () => [
+  M("Roughly how many people in England may have died in the Black Death?", "between a third and a half (estimates vary)", ["about one in a hundred", "nearly everyone", "about one in twenty"], "The records are patchy, so historians give different figures."),
+  T("Historians know exactly how many people died in the Black Death.", false, "False — the numbers are estimates and are still debated."),
+  M("Why did so many deaths lead to higher wages?", "with fewer workers, lords had to pay more to get their land farmed", ["the king raised everyone's pay", "prices fell to nothing", "the Church paid the peasants"], "A labour shortage gave peasants bargaining power."),
+  S("What do we call a time when there are not enough workers?", "a labour shortage", ["a famine", "a revolt", "an epidemic"], "A labour shortage.", { accept: ["labour shortage", "labor shortage", "shortage of workers", "shortage of labour"] }),
+  M("What did the Statute of Labourers (1351) try to do?", "keep wages at the old, pre-plague level", ["double the peasants' wages", "end the feudal system", "close the monasteries"], "Lords and the government wanted to stop wages rising."),
+  S("In what year was the Peasants' Revolt?", "1381", ["1348", "1215", "1351"], "1381.", { accept: ["1381 AD"] }),
+  M("What sparked the Peasants' Revolt?", "a new poll tax", ["the Battle of Hastings", "the Interdict", "the Spanish Armada"], "A tax on every person — the third in a few years."),
+  S("Who led the Peasants' Revolt and was killed at Smithfield?", "Wat Tyler", ["John Ball", "Richard II", "Thomas Cromwell"], "Wat Tyler, with the preacher John Ball.", { accept: ["Tyler", "Walter Tyler"] }),
+  M("Which king faced the Peasants' Revolt, aged just 14?", "Richard II", ["Henry VIII", "John", "William I"], "Richard II met the rebels in London."),
+  M("What was a long-term effect of the Black Death?", "serfdom slowly faded and the feudal system weakened", ["the feudal system got much stronger", "towns were banned", "wages fell for ever"], "Over the next century many peasants became paid workers or rented land."),
+  T("The plague came back to England many times after 1348.", true, "True — until the Great Plague of London in 1665."),
+  M("Which is a criterion for judging significance?", "how many people it affected", ["whether it happened on a Monday", "how long the king's name was", "whether it is in colour"], "Others: how deeply, how long, still relevant today."),
+  M("Why did some people question the Church after the Black Death?", "priests died too and prayers didn't stop the plague", ["the Pope banned prayer", "churches were all destroyed", "the king closed the churches"], "Others became more religious — reactions differed."),
+  E("How significant was the Black Death? Use criteria to explain your answer.", 6,
+    ["chooses criteria (how many affected, how deeply, how long, still relevant)",
+      "how many: a third to a half died (estimates vary)",
+      "how deeply: families/villages wiped out; work, wages and beliefs changed",
+      "how long: plague returned until 1665; serfdom faded over the next century",
+      "results: labour shortage → higher wages → Statute of Labourers → Peasants' Revolt 1381",
+      "still relevant: studied when new diseases spread",
+      "a supported judgement"],
+    { "2": "one criterion with evidence", "4": "two or three criteria with evidence", "6": "criteria used with detailed evidence and a supported judgement" },
+    "The Black Death was extremely significant. Using the criterion of how many people it affected, perhaps a third to a half of England died, though the numbers are estimates. It affected people deeply: whole families and some villages were wiped out, and the labour shortage meant peasants could demand higher wages, which the Statute of Labourers of 1351 tried to stop. It had long-lasting results: anger over wages and the poll tax led to the Peasants' Revolt in 1381, and over the next century serfdom faded. It is still relevant, because we study it when new diseases spread. Overall, I think it was one of the most significant events of the Middle Ages because it changed how many people lived and worked for centuries.",
+    "Name each criterion, then give evidence for it."),
+  E("Explain how the Black Death led to the Peasants' Revolt of 1381.", 4,
+    ["many died → labour shortage",
+      "peasants demanded higher wages / moved to better lords",
+      "the Statute of Labourers (1351) tried to keep wages low — anger",
+      "the poll tax (1381) was the trigger",
+      "links the chain: “this led to … because …”"],
+    { "2": "a link explained", "4": "the chain of causes explained, linked step by step" },
+    "The Black Death killed so many people that there was a labour shortage. This led to peasants asking for higher wages, because lords needed workers to farm their land. The government passed the Statute of Labourers in 1351 to keep wages at the old level, which made peasants angry. Then, in 1381, a new poll tax was the final trigger, and the peasants rose up under Wat Tyler.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("tg", {
+  id: "tang-china", number: 21, term: "summer",
+  title: "Tang China (618–907)",
+  source: OURS_SUMMER + " Population figures for Chang'an and early medieval London are rough estimates.",
+  summary: "While England was a land of Anglo-Saxon kingdoms, Tang China had one of the biggest cities in the world, the Silk Road, printed books and exams for government jobs. How alike were they?",
+  images: [],
+  table: {
+    title: "Tang China and medieval England compared",
+    head: ["", "Tang China (618–907)", "England (Anglo-Saxon, then Norman)"],
+    rows: [
+      ["Cities", "Chang'an: planned grid city, perhaps a million people", "London: a few thousand people around 800; perhaps 70,000–80,000 by 1300"],
+      ["Trade", "the Silk Road to Central Asia, Persia and beyond", "trade with Europe and Scandinavia; wool exports later"],
+      ["Technology", "woodblock printing, porcelain, gunpowder discovered", "books copied by hand by monks; castles and stone churches"],
+      ["Government", "an emperor with officials chosen partly by exams", "a king with barons and the Church; land for loyalty (feudal system after 1066)"],
+      ["Religion", "Buddhism, Daoism and Confucian ideas", "Christianity, led by the Pope"]
+    ]
+  },
+  facts: [
+    "The **Tang dynasty** ruled China from **618 to 907** — at the same time as the **Anglo-Saxon** kingdoms in England.",
+    "The capital, **Chang'an** (today's **Xi'an**), was a **planned city** laid out in a **grid**, with walls, markets and many temples. It may have had about **a million people** — one of the **biggest cities in the world**.",
+    "Chang'an was the eastern end of the **Silk Road**, trade routes to Central Asia, Persia and the Mediterranean. Silk, tea and porcelain went west; horses, silver, glass and spices came east — and so did ideas and religions such as **Buddhism**.",
+    "**Woodblock printing:** whole pages were carved into wooden blocks. The **Diamond Sutra** (a Buddhist text) printed in **868** is the **oldest dated printed book** in the world; it is now in the British Library.",
+    "**Gunpowder** was discovered by Chinese **alchemists** looking for a potion to make people live for ever; the first known recipe is from Tang times. It was only later used widely in weapons.",
+    "Tang potters made fine **porcelain** and colourful glazed pottery, traded far along the Silk Road.",
+    "**Government:** an **emperor**, said to rule with the **Mandate of Heaven**, and officials chosen partly by **civil service exams** on Confucian learning (the exams began under the earlier Sui dynasty; they grew more important later).",
+    "**Empress Wu Zetian** ruled from **690 to 705** — the **only woman** in Chinese history to rule as **emperor in her own name**.",
+    "The **An Lushan Rebellion** (755–763) badly weakened the Tang, and the dynasty ended in **907**.",
+    "**How alike were they?** Both had a single **ruler** who claimed heaven's approval, a powerful **religion**, farming at the heart of life, and **trade**. But Tang China had far **bigger cities**, **printing**, and **exams** for officials, while England's kings relied on **lords and land** and books were copied by hand."
+  ],
+  keywords: [
+    ["dynasty", "a family that rules a country for a long time"],
+    ["Chang'an", "the Tang capital, today Xi'an"],
+    ["Silk Road", "trade routes linking China with Central Asia, Persia and Europe"],
+    ["civil service exam", "a test to choose government officials"],
+    ["Mandate of Heaven", "the belief that heaven gave the emperor the right to rule"],
+    ["woodblock printing", "printing a whole page from a carved block of wood"]
+  ]
+}, () => [
+  M("When did the Tang dynasty rule China?", "618–907", ["1066–1154", "1509–1603", "1348–1381"], "About 300 years — the time of the Anglo-Saxon kingdoms in England."),
+  S("What was the Tang capital called?", "Chang'an", ["Beijing", "Shanghai", "Nanjing"], "Chang'an, today's Xi'an.", { accept: ["Changan", "Chang an", "Xi'an", "Xian", "Xi an"] }),
+  M("Roughly how many people may have lived in Chang'an?", "about a million", ["about 5,000", "about 70,000", "about 100 million"], "One of the biggest cities in the world at the time."),
+  S("What were the trade routes from China to Central Asia and beyond called?", "the Silk Road", ["the Spice Island Route", "the Danelaw", "the Great Wall"], "The Silk Road — named after China's famous silk.", { accept: ["Silk Road", "Silk Roads", "the Silk Roads", "Silk Route", "the Silk Route"] }),
+  M("Which of these travelled west from China along the Silk Road?", "silk, tea and porcelain", ["potatoes and tobacco", "steam engines", "wool from England"], "Horses, silver, glass and spices came east."),
+  M("What is the Diamond Sutra (868)?", "the oldest dated printed book in the world", ["a sword", "a law code", "a map of the Silk Road"], "A Buddhist text printed with woodblocks, now in the British Library."),
+  S("How was the Diamond Sutra printed?", "woodblock printing", ["by hand", "movable metal type", "steam press"], "A whole page carved into a block of wood.", { accept: ["woodblock", "wood block printing", "woodblocks", "with woodblocks", "wood blocks"] }),
+  M("Who discovered gunpowder?", "Chinese alchemists looking for a potion for long life", ["English monks", "Norman knights", "Roman soldiers"], "The first known recipe is from Tang times."),
+  M("How were many Tang government officials chosen?", "partly by exams on Confucian learning", ["by fighting duels", "by the Pope", "by lottery"], "The exams began under the Sui and grew more important later."),
+  S("Who was the only woman to rule China as emperor in her own name?", "Wu Zetian", ["Elizabeth", "Cixi", "Matilda"], "Empress Wu ruled from 690 to 705.", { accept: ["Wu", "Empress Wu", "Wu Zhao", "Empress Wu Zetian", "Wu Zetien"] }),
+  T("Tang China and Norman England happened at the same time.", false, "False — the Tang ended in 907; the Normans came in 1066. The Tang were at the same time as the Anglo-Saxons."),
+  M("Which was true of both Tang China and medieval England?", "a single ruler who claimed heaven's approval", ["printed books for everyone", "cities of a million people", "officials chosen by exams"], "Both rulers claimed God's or heaven's backing."),
+  M("Which was a big difference between Tang China and medieval England?", "Tang China had printing and much bigger cities", ["England had the Silk Road", "Tang China had no emperor", "England had gunpowder first"], "English books were copied by hand by monks."),
+  T("The An Lushan Rebellion (755–763) badly weakened the Tang dynasty.", true, "True — the Tang never fully recovered, and ended in 907."),
+  E("How alike were medieval England and Tang China? Explain your answer.", 6,
+    ["alike: a single ruler claiming God's / heaven's approval (Mandate of Heaven)",
+      "alike: religion was powerful (Christianity / Buddhism) and most people were farmers",
+      "different: cities — Chang'an perhaps a million vs London a few thousand around 800 (tens of thousands by 1300)",
+      "different: trade — the Silk Road linked China to many lands",
+      "different: technology — woodblock printing (Diamond Sutra 868), porcelain, gunpowder vs hand-copied books",
+      "different: government — officials chosen partly by exams vs lords holding land for loyalty",
+      "a judgement on how alike, with reasons"],
+    { "2": "one similarity or difference explained", "4": "similarities and differences explained", "6": "several compared with detail, and a supported judgement" },
+    "In some ways they were alike. Both had a single ruler who claimed heaven's approval — the Tang emperor had the Mandate of Heaven, and English kings were said to be chosen by God — and in both, religion was powerful and most people farmed. But there were big differences. Chang'an may have had a million people, while London had a few thousand around 800. Tang China traded along the Silk Road, printed books like the Diamond Sutra in 868 and chose officials partly by exams, while English books were copied by hand and kings relied on lords who held land for loyalty. Overall, I think they were more different than alike, because Tang China's cities, trade and technology were far ahead.",
+    "Compare like with like: cities, trade, technology, government."),
+  E("Why was Empress Wu Zetian unusual? Explain.", 2,
+    ["she was the only woman to rule China as emperor in her own name (690–705)",
+      "women were not normally allowed to rule / Confucian ideas expected women to obey men",
+      "compare: like Elizabeth I, she ruled when many believed women should not"],
+    { "1": "one point", "2": "explained with why it was unusual" },
+    "Wu Zetian was the only woman ever to rule China as emperor in her own name, from 690 to 705. This was unusual because Confucian ideas taught that women should obey men, so women did not normally rule.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("ir", {
+  id: "industrial-causes", number: 22, term: "summer",
+  title: "The Industrial Revolution: why did it happen?",
+  source: OURS_SUMMER,
+  summary: "From about 1750, Britain changed from a land of farms and workshops to one of factories, coal and steam. Why did it happen here, and then? Sort, rank and link the causes.",
+  images: [],
+  table: {
+    title: "Key inventions and dates",
+    head: ["When", "Who / what", "Why it mattered"],
+    rows: [
+      ["1709", "Abraham Darby smelts iron with coke (Coalbrookdale)", "cheaper iron in large amounts"],
+      ["1712", "Thomas Newcomen's steam engine", "pumped water out of mines, so deeper coal could be dug"],
+      ["1769", "James Watt's improved steam engine (separate condenser)", "used far less coal; later drove machines in factories"],
+      ["1769–1771", "Richard Arkwright's water frame; Cromford Mill", "spinning by machine in a factory — the factory system"],
+      ["1761", "the Bridgewater Canal", "cheap transport of coal"],
+      ["1825 / 1830", "Stockton & Darlington and Liverpool & Manchester railways", "fast transport of goods and people"]
+    ]
+  },
+  facts: [
+    "The **Industrial Revolution** (about **1750–1850**) was the change from making things **by hand at home** to making them **by machine in factories**, powered by **water**, **coal** and **steam**.",
+    "**Coal** and **iron**: Britain had lots of both. **Abraham Darby** (1709) smelted iron using **coke** (made from coal), making iron cheaper.",
+    "**Steam power:** **Thomas Newcomen's** engine (1712) pumped water out of **mines**. **James Watt** improved it (1769) so it used much less coal, and with Matthew Boulton made engines that could **turn machines**.",
+    "**Textiles:** **Richard Arkwright's water frame** (1769) spun cotton thread by machine. His **Cromford Mill** (1771) brought workers and machines together under one roof with set hours — the **factory system**.",
+    "**Transport:** **canals** (the **Bridgewater Canal**, 1761) and later **railways** (Liverpool & Manchester, 1830, with Stephenson's *Rocket*) moved coal and goods cheaply and quickly.",
+    "**Population growth:** England and Wales grew from about **6 million** (1750) to about **9 million** (1801) and **18 million** (1851) — more workers and more customers.",
+    "**Farming changes** (the Agricultural Revolution) grew more food with fewer workers, so people could move to towns.",
+    "**Trade and empire:** Britain's empire and ships brought in raw cotton and sold goods around the world. Much of the cotton was grown by **enslaved people** on plantations in the Americas — part of the story too.",
+    "**Capital:** merchants, landowners and **banks** had money to **invest** in new machines, mines and factories.",
+    "**Causation skills:** **sort** causes (economic, technological, social, political), **rank** them (which was most important?) and **link** them (“Coal **led to** the steam engine being needed **because** deep mines flooded…”)."
+  ],
+  keywords: [
+    ["Industrial Revolution", "the change to making goods by machine in factories (about 1750–1850)"],
+    ["factory system", "workers and machines together in one building with set hours"],
+    ["steam engine", "a machine that uses steam from boiling water to make power"],
+    ["capital", "money to invest in a business"],
+    ["textiles", "cloth and its making"],
+    ["cause", "a reason why something happened"]
+  ]
+}, () => [
+  M("Roughly when was the Industrial Revolution in Britain?", "about 1750–1850", ["about 1066–1100", "about 618–907", "about 1950–2000"], "It was a gradual change over about a century."),
+  M("What was the Industrial Revolution?", "the change from making goods by hand at home to making them by machine in factories", ["a war between Britain and France", "a new religion", "a peasants' rebellion"], "Powered by water, coal and steam."),
+  S("Whose steam engine (1712) pumped water out of mines?", "Newcomen", ["Watt", "Arkwright", "Darby"], "Thomas Newcomen.", { accept: ["Thomas Newcomen"] }),
+  S("Who improved the steam engine in 1769 so it used much less coal?", "James Watt", ["Thomas Newcomen", "George Stephenson", "Abraham Darby"], "James Watt — later with Matthew Boulton.", { accept: ["Watt"] }),
+  S("Who invented the water frame and built Cromford Mill?", "Arkwright", ["Watt", "Newcomen", "Darby"], "Richard Arkwright — the start of the factory system.", { accept: ["Richard Arkwright"] }),
+  M("What was the factory system?", "workers and machines together in one building, working set hours", ["spinning at home by hand", "farming in open fields", "selling goods at markets"], "Arkwright's Cromford Mill (1771) is often called the first."),
+  M("Why did Britain's coal matter so much?", "it fuelled steam engines and was used to make iron", ["it was sold to China", "it was used to build ships", "it fed the animals"], "Coal powered the new machines."),
+  M("Why were canals and railways a cause of the Industrial Revolution?", "they moved coal, raw materials and goods cheaply and quickly", ["they stopped trade", "they were only for kings", "they replaced factories"], "Cheaper transport meant cheaper goods."),
+  M("About how many people lived in England and Wales in 1801?", "about 9 million", ["about 900", "about 90 million", "about 1 million"], "From about 6 million in 1750 to about 18 million in 1851."),
+  M("Why did population growth help the Industrial Revolution?", "more workers for factories and more people to buy goods", ["fewer people needed food", "it made land cheaper to farm", "it stopped trade"], "Workers and customers both."),
+  S("What word means money to invest in a business?", "capital", ["tithe", "poll tax", "profit"], "Capital — from merchants, landowners and banks.", { accept: ["money to invest"] }),
+  T("Much of the raw cotton for British mills was grown by enslaved people in the Americas.", true, "True — the Industrial Revolution was linked to slavery and empire."),
+  M("Which is a technological cause?", "Watt's steam engine", ["population growth", "money from trade", "the British Empire"], "Sorting causes by type: technology, economy, society, politics."),
+  M("Which sentence links two causes?", "Coal mines flooded as they got deeper, which led to the steam pump being invented, because water had to be removed.", ["There was coal.", "Steam engines were invented.", "Britain had an empire."], "Linking words: “led to”, “because”, “so”."),
+  E("Explain why the Industrial Revolution happened in Britain. Sort, rank and link the causes.", 6,
+    ["coal and iron (Darby's coke smelting, 1709)",
+      "steam power (Newcomen 1712, Watt 1769) for mines and factories",
+      "inventions and the factory system (Arkwright's water frame, Cromford Mill 1771)",
+      "transport: canals (1761) and railways (1825/1830)",
+      "population growth — workers and customers",
+      "trade, empire and capital to invest (including cotton from enslaved labour)",
+      "ranks causes: says which was most important and why",
+      "links causes: “this led to … because …”"],
+    { "2": "one cause explained", "4": "several causes explained and linked", "6": "causes explained, linked and ranked with a supported judgement" },
+    "The most important cause was coal, because it linked to almost everything else. Deep mines flooded, which led to Newcomen's steam pump in 1712; Watt's improved engine of 1769 then used less coal and could drive machines, so factories no longer had to be by rivers. Coal was also used to make iron, after Darby smelted with coke in 1709. Inventions like Arkwright's water frame led to the factory system at Cromford Mill in 1771. Canals and railways moved coal and goods cheaply. Population growth gave workers and customers, and trade and empire brought raw cotton — much of it grown by enslaved people — and capital to invest. Overall, coal ranks first because without it there would have been no steam power or cheap iron.",
+    "Use “this led to … because …” to link, then say which cause was most important and why."),
+  E("Choose two causes of the Industrial Revolution and explain how they were linked.", 4,
+    ["names two causes (e.g. coal, steam power, iron, the factory system, canals/railways, population, trade/empire, capital)",
+      "explains the first cause with a detail (a date, name or number)",
+      "explains the second cause with a detail",
+      "shows how one led to or helped the other (“this led to … because …”)"],
+    { "2": "two causes described", "4": "two causes explained with detail and clearly linked" },
+    "Coal and steam power were linked. As coal mines got deeper they flooded, which led to Thomas Newcomen's steam engine of 1712 being used to pump out the water. James Watt's improved engine of 1769 used less coal and could drive machines, and because steam engines burned coal, factories and railways in turn needed even more coal to be mined.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("is", {
+  id: "industrial-society", number: 23, term: "summer",
+  title: "The Industrial Revolution: how did society change?",
+  source: OURS_SUMMER + " Town population figures are rounded estimates.",
+  summary: "Towns grew fast, families worked long hours in factories — children too — and dirty water brought cholera. Slowly, laws like the Factory Acts and the Public Health Act changed things.",
+  images: [],
+  table: {
+    title: "Problems and what was done",
+    head: ["Problem", "What was done", "When"],
+    rows: [
+      ["children working long hours in mills", "Factory Act: no children under 9 in textile mills; ages 9–13 at most 9 hours a day; inspectors", "1833"],
+      ["women and children in coal mines", "Mines Act: no women, girls or boys under 10 underground", "1842"],
+      ["long hours for women and young people", "the Ten Hours Act", "1847"],
+      ["dirty water, no sewers, cholera", "Public Health Act (local boards of health could be set up)", "1848 (a stronger one in 1875)"],
+      ["cholera spreading through water", "John Snow traces cholera to a water pump in Soho", "1854"]
+    ]
+  },
+  facts: [
+    "**Towns grew fast.** Manchester grew from about **25,000 people** in the 1770s to over **300,000** by 1851. In **1851**, for the first time, **more people in Britain lived in towns than in the countryside**.",
+    "Workers lived in **crowded back-to-back houses**, often with **no clean water**, shared toilets and **no sewers**. Diseases spread fast: **cholera** struck in 1831–32 and 1848–49.",
+    "**Factory work:** long shifts (often **12 hours or more**), set hours, strict rules and fines, dangerous machines. Work moved **out of the home** and was timed by the **clock**.",
+    "**Child labour:** children worked in mills (crawling under machines as “scavengers”) and in mines (opening trapdoors). Many were injured; some were beaten.",
+    "**Factory Acts:** the **1833 Factory Act** banned children **under 9** from textile mills, limited 9–13-year-olds to **9 hours** a day and appointed **inspectors**. The **Mines Act (1842)** stopped women, girls and boys under 10 working underground.",
+    "**Public health:** **Edwin Chadwick's** report (1842) linked dirt to disease; the **Public Health Act (1848)** let towns set up boards of health. **John Snow** showed in **1854** that cholera spread through **dirty water** (the Broad Street pump). After the “**Great Stink**” of 1858, **Joseph Bazalgette** built London's sewers.",
+    "**Change and continuity:** much changed (where people lived and worked, transport, the speed of life), but a lot stayed the same for many: **poverty**, **hard work**, and only rich men could **vote** for most of the period.",
+    "**Comparing changes:** the **Black Death** changed society by **killing** so many that workers became scarce and **feudal ties weakened**; the **Industrial Revolution** changed it by moving people into **towns and factories**. Ask: how **many** people, how **deeply**, how **quickly**, how **long-lasting**?"
+  ],
+  keywords: [
+    ["urbanisation", "more and more people living in towns and cities"],
+    ["child labour", "children doing paid work, often long and dangerous"],
+    ["Factory Act", "a law limiting who could work in factories, and for how long"],
+    ["public health", "keeping everyone healthy: clean water, sewers, clean streets"],
+    ["cholera", "a deadly disease spread by dirty water"],
+    ["continuity", "things staying the same over time"]
+  ]
+}, () => [
+  M("What happened to towns like Manchester during the Industrial Revolution?", "they grew very fast as people moved in for factory work", ["they emptied as people went back to farms", "they stayed the same size", "they were banned"], "Manchester grew from about 25,000 to over 300,000 people in under a century."),
+  T("By 1851, more people in Britain lived in towns than in the countryside.", true, "True — the first time in history."),
+  S("What deadly disease, spread by dirty water, struck in 1831–32 and 1848–49?", "cholera", ["plague", "smallpox", "typhus"], "Cholera.", { accept: ["the cholera"] }),
+  M("What were working conditions like in early factories?", "long shifts of 12 hours or more, strict rules and dangerous machines", ["short days and long holidays", "work at home at your own pace", "safe, quiet and well paid"], "Workers were fined for being late or talking."),
+  M("What did the 1833 Factory Act do?", "banned children under 9 from textile mills and limited 9–13-year-olds to 9 hours a day", ["banned all factories", "gave everyone the vote", "built sewers in London"], "It also appointed factory inspectors."),
+  S("In what year was the first Factory Act with inspectors passed?", "1833", ["1842", "1848", "1851"], "1833.", { accept: ["1833 AD"] }),
+  M("What did the Mines Act (1842) do?", "stopped women, girls and boys under 10 working underground", ["closed all coal mines", "let children work at night", "built railways to mines"], "A report with pictures of children in mines shocked the public."),
+  S("Who showed in 1854 that cholera spread through dirty water?", "John Snow", ["James Watt", "Edwin Chadwick", "Joseph Bazalgette"], "He traced cases to the Broad Street water pump in Soho.", { accept: ["Snow", "Dr John Snow", "Dr Snow"] }),
+  M("Who built London's sewers after the “Great Stink” of 1858?", "Joseph Bazalgette", ["John Snow", "Richard Arkwright", "Wat Tyler"], "His sewers are still used today."),
+  M("What did the Public Health Act of 1848 do?", "let towns set up boards of health to improve water and drains", ["made all doctors free", "banned cholera", "closed the factories"], "A stronger act followed in 1875."),
+  S("What word means more and more people living in towns?", "urbanisation", ["industrialisation", "migration", "continuity"], "Urbanisation.", { accept: ["urbanization"] }),
+  T("Everything changed for ordinary people during the Industrial Revolution — nothing stayed the same.", false, "False — poverty and hard work continued, and most people couldn't vote. That's continuity."),
+  M("How did the Black Death and the Industrial Revolution change society differently?", "the Black Death made workers scarce and weakened feudal ties; the Industrial Revolution moved people into towns and factories", ["both made workers scarce", "both were caused by germs", "neither changed anything"], "Different causes, different changes — but both changed how people worked."),
+  E("Describe how children's lives were changed by the Industrial Revolution.", 4,
+    ["children worked long hours in mills / mines (scavengers, trappers)",
+      "dangerous: injuries from machines, beatings",
+      "crowded, dirty homes; disease such as cholera",
+      "Factory Act 1833: under-9s banned from textile mills, hours limited, inspectors",
+      "Mines Act 1842: no boys under 10 underground"],
+    { "2": "one change described with detail", "4": "two or more changes described, including how laws changed things" },
+    "Many children worked long hours in cotton mills, crawling under moving machines as scavengers, and in coal mines opening trapdoors in the dark, and many were injured. They lived in crowded homes with dirty water, where cholera spread. Slowly laws changed this: the 1833 Factory Act banned children under 9 from textile mills and limited older children's hours, and the 1842 Mines Act stopped boys under 10 working underground."),
+  E("How much did the Black Death and the Industrial Revolution change society? Explain your answer.", 6,
+    ["Black Death: a third to a half died (estimate) — labour shortage, higher wages",
+      "Black Death: Statute of Labourers, Peasants' Revolt 1381, serfdom faded / feudal system weakened",
+      "Industrial Revolution: towns grew (urbanisation; 1851 more in towns than countryside)",
+      "Industrial Revolution: factory work, child labour, new transport (canals, railways)",
+      "Industrial Revolution: new laws — Factory Acts, Public Health Act",
+      "continuity: poverty, hard work, few could vote / most still farmed after 1348",
+      "compares the two (how many, how deeply, how quickly, how long) and makes a judgement"],
+    { "2": "one event's change explained", "4": "both explained with detail", "6": "both compared with criteria (and continuity), with a supported judgement" },
+    "Both changed society a lot, but in different ways. The Black Death killed perhaps a third to a half of England's people, so workers became scarce and could demand higher wages; this led to the Statute of Labourers and the Peasants' Revolt of 1381, and over the next century serfdom faded. But most people still lived in villages and farmed. The Industrial Revolution changed where and how people lived: by 1851 more people lived in towns than in the countryside, families worked long hours in factories, and railways changed travel. New laws like the Factory Act of 1833 and the Public Health Act of 1848 followed. Some things continued, like poverty and few people having the vote. Overall, I think the Industrial Revolution changed society more, because it changed everyday life for almost everyone, and those changes still shape how we live today.",
+    "Compare using criteria — how many people, how deeply, how long — and remember what stayed the same.")
+]));
+
+/* ------------------------------------------------------------------ */
+topics.push(topic("hk", {
+  id: "history-skills", number: 24, term: "summer",
+  title: "History skills: causes, evidence and writing about the past",
+  source: OURS_SUMMER,
+  summary: "How to explain why things happened (sort, rank and link causes), pick the right facts, back them up with evidence, and write a story about the past with real historical detail.",
+  images: [],
+  table: {
+    title: "Sentence starters",
+    head: ["Skill", "Try this"],
+    rows: [
+      ["Give a cause", "One reason why … was …"],
+      ["Back it up", "For example, … / This is shown by …"],
+      ["Explain it", "This led to … because …"],
+      ["Link causes", "This was made worse by … / This connects to …"],
+      ["Rank causes", "The most important cause was … because without it …"],
+      ["Judge", "Overall, I think … because …"]
+    ]
+  },
+  facts: [
+    "**Causation** means explaining **why** something happened. Most events have **several causes**.",
+    "**Sort** causes into types, e.g. **economic** (money, trade), **social** (people's lives), **political** (rulers, laws), **religious**, **technological**; or **long-term** and **short-term**, and the **trigger** (the spark).",
+    "**Rank** causes: decide which was **most important** and say **why** — e.g. “without it, the others wouldn't have mattered”.",
+    "**Link** causes: show how one led to another — “The Black Death caused a **labour shortage**. This **led to** peasants demanding higher wages **because** lords needed workers.”",
+    "**Choose relevant facts:** only use facts that **answer the question**. A true fact that doesn't help your argument wastes time.",
+    "**Back it up:** every point needs **detail and evidence** — a **date**, a **name**, a **number** or a **source**. “Many died” is weak; “perhaps a third to a half of England died in 1348–49” is strong.",
+    "**PEEL:** **P**oint, **E**vidence, **E**xplain, **L**ink back to the question.",
+    "**Writing a story about the past** (e.g. a diary): it must be **accurate** — use **real details** (dates, places, beliefs, what people did and wore) and nothing that didn't exist yet (no potatoes or clocks in a 1349 village!). Show how people **thought at the time** (e.g. that plague was God's punishment)."
+  ],
+  keywords: [
+    ["causation", "explaining why something happened"],
+    ["trigger", "the event that sparks something off"],
+    ["long-term cause", "a cause that built up over many years"],
+    ["evidence", "facts or sources that back up a point"],
+    ["relevant", "helping to answer the question"],
+    ["anachronism", "something placed in the wrong time (like a phone in 1349)"],
+    ["PEEL", "Point, Evidence, Explain, Link"]
+  ]
+}, () => [
+  S("What word means explaining why something happened?", "causation", ["consequence", "chronology", "continuity"], "Causation.", { accept: ["cause", "causes"] }),
+  M("What is a trigger?", "the event that sparks something off", ["a long-term cause", "a type of source", "the result of an event"], "e.g. the poll tax was the trigger for the Peasants' Revolt."),
+  M("Which is an economic cause?", "money and trade", ["the king's wife", "a new prayer", "a storm"], "Economic = about money, wages, trade."),
+  M("What does it mean to rank causes?", "decide which was most important and explain why", ["list them in the order they happened", "pick the longest one", "write them in alphabetical order"], "Ranking needs a reason."),
+  M("Which sentence links causes best?", "The Black Death caused a labour shortage, which led to peasants demanding higher wages because lords needed workers.", ["The Black Death happened.", "There was a labour shortage.", "Peasants wanted money."], "“Led to … because …” links one cause to the next."),
+  M("Which point is best backed up with evidence?", "Many people died: perhaps a third to a half of England in 1348–49.", ["Lots of people died.", "It was really bad.", "Everyone was sad."], "A date and a number make it strong."),
+  T("A true fact always belongs in your answer, even if it doesn't help answer the question.", false, "False — only use relevant facts that support your argument."),
+  S("In PEEL, what does the first E stand for?", "evidence", ["explain", "example", "end"], "Point, Evidence, Explain, Link.", { accept: ["the evidence"] }),
+  S("What word means something placed in the wrong time, like a phone in 1349?", "anachronism", ["interpretation", "evidence", "chronicle"], "An anachronism — avoid them in historical stories.", { accept: ["an anachronism", "anachronistic"] }),
+  M("Which detail would be accurate in a diary of a villager in 1349?", "praying in church because people believed the plague was God's punishment", ["watching the news on television", "taking a train to London", "eating potatoes from America"], "Potatoes didn't reach England until the late 1500s."),
+  M("Which is a long-term cause of the Peasants' Revolt?", "anger over wages kept low since the Statute of Labourers (1351)", ["the poll tax of 1381", "Wat Tyler's death", "Richard II meeting the rebels"], "It built up over 30 years; the poll tax was the trigger."),
+  M("Why use several causes instead of one?", "most events have more than one cause, and they often work together", ["one cause is always enough", "teachers like long lists", "causes never connect"], "Linking causes shows how they worked together."),
+  E("Write a short diary entry by a villager in 1349, during the Black Death. Include at least three accurate historical details.", 4,
+    ["the date / year 1349 or 1348 (plague reached England 1348)",
+      "symptoms: buboes (swellings), fever, black patches, death within days",
+      "beliefs: God's punishment / miasma (bad air) / the planets",
+      "remedies: prayer, flagellants, posies of herbs, bleeding, fleeing",
+      "many died: whole families, priests too; bodies buried in large pits",
+      "work: not enough people to harvest; the lord paying more / wages",
+      "written as a villager of the time (feelings, no anachronisms)"],
+    { "1": "one accurate detail", "2": "two accurate details", "3": "three accurate details", "4": "three or more accurate details in a believable diary with no anachronisms" },
+    "June 1349. The pestilence has reached our village. First the miller fell sick with great swellings under his arms, and within three days he was dead, and now his wife and children too. The priest says God is punishing us for our sins, so we go to church every day and pray. My mother ties a posy of herbs to my belt against the bad air. There are so few of us left that the harvest may rot in the fields — the lord's steward has offered more pay to anyone who will work.",
+    "Use real details: the year, the symptoms (buboes), what people believed and what they did. Nothing that didn't exist yet!"),
+  E("Explain one cause of an event you have studied, using PEEL.", 4,
+    ["Point: names a cause clearly",
+      "Evidence: a specific fact (date, name, number or source)",
+      "Explain: shows how the cause led to the event (“this led to … because …”)",
+      "Link: links back to the question / to another cause"],
+    { "2": "a cause with evidence", "4": "a full PEEL paragraph with specific evidence and explanation" },
+    "One cause of the Peasants' Revolt was anger about wages. After the Black Death of 1348 there was a labour shortage, but the Statute of Labourers of 1351 tried to keep wages at the old level. This led to peasants feeling cheated, because they knew their work was worth more. So when a new poll tax came in 1381, that anger turned into a revolt.")
+]));
+
 /* ------------------------------------------------------------------ */
 /* ------------------------------------------------------------------
    The booklet as a worksheet (#/secondary/history/booklet/<n>): every
@@ -1479,6 +2297,8 @@ topics.push(topic("bf", {
   const any = (...tests) => (tid, q) => tests.some(f => f(tid, q));
   const topicIs = (...ids) => tid => ids.includes(tid);
   const mc = re => (tid, q) => tid === "medieval-church" && re.test(q.stem);
+  /* the spring/summer topics are not part of this assessment */
+  const TERM_LATER = new Set(topics.filter(t => t.term).map(t => t.id));
   const FINAL = [
     ["The succession crisis of 1066", any(topicIs("succession"), inB(/^Succession crisis|King of England at the beginning|^Name three|“(succession|heir)”|definition: (succession|heir)$/))],
     ["The battles of 1066", any(topicIs("battles", "midpoint"), inB(/^Battles of 1066|Stamford Bridge|Harald Hardrada\?|Hastings take place/))],
@@ -1492,7 +2312,7 @@ topics.push(topic("bf", {
     ["The power of the Church", any(mc(/Pope|tithe|wealth|power|excommunicat|feared|educate|hierarchy|Rome/i), inB(/Pope|tithe|Wealth|Power|power|Everyday life|Education|feared|order, from most|Catholic Church/))],
     ["Life in a monastery", any(mc(/monk|monaster/i), inB(/monk|monaster|Healthcare|caring for the sick/i))],
     ["Analysing historical sources", any(topicIs("sources"), inB(/^Source [AB]/))],
-    ["Writing detailed explanations", (tid, q) => q.type === "explain" && q.marks >= 4]
+    ["Writing detailed explanations", (tid, q) => !TERM_LATER.has(tid) && q.type === "explain" && q.marks >= 4]
   ];
 
   bk.worksheet = {

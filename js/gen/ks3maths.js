@@ -12,6 +12,9 @@ import { randInt, shuffle } from "../core/utils.js";
 import { isPrime } from "../core/maths-match.js";
 import { ANGLE_GENERATORS } from "./angles.js";
 import { ALGEBRA_GENERATORS } from "./algebra.js";
+import { GEOMETRY_GENERATORS } from "./geometry.js";
+import { COORD_GENERATORS } from "./coords.js";
+import { FRACTION_GENERATORS } from "./fractions.js";
 
 const MINUS = "−";
 const pick = arr => arr[randInt(0, arr.length - 1)];
@@ -1152,4 +1155,4 @@ const WRITTEN = {
   }
 };
 
-Object.assign(GENERATORS, TEST1, WRITTEN, ANGLE_GENERATORS, ALGEBRA_GENERATORS);
+Object.assign(GENERATORS, TEST1, WRITTEN, ANGLE_GENERATORS, ALGEBRA_GENERATORS, GEOMETRY_GENERATORS, COORD_GENERATORS, FRACTION_GENERATORS);

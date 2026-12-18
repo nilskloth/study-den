@@ -9,6 +9,7 @@
      dir-map      Which direction is the church from the school?
      gridAN-what / gridAN-where   letter–number squares (C4)
      scale-real / scale-map / scale-squares   map scale and distance
+     wx-mean / wx-median / wx-mode / wx-range  a week of weather readings
    Returns { stem, answer, accept?, choices[3], explain, svg, match? }.
    DOM-free (the map is an SVG string), so tools/test-geog.mjs can
    run it in Node.
@@ -265,8 +266,69 @@ export const GEO_GENERATORS = {
       };
     }
     throw new Error("dir-map: no clear direction found");
-  }
+  }  ,
+  /* ---------- Weather data: mean, median, mode, range (summer term) ---------- */
+  "wx-mean": () => wxQuestion("mean"),
+  "wx-median": () => wxQuestion("median"),
+  "wx-mode": () => wxQuestion("mode"),
+  "wx-range": () => wxQuestion("range")
 };
+
+/* A week of weather readings: 7 whole numbers, exactly one repeated (so
+   the mode is clear) and a whole-number mean. Temperatures (°C) or
+   rainfall (mm, 0–9, so every answer is one digit). */
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+function wxWeek(kind) {
+  for (;;) {
+    const lo = kind === "rain" ? 0 : int(5, 14), hi = kind === "rain" ? 9 : lo + int(7, 11);
+    const pool = shuffle(Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)).slice(0, 6);
+    const vals = shuffle([...pool, pick(pool)]);
+    if (vals.reduce((a, b) => a + b, 0) % 7 === 0) return vals;
+  }
+}
+function wxQuestion(stat) {
+  const kind = pick(["temp", "temp", "rain"]);
+  const vals = wxWeek(kind);
+  const sorted = [...vals].sort((a, b) => a - b);
+  const sum = vals.reduce((a, b) => a + b, 0);
+  const counts = {};
+  vals.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+  const mode = Number(Object.keys(counts).find(k => counts[k] === 2));
+  const S = { mean: sum / 7, median: sorted[3], mode, range: sorted[6] - sorted[0] };
+  const ans = S[stat];
+  const unit = kind === "rain" ? "mm" : "°C";
+  const fmtV = v => `${v} ${unit}`;
+  /* likely mistakes first, then near numbers */
+  const likely = {
+    mean: [S.median, S.mode, Math.round(sum / 6), ans + 1, ans - 1],
+    median: [vals[3], S.mean, S.mode, ans + 1, ans - 1],
+    mode: [S.median, sorted[6], S.mean, sorted[0], ans + 1],
+    range: [sorted[6], sorted[0], S.median, ans + 1, ans - 1]
+  }[stat];
+  const wrong = [];
+  for (const v of [...likely, ans + 2, ans - 2, ans + 3, ans + 4])
+    if (Number.isInteger(v) && v >= 0 && v !== ans && !wrong.includes(v) && (kind !== "rain" || v <= 9)) wrong.push(v);
+  const list = vals.map((v, i) => `${DAYS[i]} ${v}`).join(", ");
+  const what = kind === "rain" ? `Rainfall each day for a week (mm): ${list}.` : `Midday temperature each day for a week (°C): ${list}.`;
+  const ask = {
+    mean: "What is the mean?", median: "What is the median?",
+    mode: "What is the mode?", range: "What is the range?"
+  }[stat];
+  const explain = {
+    mean: `Add them all up: ${vals.join(" + ")} = ${sum}. There are 7 days, so ${sum} ÷ 7 = ${ans} ${unit}.`,
+    median: `Put them in order: ${sorted.join(", ")}. The middle one (the 4th of 7) is ${ans} ${unit}.`,
+    mode: `${ans} comes up twice — more often than any other reading — so the mode is ${ans} ${unit}.`,
+    range: `Highest − lowest: ${sorted[6]} − ${sorted[0]} = ${ans} ${unit}. The range shows how spread out the readings are.`
+  }[stat];
+  const accept = kind === "rain"
+    ? [`${ans}`, `${ans}mm`, `${ans} millimetres`, `${ans} millimeters`]
+    : [`${ans}`, `${ans}c`, `${ans} degrees`, `${ans} degrees c`, `${ans} degrees celsius`, `${ans} celsius`, `${ans} degrees centigrade`];
+  return {
+    stem: `${what} ${ask}`,
+    answer: fmtV(ans), accept, choices: shuffle(wrong.slice(0, 3)).map(fmtV),
+    explain
+  };
+}
 
 /* Two 6-figure references within one tenth of each other both ways */
 export function nearRef(a, b) {
